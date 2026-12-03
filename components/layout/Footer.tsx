@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
@@ -15,6 +16,8 @@ import {
   TAX_DEDUCTION_COMPACT,
   TRUST_PROFILE_LINKS,
 } from "@/lib/site-config";
+
+const YANDEX_SITE_QUALITY_INDEX = 60;
 
 export default function Footer() {
   const siteHost = new URL(SITE_URL).host;
@@ -68,15 +71,49 @@ export default function Footer() {
                   href="https://webmaster.yandex.ru/siteinfo/?site=https://chinachild.ru"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="ИКС chinachild.ru в Яндекс.Вебмастере"
+                  aria-label={`ИКС chinachild.ru в Яндекс Вебмастере: ${YANDEX_SITE_QUALITY_INDEX}`}
                   className="yandex-iks-badge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/45"
                 >
                   <span className="yandex-iks-badge-mark" aria-hidden="true">Я</span>
-                  <span className="yandex-iks-badge-value">20</span>
+                  <span className="yandex-iks-badge-value">{YANDEX_SITE_QUALITY_INDEX}</span>
                 </a>
               </div>
             </div>
           </div>
+
+          <section id="mobile-app" aria-labelledby="footer-mobile-app-title" className="mt-6">
+            <h2 id="footer-mobile-app-title" className="text-xs font-medium text-white/65">
+              Приложение ChinaChild
+            </h2>
+            <div className="mt-3 flex flex-wrap items-start gap-x-3 gap-y-7 sm:gap-x-7">
+              <a
+                href="https://apps.apple.com/ru/app/chinachild/id6840685704"
+                className="shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <Image
+                  src="/brand/app-store-download-ru.svg"
+                  alt="Загрузить ChinaChild в App Store"
+                  width={132}
+                  height={44}
+                  className="h-[44px] w-auto"
+                  unoptimized
+                />
+              </a>
+              <div className="relative min-h-14 w-[156px] shrink-0">
+                <Image
+                  src="/brand/google-play-logo.svg"
+                  alt="Google Play"
+                  width={132}
+                  height={27}
+                  className="h-[44px] w-[132px] object-contain"
+                  unoptimized
+                />
+                <span className="absolute top-7 right-0.5 -rotate-[8deg] rounded-full bg-red-700 px-2 py-0.5 text-xs font-semibold text-white">
+                  Скоро
+                </span>
+              </div>
+            </div>
+          </section>
         </div>
 
         <nav aria-label="Подвал сайта" className="grid gap-3 sm:grid-cols-2">
@@ -119,6 +156,7 @@ export default function Footer() {
           <div className="mt-4 text-white/60">
             © {new Date().getFullYear()} ChinaChild. Все права защищены.
           </div>
+          <p>Apple, логотип Apple и App Store являются товарными знаками Apple Inc.</p>
         </div>
       </div>
     </footer>

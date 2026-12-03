@@ -2,6 +2,9 @@ export const SITE_NAME = "ChinaChild";
 export const BRAND_NAME = "HSK+";
 const DEFAULT_SITE_URL = "https://chinachild.ru";
 
+export const YANDEX_BUSINESS_PROFILE_URL =
+  "https://yandex.ru/maps/org/kursy_kitayskogo_yazyka_onlayn/129397906214/";
+
 export const TRUST_PROFILE_LINKS = [
   {
     label: "VK",
@@ -38,14 +41,12 @@ export const TRUST_PROFILE_LINKS = [
     },
   },
   {
-    label: "EduTop",
-    href: "https://edutop.pro/online-school/onlain-skola-kitaiskogo-yazyka-chinachild",
+    label: "Яндекс Карты",
+    href: YANDEX_BUSINESS_PROFILE_URL,
     logo: {
-      onDark: "/brand/trust/edutop-mark.svg",
-      onLight: "/brand/trust/edutop-mark.svg",
-      fallback: "/brand/trust/edutop-mark.svg",
-      width: 28,
-      height: 20,
+      fallback: "/brand/trust/yandex-maps.svg",
+      width: 16,
+      height: 16,
     },
   },
   {
@@ -61,15 +62,12 @@ export const TRUST_PROFILE_LINKS = [
   },
 ] as const;
 
-export const YANDEX_BUSINESS_PROFILE_URL =
-  "https://yandex.ru/maps/org/kursy_kitayskogo_yazyka_onlayn/129397906214/";
-
 export const YANDEX_BUSINESS_REVIEWS_URL =
   "https://yandex.ru/maps/org/kursy_kitayskogo_yazyka_onlayn/129397906214/reviews/";
 
 export const SAME_AS_URLS = [
   ...TRUST_PROFILE_LINKS.map((link) => link.href),
-  YANDEX_BUSINESS_PROFILE_URL,
+  "https://edutop.pro/online-school/onlain-skola-kitaiskogo-yazyka-chinachild",
 ];
 
 function normalizeOrigin(value: string | undefined): string {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatPostDate, type BlogPost } from "@/lib/blog";
+import BlogCardArrow from "./BlogCardArrow";
 
 /**
  * Похожие статьи под материалом. Разметка карточки повторяет ленту блога,
@@ -16,7 +17,7 @@ export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
   if (!posts.length) return null;
 
   return (
-    <section className="page-shell-wide mt-20" aria-label="Похожие статьи">
+    <section className="page-shell-wide mt-20 pb-10 md:pb-14 xl:pb-16" aria-label="Похожие статьи">
       <h2 className="text-[1.5rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#262626]">
         Читайте дальше
       </h2>
@@ -27,6 +28,7 @@ export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
             href={`/blog/${post.slug}`}
             className={`card-block group flex h-full flex-col transition hover:-translate-y-1 ${palette[index % palette.length]}`}
           >
+            <BlogCardArrow />
             <span className="tag-pill self-start">{post.category}</span>
             <h3 className="mt-6 text-[1.25rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#262626]">
               {post.title}
