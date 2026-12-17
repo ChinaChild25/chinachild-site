@@ -23,6 +23,16 @@ test("source evidence distinguishes paid, unclassified search, referral, direct,
   assert.equal(sourceTouch("https://chinachild.ru/", "https://google.evil.com/", now)?.kind, "referral");
 });
 
+test("AI assistants stay separate from the search engines that own their domains", () => {
+  for (const host of ["alice.yandex.ru", "gemini.google.com", "chatgpt.com", "www.perplexity.ai"]) {
+    const touch = sourceTouch("https://chinachild.ru/courses", `https://${host}/`, now);
+    assert.equal(touch?.kind, "referral", host); assert.equal(touch?.source, host);
+  }
+  const chatgpt = sourceTouch("https://chinachild.ru/?utm_source=chatgpt.com", "https://chatgpt.com/", now);
+  assert.equal(chatgpt?.kind, "tagged"); assert.equal(chatgpt?.source, "chatgpt.com");
+  assert.equal(sourceTouch("https://chinachild.ru/?yclid=42", "https://alice.yandex.ru/", now)?.kind, "paid");
+});
+
 
 test("history retains first and last significant sources separately from last paid; direct never erases tags", () => {
   let h = attributionHistory(null, paid, now);

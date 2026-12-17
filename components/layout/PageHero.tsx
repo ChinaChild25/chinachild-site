@@ -20,6 +20,8 @@ type PageHeroProps = {
   description?: string;
   primaryCta?: Cta;
   secondaryCta?: Cta;
+  /** Свои кнопки вместо primary/secondary, например плашки магазинов. */
+  actions?: React.ReactNode;
   variant?: "violet" | "cream" | "lime" | "sky";
   /** Прямой класс фона блока (переопределяет variant). Для страниц курсов —
    *  чтобы тон совпадал с карточкой курса на главной. */
@@ -50,6 +52,7 @@ export default function PageHero({
   description,
   primaryCta,
   secondaryCta,
+  actions,
   variant = "violet",
   heroToneClass,
   illustration,
@@ -104,8 +107,9 @@ export default function PageHero({
           )}
 
           {/* ── CTA ── */}
-          {(primaryCta || secondaryCta) && (
+          {(primaryCta || secondaryCta || actions) && (
             <div className="page-hero-ctas">
+              {actions}
               {primaryCta &&
                 (isModalCta(primaryCta) ? (
                   <LeadModal

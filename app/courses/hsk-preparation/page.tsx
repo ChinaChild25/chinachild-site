@@ -4,6 +4,7 @@ import CourseLanding from "@/components/sections/CourseLanding";
 import Reveal from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -313,7 +314,7 @@ export default function HskPreparationPage() {
                     Базовый курс HSK 1–2 рассчитан примерно на полгода, дальше —
                     подготовка к нужному уровню на платформе. Мини-группа дешевле,
                     индивидуально — это план строго под вашу дату экзамена. Также
-                    доступно самостоятельное «Введение» за 4 990 ₽.
+                    доступен самостоятельный курс «{COURSE_PACKAGES.introduction.title}» за {COURSE_PACKAGES.introduction.priceLabel}.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link href="/chinese/hsk-test" className={buttonStyles({ variant: "secondary" })}>
@@ -417,7 +418,16 @@ export default function HskPreparationPage() {
           </section>
         </>
       }
+      facts={{
+        formats: "Мини-группа до 5 человек или индивидуально",
+        price: `Мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+      }}
       faqs={[
+        {
+          question: "С какого уровня можно начать подготовку к HSK?",
+          answer:
+            "С любого, в том числе с нуля. Уровни HSK 1–2 проходим по лицензированной программе школы, к HSK 3–6 готовим с преподавателем по индивидуальному плану. Точку старта помогут определить бесплатный тест на уровень и пробный урок.",
+        },
         {
           question: "Сколько времени нужно на подготовку к HSK 2?",
           answer:
@@ -456,7 +466,7 @@ export default function HskPreparationPage() {
         {
           question: "Сколько стоит подготовка к HSK?",
           answer:
-            "Мини-группа до 5 человек — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц: 8 занятий по 60 минут с русскоязычным преподавателем уровня HSK 4+. Это базовая цена; при работе с преподавателем-носителем, сжатых сроках или особых целях стоимость выше. После него можно продолжить подготовку, отдельно оплатив следующий модуль. Это не подписка и не рассрочка; автоматического списания и обязательной покупки следующих модулей нет. Есть и самостоятельное «Введение» за 4 990 ₽.",
+            `Мини-группа до 5 человек — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц: 8 занятий по 60 минут с русскоязычным преподавателем уровня HSK 4+. Это базовая цена; при работе с преподавателем-носителем, сжатых сроках или особых целях стоимость выше. После него можно продолжить подготовку, отдельно оплатив следующий модуль. Это не подписка и не рассрочка; автоматического списания и обязательной покупки следующих модулей нет. Есть и самостоятельный курс «${COURSE_PACKAGES.introduction.title}» за ${COURSE_PACKAGES.introduction.priceLabel}.`,
         },
         {
           question: "Как пройти бесплатный тест на уровень HSK?",

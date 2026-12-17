@@ -1,0 +1,152 @@
+/* ── «Ещё внутри»: текст без плашек ── */
+.more {
+  display: grid;
+  gap: 28px 40px;
+  margin-top: 36px;
+}
+
+.moreIcon {
+  color: #6c5ce7;
+}
+
+/* ── Как получить доступ ── */
+.access {
+  display: grid;
+  overflow: hidden;
+  padding-bottom: 0;
+  color: #fff;
+  view-timeline: --access block;
+}
+
+.access h2 {
+  color: #fff;
+}
+
+.more h3,
+.access .step h3 {
+  letter-spacing: -0.02em;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Линия маршрута между шагами прорисовывается по мере прокрутки. */
+.step:not(:last-child)::after {
+  position: absolute;
+  top: 36px;
+  bottom: -24px;
+  left: 17px;
+  width: 2px;
+  background: #8f82f5;
+  content: "";
+  transform-origin: top;
+}
+
+.stepNumber {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  background: #6c5ce7;
+  color: #fff;
+  font-weight: 500;
+}
+
+.phone {
+  position: relative;
+  height: 330px;
+  margin-top: 36px;
+}
+
+.phone::before {
+  position: absolute;
+  inset: 0 0 -40%;
+  background: radial-gradient(closest-side, rgb(108 92 231 / 55%), transparent);
+  content: "";
+}
+
+.phone img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 220px;
+  height: auto;
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 45%));
+  transform: translateX(-50%) rotate(6deg);
+}
+
+@media (min-width: 768px) {
+  .more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .access {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .accessCopy {
+    padding-bottom: 48px;
+  }
+
+  .phone {
+    height: auto;
+    min-height: 480px;
+    margin-top: 0;
+  }
+
+  .phone img {
+    width: 300px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step:not(:last-child)::after {
+      animation: draw linear both;
+      animation-range: entry 45% cover 42%;
+      animation-timeline: --access;
+    }
+
+    .step:nth-child(2)::after {
+      animation-range: cover 42% cover 55%;
+    }
+
+    .phone img {
+      animation: turn linear both;
+      animation-range: entry 10% cover 60%;
+      animation-timeline: --access;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: perspective(1100px) translateX(-50%) translateY(170px) rotateY(-52deg) rotate(0deg);
+  }
+  to {
+    transform: perspective(1100px) translateX(-50%) translateY(0) rotateY(0deg) rotate(6deg);
+  }
+}

@@ -49,7 +49,7 @@ const defaultItems: LinkItem[] = [
     imageClassName: "-bottom-2 -right-2 w-[50%] max-w-[230px]",
   },
   {
-    title: "Онлайн-курсы китайского",
+    title: "Курсы китайского языка онлайн",
     href: "/courses/online-chinese",
     description: "Программа для тех, кто никогда не учил китайский. С телефона или ноутбука.",
     tone: "card-cream",

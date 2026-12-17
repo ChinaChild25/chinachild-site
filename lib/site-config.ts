@@ -2,6 +2,11 @@ export const SITE_NAME = "ChinaChild";
 export const BRAND_NAME = "HSK+";
 const DEFAULT_SITE_URL = "https://chinachild.ru";
 
+export const APP_STORE_ID = "6840685704";
+export const APP_STORE_URL = `https://apps.apple.com/ru/app/chinachild/id${APP_STORE_ID}`;
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=ru.chinachild.mobile";
+
 export const YANDEX_BUSINESS_PROFILE_URL =
   "https://yandex.ru/maps/org/kursy_kitayskogo_yazyka_onlayn/129397906214/";
 

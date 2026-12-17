@@ -142,8 +142,8 @@ export default function HeroSection() {
           </div>
 
           <h1 id="home-hero-title" className="home-hero-title">
-            <span>Курсы китайского языка</span>
-            <span>онлайн —</span>
+            <span>Онлайн-школа</span>
+            <span>китайского языка —</span>
             <span>разговорный уровень</span>
             <span>за 6 месяцев</span>
           </h1>

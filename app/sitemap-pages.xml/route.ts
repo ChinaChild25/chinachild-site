@@ -48,6 +48,8 @@ export async function GET() {
     { loc: absoluteUrl("/price"), changefreq: "weekly", priority: 0.9 },
     { loc: absoluteUrl("/free-trial"), changefreq: "monthly", priority: 0.88 },
 
+    { loc: absoluteUrl("/app"), changefreq: "monthly", priority: 0.85 },
+
     // Learning hubs — pillar pages
     { loc: absoluteUrl("/learn/hsk"), changefreq: "weekly", priority: 0.92 },
     { loc: absoluteUrl("/learn/beginners"), changefreq: "weekly", priority: 0.9 },

@@ -1,7 +1,10 @@
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import {
   absoluteUrl,
+  APP_STORE_URL,
   BRAND_NAME,
   CONTACT_PHONE,
+  GOOGLE_PLAY_URL,
   LICENSE_DETAILS,
   LICENSE_PROGRAM,
   LICENSE_REGION,
@@ -514,7 +517,7 @@ export function createHowToNode(): JsonLd {
     estimatedCost: {
       "@type": "MonetaryAmount",
       currency: "RUB",
-      value: "4990",
+      value: String(COURSE_PACKAGES.introduction.priceRub),
     },
     step: processSteps.map((step, index) => ({
       "@type": "HowToStep",
@@ -735,6 +738,30 @@ export function createPageGraph(input: {
   }
 
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/** Мобильное приложение для учеников. Рейтинг не указываем: в магазинах пока
+ *  слишком мало оценок, а разметка не должна обещать больше, чем видно там. */
+export function createMobileAppNode(description: string): JsonLd {
+  return {
+    "@type": "MobileApplication",
+    "@id": `${absoluteUrl("/app")}#app`,
+    name: SITE_NAME,
+    description,
+    url: absoluteUrl("/app"),
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "iOS, Android",
+    inLanguage: ["ru", "en", "zh"],
+    installUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
+    image: absoluteUrl("/og/app.png"),
+    publisher: { "@id": ID.organization },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "RUB",
+      description: "Бесплатно для учеников ChinaChild с оплаченным курсом",
+    },
+  };
 }
 
 /**

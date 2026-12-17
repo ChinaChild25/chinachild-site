@@ -4,7 +4,9 @@ import CourseLanding from "@/components/sections/CourseLanding";
 import Reveal from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
+import { LICENSE_DETAILS } from "@/lib/site-config";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -361,7 +363,21 @@ export default function ChineseForKidsPage() {
           </section>
         </>
       }
+      facts={{
+        formats: "Индивидуально или мини-группа до 5 человек",
+        price: `Мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+      }}
       faqs={[
+        {
+          question: "Есть ли у школы лицензия и с какого возраста берёте детей?",
+          answer:
+            `Да, у школы есть образовательная лицензия № ${LICENSE_DETAILS.registrationNumber}, её можно проверить в реестре Рособрнадзора. Берём детей с 7 лет, предварительная подготовка не нужна.`,
+        },
+        {
+          question: "Чем ребёнок занимается между уроками?",
+          answer:
+            "Занятия и практика проходят на собственной платформе школы: там записи уроков, задания, словарный тренажёр и AI-тренажёр, который разбирает тоны по записи голоса. Ученикам от 13 лет с оплаченным курсом доступно и мобильное приложение ChinaChild.",
+        },
         {
           question: "С какого возраста и класса подходит курс?",
           answer:

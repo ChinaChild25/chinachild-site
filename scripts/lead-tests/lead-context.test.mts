@@ -10,6 +10,8 @@ test("submission context distinguishes ads, search, referrals and absent evidenc
     ["https://chinachild.ru/course?utm_source=google&utm_medium=organic", "", "organic", "google"],
     ["https://chinachild.ru/course", "https://yandex.ru/search?text=private", "search", "yandex"],
     ["https://chinachild.ru/course", "https://school.example/article?email=private", "referral", "school.example"],
+    ["https://chinachild.ru/course", "https://alice.yandex.ru/", "referral", "alice.yandex.ru"],
+    ["https://chinachild.ru/course?utm_source=chatgpt.com", "https://chatgpt.com/", "other", "chatgpt.com"],
     ["https://chinachild.ru/course?utm_source=telegram&utm_medium=messenger", "", "other", "telegram"],
     ["https://chinachild.ru/course", "", "unknown", undefined],
     ["https://chinachild.ru/course", "https://chinachild.ru/blog/x", "unknown", undefined],

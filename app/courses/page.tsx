@@ -10,12 +10,11 @@ import { createCoursesItemListSchema } from "@/lib/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Курсы китайского языка онлайн — все программы школы ChinaChild",
+    title: "Все программы китайского в ChinaChild",
     description:
-      "Все курсы китайского онлайн в ChinaChild: HSK 1–6, для детей от 7 лет, подростков, студентов, взрослых и бизнеса. Налоговый вычет: до 19 500 ₽ за себя или до 14 300 ₽ за ребёнка.",
+      "Программы школы ChinaChild: HSK 1–6, для детей от 7 лет, подростков, студентов, взрослых и бизнеса. Налоговый вычет: до 19 500 ₽ за себя или до 14 300 ₽ за ребёнка.",
     path: "/courses",
     keywords: [
-      "курсы китайского языка онлайн",
       "курсы китайского для детей",
       "курсы китайского для взрослых",
       "обучение китайскому языку",
@@ -27,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const courses = [
   {
-    title: "Онлайн-курсы китайского с нуля",
+    title: "Курсы китайского языка онлайн",
     description:
       "Лицензированная программа HSK 1–2 для детей от 7 лет, подростков, студентов и взрослых. Мини-группы до 5 человек или индивидуально.",
     href: "/courses/online-chinese",
@@ -88,7 +87,7 @@ export default function CoursesIndexPage() {
       />
       <PageHero
         eyebrow="Курсы школы"
-        title="Все курсы китайского языка онлайн в ChinaChild"
+        title="Все программы китайского в ChinaChild"
         description="Подбираем формат под уровень, возраст и темп: мини-группа до 5 человек, индивидуальные занятия или корпоративное обучение. Программа лицензирована департаментом города Москвы."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "О школе", href: "/about" }}

@@ -21,6 +21,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
+  LICENSE_DETAILS,
   YANDEX_BUSINESS_REVIEWS_URL,
 } from "@/lib/site-config";
 import {
@@ -50,6 +51,8 @@ type CourseLandingProps = {
    *  before the reviews block. When provided, the page fully controls its
    *  middle while CourseLanding keeps owning hero, schema, reviews, FAQ, CTA. */
   sections?: ReactNode;
+  /** «Коротко о курсе»: то, что у страниц отличается. Остальные факты общие для школы. */
+  facts: { formats: string; price: string };
   faqs: FaqItem[];
   schemaCourse: Course;
   related?: { title: string; href: string }[];
@@ -84,6 +87,7 @@ export default function CourseLanding({
   bullets,
   longCopy,
   sections,
+  facts,
   faqs,
   schemaCourse,
   related,
@@ -113,6 +117,19 @@ export default function CourseLanding({
         module_lesson_minutes: INDIVIDUAL_MODULE_TERMS.lessonMinutes,
       }
     : undefined;
+
+  const courseFacts = [
+    { term: "Для кого", value: schemaCourse.audience },
+    { term: "Форматы", value: facts.formats },
+    // Неразрывные пробелы: «17 990 ₽» не должно рваться между строками на телефоне.
+    { term: "Цена", value: facts.price.replace(/(\d) (?=\d|₽)/g, "$1\u00a0") },
+    { term: "Программа", value: "HSK 1–2 по лицензированной программе, дальше подготовка к HSK 3–6 с преподавателем" },
+    { term: "Преподаватели", value: "Русскоязычные преподаватели и носитель путунхуа" },
+    { term: "Платформа", value: "Собственная: уроки в браузере без Zoom, записи занятий, словарный тренажёр и AI-тренажёр тонов" },
+    { term: "Приложение", value: "Для iPhone и Android, бесплатно для учеников от 13 лет с оплаченным курсом" },
+    { term: "Лицензия", value: `№ ${LICENSE_DETAILS.registrationNumber}, документы для налогового вычета выдаём` },
+    { term: "Пробный урок", value: "Бесплатно, онлайн с преподавателем" },
+  ];
 
   return (
     <main className="course-landing">
@@ -156,6 +173,25 @@ export default function CourseLanding({
         illustrationHeight={heroMedia?.height}
         illustrationFill={Boolean(heroMedia)}
       />
+
+      <section className="page-shell-wide section-space" aria-labelledby="course-facts-title">
+        <div className="card-block card-block-lg card-cream-soft">
+          <h2
+            id="course-facts-title"
+            className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[var(--ink)] sm:text-[2rem]"
+          >
+            Коротко о курсе
+          </h2>
+          <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {courseFacts.map((fact) => (
+              <div key={fact.term}>
+                <dt className="text-sm text-[var(--muted-strong)]">{fact.term}</dt>
+                <dd className="mt-1.5 text-base leading-[1.55] text-[var(--ink)]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       {bullets && bullets.length > 0 ? (
         <section className="page-shell-wide section-space">

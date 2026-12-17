@@ -83,6 +83,8 @@ export function sourceTouch(urlString: string, referrer: string, at: number): So
   if (paid) return { ...base, source: hasYandex ? "yandex" : hasGoogle ? "google" : source ?? "unknown", kind: "paid" };
   if (Object.keys(tags).length) return { ...base, source: source ?? "unknown", kind: "tagged" };
   if (!ref) return null;
+  // AI assistants on search-engine domains are recommendations, not search results.
+  if (/^(alice\.yandex\.ru|gemini\.google\.com)$/.test(ref.hostname)) return { ...base, source: ref.hostname, kind: "referral" };
   // A search referrer alone cannot prove either paid or organic origin.
   if (/(^|\.)(yandex\.(ru|com|by|kz|uz)|ya\.ru)$/.test(ref.hostname)) return { ...base, source: "yandex", kind: "search_unclassified" };
   if (/(^|\.)google\.(com|[a-z]{2}|(co|com)\.[a-z]{2})$/.test(ref.hostname)) return { ...base, source: "google", kind: "search_unclassified" };

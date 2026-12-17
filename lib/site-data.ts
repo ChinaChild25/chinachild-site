@@ -239,8 +239,8 @@ export const courses: Course[] = [
     level: "HSK 1–2",
     duration: "80 занятий",
     format: "Мини-группа до 5 человек",
-    price: "от 4 990 ₽ за курс",
-    priceValue: "4990",
+    price: `от ${COURSE_PACKAGES.introduction.priceLabel} за курс`,
+    priceValue: String(COURSE_PACKAGES.introduction.priceRub),
     description:
       "Лицензированный курс китайского для детей от 7 лет, подростков, студентов и взрослых. Разговорный уровень и сертификат HSK 2 за 6 месяцев.",
     audience: "Дети от 7 лет, подростки, студенты и взрослые",

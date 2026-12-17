@@ -29,6 +29,7 @@ const TERMS: Term[] = [
   { match: /бесплатн(ое|ый)\s+(пробное|тест)|пробн(ое|ый)\s+урок/i, href: "/free-trial" },
   { match: /(методик[аиу]|программ[аеу])\s+ChinaChild/i, href: "/methodology" },
   { match: /преподавател[ия]\s+ЮФУ|преподавател[ия]\s+школы/i, href: "/team" },
+  { match: /приложени[а-яё]+\s+ChinaChild/i, href: "/app" },
   { match: /отзыв[ыи]\s+учеников/i, href: "/reviews" },
   { match: /цен[аыу]|стоимост[ьи]|тариф/i, href: "/price" },
   { match: /мини-групп[аеу]\s+vs|мини-групп[аеу]\s+или\s+индивидуально|групп[аеу]\s+или\s+индивидуально/i, href: "/compare/mini-group-vs-individual" },

@@ -18,6 +18,22 @@ export async function GET() {
   const homeImg = absoluteUrl("/opengraph-image");
   const pageHeroImages: UrlEntry[] = [
     {
+      loc: absoluteUrl("/app"),
+      lastmod: now,
+      images: [
+        {
+          loc: absoluteUrl("/app/phone-writing.webp"),
+          title: "Тренажёр иероглифов в приложении ChinaChild",
+          caption: "Экран тренировки письма: ученик пишет иероглиф 水 по порядку черт.",
+        },
+        {
+          loc: absoluteUrl("/app/phone-cards.webp"),
+          title: "Карточки слов HSK в приложении ChinaChild",
+          caption: "Карточка слова 咖啡 с пиньинем, переводом и примером.",
+        },
+      ],
+    },
+    {
       loc: absoluteUrl("/repetitor-kitayskogo"),
       lastmod: now,
       images: [

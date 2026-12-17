@@ -4,6 +4,7 @@ import CourseLanding from "@/components/sections/CourseLanding";
 import Reveal from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -156,10 +157,10 @@ const processSteps = [
 const priceCards = [
   {
     tone: "card-violet-soft",
-    title: "Самостоятельно «Введение»",
-    price: "4 990 ₽",
+    title: `Самостоятельно «${COURSE_PACKAGES.introduction.title}»`,
+    price: COURSE_PACKAGES.introduction.priceLabel,
     body:
-      "80 уроков для самостоятельного прохождения: диалоги носителей, интересные факты о Китае и тест после каждого раздела.",
+      `${COURSE_PACKAGES.introduction.lessonCount} урока по 22–30 минут: тоны на слух, пиньинь, тренажёр Tone Mirror и первые диалоги. Первые 3 урока бесплатно.`,
   },
   {
     tone: "card-cream-soft",
@@ -526,6 +527,10 @@ export default function ChineseForAdultsPage() {
           </section>
         </>
       }
+      facts={{
+        formats: "Мини-группа до 5 человек, индивидуально или самостоятельно",
+        price: `Самостоятельный курс — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+      }}
       faqs={[
         {
           question: "С какого уровня можно начать?",
@@ -555,7 +560,7 @@ export default function ChineseForAdultsPage() {
         {
           question: "Сколько стоит курс и можно ли вернуть часть денег?",
           answer:
-            "Самостоятельное «Введение» — 4 990 ₽ за 80 уроков, мини-группа — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц: 8 занятий по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль. Это не подписка и не рассрочка; автоматического списания и обязательной покупки следующих модулей нет. При наличии права на вычет можно вернуть до 19 500 ₽ за своё обучение.",
+            `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц: 8 занятий по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль. Это не подписка и не рассрочка; автоматического списания и обязательной покупки следующих модулей нет. При наличии права на вычет можно вернуть до 19 500 ₽ за своё обучение.`,
         },
         {
           question: "Можно ли учиться с телефона?",
@@ -580,8 +585,8 @@ export default function ChineseForAdultsPage() {
         level: "HSK 1–2",
         duration: "6 месяцев",
         format: "Мини-группа или индивидуально",
-        price: "от 4 990 ₽",
-        priceValue: "4990",
+        price: `от ${COURSE_PACKAGES.introduction.priceLabel}`,
+        priceValue: String(COURSE_PACKAGES.introduction.priceRub),
         description:
           "Лицензированный курс китайского языка для взрослых без подготовки. Разговорный уровень и подготовка к сертификату HSK 2 по программе на 6 месяцев.",
         audience: "Взрослые с нуля",

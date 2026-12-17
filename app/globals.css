@@ -5155,6 +5155,21 @@ html[data-theme="dark"] .cookie-banner-checkbox {
   color: #ffffff;
 }
 
+.footer-store-tile {
+  display: grid;
+  width: 144px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+  background-color: rgb(8 8 13 / 44%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='104' height='104' opacity='.26' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+.footer-store-tile--solid {
+  background-color: #16161b;
+}
+
 /* Hide FloatingCta on phones while the cookie banner occupies the
    bottom of the viewport; desktop banner is a 420px corner card so the
    centred CTA stays visible there. */

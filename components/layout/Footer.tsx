@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import TrustProfileLogo from "@/components/layout/TrustProfileLogo";
+import StoreBadges from "@/components/ui/StoreBadges";
 import { footerLinks } from "@/lib/site-data";
 import {
   CONTACT_EMAIL,
@@ -83,36 +83,11 @@ export default function Footer() {
 
           <section id="mobile-app" aria-labelledby="footer-mobile-app-title" className="mt-6">
             <h2 id="footer-mobile-app-title" className="text-xs font-medium text-white/65">
-              Приложение ChinaChild
+              <Link href="/app" prefetch={false} className="transition hover:text-white">
+                Приложение ChinaChild
+              </Link>
             </h2>
-            <div className="mt-3 flex flex-wrap items-start gap-x-3 gap-y-7 sm:gap-x-7">
-              <a
-                href="https://apps.apple.com/ru/app/chinachild/id6840685704"
-                className="shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                <Image
-                  src="/brand/app-store-download-ru.svg"
-                  alt="Загрузить ChinaChild в App Store"
-                  width={132}
-                  height={44}
-                  className="h-[44px] w-auto"
-                  unoptimized
-                />
-              </a>
-              <div className="relative min-h-14 w-[156px] shrink-0">
-                <Image
-                  src="/brand/google-play-logo.svg"
-                  alt="Google Play"
-                  width={132}
-                  height={27}
-                  className="h-[44px] w-[132px] object-contain"
-                  unoptimized
-                />
-                <span className="absolute top-7 right-0.5 -rotate-[8deg] rounded-full bg-red-700 px-2 py-0.5 text-xs font-semibold text-white">
-                  Скоро
-                </span>
-              </div>
-            </div>
+            <StoreBadges className="mt-3" />
           </section>
         </div>
 

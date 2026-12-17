@@ -1,4 +1,4 @@
-import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { absoluteUrl, APP_STORE_URL, GOOGLE_PLAY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site-config";
 import { cities } from "@/lib/cities";
 import { hskLevels } from "@/lib/hsk-levels";
 
@@ -41,6 +41,11 @@ export async function GET() {
 - [Бизнес-китайский](${absoluteUrl("/courses/business-chinese")}): корпоративные программы
 - [Цены и тарифы](${absoluteUrl("/price")}): стоимость, оплата, налоговый вычет
 - [Бесплатный пробный урок](${absoluteUrl("/free-trial")}): первое занятие — бесплатно
+
+## Mobile app
+- [Приложение ChinaChild для iOS и Android](${absoluteUrl("/app")}): видеоуроки, тренажёр иероглифов, карточки HSK, проверка произношения. Бесплатно для учеников школы от 13 лет с оплаченным курсом; вход по школьному аккаунту
+- [App Store](${APP_STORE_URL})
+- [Google Play](${GOOGLE_PLAY_URL})
 
 ## HSK cluster
 - [Хаб HSK](${absoluteUrl("/learn/hsk")}): все материалы по HSK

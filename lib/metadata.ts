@@ -25,6 +25,7 @@ type MetadataInput = {
 
 const EXACT_CUSTOM_OG_PATHS = new Set([
   "/about",
+  "/app",
   "/blog",
   "/careers",
   "/chinese/hsk-test",
