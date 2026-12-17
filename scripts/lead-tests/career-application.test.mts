@@ -38,7 +38,7 @@ test("career applications use an isolated email-only flow", async () => {
   );
 
   assert.match(route, /CAREER_EMAIL_TO/);
-  assert.match(route, /chinachild@yandex.ru/);
+  assert.match(route, /hr@chinachild\.ru/);
   assert.match(route, /await sendEmail/);
   assert.doesNotMatch(route, /storeLead|dispatchLead|from(["']leads["'])|supabase/i);
 });

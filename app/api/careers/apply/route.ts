@@ -19,7 +19,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const CAREER_EMAIL_TO =
-  process.env.CAREER_EMAIL_TO || "chinachild@yandex.ru";
+  process.env.CAREER_EMAIL_TO || "hr@chinachild.ru";
 const MAX_REQUEST_BYTES = 4_200_000;
 const MAX_FILES = 4;
 const MAX_FILES_BYTES = 3_000_000;
