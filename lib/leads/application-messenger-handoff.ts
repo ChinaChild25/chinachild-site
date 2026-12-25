@@ -8,8 +8,11 @@ import {
 } from "@/lib/leads/application-messenger-links";
 import { getClient } from "@/lib/leads/store";
 
-/** Long enough to open a messenger later the same day, short enough to be worthless if leaked. */
-const HANDOFF_TTL_MS = 24 * 60 * 60 * 1000;
+/**
+ * A week to come back to the messenger. The platform function refuses more than 7 days by its own
+ * clock, so a minute is left for the two clocks to differ.
+ */
+const HANDOFF_TTL_MS = 7 * 24 * 60 * 60 * 1000 - 60_000;
 
 /**
  * Issues the post-submit messenger links for a lead this request has just stored. Only the
