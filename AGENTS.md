@@ -102,12 +102,14 @@ The detailed flows and validation matrix are in
 ## Releases
 
 - Every Vercel build costs money. The site is built only by the scheduled
-  article (Monday and Thursday); `ignoreCommand` in `vercel.json` skips every
-  other push. Finished changes wait in `main` and go live with the next article.
+  article (Monday and Thursday). Finished changes wait in `main` and go live
+  with the next article; `ignoreCommand` in `vercel.json` skips other commits.
+- Vercel also rejects commits whose author is not a member of its team: a red
+  `Vercel` status on an ordinary push is expected and does not affect articles.
 - Push to `main` only finished changes that pass lint, tests and a local
   `npm run build`: a broken change also blocks the article.
-- An urgent release needs the owner's direct command: add `[deploy]` to the
-  subject of the last commit in the push. No CLI deploys or redeploys.
+- No CLI deploys or redeploys: each is one more paid build. An urgent release
+  needs the owner's direct command.
 - Do not change the article commit subject without changing `ignoreCommand`.
 
 ## Standard validation

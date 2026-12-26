@@ -3,7 +3,7 @@
   "git": {
     "deploymentEnabled": { "main": true }
   },
-  "ignoreCommand": "! git log -1 --format=%s | grep -qE '^chore\\(blog\\): publish scheduled article$|\\[deploy\\]'",
+  "ignoreCommand": "s=$(git log -1 --format=%s) || exit 1; ! echo \"$s\" | grep -qE '^chore\\(blog\\): publish scheduled article$'",
   "crons": [
     {
       "path": "/api/indexnow",

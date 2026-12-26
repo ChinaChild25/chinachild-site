@@ -8,7 +8,7 @@ import test from "node:test";
 const { ignoreCommand } = JSON.parse(readFileSync("vercel.json", "utf8"));
 const articleSubject = readFileSync(".github/workflows/publish-scheduled-blog.yml", "utf8").match(/git commit -m "(.+)"/)?.[1];
 
-test("only the scheduled article or an explicit [deploy] starts a Vercel build", t => {
+test("only the scheduled article starts a Vercel build", t => {
   const root = mkdtempSync(path.join(os.tmpdir(), "release-gate-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   execFileSync("git", ["init", "-q", root]);
@@ -21,9 +21,10 @@ test("only the scheduled article or an explicit [deploy] starts a Vercel build",
   };
 
   assert.ok(ignoreCommand.length <= 256);
+  // Unreadable history must not hold an article back.
+  assert.equal(spawnSync("sh", ["-c", ignoreCommand], { cwd: root }).status, 1);
   assert.ok(articleSubject);
   assert.equal(builds(articleSubject), true);
-  assert.equal(builds("fix(leads): urgent repair [deploy]"), true);
   assert.equal(builds("feat: ordinary site change"), false);
   assert.equal(builds(`Revert "${articleSubject}"`), false);
 });
