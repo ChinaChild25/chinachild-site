@@ -38,7 +38,7 @@
   bottom: 9%;
 }
 
-:global(.cs) .hero .screens :global(.cs-center) {
+:global(.cs) .hero .screens .c {
   width: 41%;
   right: 3.5%;
   bottom: 13%;
@@ -46,6 +46,7 @@
 
 :global(.cs) .strokes {
   background: #efeaff;
+  color: #1f1f1f;
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 0 clamp(20px, 4vw, 60px);
@@ -80,10 +81,6 @@
   transition: stroke-dashoffset .55s cubic-bezier(.45, 0, .3, 1);
 }
 
-:global(.cs) .strokes :global(.cs-hanzi) :global(.cs-stroke).on {
-  stroke-dashoffset: 0;
-}
-
 :global(.cs) .strokes article {
   min-height: 86vh;
   display: flex;
@@ -91,6 +88,14 @@
   justify-content: center;
   gap: 18px;
   padding: 60px 0;
+}
+
+:global(.cs) .strokes article:last-child {
+  min-height: 62vh;
+}
+
+:global(.cs) .strokes .strokeNote {
+  color: #6d6785;
 }
 
 :global(.cs) .strokes article h2 {
@@ -117,7 +122,7 @@
 }
 
 :global(.cs) .ai {
-  background: var(--s-ink);
+  background: #1f1f1f;
   color: #fff;
   padding: var(--s-in);
   min-height: 760px;
@@ -135,7 +140,7 @@
 
 :global(.cs) .ai .phrase {
   margin: auto 0;
-  font: 500 clamp(40px, 7.5vw, 112px)/1.2 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(40px, 7.5vw, 112px)/1.2 "Studio Kai", "Kaiti SC", serif;
   padding: 40px 0 14px;
 }
 
@@ -159,7 +164,7 @@
   transition: transform .7s .35s var(--s-out);
 }
 
-:global(.cs) .ai.in mark::before {
+:global(.cs) .ai[data-seen="true"] mark::before {
   transform: none;
 }
 
@@ -180,7 +185,7 @@
 :global(.cs) .ai .mistake small {
   display: block;
   color: #a9a7a2;
-  font-size: 15px;
+  font-size: 16px;
   margin-bottom: 8px;
 }
 
@@ -214,12 +219,35 @@
   width: 96%;
 }
 
+:global(.cs) .roles .orange {
+  background: var(--s-orange);
+  border-radius: var(--s-r);
+}
+
+:global(.cs) .roles .sky {
+  background: var(--s-sky);
+  border-radius: 50%;
+}
+
+:global(.cs) .roles .violet {
+  align-items: center;
+  background: var(--s-violet);
+  border-radius: var(--s-r) 50% var(--s-r) var(--s-r);
+}
+
+:global(.cs) .roles .violet > * {
+  width: 66%;
+  color: #fff;
+  --tc: var(--s-lime);
+  --tw: 7;
+}
+
 :global(.cs) .roles h3 {
   margin-top: 22px;
 }
 
 :global(.cs) .roles p {
-  color: #5c5b58;
+  color: var(--s-sub);
   margin-top: 8px;
   max-width: 400px;
 }
@@ -275,7 +303,7 @@
 
 :global(.cs) .practice li {
   background: #fff;
-  color: var(--s-ink);
+  color: #1f1f1f;
   padding: 14px 22px;
   border-radius: 22px 22px 22px 4px;
   font-size: 18px;
@@ -311,12 +339,30 @@
   line-height: 1;
 }
 
+:global(.cs) .spiral .seven {
+  background: var(--s-pink);
+  color: #1f1f1f;
+  font-size: clamp(40px, 7vw, 104px);
+}
+
+:global(.cs) .spiral .thirty {
+  background: var(--s-orange);
+  color: #1f1f1f;
+  font-size: clamp(56px, 11vw, 164px);
+}
+
+:global(.cs) .spiral .ninety {
+  background: var(--s-violet);
+  color: #fff;
+  font-size: clamp(76px, 16vw, 240px);
+}
+
 :global(.cs) .spiral h3 {
   margin-top: 22px;
 }
 
 :global(.cs) .spiral p {
-  color: #5c5b58;
+  color: var(--s-sub);
   margin-top: 8px;
   max-width: 420px;
 }
@@ -371,7 +417,7 @@
     bottom: 5%;
   }
 
-  :global(.cs) .hero .screens :global(.cs-center) {
+  :global(.cs) .hero .screens .c {
     right: 4%;
     bottom: 9%;
     aspect-ratio: 1.9;
@@ -401,7 +447,7 @@
   }
 
   :global(.cs) .strokes article:last-child {
-    min-height: 0 !important;
+    min-height: 0;
     padding-bottom: 60px;
   }
 
@@ -489,7 +535,7 @@
     font-size: 16px;
   }
 
-  :global(.cs) .strokes article > img:not([alt^="Тренажёр"]) {
+  :global(.cs) .strokes article > .wide {
     aspect-ratio: 1.75;
     object-fit: cover;
     object-position: 0 100%;

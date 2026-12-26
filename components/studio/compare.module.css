@@ -14,11 +14,11 @@
   justify-self: center;
 }
 
-.root[data-format="1"] .hero {
+:global(.cs) .hero[data-format="1"] {
   background: var(--s-sky);
 }
 
-.root[data-format="1"] .hero :global(.cs-hanzi) {
+:global(.cs) .hero[data-format="1"] :global(.cs-hanzi) {
   color: var(--s-blue);
 }
 
@@ -59,11 +59,11 @@
   position: absolute;
   inset: 6px 50% 6px 6px;
   border-radius: 11px;
-  background: var(--s-ink);
+  background: #1f1f1f;
   transition: transform .45s var(--s-out);
 }
 
-.root[data-format="1"] .switch::before {
+:global(.cs) .hero[data-format="1"] .switch::before {
   transform: translateX(100%);
 }
 
@@ -101,7 +101,7 @@
   transform: translate(40%, -20%);
 }
 
-.root[data-format="1"] .hero :global(.cs-hanzi) :global(.cs-stroke) {
+:global(.cs) .hero[data-format="1"] :global(.cs-hanzi) :global(.cs-stroke) {
   transform: none;
   opacity: 1;
 }
@@ -115,7 +115,7 @@
 }
 
 :global(.cs) .hero .caption b {
-  font: 500 1.15em "Studio Kai", "Kaiti SC", serif;
+  font: 700 1.15em "Studio Kai", "Kaiti SC", serif;
 }
 
 :global(.cs) .quiz {
@@ -169,7 +169,27 @@
   min-height: 4.4em;
 }
 
+:global(.cs) .quiz .question :global(.cs-lead) {
+  margin-top: 16px;
+  color: var(--s-note);
+}
+
+:global(.cs) .quiz .answer[data-result="group"] {
+  background: var(--s-blue);
+}
+
+:global(.cs) .quiz .answer[data-result="both"] {
+  background: var(--s-forest);
+}
+
+:global(.cs) .quiz .answer :global(.cs-btn) {
+  align-self: flex-start;
+}
+
 :global(.cs) .table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: clamp(18px, 1.6vw, 23px);
   line-height: 1.25;
   letter-spacing: -.02em;
@@ -179,7 +199,9 @@
 :global(.cs) .table td {
   padding: 26px clamp(14px, 2vw, 30px);
   vertical-align: top;
-  border-top: 1px solid #e4e2dc;
+  font-weight: 400;
+  text-align: left;
+  border-top: 1px solid var(--s-line);
   transition: background-color .35s, color .35s;
   width: 37%;
 }
@@ -202,26 +224,27 @@
   letter-spacing: inherit;
 }
 
-:global(.cs) .table :global(.cs-stroke) {
+:global(.cs) .table .selected {
+  color: #1f1f1f;
   background: #ffe6df;
   border-color: #f7cfc4;
 }
 
-.root[data-format="1"] .table :global(.cs-stroke) {
+:global(.cs) .table [data-format="1"] .selected {
   background: #e3eeff;
   border-color: #c5dafa;
 }
 
-:global(.cs) .table thead :global(.cs-stroke) {
+:global(.cs) .table thead .selected {
   border-radius: 28px 28px 0 0;
 }
 
-:global(.cs) .table tbody tr:last-child :global(.cs-stroke) {
+:global(.cs) .table tbody tr:last-child .selected {
   border-radius: 0 0 28px 28px;
 }
 
-:global(.cs) .table td:not(:global(.cs-stroke)) {
-  color: #6b6a67;
+:global(.cs) .table td:not(.selected) {
+  color: var(--s-note);
 }
 
 :global(.cs) .who {
@@ -265,10 +288,15 @@
   font-size: clamp(28px, 3vw, 44px);
 }
 
+:global(.cs) .who > div > a {
+  display: inline-block;
+  margin-top: 18px;
+}
+
 :global(.cs) .who p {
   margin-top: 14px;
   max-width: 520px;
-  color: #5c5b58;
+  color: var(--s-sub);
 }
 
 :global(.cs) .quiz .answer :global(.cs-btn) {
@@ -301,7 +329,7 @@
   }
 
   :global(.cs) .hero .caption {
-    font-size: 15px;
+    font-size: 16px;
     bottom: 16px;
   }
 
@@ -326,10 +354,9 @@
     display: none;
   }
 
-  :global(.cs) .table thead th {
-    width: auto !important;
-    padding: 16px 14px !important;
-    color: var(--s-ink) !important;
+  :global(.cs) .table thead tr > th {
+    width: auto;
+    padding: 16px 14px;
     font-size: clamp(17px, 5.2vw, 21px);
   }
 
@@ -338,25 +365,25 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  :global(.cs) .table tbody th {
+  :global(.cs) .table tbody tr > th:first-child {
     grid-column: 1/-1;
-    width: auto !important;
+    width: auto;
     border: 0;
-    padding: 20px 14px 8px !important;
+    padding: 20px 14px 8px;
     font-size: 16px;
     background: none;
   }
 
   :global(.cs) .table td {
-    width: auto !important;
+    width: auto;
     border: 0;
     padding: 12px 14px 16px;
     font-size: 17px;
     border-radius: 14px;
   }
 
-  :global(.cs) .table tbody tr:last-child :global(.cs-stroke),
-  :global(.cs) .table thead :global(.cs-stroke) {
+  :global(.cs) .table tbody tr:last-child .selected,
+  :global(.cs) .table thead .selected {
     border-radius: 14px;
   }
 

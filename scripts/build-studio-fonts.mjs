@@ -5,7 +5,20 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const SOURCES = ["components/studio", "lib/cities.ts", "lib/hsk-levels.ts"];
+const SOURCES = [
+  "components/studio",
+  "lib/cities.ts",
+  "lib/hsk-levels.ts",
+  "app/about",
+  "app/app",
+  "app/cities",
+  "app/compare",
+  "app/courses",
+  "app/free-trial",
+  "app/hsk",
+  "app/methodology",
+  "app/repetitor-kitayskogo",
+];
 const GLASS = "你好";
 const HAN = /[\u4e00-\u9fff]/;
 const MARKS = /[\u3000-\u303f\uff00-\uffef]/;

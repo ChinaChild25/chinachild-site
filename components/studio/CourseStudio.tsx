@@ -9,8 +9,9 @@ import {
   type IndividualCourseModule,
 } from "@/lib/course-modules";
 import { createCourseSchema, createIndividualModuleSchema, createReviewNode } from "@/lib/schema";
-import { LICENSE_DETAILS, YANDEX_BUSINESS_REVIEWS_URL } from "@/lib/site-config";
-import { getReviewsForCourse, getReviewYandexUrl, type Course, type FaqItem } from "@/lib/site-data";
+import { LICENSE_DETAILS } from "@/lib/site-config";
+import { getReviewsForCourse, type Course, type FaqItem } from "@/lib/site-data";
+import Quotes from "./Quotes";
 import { StudioFaq, StudioFinal, StudioPage } from "./Studio";
 import type { PatternName } from "./patterns";
 
@@ -60,7 +61,6 @@ export default function CourseStudio({
   related,
 }: CourseStudioProps) {
   const { slug } = schemaCourse;
-  const reviews = getReviewsForCourse(slug);
   const offerContext = individualModule ? courseOfferContext(individualModule) : undefined;
   const courseFacts = [
     { term: "Для кого", value: schemaCourse.audience },
@@ -90,69 +90,7 @@ export default function CourseStudio({
           <EducationOfferTracker context={offerContext} />
         </>
       ) : null}
-      {reviews.length > 0 ? (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@graph": reviews.map((review) => createReviewNode(review)),
-          }}
-          id={`course-${slug}-reviews-schema`}
-        />
-      ) : null}
-
-      {children}
-
-      {individualModule ? (
-        <section id="individual-module" aria-labelledby="individual-module-title" className="cs-module">
-          <div>
-            <h2 id="individual-module-title">
-              {individualModule.name} <span>{INDIVIDUAL_MODULE_TERMS.priceLabel} за месяц</span>
-            </h2>
-            <p className="cs-lead">{individualModule.description}</p>
-            <p>
-              Это не подписка и не рассрочка. {INDIVIDUAL_MODULE_CONTINUATION_COPY}
-            </p>
-          </div>
-          <ol>
-            {individualModule.stages.map((stage) => (
-              <li key={stage.order}>
-                <h3>{stage.title}</h3>
-                <small>{stage.hours}&nbsp;часа</small>
-                <p>{stage.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-
-      {reviews.length > 0 ? (
-        <section>
-          <h2 className="cs-vh">Что говорят выпускники курса</h2>
-          <div className="cs-quotes">
-            {reviews.map((review) => {
-              const href = getReviewYandexUrl(review);
-              return (
-                <figure key={review.author}>
-                  <blockquote>«{review.body}»</blockquote>
-                  <figcaption>
-                    {review.author}
-                    {review.result ? `, ${review.result}` : null}
-                    <br />
-                    <a
-                      href={href ?? YANDEX_BUSINESS_REVIEWS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="cs-link"
-                    >
-                      {href ? "Отзыв на Яндексе" : "Все отзывы на Яндексе"}
-                    </a>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
+      <Quotes title="Что говорят выпускники курса" items={getReviewsForCourse(slug)} />
 
       <section aria-labelledby="course-facts-title" className="cs-facts">
         <h2 id="course-facts-title">Коротко о курсе</h2>

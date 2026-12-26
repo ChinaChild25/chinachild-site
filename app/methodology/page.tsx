@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import PageHero from "@/components/layout/PageHero";
-import LeadModal from "@/components/forms/LeadModal";
 import JsonLd from "@/components/seo/JsonLd";
-import Reveal from "@/components/ui/Reveal";
-import { buttonStyles } from "@/components/ui/button";
+import { MistakeBlock, StrokeStory } from "@/components/studio/MethodologyParts";
+import { Hanzi, Icon, StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
+import Tone from "@/components/studio/Tone";
+import s from "@/components/studio/methodology.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 
@@ -26,29 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const platformFeatures = [
-  {
-    title: "Видеоуроки внутри кабинета",
-    body:
-      "Звонок открывается в браузере по WebRTC. Ученик не ставит Zoom, не ищет ссылку в мессенджере и не теряет урок из-за обновления приложения.",
-  },
-  {
-    title: "Мессенджер с куратором и преподавателем",
-    body:
-      "Вопрос по домашке, фото иероглифа, голосовое с тонами, перенос занятия - всё остаётся в одном учебном чате, а не расползается по разным каналам.",
-  },
-  {
-    title: "Расписание и Google Calendar",
-    body:
-      "Занятия видны в личном кабинете, синхронизируются с календарём и напоминают о себе заранее. Это снижает пропуски, особенно у школьников.",
-  },
-  {
-    title: "HD-записи каждого урока",
-    body:
-      "После занятия запись попадает в кабинет. Можно пересмотреть объяснение грамматики, свою ошибку в тоне или диалог с носителем перед экзаменом.",
-  },
-];
-
 const aiSignals = [
   "какие тоны студент стабильно путает: например 2-й и 3-й в быстрых фразах",
   "какие слова узнал в тесте, но не смог произнести в диалоге",
@@ -56,78 +33,12 @@ const aiSignals = [
   "какие иероглифы похожи визуально и смешиваются при письме",
 ];
 
-const trainerModes = [
-  {
-    title: "Тоны через микрофон",
-    body:
-      "Студент произносит слог или фразу, тренажёр показывает, где тон пошёл вверх, провалился или стал русским ударением.",
-  },
-  {
-    title: "Иероглифы от руки",
-    body:
-      "Платформа проверяет не только финальную форму, но и порядок черт. Это важно: неправильная моторика потом мешает скорости письма.",
-  },
-  {
-    title: "AI-собеседник",
-    body:
-      "Ресторан, дорога, знакомство, покупка билета: ученик говорит вслух, получает ответ и видит, какие фразы стоит повторить завтра.",
-  },
-];
-
-const teachers = [
-  {
-    role: "Русскоязычный методист",
-    name: "Анастасия Пономарёва",
-    detail:
-      "Выпускница Даляньского университета иностранных языков. Ставит фонетику, объясняет грамматику через русский язык и заранее знает, где русскоязычный ученик ошибётся.",
-    href: "/team/anastasia-ponomareva",
-    card: "card-cream",
-  },
-  {
-    role: "Носитель путунхуа",
-    name: "Чжао Ли",
-    detail:
-      "Преподаватель-носитель путунхуа из Хэбэя. Даёт живую речь, культурный контекст, естественные реакции и разговорную скорость.",
-    href: "/team/zhao-li",
-    card: "card-sky",
-  },
-  {
-    role: "AI-ассистент",
-    name: "Работает 24/7",
-    detail:
-      "Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает произношение и поднимает нужные задания.",
-    href: "/blog/ai-trainer-chinese-pronunciation",
-    card: "card-lime-soft",
-  },
-];
-
-const practiceScenarios = [
-  "диалог в паре: заказать лапшу, уточнить цену, попросить без острого",
-  "спонтанный вопрос преподавателя без подготовки по учебнику",
-  "роль с носителем: такси, ресепшен, знакомство, короткий small talk",
-  "мини-презентация на 60 секунд: семья, работа, город, планы",
-];
-
-const repetitionSteps = [
-  {
-    day: "7 дней",
-    title: "Первое возвращение",
-    body:
-      "Слово ещё свежее, но уже начинает выпадать. AI добавляет его в микс тренажёра и проверяет узнавание на слух.",
-  },
-  {
-    day: "30 дней",
-    title: "Переход в актив",
-    body:
-      "Платформа просит не выбрать перевод, а произнести фразу или написать иероглиф. Преподаватель видит, где слово осталось пассивным.",
-  },
-  {
-    day: "90 дней",
-    title: "Закрепление перед уровнем",
-    body:
-      "Старые слова возвращаются в диалог и пробный HSK. Так студент не приходит к экзамену с дырой в материале первого месяца.",
-  },
-];
+const practice = [
+  { icon: "bowl-chop-stick", text: "Диалог в паре: заказать лапшу, уточнить цену, попросить без острого" },
+  { icon: "map-location-star-pin", text: "Роль с носителем: такси, ресепшен, знакомство" },
+  { icon: "help-chat-1", text: "Спонтанный вопрос преподавателя без подготовки по учебнику" },
+  { icon: "circle-clock", text: "Рассказать о семье, работе и планах за 60 секунд" },
+] as const;
 
 const methodologyHowTo = {
   "@context": "https://schema.org",
@@ -173,250 +84,328 @@ const methodologyHowTo = {
   provider: { "@id": `${SITE_URL}/#organization` },
 };
 
-function SectionTitle({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div className="max-w-3xl">
-      {eyebrow ? <span className="tag-pill">{eyebrow}</span> : null}
-      <h2 className="mt-4 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-        {title}
-      </h2>
-      {description ? (
-        <p className="mt-4 text-base leading-[1.65] text-[#4b4b4b]">{description}</p>
-      ) : null}
-    </div>
-  );
-}
-
 export default function MethodologyPage() {
   return (
-    <main>
-      <Breadcrumbs
-        items={[
-          { name: "Главная", path: "/" },
-          { name: "Методика", path: "/methodology" },
-        ]}
-      />
+    <StudioPage
+      crumbs={[
+        { name: "Главная", path: "/" },
+        { name: "Методика", path: "/methodology" },
+      ]}
+    >
       <JsonLd data={methodologyHowTo} id="methodology-how-to" />
 
-      <PageHero
-        eyebrow="Методика ChinaChild"
-        title="Китайский учат не в Zoom, а в системе"
-        description="У нас своя платформа, AI-анализ уроков, тренажёр между занятиями, русскоязычный методист и носитель путунхуа. Поэтому курс не разваливается на «урок прошёл — дальше как-нибудь сам»: каждый день у ученика есть понятный следующий шаг."
-        primaryCta={{ label: "Записаться на пробное", modal: true, defaultCourse: "hsk-preparation" }}
-        secondaryCta={{ label: "Результаты учеников", href: "/results" }}
-        illustration="/heroes/methodology.webp"
-        illustrationAlt="Иероглиф 学 и методика обучения китайскому языку в ChinaChild"
-        illustrationWidth={1289}
-        illustrationHeight={1221}
-      />
+      <section className={s.hero}>
+        <h1>Китайский учат не в Zoom, а в системе</h1>
+        <p className="cs-lead">
+          Своя платформа, AI-анализ уроков, тренажёр между занятиями, русскоязычный методист и
+          носитель путунхуа. Каждый день у ученика есть понятный следующий шаг.
+        </p>
+        <TrialButton source="methodology-hero" course="hsk-preparation" />
+        <div className={`cs-block ${s.screens}`}>
+          <Image
+            className={s.a}
+            src="/studio/platform-lesson.webp"
+            alt="Видеоурок в личном кабинете ChinaChild"
+            width={1700}
+            height={967}
+            sizes="(max-width: 760px) 90vw, 960px"
+            priority
+          />
+          <Image
+            className={s.b}
+            src="/studio/platform-write.webp"
+            alt="Тренажёр письма: порядок черт иероглифа 很"
+            width={1300}
+            height={910}
+            sizes="(max-width: 760px) 44vw, 370px"
+          />
+          <Image
+            className={s.c}
+            src="/studio/platform-summary.webp"
+            alt="Резюме прошедшего урока"
+            width={1500}
+            height={411}
+            sizes="(max-width: 760px) 110vw, 600px"
+          />
+        </div>
+      </section>
 
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <div className="card-block card-block-lg card-ink h-full">
-              <span className="tag-pill tag-pill-ink">Собственная платформа</span>
-              <h2 className="mt-5 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-                Один логин вместо пяти ссылок
-              </h2>
-              <p className="mt-5 text-base leading-7 text-white/85">
-                Ученик не получает ссылку на Zoom и отдельный чат «где-то в Telegram».
-                Занятие, расписание, сообщения, домашка, записи и тренажёр живут в одном
-                личном кабинете. Это звучит технически, но в обучении даёт простую вещь:
-                меньше трения - больше регулярности.
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid gap-5 md:grid-cols-2">
-            {platformFeatures.map((feature) => (
-              <Reveal key={feature.title}>
-                <article className="card-block card-cream h-full">
-                  <h3 className="text-[1.25rem] font-medium leading-[1.2] text-[#262626]">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">{feature.body}</p>
-                </article>
-              </Reveal>
+      <StrokeStory hanzi={<Hanzi name="xue" brush label="Иероглиф 学, учиться" />}>
+        <article data-n="3">
+          <h2>
+            Один логин <span>вместо пяти ссылок</span>
+          </h2>
+          <p>
+            Занятие, расписание, сообщения, домашка, записи и тренажёр живут в одном личном кабинете.
+            Меньше трения — больше регулярности.
+          </p>
+          <details className="cs-more">
+            <summary>Что внутри кабинета</summary>
+            <ul>
+              <li>
+                Звонок открывается в браузере: не нужно ставить Zoom, искать ссылку в мессенджере и
+                терять урок из-за обновления приложения
+              </li>
+              <li>
+                Вопрос по домашке, фото иероглифа, голосовое с тонами и перенос занятия остаются в
+                одном учебном чате с куратором и преподавателем
+              </li>
+              <li>
+                Расписание синхронизируется с Google Calendar и напоминает о занятии заранее, это
+                снижает пропуски, особенно у школьников
+              </li>
+            </ul>
+          </details>
+          <Image
+            className={s.wide}
+            src="/studio/platform-schedule.webp"
+            alt="Расписание занятий в кабинете"
+            width={1500}
+            height={405}
+            sizes="(max-width: 760px) 90vw, 620px"
+          />
+        </article>
+        <article data-n="5">
+          <h2>
+            Каждый урок <span>можно пересмотреть</span>
+          </h2>
+          <p>
+            После занятия HD-запись попадает в кабинет: объяснение грамматики, своя ошибка в тоне или
+            диалог с носителем перед экзаменом.
+          </p>
+          <Image
+            className={s.wide}
+            src="/studio/platform-summary.webp"
+            alt="Разбор прошедшего урока в кабинете"
+            width={1500}
+            height={411}
+            sizes="(max-width: 760px) 90vw, 620px"
+          />
+        </article>
+        <article data-n="7">
+          <h2>
+            30 минут в день <span>между уроками</span>
+          </h2>
+          <p>
+            Большинство учеников тормозит не на уроке, а между уроками: два дня ничего не делал,
+            забыл слова, пришёл снова начинать с нуля. Поэтому тренажёр встроен в платформу.
+          </p>
+          <details className="cs-more">
+            <summary>Что в тренажёре</summary>
+            <ul>
+              <li>
+                Тоны через микрофон: видно, где тон пошёл вверх, провалился или стал русским
+                ударением
+              </li>
+              <li>
+                Иероглифы от руки: проверяется не только форма, но и порядок черт — неправильная
+                моторика потом мешает скорости письма
+              </li>
+              <li>
+                AI-собеседник: ресторан, дорога, знакомство, покупка билета. Говорите вслух, получаете
+                ответ и видите, что повторить завтра
+              </li>
+            </ul>
+          </details>
+          <Image
+            src="/studio/platform-write.webp"
+            alt="Тренажёр письма: порядок черт иероглифа 很"
+            width={1300}
+            height={910}
+            sizes="(max-width: 760px) 90vw, 620px"
+          />
+        </article>
+        <article data-n="8">
+          <h2>
+            Последняя черта: <span>живая речь</span>
+          </h2>
+          <p>
+            На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
+            исправление и снова произносить.
+          </p>
+          <p className={s.strokeNote}>
+            <b lang="zh">学</b> xué, учиться
+          </p>
+        </article>
+      </StrokeStory>
+
+      <MistakeBlock>
+        <h2>
+          AI смотрит на вашу ошибку, <span>а не на средний уровень группы</span>
+        </h2>
+        <div className={s.phrase} lang="zh">
+          请问，<mark>去</mark>火车站怎么走？
+        </div>
+        <p className={s.ru}>
+          Qǐngwèn, qù huǒchēzhàn zěnme zǒu? Подскажите, как пройти на вокзал?
+        </p>
+        <div className={s.mistake}>
+          <div>
+            <small>Прозвучало</small>русское «чу»
+          </div>
+          <div>
+            <small>Нужно</small>qù
+          </div>
+          <div>
+            <small>Завтра в тренажёре</small>
+            <span lang="zh">出去 · 去年 · 过去</span>
+          </div>
+        </div>
+        <details className="cs-more">
+          <summary>Что ещё замечает разбор</summary>
+          <ul>
+            {aiSignals.map((signal) => (
+              <li key={signal}>{signal}</li>
             ))}
+          </ul>
+          <p>
+            Каждый урок записывается и транскрибируется, на основе разбора меняется домашнее задание.
+            А куратор видит подсказку: начать следующий урок с короткой фонетической разминки.
+          </p>
+        </details>
+      </MistakeBlock>
+
+      <section>
+        <div className="cs-head cs-center">
+          <h2>Методист объясняет, носитель оживляет, AI держит ритм</h2>
+        </div>
+        <div className={s.roles}>
+          <div>
+            <div className={`${s.portrait} ${s.orange}`}>
+              <Image
+                src="/studio/t-ponomareva.webp"
+                alt="Анастасия Пономарёва"
+                width={900}
+                height={900}
+                sizes="(max-width: 760px) 92vw, 520px"
+              />
+            </div>
+            <h3>
+              <Link href="/team/anastasia-ponomareva">Анастасия Пономарёва</Link>
+            </h3>
+            <p>
+              Русскоязычный методист, выпускница Даляньского университета иностранных языков. Ставит
+              фонетику, объясняет грамматику через русский язык и заранее знает, где русскоязычный
+              ученик ошибётся.
+            </p>
+          </div>
+          <div>
+            <div className={`${s.portrait} ${s.sky}`}>
+              <Image
+                src="/studio/t-zhao.webp"
+                alt="Чжао Ли"
+                width={900}
+                height={900}
+                sizes="(max-width: 760px) 46vw, 420px"
+              />
+            </div>
+            <h3>
+              <Link href="/team/zhao-li">Чжао Ли</Link>
+            </h3>
+            <p>
+              Преподаватель-носитель путунхуа из Хэбэя. Даёт живую речь, культурный контекст,
+              естественные реакции и разговорную скорость.
+            </p>
+          </div>
+          <div>
+            <div className={`${s.portrait} ${s.violet}`}>
+              <Tone tone={2} />
+            </div>
+            <h3>
+              <Link href="/blog/ai-trainer-chinese-pronunciation">AI-ассистент</Link>
+            </h3>
+            <p>
+              Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает
+              произношение и поднимает нужные задания.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-violet-soft">
-          <SectionTitle
-            eyebrow="AI-персонализация"
-            title="AI смотрит не на средний уровень группы, а на вашу конкретную ошибку"
-            description="Каждый урок записывается и транскрибируется. После занятия платформа разбирает речь студента: не «плохо с произношением», а конкретно - какие тоны, слова и фразы надо вернуть завтра."
-          />
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {aiSignals.map((signal, index) => (
-              <Reveal key={signal}>
-                <div className="rounded-[16px] bg-white/65 p-5">
-                  <div className="text-sm font-semibold text-[#6b6b6b]">0{index + 1}</div>
-                  <p className="mt-3 text-base leading-[1.6] text-[#262626]">{signal}</p>
-                </div>
-              </Reveal>
-            ))}
+      <section className={`cs-block ${s.practice}`}>
+        <Image
+          src="/careers/online-teacher-video-call.webp"
+          alt="Преподаватель ведёт урок по видеосвязи"
+          fill
+          sizes="(max-width: 760px) 160vw, 1480px"
+        />
+        <div className={s.practiceText}>
+          <div>
+            <h2>В мини-группе до 5 человек говорит каждый</h2>
+            <p className="cs-lead">
+              Это методическое решение, а не формат «подешевле»: 70% урока — практика. В группе на
+              30–50 человек ученик слушает вебинар, здесь у каждого есть время говорить.
+            </p>
           </div>
-          <p className="mt-8 max-w-4xl text-base leading-[1.65] text-[#4b4b4b]">
-            На основе этого домашнее задание меняется. Если студент три раза сказал
-            <span className="font-semibold text-[#262626]"> qù</span> как русский «чу»,
-            завтра тренажёр даст именно этот звук в разных словах, а куратор увидит подсказку:
-            начать следующий урок с короткой фонетической разминки.
+          <ul>
+            {practice.map((item) => (
+              <li key={item.text}>
+                <Icon name={item.icon} />
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div className="cs-head cs-center">
+          <h2>
+            Слово возвращается <span>через 7, 30 и 90 дней</span>
+          </h2>
+          <p>
+            Мы не считаем слово выученным после одного теста. AI отслеживает забывание, а
+            преподаватель видит статистику перед занятием.
           </p>
         </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <SectionTitle
-          eyebrow="Между уроками"
-          title="30 минут в день закрывают главный провал онлайн-обучения"
-          description="Большинство учеников тормозит не на уроке, а между уроками: два дня ничего не делал, забыл слова, пришёл снова начинать с нуля. Поэтому тренажёр встроен в платформу и даёт короткую ежедневную работу."
-        />
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {trainerModes.map((mode) => (
-            <Reveal key={mode.title}>
-              <article className="card-block card-lime-soft h-full">
-                <h3 className="text-[1.25rem] font-medium leading-[1.2] text-[#262626]">
-                  {mode.title}
-                </h3>
-                <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">{mode.body}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <SectionTitle
-          eyebrow="Три уровня преподавания"
-          title="Методист объясняет, носитель оживляет, AI держит ритм"
-          description="Китайский сложно выучить одним типом преподавания. Русскоязычному ученику нужен человек, который объяснит логику через русский язык, носитель для живой речи и инструмент, который не устаёт повторять одно и то же между уроками."
-        />
-        <div className="mt-6 grid gap-5 lg:grid-cols-3">
-          {teachers.map((teacher) => (
-            <Reveal key={teacher.name}>
-              <article className={`card-block h-full ${teacher.card}`}>
-                <div className="tag-pill">{teacher.role}</div>
-                <h3 className="mt-5 text-[1.35rem] font-medium leading-[1.2] text-[#262626]">
-                  {teacher.name}
-                </h3>
-                <p className="mt-4 text-sm leading-[1.65] text-[#4b4b4b]">{teacher.detail}</p>
-                <Link
-                  href={teacher.href}
-                  className="mt-6 inline-flex text-sm font-semibold text-[#262626] underline-offset-4 hover:underline"
-                >
-                  Подробнее
-                </Link>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <div className="card-block card-block-lg card-sky h-full">
-              <span className="tag-pill">70% практика</span>
-              <h2 className="mt-5 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-                Мини-группа до 5 человек - это методическое решение, а не формат «подешевле»
-              </h2>
-              <p className="mt-5 text-base leading-[1.65] text-[#4b4b4b]">
-                На китайском нельзя «насмотреться» и заговорить. Нужно произносить,
-                ошибаться, слышать исправление и снова произносить. В группе на 30-50 человек
-                ученик слушает вебинар. В мини-группе каждый получает время говорить.
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid gap-4">
-            {practiceScenarios.map((scenario) => (
-              <Reveal key={scenario}>
-                <div className="card-block card-cream">
-                  <p className="text-base leading-[1.6] text-[#262626]">{scenario}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-cream-soft">
-          <SectionTitle
-            eyebrow="Спиральное повторение"
-            title="Слово возвращается через 7, 30 и 90 дней"
-            description="Мы не считаем слово выученным после одного теста. Новая лексика возвращается в тренажёр, диалоги и уроки по расписанию. AI отслеживает забывание автоматически, а преподаватель видит статистику перед занятием."
-          />
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {repetitionSteps.map((step) => (
-              <Reveal key={step.day}>
-                <article className="rounded-[18px] bg-white/70 p-6">
-                  <div className="text-sm font-semibold text-[#6b6b6b]">{step.day}</div>
-                  <h3 className="mt-4 text-[1.2rem] font-medium leading-[1.2] text-[#262626]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">{step.body}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-ink">
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className={s.spiral}>
+          <div>
+            <div className={`${s.circle} ${s.seven}`}>7</div>
             <div>
-              <span className="tag-pill tag-pill-ink">Пробный урок</span>
-              <h2 className="mt-5 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-                Посмотрите методику вживую, а не в описании
-              </h2>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-white/85">
-                На пробном занятии мы покажем личный кабинет, проверим произношение,
-                определим стартовый уровень и объясним, какой маршрут быстрее приведёт к
-                вашей цели: разговор, HSK, учёба в Китае или работа.
+              <h3>Узнать</h3>
+              <p>
+                Слово ещё свежее, но уже начинает выпадать. AI добавляет его в тренажёр и проверяет
+                узнавание на слух.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <LeadModal
-                triggerClassName={buttonStyles({ variant: "secondary", size: "large" })}
-                source="methodology-cta"
-                defaultCourse="hsk-preparation"
-                suppressFloatingCta
-              >
-                Записаться на пробное
-              </LeadModal>
-              <Link
-                href="/results"
-                className={buttonStyles({
-                  size: "large",
-                  className: "bg-white/15 text-white hover:bg-white/25",
-                })}
-              >
-                Результаты учеников
-              </Link>
-              <Link
-                href="/blog/online-platform-video-calls-chat"
-                className={buttonStyles({
-                  size: "large",
-                  className: "bg-white/15 text-white hover:bg-white/25",
-                })}
-              >
-                О платформе
-              </Link>
+          </div>
+          <div>
+            <div className={`${s.circle} ${s.thirty}`}>30</div>
+            <div>
+              <h3>Сказать самому</h3>
+              <p>
+                Нужно не выбрать перевод, а произнести фразу или написать иероглиф. Преподаватель
+                видит, где слово осталось пассивным.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div className={`${s.circle} ${s.ninety}`}>90</div>
+            <div>
+              <h3>Закрепить перед уровнем</h3>
+              <p>
+                Старые слова возвращаются в диалог и пробный HSK, чтобы к экзамену не осталось дыр в
+                материале первого месяца.
+              </p>
             </div>
           </div>
         </div>
       </section>
-    </main>
+
+      <StudioFinal
+        title="Посмотрите методику вживую, а не в описании"
+        text="На пробном уроке покажем кабинет, проверим произношение, определим стартовый уровень и объясним, какой маршрут быстрее приведёт к вашей цели: разговор, HSK, учёба в Китае или работа."
+        pattern={["ton", "#5b45ea", "#cdbeff"]}
+        background="#efeaff"
+        flip
+        source="methodology-cta"
+        course="hsk-preparation"
+      >
+        <p className="cs-contacts">
+          <Link href="/results">Результаты учеников</Link>
+          <Link href="/blog/online-platform-video-calls-chat">О платформе</Link>
+        </p>
+      </StudioFinal>
+    </StudioPage>
   );
 }

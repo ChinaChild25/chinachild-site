@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import LeadModal from "@/components/forms/LeadModal";
-import PageHero from "@/components/layout/PageHero";
-import CourseProgramSection from "@/components/sections/CourseProgramSection";
-import LinkRows from "@/components/sections/LinkRows";
-import FAQSection from "@/components/sections/FAQSection";
-import PricingSection from "@/components/sections/PricingSection";
-import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
-import TeachersSection, { TEACHERS_FACTS } from "@/components/sections/TeachersSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { buttonStyles } from "@/components/ui/button";
+import { CityClock, CityName } from "@/components/studio/CityParts";
+import Prices from "@/components/studio/Prices";
+import Program from "@/components/studio/Program";
+import Quotes from "@/components/studio/Quotes";
+import {
+  Icon,
+  Pattern,
+  StudioFaq,
+  StudioFinal,
+  StudioPage,
+  Team,
+  TrialButton,
+} from "@/components/studio/Studio";
+import { CITY_LOOKS } from "@/components/studio/city-looks";
+import s from "@/components/studio/city.module.css";
 import {
   cities,
   describeCityTime,
@@ -22,13 +29,8 @@ import {
 import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createCityServiceSchema } from "@/lib/schema";
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE,
-  CONTACT_PHONE_TEL,
-  LICENSE_REGION_INSTRUMENTAL,
-} from "@/lib/site-config";
-import type { FaqItem } from "@/lib/site-data";
+import { LICENSE_REGION_INSTRUMENTAL } from "@/lib/site-config";
+import { reviews, type FaqItem } from "@/lib/site-data";
 
 type CityPageProps = {
   params: Promise<{ slug: string }>;
@@ -39,41 +41,57 @@ export const revalidate = false;
 const courseLinks = [
   {
     href: "/courses/online-chinese",
-    label: "Без подготовки",
+    icon: "play-list-1",
     title: "С нуля онлайн",
-    body: "Тоны, пиньинь, первые фразы и иероглифы.",
+    body: "Без подготовки: тоны, пиньинь, первые фразы и иероглифы.",
   },
   {
     href: "/courses/chinese-for-adults",
-    label: "Поездки, работа, для себя",
+    icon: "airplane-enabled",
     title: "Взрослым",
-    body: "Разговорный китайский, занятия вечером или в выходные.",
+    body: "Для поездок, работы и для себя. Разговорный китайский вечером или в выходные.",
   },
   {
     href: "/courses/chinese-for-kids",
-    label: "С 7 лет",
+    icon: "smiley-laughing-1",
     title: "Детям и школьникам",
-    body: "По возрасту и школьной нагрузке. Старшим — подготовка к ОГЭ и ЕГЭ.",
+    body: "С 7 лет, по возрасту и школьной нагрузке. Старшим — подготовка к ОГЭ и ЕГЭ.",
   },
   {
     href: "/repetitor-kitayskogo",
-    label: "Один на один",
+    icon: "class-lesson",
     title: "Репетитор",
-    body: "Личный план, свой темп и расписание. Преподавателя подбираем под цель.",
+    body: "Один на один: личный план, свой темп и расписание. Преподавателя подбираем под цель.",
   },
   {
     href: "/courses/hsk-preparation",
-    label: "Экзамен",
+    icon: "target-3",
     title: "Подготовка к HSK",
     body: "Уровни 1–6: формат заданий, слова, аудирование и пробные тесты.",
   },
   {
     href: "/courses/business-chinese",
-    label: "Себе или команде",
+    icon: "chat-two-bubbles-oval",
     title: "Китайский для работы",
     body: "Переписка, переговоры и лексика вашей сферы. Для компаний — корпоративные группы.",
   },
-];
+] as const;
+
+/** Преподавательница из Санкт-Петербурга в своём городе стоит первой. */
+const team = [
+  {
+    slug: "zhao-li",
+    text: "Носитель путунхуа из Хэбэя: живая речь, культура и разговорная скорость.",
+  },
+  {
+    slug: "anastasia-ponomareva",
+    text: "Училась в Даляньском университете иностранных языков. Ставит произношение и объясняет грамматику по-русски.",
+  },
+  {
+    slug: "milena-karlova",
+    text: "Востоковед и автор учебных пособий. Ведёт школьников, студентов и взрослых с нуля.",
+  },
+] as const;
 
 /** Where the exam is held: only places whose own site confirms it are named. */
 function describeHsk(city: CityData): string {
@@ -150,202 +168,248 @@ export async function generateMetadata({
   });
 }
 
+/** «A, B и C»: официальные страницы центров, где принимают экзамен. */
+function CenterLinks({ centers }: { centers: CityData["hskCenters"] }) {
+  return centers.map((center, index) => (
+    <span key={center.url}>
+      {index > 0 ? ", " : null}
+      <a href={center.url} target="_blank" rel="noopener noreferrer" className="cs-link">
+        {center.name}
+      </a>
+    </span>
+  ));
+}
+
+/** Открытка города без полей: в карусели видна только сама достопримечательность. */
+function CityPicture({ slug }: { slug: string }) {
+  const [x, y, width, height] = CITY_LOOKS[slug].crop;
+  return (
+    <span className={s.image} style={{ aspectRatio: `${width} / ${height}` }}>
+      <Image
+        src={`/cities/${slug}.webp`}
+        alt=""
+        width={748}
+        height={734}
+        sizes="(max-width: 760px) 150vw, 700px"
+        style={{
+          width: `${74800 / width}%`,
+          left: `${(-100 * x) / width}%`,
+          top: `${(-100 * y) / height}%`,
+        }}
+      />
+    </span>
+  );
+}
+
 export default async function CityLandingPage({ params }: CityPageProps) {
   const { slug } = await params;
   const city = getCityBySlug(slug);
-  if (!city) notFound();
+  const look = CITY_LOOKS[slug];
+  if (!city || !look) notFound();
   const time = describeCityTime(city);
+  const [background, hanzi, text] = look.colors;
+  const { photo } = look;
+  const people = slug === "saint-petersburg" ? [...team].reverse() : team;
 
   return (
-    <main>
-      <Breadcrumbs
-        items={[
-          { name: "Главная", path: "/" },
-          { name: "Города", path: "/cities" },
-          { name: city.name, path: `/cities/${city.slug}` },
-        ]}
-      />
+    <StudioPage
+      crumbs={[
+        { name: "Главная", path: "/" },
+        { name: "Города", path: "/cities" },
+        { name: city.name, path: `/cities/${city.slug}` },
+      ]}
+    >
       <JsonLd data={createCityServiceSchema(city)} id={`city-${city.slug}-service`} />
 
-      <PageHero
-        eyebrow={city.name}
-        title={`Курсы китайского языка ${city.inCity} онлайн`}
-        description={
-          city.licensedRegion
-            ? `ChinaChild — онлайн-школа китайского языка с образовательной лицензией, выданной ${LICENSE_REGION_INSTRUMENTAL}. Мини-группы до 5 человек, индивидуальные занятия, программа HSK 1–2. При наличии права доступен социальный налоговый вычет.`
-            : `ChinaChild — онлайн-школа китайского языка с лицензированной программой HSK 1–2. Группы до 5 человек, индивидуальные уроки, детям от 7 лет и взрослым. Заниматься можно из любой точки ${city.ofCity}, а также ${city.nearby}.`
-        }
-        primaryCta={{ label: "Записаться на пробное", modal: true }}
-        secondaryCta={{ label: "Все курсы", href: "/courses" }}
-        heroToneClass="city-detail-hero"
-        illustration={`/cities/${city.slug}.webp`}
-        illustrationAlt={city.imageAlt}
-        illustrationWidth={748}
-        illustrationHeight={734}
-        illustrationFill
-      />
+      <section>
+        <div
+          className={`cs-block ${s.hero}`}
+          style={
+            {
+              "--bg": background,
+              "--hz": hanzi,
+              "--fg": text,
+              "--n": look.name.length,
+              "--width": photo.width,
+              "--right": photo.right,
+              "--bottom": photo.bottom,
+              "--mobile": photo.mobile,
+            } as CSSProperties
+          }
+        >
+          <h1>
+            Курсы китайского языка <span>{city.inCity}</span> онлайн
+          </h1>
+          <div className={s.action}>
+            <TrialButton source={`city-${city.slug}-hero`} light={text !== "#1f1f1f"} />
+            <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
+          </div>
+          <Image
+            className={photo.multiply ? `${s.landmark} ${s.multiply}` : s.landmark}
+            src={`/studio/city-${city.slug}.webp`}
+            alt={city.imageAlt}
+            width={1000}
+            height={800}
+            sizes="(max-width: 760px) 90vw, 700px"
+            priority
+          />
+          <CityName syllables={look.name} />
+        </div>
+        <div className={s.caption}>
+          <span>{look.note}</span>
+          <span>Нажмите на иероглиф и послушайте</span>
+        </div>
+      </section>
 
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-5 md:grid-cols-3">
-          <article className="card-block card-violet-soft">
-            <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              {city.licensedRegion ? "Лицензия Москвы" : "Лицензированная программа"}
-            </h2>
-            <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">
+      <section className={s.about}>
+        <div className={s.circle}>
+          <Image
+            src="/studio/teacher-cut.webp"
+            alt="Преподаватель ведёт онлайн-урок"
+            width={1400}
+            height={934}
+            sizes="(max-width: 760px) 140vw, 1000px"
+          />
+        </div>
+        <div>
+          <h2>
+            Обучение китайскому языку {city.inCity} <span>без дороги через город</span>
+          </h2>
+          <p className="cs-lead">{city.about[0]}</p>
+          {city.about.slice(1).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <details className="cs-more">
+            <summary>Лицензия и документ об обучении</summary>
+            <p>
               {city.licensedRegion
                 ? `Образовательная лицензия выдана ${LICENSE_REGION_INSTRUMENTAL}. Документ о прохождении программы дополнительного профессионального образования можно использовать для возврата налогового вычета 13%.`
-                : `Программа лицензирована ${LICENSE_REGION_INSTRUMENTAL}. Получаете документ о прохождении программы дополнительного профессионального образования по итогам курса.`}
+                : `Программа HSK 1–2 лицензирована ${LICENSE_REGION_INSTRUMENTAL}. По итогам курса получаете документ о прохождении программы дополнительного профессионального образования.`}{" "}
+              Номер, дата и скан — на странице{" "}
+              <Link href="/license" className="cs-link">
+                образовательной лицензии
+              </Link>
+              .
             </p>
-          </article>
-          <article className="card-block card-cream">
-            <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              Удобное расписание
-            </h2>
-            <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">
-              Утром до работы, вечером или в выходные. {time.lesson}
-            </p>
-          </article>
-          <article className="card-block card-lime-soft">
-            <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              Сдача HSK {city.inCity}
-            </h2>
-            <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">
-              {describeHsk(city)}
-            </p>
-          </article>
+          </details>
         </div>
       </section>
 
-      <section className="page-shell-wide section-space">
-        <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-          Какой курс китайского выбрать {city.inCity}
-        </h2>
-        <div className="mt-8">
-          <LinkRows rows={courseLinks} />
+      <section className={`cs-block ${s.time}`}>
+        <div>
+          <h2>Удобное расписание</h2>
+          <p>Утром до работы, вечером или в выходные. {time.lesson}</p>
+        </div>
+        <CityClock city={city.name} mskOffset={city.mskOffset} />
+      </section>
+
+      <section>
+        <div className="cs-head">
+          <h2>Какой курс китайского выбрать {city.inCity}</h2>
+          <p>
+            Занятия открыты из любой точки {city.ofCity}, а также {city.nearby}.
+          </p>
+        </div>
+        <ul className={s.courses}>
+          {courseLinks.map((course) => (
+            <li key={course.href}>
+              <Icon name={course.icon} />
+              <h3>
+                <Link href={course.href}>{course.title}</Link>
+              </h3>
+              <p>{course.body}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="cs-actions">
+          <Link href="/courses" className="cs-link">
+            Все курсы китайского языка
+          </Link>
+          <Link href="/chinese/hsk-test" className="cs-link">
+            Проверить уровень
+          </Link>
         </div>
       </section>
 
-      <PricingSection />
+      <Prices
+        title={
+          <>
+            Цена не зависит <span>от города</span>
+          </>
+        }
+        hanzi="城"
+        palette={look.prices}
+      />
 
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-cream">
-          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-            Обучение китайскому языку {city.inCity}
-          </h2>
-          <div className="mt-6 grid max-w-3xl gap-3 text-base leading-[1.6] text-[#4b4b4b]">
-            {city.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <p>
-              Урок проходит в личном кабинете: видеосвязь, материалы и запись занятия в одном месте.
-              Между уроками повторяете слова в тренажёре и проверяете тоны по записи своего голоса.
+      <Program title="Чему вы научитесь на курсе китайского" />
+
+      <section id="prepodavateli">
+        <div className="cs-head">
+          <h2>Преподаватели школы</h2>
+          <p>
+            Русскоязычные преподаватели, которые учились в университетах Китая, и носитель путунхуа.
+            Урок, материалы и запись занятия — в одном личном кабинете.
+          </p>
+        </div>
+        <Team people={people} />
+        <div className="cs-actions">
+          <Link href="/team" className="cs-link">
+            Все преподаватели
+          </Link>
+        </div>
+      </section>
+
+      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} />
+
+      <section className={`cs-block ${s.hsk}`}>
+        <Pattern of={["ren", "#1f5bff", "#cfe3ff"]} className={s.pattern} />
+        <div>
+          <h2>Где сдать экзамен HSK {city.inCity}</h2>
+          <div>
+            <p className="cs-lead">{describeHsk(city)}</p>
+            <p className={s.hskNote} style={{ marginTop: 16 }}>
+              {city.hskCenters.length > 0 ? (
+                <>
+                  Официальные страницы экзамена: <CenterLinks centers={city.hskCenters} />.{" "}
+                </>
+              ) : null}
+              ChinaChild готовит к HSK, но сам экзамен не принимает.
             </p>
-            {city.licensedRegion ? (
-              <p>
-                Номер, дату и скан документа смотрите на странице{" "}
-                <Link href="/license" className="font-medium text-[#1b1b1b] underline! underline-offset-4">
-                  образовательной лицензии
-                </Link>
-                .
-              </p>
-            ) : null}
-            {city.hskCenters.length > 0 ? (
-              <p>
-                Официальные страницы экзамена HSK {city.inCity}:{" "}
-                {city.hskCenters.map((center, index) => (
-                  <span key={center.url}>
-                    {index > 0 ? ", " : null}
-                    <a
-                      href={center.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[#1b1b1b] underline! underline-offset-4"
-                    >
-                      {center.name}
-                    </a>
-                  </span>
-                ))}
-                .
-              </p>
-            ) : null}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/courses" className={buttonStyles({})}>
-              Все курсы китайского языка
-            </Link>
-            <Link href="/chinese/hsk-test" className="font-medium text-[#1b1b1b] underline! underline-offset-4">
-              Проверить уровень
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <CourseProgramSection title="Чему вы научитесь на курсе китайского" />
-
-      <TeachersSection description={TEACHERS_FACTS} />
-
-      <ReviewsSection note={REVIEWS_FACTS} />
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-ink">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div>
-              <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-                Контакты для жителей {city.ofCity}
-              </h2>
-              <p className="mt-4 text-base leading-7 text-white/85">
-                Звоните или пишите. {time.contact} Обычно отвечаем в течение 1–2 часов
-                в этот период. Все консультации бесплатны.
-              </p>
-            </div>
-            <div className="grid gap-3 text-white">
-              <a
-                href={`tel:${CONTACT_PHONE_TEL}`}
-                className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2]"
-              >
-                {CONTACT_PHONE}
-              </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-base text-white/80">
-                {CONTACT_EMAIL}
-              </a>
-              <LeadModal
-                triggerClassName={buttonStyles({
-                  variant: "secondary",
-                  size: "large",
-                  className: "mt-4 w-fit",
-                })}
-                source={`city-${city.slug}-contact-card`}
-                suppressFloatingCta
-              >
-                Записаться на пробное
-              </LeadModal>
-            </div>
           </div>
         </div>
       </section>
 
-      <FAQSection
+      <StudioFaq
         title={`Вопросы о курсах китайского ${city.inCity}`}
         items={buildCityFaqs(city)}
         schemaId={`city-${city.slug}-faq`}
       />
 
-      <section className="page-shell-wide section-space">
-        <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] text-[#262626] leading-[1.2]">
-          Курсы китайского в других городах
-        </h2>
-        <ul className="mt-6 flex flex-wrap gap-3">
+      <section>
+        <div className="cs-head">
+          <h2>Курсы китайского в других городах</h2>
+        </div>
+        <ul className={`cs-snap ${s.cities}`}>
           {cities
-            .filter((c) => c.slug !== city.slug)
-            .map((c) => (
-              <li key={c.slug}>
-                <Link href={`/cities/${c.slug}`} className="tag-pill">
-                  {c.name}
+            .filter((item) => item.slug !== city.slug)
+            .map((item) => (
+              <li key={item.slug}>
+                <Link href={`/cities/${item.slug}`}>
+                  <CityPicture slug={item.slug} />
+                  {item.name}
                 </Link>
               </li>
             ))}
         </ul>
       </section>
-    </main>
+
+      <StudioFinal
+        title="Первый урок бесплатно"
+        text={`За 60 минут преподаватель проверит уровень и подскажет формат под вашу цель. ${time.contact} Обычно отвечаем в течение 1–2 часов.`}
+        pattern={look.pattern}
+        background={look.form}
+        source={`city-${city.slug}-contact-card`}
+      />
+    </StudioPage>
   );
 }

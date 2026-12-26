@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import LeadModal from "@/components/forms/LeadModal";
-import PageHero from "@/components/layout/PageHero";
-import { buttonStyles } from "@/components/ui/button";
+import {
+  FormatHero,
+  FormatProvider,
+  FormatQuiz,
+  FormatTable,
+  type CompareRow,
+} from "@/components/studio/CompareParts";
+import { Hanzi, StudioFinal, StudioPage } from "@/components/studio/Studio";
+import s from "@/components/studio/compare.module.css";
+import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -19,161 +26,121 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const rows: Array<{
-  feature: string;
-  group: string;
-  individual: string;
-}> = [
+const { individual, group } = COURSE_PACKAGES;
+
+const prices = [
+  `От ${individual.priceLabel} за ${individual.lessonCount} занятий`,
+  `${group.priceLabel} за ${group.lessonCount} занятий`,
+] as const;
+
+const rows: CompareRow[] = [
+  { feature: "Темп", values: ["Свой: преподаватель подстраивается", "Средний: равняется на группу"] },
   {
-    feature: "Темп",
-    group: "Средний — равняется на группу",
-    individual: "Свой — преподаватель подстраивается",
-  },
-  {
-    feature: "Цена за час",
-    group: "Существенно ниже",
-    individual: "Выше",
+    feature: "Цена за урок",
+    values: [`≈ ${lessonPriceLabel("individual")}`, `≈ ${lessonPriceLabel("group")}`],
   },
   {
     feature: "Гибкость расписания",
-    group: "Фиксированное расписание группы",
-    individual: "Перенос и изменения возможны",
+    values: ["Перенос и изменения возможны", "Фиксированное расписание группы"],
   },
   {
     feature: "Разговорная практика",
-    group: "Диалоги в парах и тройках, роли",
-    individual: "1-на-1 с преподавателем, больше времени на речь",
+    values: [
+      "Один на один с преподавателем, больше времени на речь",
+      "Диалоги в парах и тройках, роли",
+    ],
   },
   {
     feature: "Социализация и мотивация",
-    group: "Высокая — поддержка соучеников",
-    individual: "Зависит от внутренней дисциплины",
+    values: ["Зависит от внутренней дисциплины", "Высокая: поддержка соучеников"],
   },
   {
     feature: "Контроль ошибок",
-    group: "Преподаватель распределяет внимание",
-    individual: "Каждая ошибка разбирается персонально",
+    values: ["Каждая ошибка разбирается персонально", "Преподаватель распределяет внимание"],
   },
   {
     feature: "Скорость прогресса",
-    group: "Стабильная, по программе",
-    individual: "Можно ускорить за счёт интенсивности",
+    values: ["Можно ускорить за счёт интенсивности", "Стабильная, по программе"],
   },
 ];
 
 export default function CompareFormatsPage() {
   return (
-    <main>
-      <Breadcrumbs
-        items={[
-          { name: "Главная", path: "/" },
-          { name: "Сравнения", path: "/compare/mini-group-vs-individual" },
-          { name: "Группа или индивидуально", path: "/compare/mini-group-vs-individual" },
-        ]}
-      />
-      <PageHero
-        eyebrow="Сравнение"
-        title="Мини-группа или индивидуально — что выбрать"
-        description="Оба формата работают, но дают разный результат. Разбираем семь параметров — темп, цена, гибкость, мотивация, контроль, прогресс — чтобы вы выбрали под свою цель и характер."
-        primaryCta={{ label: "Записаться на пробное", modal: true }}
-        secondaryCta={{ label: "Все курсы", href: "/courses" }}
-        heroToneClass="card-hero-compare"
-        illustration="/heroes/gruppa-ili-individualno.webp"
-        illustrationAlt="Сравнение мини-группы и индивидуальных онлайн-занятий китайским языком"
-        illustrationWidth={3024}
-        illustrationHeight={1730}
-        illustrationFill
-      />
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-cream-soft">
-          <table className="w-full text-left text-sm md:text-base">
-            <thead>
-              <tr className="border-b border-[rgba(0,0,0,0.12)]">
-                <th className="py-4 pr-4 font-semibold text-[#1b1b1b]">Параметр</th>
-                <th className="py-4 pr-4 font-semibold text-[#1b1b1b]">Мини-группа</th>
-                <th className="py-4 font-semibold text-[#1b1b1b]">Индивидуально</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.feature} className="border-b border-[rgba(0,0,0,0.06)]">
-                  <td className="py-4 pr-4 font-medium text-[#1b1b1b]">{row.feature}</td>
-                  <td className="py-4 pr-4 text-[#4b4b4b]">{row.group}</td>
-                  <td className="py-4 text-[#4b4b4b]">{row.individual}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="card-block card-block-lg card-violet-soft">
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              Кому подходит мини-группа
-            </h2>
-            <p className="mt-4 text-base leading-[1.55] text-[#4b4b4b]">
-              Детям от 7 лет, подросткам, студентам и взрослым, которые хотят учиться размеренно,
-              экономно и в живой атмосфере. Группа задаёт ритм, поддерживает мотивацию,
-              даёт реальные диалоги и снижает страх ошибки.
-            </p>
-            <Link
-              href="/courses/online-chinese"
-              className={`${buttonStyles({ size: "large" })} mt-6 w-fit`}
-            >
-              Курс с нуля в группе
-            </Link>
-          </div>
-          <div className="card-block card-block-lg card-lime-soft">
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              Кому подходит индивидуально
-            </h2>
-            <p className="mt-4 text-base leading-[1.55] text-[#4b4b4b]">
-              Тем, кому нужен максимальный темп, гибкое расписание или специализированная
-              цель — например, поступление в Китай, корпоративные переговоры, конкретный
-              экзамен HSK с дедлайном.
-            </p>
-            <Link
-              href="/courses/chinese-for-kids"
-              className={`${buttonStyles({ size: "large" })} mt-6 w-fit`}
-            >
-              Школьникам индивидуально
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-ink">
-          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-            Не уверены — попробуйте бесплатно
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-white/85">
-            На пробном уроке преподаватель посмотрит ваш темп и предложит формат под цель.
-            Никаких обязательств — решение остаётся за вами.
+    <StudioPage
+      crumbs={[
+        { name: "Главная", path: "/" },
+        { name: "Сравнения", path: "/compare/mini-group-vs-individual" },
+        { name: "Группа или индивидуально", path: "/compare/mini-group-vs-individual" },
+      ]}
+    >
+      <FormatProvider>
+        <FormatHero prices={prices} hanzi={<Hanzi name="zhong" />}>
+          <h1>Мини-группа или индивидуально&nbsp;— что выбрать</h1>
+          <p className="cs-lead">
+            Оба формата работают, но дают разный результат. Переключите и сравните темп, цену,
+            гибкость и практику.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LeadModal
-              triggerClassName={buttonStyles({ variant: "secondary", size: "large" })}
-              source="compare-formats-cta"
-              suppressFloatingCta
-            >
-              Записаться на пробное
-            </LeadModal>
-            <Link
-              href="/price"
-              className={buttonStyles({
-                size: "large",
-                className: "bg-white/15 text-white hover:bg-white/25",
-              })}
-            >
-              Цены и тарифы
-            </Link>
+        </FormatHero>
+        <FormatQuiz prices={prices} />
+        <FormatTable title="Семь отличий в одной таблице" rows={rows} />
+      </FormatProvider>
+
+      <section className={s.who}>
+        <div>
+          <div className={s.image}>
+            <Image
+              src="/careers/online-chinese-school-team.webp"
+              alt="Люди за общим столом, на экране видеоурок"
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 92vw, 800px"
+            />
           </div>
+          <h2>Кому подходит мини-группа</h2>
+          <p>
+            Детям от 7 лет, подросткам, студентам и взрослым, которые хотят учиться размеренно,
+            экономно и в живой атмосфере. Группа задаёт ритм, поддерживает мотивацию, даёт реальные
+            диалоги и снижает страх ошибки.
+          </p>
+          <Link href="/courses/online-chinese" className="cs-link">
+            Курс с нуля в группе
+          </Link>
+        </div>
+        <div>
+          <div className={s.image}>
+            <Image
+              src="/careers/story-methodology.webp"
+              alt="Занятие с конспектом за ноутбуком"
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 140vw, 960px"
+            />
+          </div>
+          <h2>Кому подходит индивидуально</h2>
+          <p>
+            Тем, кому нужен максимальный темп, гибкое расписание или специализированная цель —
+            например, поступление в Китай, корпоративные переговоры, конкретный экзамен HSK с
+            дедлайном.
+          </p>
+          <Link href="/courses/chinese-for-kids" className="cs-link">
+            Школьникам индивидуально
+          </Link>
         </div>
       </section>
-    </main>
+
+      <StudioFinal
+        title={"Не уверены\u00a0— попробуйте бесплатно"}
+        text="На пробном уроке преподаватель посмотрит ваш темп и предложит формат под цель. Никаких обязательств — решение остаётся за вами."
+        pattern={["shan", "#1f5bff", "#cfe3ff"]}
+        background="#e3eeff"
+        flip
+        source="compare-formats-cta"
+      >
+        <p className="cs-contacts">
+          <Link href="/price">Цены и тарифы</Link>
+          <Link href="/courses">Все курсы</Link>
+        </p>
+      </StudioFinal>
+    </StudioPage>
   );
 }

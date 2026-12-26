@@ -3,22 +3,16 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "@/components/forms/LeadForm";
-import LeadModal from "@/components/forms/LeadModal";
 import JsonLd from "@/components/seo/JsonLd";
-import type { EducationOfferAnalyticsContext } from "@/lib/analytics";
 import { createBreadcrumbSchema, createFaqSchema, type BreadcrumbItem } from "@/lib/schema";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/site-data";
 import { ICONS, type IconName } from "./icons";
 import { patternBackground, type PatternName } from "./patterns";
 import { STROKES, type StrokeName } from "./strokes";
+import type { LeadContext } from "./TrialButton";
 
-type LeadContext = {
-  /** Откуда заявка: пишется в карточку лида. */
-  source: string;
-  course?: string;
-  offerContext?: EducationOfferAnalyticsContext;
-};
+export { TrialButton } from "./TrialButton";
 
 export function StudioPage({
   crumbs,
@@ -47,26 +41,6 @@ export function StudioPage({
       </nav>
       {children}
     </main>
-  );
-}
-
-export function TrialButton({
-  source,
-  course,
-  offerContext,
-  light,
-  children = "Записаться на пробный",
-}: LeadContext & { light?: boolean; children?: ReactNode }) {
-  return (
-    <LeadModal
-      triggerClassName={light ? "cs-btn cs-btn-w" : "cs-btn"}
-      source={source}
-      defaultCourse={course}
-      offerContext={offerContext}
-      suppressFloatingCta
-    >
-      {children}
-    </LeadModal>
   );
 }
 
@@ -151,7 +125,7 @@ const TEAM = {
   "anastasia-erina": ["Анастасия Ерина", "t-erina", "#cdbeff"],
 } as const;
 
-export function Team({ people }: { people: { slug: keyof typeof TEAM; text: ReactNode }[] }) {
+export function Team({ people }: { people: readonly { slug: keyof typeof TEAM; text: ReactNode }[] }) {
   return (
     <ul className="cs-team">
       {people.map(({ slug, text }) => {

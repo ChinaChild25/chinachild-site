@@ -122,7 +122,7 @@
 }
 
 :global(.cs) .words :global(.cs-chips) [aria-pressed=true] {
-  background: var(--s-ink);
+  background: var(--s-btn);
 }
 
 :global(.cs) .wordList {
@@ -172,13 +172,13 @@
   grid-template-columns: 1.1fr 1fr 1fr;
   gap: clamp(18px, 3vw, 48px);
   padding: clamp(26px, 3vw, 44px) 0;
-  border-top: 1px solid #dcdad3;
+  border-top: 1px solid var(--s-line);
 }
 
 :global(.cs) .needs small {
   display: block;
-  font-size: 15px;
-  color: var(--s-mute);
+  font-size: 16px;
+  color: var(--s-note);
   margin-bottom: 8px;
 }
 
@@ -186,8 +186,8 @@
   max-width: 380px;
 }
 
-:global(.cs) .needs article p:last-child {
-  color: var(--s-forest);
+:global(.cs) .needs article p:nth-child(2) {
+  color: var(--s-sub);
 }
 
 :global(.cs) .demand {
@@ -197,7 +197,7 @@
   justify-content: space-between;
   position: relative;
   background: linear-gradient(#ecebf1, #eff3f6 50%, #ecebf0);
-  color: var(--s-ink);
+  color: #1f1f1f;
   min-height: min(740px, 56vw);
 }
 
@@ -219,6 +219,14 @@
 
 :global(.cs) .demand .row p {
   max-width: 620px;
+}
+
+:global(.cs) .demandTitle {
+  max-width: 760px;
+}
+
+:global(.cs) .modules > div {
+  color: #1f1f1f;
 }
 
 :global(.cs) .modules {
@@ -272,6 +280,28 @@
   width: 100%;
 }
 
+:global(.cs) .hr h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+
+:global(.cs) .payments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 100px);
+}
+
+:global(.cs) .payments > div:first-child {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  max-width: 560px;
+}
+
+:global(.cs) .payments :global(.cs-actions),
+:global(.cs) .payments :global(.cs-more) {
+  margin-top: 0;
+}
+
 :global(.cs) .hr ul {
   list-style: none;
   padding: 0;
@@ -280,7 +310,7 @@
 
 :global(.cs) .hr li {
   padding: 16px 0;
-  border-top: 1px solid #dcdad3;
+  border-top: 1px solid var(--s-line);
   display: flex;
   gap: 16px;
   align-items: center;
@@ -304,11 +334,11 @@
 }
 
 :global(.cs) .demand .row:nth-of-type(3) p {
-  color: #4d5058 !important;
+  color: #4d5058;
 }
 
-:global(.cs) .demand .row:nth-of-type(3) :global(.cs-lead) {
-  color: var(--s-ink) !important;
+:global(.cs) .demand .row:nth-of-type(3) .demandLead {
+  color: #1f1f1f;
 }
 
 :global(.cs) .demand > :global(.cs-photo) {
@@ -370,7 +400,8 @@
     gap: 10px;
   }
 
-  :global(.cs) .hr {
+  :global(.cs) .hr,
+  :global(.cs) .payments {
     grid-template-columns: 1fr;
   }
 

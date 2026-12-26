@@ -1,0 +1,129 @@
+:global(.cs) .prices {
+  background: var(--bg);
+  padding: var(--s-in);
+  padding-bottom: clamp(12px, 2vw, 28px);
+}
+
+:global(.cs) .prices .top {
+  display: flex;
+  justify-content: space-between;
+  min-height: 290px;
+}
+
+:global(.cs) .prices .top h2 span {
+  color: var(--note);
+}
+
+:global(.cs) .prices .sign {
+  position: absolute;
+  right: 1%;
+  top: -.13em;
+  font: 700 clamp(210px, 27vw, 400px)/1 "Studio Kai", "Kaiti SC", serif;
+  color: var(--sign);
+}
+
+:global(.cs) .prices .top,
+:global(.cs) .prices table {
+  position: relative;
+}
+
+:global(.cs) .prices table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:global(.cs) .foot {
+  position: relative;
+  margin-top: 18px;
+  color: var(--note);
+}
+
+:global(.cs) .foot a {
+  color: #1f1f1f;
+}
+
+:global(.cs) .prices td,
+:global(.cs) .prices th {
+  padding: 26px 16px 26px 0;
+  border-top: 1px solid rgba(31, 31, 31, .18);
+  vertical-align: baseline;
+  font-weight: 400;
+  text-align: left;
+  font-size: 18px;
+}
+
+:global(.cs) .prices thead th {
+  font-size: 16px;
+  color: var(--note);
+  padding: 0 16px 14px 0;
+  border: 0;
+}
+
+:global(.cs) .prices tbody th {
+  font-size: clamp(24px, 2.9vw, 42px);
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+:global(.cs) .prices tbody td.sum {
+  font-size: clamp(24px, 2.9vw, 42px);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+:global(.cs) .prices td:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+
+:global(.cs) .prices thead th:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+
+@media (max-width: 760px) {
+:global(.cs) .prices .top {
+    min-height: 330px;
+  }
+
+  :global(.cs) .prices .sign {
+    right: -10px;
+    top: 84px;
+    font-size: 230px;
+  }
+
+  :global(.cs) .prices thead {
+    display: none;
+  }
+
+  :global(.cs) .prices tbody th,
+  :global(.cs) .prices tbody td.sum {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+
+  :global(.cs) .prices tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 10px;
+    border-top: 1px solid rgba(31, 31, 31, .18);
+    padding: 18px 0;
+  }
+
+  :global(.cs) .prices tbody tr > td,
+  :global(.cs) .prices tbody tr > th {
+    border: 0;
+    padding: 0;
+  }
+
+  :global(.cs) .prices tbody td.lessons {
+    grid-row: 2;
+    grid-column: 1;
+    color: var(--note);
+  }
+
+  :global(.cs) .prices td:last-child {
+    grid-row: 2;
+    grid-column: 2;
+    color: var(--note);
+  }
+}

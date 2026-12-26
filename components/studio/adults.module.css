@@ -59,10 +59,49 @@
 }
 
 :global(.cs) .phrase .on span {
-  color: var(--s-ink);
+  color: #1f1f1f;
+}
+
+:global(.cs) .phrases {
+  display: grid;
+  gap: 34px;
+}
+
+:global(.cs) .phrases b {
+  display: block;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.2;
+}
+
+:global(.cs) .phrases i {
+  display: block;
+  margin: 6px 0 2px;
+  font-style: normal;
+  color: var(--s-note);
+}
+
+:global(html[data-theme="dark"] .cs) .fears {
+  --s-tint: var(--s-lilac);
+}
+
+:global(.cs) .fearsHead {
+  max-width: none;
+}
+
+:global(.cs) .formats > div {
+  color: #1f1f1f;
+}
+
+:global(.cs) .formatsNote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  margin-top: 28px;
+  color: var(--s-sub);
 }
 
 :global(.cs) .hero .phraseNote {
+  margin-top: 20px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -70,11 +109,11 @@
 }
 
 :global(.cs) .fears details {
-  border-top: 1px solid #dcd6f3;
+  border-top: 1px solid color-mix(in srgb, var(--s-lilac) 55%, transparent);
 }
 
 :global(.cs) .fears details:last-child {
-  border-bottom: 1px solid #dcd6f3;
+  border-bottom: 1px solid color-mix(in srgb, var(--s-lilac) 55%, transparent);
 }
 
 :global(.cs) .fears summary {
@@ -100,6 +139,7 @@
   font-style: normal;
   justify-self: start;
   -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 :global(.cs) .fears [open] summary i {
@@ -113,8 +153,8 @@
   letter-spacing: -.01em;
   padding: 12px 20px;
   border-radius: 24px;
-  background: #efeaff;
-  color: var(--s-violet);
+  background: color-mix(in srgb, var(--s-lilac) 34%, transparent);
+  color: var(--s-tint, var(--s-violet));
 }
 
 :global(.cs) .fears [open] summary::after {
@@ -163,7 +203,7 @@
   display: grid;
   gap: 6px;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--s-forest);
 }
 
@@ -212,12 +252,12 @@
 
 :global(.cs) .who dd {
   margin: 8px 0 26px;
-  color: #5c5b58;
+  color: var(--s-sub);
   max-width: 560px;
 }
 
 :global(.cs) .promise {
-  background: var(--s-ink);
+  background: #1f1f1f;
   color: #fff;
   padding: var(--s-in);
   display: grid;
@@ -345,6 +385,7 @@
   :global(.cs) .week,
   :global(.cs) .who,
   :global(.cs) .promise,
+  :global(.cs) .formatsNote,
   :global(.cs) .formats {
     grid-template-columns: 1fr;
   }

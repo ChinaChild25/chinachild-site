@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import CourseLanding from "@/components/sections/CourseLanding";
-import Reveal from "@/components/ui/Reveal";
-import { buttonStyles } from "@/components/ui/button";
+import { PhraseWords, Week, type PhraseWord } from "@/components/studio/AdultsParts";
+import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
+import { Icon, Team, TrialButton } from "@/components/studio/Studio";
+import s from "@/components/studio/adults.module.css";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
@@ -25,512 +27,52 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// ── «Что вы получаете» — 4 карточки ───────────────────────────────────────
-const whyCards = [
-  {
-    tone: "card-violet-soft",
-    eyebrow: "С нуля",
-    title: "От пиньиня до простых диалогов",
-    body:
-      "Программа HSK 1–2: фонетика, тоны, базовые иероглифы, грамматика и говорение. Вы выходите на бытовые диалоги и чтение коротких текстов с опорой на пиньинь.",
-  },
-  {
-    tone: "card-cream",
-    eyebrow: "Честный темп",
-    title: "4–6 часов в неделю",
-    body:
-      "1–2 живых занятия плюс 20–30 минут тренажёра в день. Мы не обещаем «китайский за месяц» — это дистанция, и мы даём ритм, который реально совместить с работой.",
-  },
-  {
-    tone: "card-lime-soft",
-    eyebrow: "Практика с носителем",
-    title: "Живая речь, а не только учебник",
-    body:
-      "Русскоязычный методист ставит произношение и объясняет грамматику через русскую логику, а носитель путунхуа подключается для живой речи и естественных фраз.",
-  },
-  {
-    tone: "card-sky",
-    eyebrow: "Лицензия Москвы",
-    title: "Налоговый вычет 13%",
-    body:
-      "При наличии права на социальный вычет можно вернуть до 19 500 ₽ за своё обучение. Сумма зависит от расходов, уплаченного НДФЛ и законных лимитов; документы выдаём.",
-  },
+const phrase: PhraseWord[] = [
+  { hanzi: "我", pinyin: "wǒ", ru: "я" },
+  { hanzi: "想", pinyin: "xiǎng", ru: "хочу" },
+  { hanzi: "买", pinyin: "mǎi", ru: "купить" },
+  { hanzi: "一张", pinyin: "yì zhāng", ru: "один" },
+  { hanzi: "去北京的", pinyin: "qù Běijīng de", ru: "до Пекина" },
+  { hanzi: "火车票", pinyin: "huǒchē piào", ru: "билет на поезд" },
 ];
 
-// ── «Кому подходит» — 4 карточки ──────────────────────────────────────────
-const audienceCards = [
-  {
-    tone: "card-violet-soft",
-    badge: "«Уже поздно в 30/40/50»",
-    body:
-      "Возраст — не помеха: взрослые быстрее видят структуру языка и системно строят связи. Вы занимаетесь в своём темпе, без гонки с группой школьников.",
-  },
-  {
-    tone: "card-cream-soft",
-    badge: "Путешествия и переезд",
-    body:
-      "Готовитесь к поездке, ВНЖ или жизни в Китае: разбираем бытовые ситуации — транспорт, кафе, аптека, документы, простой разговор с местными.",
-  },
-  {
-    tone: "card-lime-soft",
-    badge: "Работа с Китаем",
-    body:
-      "Общаетесь с поставщиками или партнёрами: база HSK 1–2 плюс лексика под ваши задачи. Для команд есть отдельный корпоративный формат.",
-  },
-  {
-    tone: "card-sky-soft",
-    badge: "Кому не подойдёт",
-    body:
-      "Если ищете «выучить китайский за 30 дней» — это не к нам. HSK 1–2 — это около полугода регулярных занятий, зато без откатов и брошенных на полпути тонов.",
-  },
+const milestones = [
+  { hanzi: "你好，我叫……", pinyin: "Nǐ hǎo, wǒ jiào……", ru: "«Здравствуйте, меня зовут…» — знакомство с первых уроков." },
+  { hanzi: "我想买一张去北京的火车票。", pinyin: "Wǒ xiǎng mǎi yì zhāng qù Běijīng de huǒchē piào.", ru: "«Хочу купить билет на поезд до Пекина» — бытовые ситуации HSK 1–2." },
+  { hanzi: "这个菜很好吃，但是有点儿辣。", pinyin: "Zhège cài hěn hǎochī, dànshì yǒudiǎnr là.", ru: "«Очень вкусно, но немного остро» — поддержать диалог на HSK 2." },
 ];
 
-// ── Блок №3: страхи vs реальность ─────────────────────────────────────────
 const fears = [
-  {
-    tone: "card-violet-soft",
-    fear: "«Тоны невозможно поставить»",
-    reality:
-      "Тоны — это не музыкальный слух, а повторяемые паттерны. AI-тренажёр в личном кабинете слушает вашу запись, показывает, на каком слоге сбивается тон, и подбирает упражнение под конкретную ошибку.",
-  },
-  {
-    tone: "card-lime-soft",
-    fear: "«Иероглифы нереально запомнить»",
-    reality:
-      "Это не зубрёжка, а интервальные повторения. Для HSK 1 нужно около 150 иероглифов — их учат через ассоциации и порядок черт, по 3–5 знаков за урок, с возвратами в тренажёре.",
-  },
-  {
-    tone: "card-sky",
-    fear: "«Нет времени»",
-    reality:
-      "Нужно 4–6 часов в неделю: 1–2 занятия плюс короткий тренажёр в день. Расписание подстраивается под рабочую неделю, а уроки записываются — пропустили, посмотрели позже.",
-  },
+  { fear: "Тоны невозможно поставить", reality: "Тоны — это не музыкальный слух, а повторяемые паттерны. AI-тренажёр в личном кабинете слушает вашу запись, показывает, на каком слоге сбивается тон, и подбирает упражнение под конкретную ошибку." },
+  { fear: "Иероглифы нереально запомнить", reality: "Это не зубрёжка, а интервальные повторения. Для HSK 1 нужно около 150 иероглифов — их учат через ассоциации и порядок черт, по 3–5 знаков за урок, с возвратами в тренажёре." },
+  { fear: "Нет времени", reality: "Нужно 4–6 часов в неделю: 1–2 занятия плюс короткий тренажёр в день. Расписание подстраивается под рабочую неделю, а уроки записываются — пропустили, посмотрели позже." },
 ];
 
-const milestonePhrases = [
-  {
-    hanzi: "你好，我叫……",
-    pinyin: "Nǐ hǎo, wǒ jiào……",
-    ru: "«Здравствуйте, меня зовут…» — знакомство с первых уроков.",
-  },
-  {
-    hanzi: "我想买一张去北京的火车票。",
-    pinyin: "Wǒ xiǎng mǎi yì zhāng qù Běijīng de huǒchē piào.",
-    ru: "«Хочу купить билет на поезд до Пекина» — бытовые ситуации HSK 1–2.",
-  },
-  {
-    hanzi: "这个菜很好吃，但是有点儿辣。",
-    pinyin: "Zhège cài hěn hǎochī, dànshì yǒudiǎnr là.",
-    ru: "«Очень вкусно, но немного остро» — поддержать диалог на HSK 2.",
-  },
+const audience = [
+  { icon: "circle-clock", title: "«Уже поздно в 30, 40, 50»", body: "Возраст — не помеха: взрослые быстрее видят структуру языка и системно строят связи. Вы занимаетесь в своём темпе, без гонки с группой школьников." },
+  { icon: "high-speed-train-side", title: "Путешествия и переезд", body: "Готовитесь к поездке, ВНЖ или жизни в Китае: разбираем транспорт, кафе, аптеку, документы, простой разговор с местными." },
+  { icon: "bag-suitcase-4", title: "Работа с Китаем", body: "Общаетесь с поставщиками или партнёрами: база HSK 1–2 плюс лексика под ваши задачи. Для команд есть отдельный корпоративный формат." },
+] as const;
+
+const steps = [
+  { title: "Заявка и звонок куратора", body: "Ежедневно с 09:00 до 21:00 МСК обычно отвечаем в течение 1–2 часов. Уточняем цель, уровень и удобное время. Никаких автосписаний и подписок." },
+  { title: "Бесплатный пробный урок", body: "60 минут с преподавателем онлайн. Проверяем фонетику и базу, показываем личный кабинет и тренажёр. Решение продолжать — после урока, без давления." },
+  { title: "Подбор формата и преподавателя", body: "Выбираем мини-группу до 5 человек или индивидуальные занятия, согласуем расписание и подписываем договор. После оплаты — доступ ко всем материалам платформы." },
+  { title: "Занятия и практика между ними", body: "Говорим, читаем, разбираем грамматику и иероглифы. Между уроками — AI-разбор тонов и словарный тренажёр. Каждые 4 занятия — короткий чек-пойнт прогресса." },
 ];
 
-// ── Как устроены занятия — 4 шага ─────────────────────────────────────────
-const processSteps = [
-  {
-    step: "01",
-    title: "Заявка и звонок куратора",
-    body:
-      "Оставляете заявку — ежедневно с 09:00 до 21:00 МСК обычно отвечаем в течение 1–2 часов. Уточняем цель, уровень и удобное время. Никаких автосписаний и подписок.",
-  },
-  {
-    step: "02",
-    title: "Бесплатный пробный урок",
-    body:
-      "60 минут с преподавателем онлайн. Проверяем фонетику и базу, показываем личный кабинет и тренажёр. Решение продолжать — после урока, без давления.",
-  },
-  {
-    step: "03",
-    title: "Подбор формата и преподавателя",
-    body:
-      "Выбираем мини-группу до 5 человек или индивидуальные занятия, согласуем расписание и подписываем договор. После оплаты — доступ ко всем материалам платформы.",
-  },
-  {
-    step: "04",
-    title: "Занятия и практика между ними",
-    body:
-      "Говорим, читаем, разбираем грамматику и иероглифы. Между уроками — AI-разбор тонов и словарный тренажёр. Каждые 4 занятия — короткий чек-пойнт прогресса.",
-  },
-];
-
-// ── Форматы и цена ────────────────────────────────────────────────────────
-const priceCards = [
-  {
-    tone: "card-violet-soft",
-    title: `Самостоятельно «${COURSE_PACKAGES.introduction.title}»`,
-    price: COURSE_PACKAGES.introduction.priceLabel,
-    body:
-      `${COURSE_PACKAGES.introduction.lessonCount} урока по 22–30 минут: тоны на слух, пиньинь, тренажёр Tone Mirror и первые диалоги. Первые 3 урока бесплатно.`,
-  },
-  {
-    tone: "card-cream-soft",
-    title: "Мини-группа до 5",
-    price: "15 990 ₽",
-    body:
-      "8 занятий с преподавателем в небольшой группе — как с репетитором, но дешевле. Записи уроков, закрытый чат и сопровождение куратора.",
-  },
-  {
-    tone: "card-lime-soft",
-    title: "Индивидуально",
-    price: "от 17 990 ₽",
-    body:
-      "Модуль на месяц: 8 занятий один на один по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль; автоматического списания нет.",
-  },
-];
-
-// ── Команда ───────────────────────────────────────────────────────────────
-const teamRows = [
-  {
-    role: "Русскоязычный методист",
-    body:
-      "Анастасия Пономарёва ведёт старт с нуля и подготовку к HSK 1–2. Училась в Даляньском университете иностранных языков и Южно-Китайском педагогическом университете.",
-  },
-  {
-    role: "Носитель путунхуа",
-    body:
-      "Чжао Ли живёт в Китае и даёт живую речь, естественные фразы и культурный контекст — то, к чему не привыкнуть по учебнику.",
-  },
-  {
-    role: "AI-помощник в кабинете",
-    body:
-      "Не заменяет преподавателя — держит ритм между уроками: слушает произношение, напоминает слабые слова и поднимает нужные задания в тренажёре.",
-  },
-];
-
-const h2Class =
-  "text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[var(--ink)] sm:text-4xl";
-const leadClass = "mt-4 text-base leading-[1.65] text-[var(--muted-strong)]";
+const { group, individual, introduction } = COURSE_PACKAGES;
+const offerContext = courseOfferContext(INDIVIDUAL_COURSE_MODULES.adults);
 
 export default function ChineseForAdultsPage() {
   return (
-    <CourseLanding
+    <CourseStudio
       breadcrumb={{ name: "Китайский для взрослых", path: "/courses/chinese-for-adults" }}
-      pageHero={{
-        variant: "violet",
-        eyebrow: "Взрослым без подготовки",
-        title: "Китайский язык для взрослых онлайн с нуля",
-        description:
-          "С первых тонов до простого разговора по лицензированной программе HSK 1–2 — для тех, кто никогда не открывал учебник китайского. Мини-группы до 5 человек, носитель путунхуа и собственная платформа без Zoom.",
-      }}
-      sections={
-        <>
-          {/* === ЧТО ВЫ ПОЛУЧАЕТЕ ============================================ */}
-          <section className="page-shell-wide section-space">
-            <div className="max-w-3xl">
-              <span className="tag-pill">Что вы получаете</span>
-              <h2 className={`mt-4 ${h2Class}`}>
-                Что даёт курс китайского для взрослых с нуля
-              </h2>
-              <p className={leadClass}>
-                Лицензированная программа HSK 1–2 ведёт вас от первого тона до
-                простого разговора. Базы не нужно — мы начинаем с пиньиня и
-                объясняем китайский через привычную русскую логику, а не через
-                перевод бесконечных текстов.
-              </p>
-            </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {whyCards.map((card) => (
-                <Reveal key={card.title}>
-                  <article className={`card-block h-full ${card.tone}`}>
-                    <div className="text-sm font-medium text-[var(--ink)]/55">
-                      {card.eyebrow}
-                    </div>
-                    <h3 className="mt-4 text-[1.125rem] font-medium leading-[1.25] text-[var(--ink)]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                      {card.body}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          {/* === КОМУ ПОДХОДИТ =============================================== */}
-          <section className="page-shell-wide section-space">
-            <div className="max-w-3xl">
-              <span className="tag-pill">Кому подходит</span>
-              <h2 className={`mt-4 ${h2Class}`}>
-                Кому подходит курс — и кому он не подойдёт
-              </h2>
-              <p className={leadClass}>
-                Курс рассчитан на взрослых без подготовки. Преподаватель и темп
-                подбираются под вашу цель — поэтому честно скажем и о том, кому
-                лучше выбрать другой формат.
-              </p>
-            </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {audienceCards.map((card) => (
-                <Reveal key={card.badge}>
-                  <article className={`card-block h-full ${card.tone}`}>
-                    <div className="tag-pill">{card.badge}</div>
-                    <p className="mt-4 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                      {card.body}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          {/* === БЛОК №3: СТРАХИ vs РЕАЛЬНОСТЬ + ФРАЗЫ ====================== */}
-          <section className="page-shell-wide section-space">
-            <div className="max-w-3xl">
-              <span className="tag-pill">Страхи и реальность</span>
-              <h2 className={`mt-4 ${h2Class}`}>
-                Три страха новичка — и как на самом деле
-              </h2>
-              <p className={leadClass}>
-                Большинство взрослых бросают китайский не из-за сложности языка,
-                а из-за трёх мифов. Разберём каждый честно.
-              </p>
-            </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {fears.map((f) => (
-                <Reveal key={f.fear}>
-                  <article className={`card-block h-full ${f.tone}`}>
-                    <div className="text-sm font-medium text-[var(--ink)]/55">
-                      Страх
-                    </div>
-                    <h3 className="mt-2 text-[1.125rem] font-medium leading-[1.25] text-[var(--ink)]">
-                      {f.fear}
-                    </h3>
-                    <p className="mt-3 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                      <span className="font-medium text-[var(--ink)]">
-                        На самом деле:{" "}
-                      </span>
-                      {f.reality}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal>
-              <div className="mt-5 card-block card-block-lg card-cream-soft">
-                <h3 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[var(--ink)]">
-                  Что вы уже произносите на первых уровнях
-                </h3>
-                <p className="mt-3 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                  Это реальные фразы из программы HSK 1–2 — говорить вы начинаете
-                  с первого занятия, а не «когда выучите всю грамматику».
-                </p>
-                <ul className="mt-6 grid gap-4 md:grid-cols-3">
-                  {milestonePhrases.map((p) => (
-                    <li key={p.hanzi} className="card-block bg-[var(--background-2)]">
-                      <div className="text-[1.375rem] leading-[1.3] text-[var(--ink)]">
-                        {p.hanzi}
-                      </div>
-                      <div className="mt-2 text-sm text-[var(--ink)]/55">
-                        {p.pinyin}
-                      </div>
-                      <p className="mt-3 text-sm leading-[1.55] text-[var(--muted-strong)]">
-                        {p.ru}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </section>
-
-          {/* === КАК ПРОХОДИТ ОБУЧЕНИЕ ====================================== */}
-          <section className="page-shell-wide section-space">
-            <div className="card-block card-block-lg card-cream-soft">
-              <div className="max-w-3xl">
-                <span className="tag-pill">Как проходит обучение</span>
-                <h2 className={`mt-4 ${h2Class}`}>Как устроены занятия</h2>
-                <p className={leadClass}>
-                  От заявки до первого урока обычно проходит 2–3 рабочих дня.
-                  Всё онлайн — в браузере, без установки Zoom; записи уроков
-                  и тренажёры хранятся в личном кабинете.
-                </p>
-              </div>
-              <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {processSteps.map((s) => (
-                  <Reveal key={s.step}>
-                    <article className="card-block repetitor-process-step-card h-full">
-                      <div className="text-2xl font-medium tracking-[-0.01em] text-[var(--ink)]">
-                        {s.step}
-                      </div>
-                      <h3 className="mt-3 text-[1.125rem] font-medium leading-[1.25] text-[var(--ink)]">
-                        {s.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                        {s.body}
-                      </p>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* === ФОРМАТЫ И ЦЕНА ============================================= */}
-          <section className="page-shell-wide section-space">
-            <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
-              <Reveal>
-                <div className="card-block card-block-lg card-ink h-full">
-                  <span className="tag-pill tag-pill-ink">Форматы и цена</span>
-                  <h2 className="mt-5 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-[2.25rem]">
-                    Мини-группа или индивидуально
-                  </h2>
-                  <p className="mt-5 text-base leading-7 text-white/85">
-                    Программа одна — отличается формат и темп. Мини-группа
-                    дешевле и даёт живой диалог с одногруппниками; индивидуально —
-                    это ваш темп и расписание под рабочий график. Стоимость
-                    закрепляется в договоре до старта курса.
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link
-                      href="/compare/mini-group-vs-individual"
-                      className={buttonStyles({ variant: "secondary" })}
-                    >
-                      Сравнить форматы
-                    </Link>
-                    <Link
-                      href="/price"
-                      className={buttonStyles({
-                        className: "bg-white/15 text-white hover:bg-white/25",
-                      })}
-                    >
-                      Все цены и пакеты
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-              <div className="grid gap-4">
-                {priceCards.map((c) => (
-                  <Reveal key={c.title}>
-                    <article className={`card-block ${c.tone}`}>
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="text-[1.125rem] font-medium leading-[1.25] text-[var(--ink)]">
-                          {c.title}
-                        </h3>
-                        <span className="text-[1.25rem] font-medium tracking-[-0.01em] text-[var(--ink)]">
-                          {c.price}
-                        </span>
-                      </div>
-                      <p className="mt-3 text-sm leading-[1.6] text-[var(--muted-strong)]">
-                        {c.body}
-                      </p>
-                    </article>
-                  </Reveal>
-                ))}
-                <p className="text-sm leading-[1.55] text-[var(--muted-strong)]">
-                  При наличии права на социальный вычет можно вернуть до 19 500 ₽
-                  за своё обучение. Фактическая сумма зависит от расходов,
-                  уплаченного НДФЛ и законных лимитов; помогаем с документами.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* === КОМАНДА ==================================================== */}
-          <section className="page-shell-wide section-space">
-            <div className="card-block card-block-lg card-sky">
-              <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-                <div>
-                  <span className="tag-pill">Команда</span>
-                  <h2 className="mt-5 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[var(--ink)] sm:text-[2.25rem]">
-                    Кто будет вас учить
-                  </h2>
-                  <p className="mt-5 text-base leading-[1.65] text-[var(--muted-strong)]">
-                    Русскоязычные методисты ставят фонетику и объясняют грамматику
-                    через русский язык, а носитель путунхуа даёт живую речь.
-                    Куратор подберёт преподавателя под вашу цель и характер — если
-                    не сложится, поменяем без вопросов.
-                  </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <Link href="/team" className={buttonStyles({})}>
-                      Все преподаватели
-                    </Link>
-                    <Link
-                      href="/methodology"
-                      className={buttonStyles({ variant: "secondary" })}
-                    >
-                      Методика школы
-                    </Link>
-                  </div>
-                </div>
-                <Reveal>
-                  <ul className="grid gap-3">
-                    {teamRows.map((t) => (
-                      <li key={t.role} className="card-block bg-[var(--background-2)]">
-                        <div className="text-sm font-medium text-[var(--ink)]/55">
-                          {t.role}
-                        </div>
-                        <p className="mt-2 text-sm leading-[1.55] text-[var(--muted-strong)]">
-                          {t.body}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
-            </div>
-          </section>
-
-          {/* === SEO LONG-READ (под конверсионными блоками) ================ */}
-          <section className="page-shell-wide section-space">
-            <div className="card-block card-block-lg card-cream-soft">
-              <h2 className={h2Class}>Как взрослому выучить китайский с нуля</h2>
-              <div className="mt-6 grid gap-3 text-base leading-[1.65] text-[var(--muted-strong)]">
-                <p>
-                  Главный барьер для взрослого — не сам язык, а отсутствие
-                  системы. Китайский кажется хаотичным набором знаков, пока нет
-                  понятного маршрута. Программа HSK 1–2 как раз и есть такой
-                  маршрут: сначала фонетика и тоны, затем пиньинь и базовые
-                  иероглифы, потом грамматика и говорение. Каждый шаг опирается на
-                  предыдущий — вы не учите «куда-то в темноту», а на каждом этапе
-                  видите, что уже умеете и сколько осталось до следующего уровня.
-                </p>
-                <p>
-                  Онлайн-формат для китайского работает не хуже офлайна, а часто
-                  удобнее: занятия идут в браузере без Zoom, уроки записываются, а
-                  произношение можно отрабатывать в AI-тренажёре в любое время.
-                  Взрослому это критично — не нужно ехать через весь город после
-                  работы, можно догнать пропущенное занятие по записи и заниматься
-                  с телефона, планшета или ноутбука.
-                </p>
-                <p>
-                  Реалистичный расчёт времени важнее красивых обещаний. При 4–6
-                  часах занятий в неделю программа HSK 1–2 проходится примерно за
-                  полгода — это разговорная база: представиться, спросить дорогу,
-                  заказать еду, написать простое сообщение партнёру или знакомому.
-                  Дальше можно продолжить обучение на платформе вплоть до HSK 6
-                  или сделать паузу и вернуться позже. Мы намеренно не обещаем
-                  «китайский за месяц»: устойчивый результат даёт регулярность, а
-                  не интенсивный рывок с последующим откатом и брошенными тонами.
-                </p>
-                <p>
-                  Если сомневаетесь, с чего начать, пройдите{" "}
-                  <Link
-                    href="/chinese/hsk-test"
-                    className="font-medium text-[var(--ink)] underline-offset-4 hover:underline"
-                  >
-                    бесплатный тест на уровень HSK
-                  </Link>{" "}
-                  или запишитесь на пробное занятие — преподаватель оценит
-                  фонетику и поможет выбрать формат: мини-группу или{" "}
-                  <Link
-                    href="/repetitor-kitayskogo"
-                    className="font-medium text-[var(--ink)] underline-offset-4 hover:underline"
-                  >
-                    индивидуальные занятия с репетитором
-                  </Link>
-                  .
-                </p>
-              </div>
-            </div>
-          </section>
-        </>
-      }
       facts={{
         formats: "Мини-группа до 5 человек, индивидуально или самостоятельно",
         price: `Самостоятельный курс — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
       }}
+      faqTitle="Взрослые спрашивают"
       faqs={[
         {
           question: "С какого уровня можно начать?",
@@ -605,7 +147,12 @@ export default function ChineseForAdultsPage() {
         instructorSlug: "anastasia-ponomareva",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.adults}
-      ctaText="60 минут с преподавателем онлайн: проверим фонетику, обсудим цель и покажем личный кабинет. Никаких автосписаний и подписок — продолжать или нет, решаете вы."
+      final={{
+        title: "Начните с первого тона",
+        text: "60 минут с преподавателем онлайн: проверим фонетику, обсудим цель и покажем личный кабинет. Никаких автосписаний и подписок — продолжать или нет, решаете вы.",
+        pattern: ["hui", "#1f5bff", "#cfe3ff"],
+        background: "#e3eeff",
+      }}
       related={[
         { title: "Подготовка к HSK 1–6", href: "/courses/hsk-preparation" },
         { title: "Онлайн-курсы китайского", href: "/courses/online-chinese" },
@@ -614,6 +161,258 @@ export default function ChineseForAdultsPage() {
         { title: "Бесплатный тест на уровень HSK", href: "/chinese/hsk-test" },
         { title: "Сколько времени учить китайский", href: "/blog/how-long-to-learn-chinese" },
       ]}
-    />
+    >
+      <section className={`cs-block ${s.hero}`}>
+        <div>
+          <h1>Китайский язык для взрослых онлайн с нуля</h1>
+          <div className={s.action}>
+            <TrialButton source="chinese-for-adults-hero" course="chinese-for-adults" offerContext={offerContext} light />
+            <p className="cs-lead">
+              С первых тонов до простого разговора по лицензированной программе HSK 1–2. Для тех,
+              кто никогда не открывал учебник китайского.
+            </p>
+          </div>
+        </div>
+        <div>
+          <PhraseWords words={phrase} />
+          <div className={s.phraseNote}>
+            <span>Эту фразу вы скажете на HSK 1–2. Порядок слов почти как в русском.</span>
+            <span>Нажмите на слово и послушайте</span>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.fears}>
+        <div className={`cs-head ${s.fearsHead}`}>
+          <h2>
+            Три страха новичка <span>и как на самом деле</span>
+          </h2>
+        </div>
+        {fears.map((item, index) => (
+          <details key={item.fear} open={index === 0}>
+            <summary>
+              <i>{item.fear}</i>
+            </summary>
+            <p>{item.reality}</p>
+          </details>
+        ))}
+      </section>
+
+      <Week
+        title="4–6 часов в неделю"
+        lead="Живые занятия плюс 20–30 минут тренажёра в день. Этот ритм реально совместить с работой, а HSK 1–2 проходится примерно за полгода."
+      />
+
+      <section className="cs-split">
+        <div>
+          <h2>Что даёт курс китайского для взрослых с нуля</h2>
+          <p className="cs-lead" style={{ marginTop: 22 }}>
+            Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
+            не нужно — мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
+          </p>
+          <p>
+            Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
+            диалоги и чтение коротких текстов с опорой на пиньинь.
+          </p>
+        </div>
+        <div>
+          <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
+          <ul className={s.phrases}>
+            {milestones.map((item) => (
+              <li key={item.hanzi}>
+                <b lang="zh">{item.hanzi}</b>
+                <i>{item.pinyin}</i>
+                {item.ru}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={s.who}>
+        <div className={s.image}>
+          <Image
+            src="/studio/photo-vzroslym.webp"
+            alt="Женщина в очках и жёлтом свитере улыбается в телефон"
+            width={1800}
+            height={1013}
+            sizes="(max-width: 1000px) 130vw, 1100px"
+          />
+        </div>
+        <div>
+          <h2>Кому подходит курс</h2>
+          <dl>
+            {audience.map((item) => (
+              <div key={item.title}>
+                <Icon name={item.icon} />
+                <div>
+                  <dt>{item.title}</dt>
+                  <dd>{item.body}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className={`cs-block ${s.promise}`}>
+        <h2>
+          Ищете «китайский за 30 дней»? <span>Это не к нам</span>
+        </h2>
+        <p className="cs-lead">
+          HSK 1–2 — это около полугода регулярных занятий, зато без откатов и брошенных на полпути
+          тонов.
+        </p>
+      </section>
+
+      <section className="cs-split">
+        <div>
+          <h2>Как устроены занятия</h2>
+          <p className="cs-lead" style={{ marginTop: 22 }}>
+            От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без
+            установки Zoom; записи уроков и тренажёры хранятся в личном кабинете.
+          </p>
+        </div>
+        <ol className="cs-list cs-steps">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <div className={`cs-head ${s.fearsHead}`}>
+          <h2>
+            Мини-группа или индивидуально <span>программа одна, отличается формат и темп</span>
+          </h2>
+        </div>
+        <div className={s.formats}>
+          <div>
+            <h3>Самостоятельно «{introduction.title}»</h3>
+            <b>{introduction.priceLabel}</b>
+            <p>
+              {introduction.lessonCount} урока по 22–30 минут: тоны на слух, пиньинь, тренажёр Tone
+              Mirror и первые диалоги. Первые 3 урока бесплатно.
+            </p>
+          </div>
+          <div>
+            <h3>Мини-группа до 5</h3>
+            <b>{group.priceLabel}</b>
+            <p>
+              {group.lessonCount} занятий с преподавателем, живой диалог с одногруппниками. Записи
+              уроков, закрытый чат и сопровождение куратора.
+            </p>
+          </div>
+          <div>
+            <h3>Индивидуально</h3>
+            <b>от {individual.priceLabel}</b>
+            <p>
+              Модуль на месяц: {individual.lessonCount} занятий один на один по{" "}
+              {individual.lessonMinutes} минут. Ваш темп и расписание под рабочий график.
+              Автоматического списания нет.
+            </p>
+          </div>
+        </div>
+        <div className={s.formatsNote}>
+          <p>
+            Стоимость закрепляется в договоре до старта курса.{" "}
+            <Link href="/compare/mini-group-vs-individual" className="cs-link">
+              Сравнить форматы
+            </Link>{" "}
+            или{" "}
+            <Link href="/price" className="cs-link">
+              посмотреть все цены
+            </Link>
+            .
+          </p>
+          <p>
+            При наличии права на социальный вычет можно вернуть до 19&nbsp;500&nbsp;₽ за своё
+            обучение. Сумма зависит от расходов, уплаченного НДФЛ и законных лимитов; помогаем с
+            документами.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div className="cs-head">
+          <h2>Кто будет вас учить</h2>
+          <p>
+            Куратор подберёт преподавателя под вашу цель и характер — если не сложится, поменяем без
+            вопросов.
+          </p>
+        </div>
+        <Team
+          people={[
+            {
+              slug: "anastasia-ponomareva",
+              text: "Ведёт старт с нуля и подготовку к HSK 1–2, ставит фонетику и объясняет грамматику через русский язык. Училась в Даляньском университете иностранных языков и Южно-Китайском педагогическом университете.",
+            },
+            {
+              slug: "zhao-li",
+              text: "Носитель путунхуа, живёт в Китае. Даёт живую речь, естественные фразы и культурный контекст — то, к чему не привыкнуть по учебнику.",
+            },
+            {
+              slug: "milena-karlova",
+              text: "13 лет стажа, автор самоучителей и словарей по китайскому, сертификат HSK 4.",
+            },
+          ]}
+        />
+        <div className="cs-actions">
+          <Link href="/team" className="cs-link">
+            Все преподаватели
+          </Link>
+          <Link href="/methodology" className="cs-link">
+            Методика школы
+          </Link>
+        </div>
+      </section>
+
+      <section className="cs-split">
+        <h2>Как взрослому выучить китайский с нуля</h2>
+        <div>
+          <p className="cs-lead">
+            Главный барьер для взрослого — не сам язык, а отсутствие системы. Программа HSK 1–2 и
+            есть понятный маршрут: сначала фонетика и тоны, затем пиньинь и базовые иероглифы, потом
+            грамматика и говорение.
+          </p>
+          <p>
+            Сомневаетесь, с чего начать? Пройдите{" "}
+            <Link href="/chinese/hsk-test" className="cs-link">
+              бесплатный тест на уровень HSK
+            </Link>{" "}
+            или запишитесь на пробное занятие — преподаватель оценит фонетику и поможет выбрать
+            формат: мини-группу или{" "}
+            <Link href="/repetitor-kitayskogo" className="cs-link">
+              индивидуальные занятия с репетитором
+            </Link>
+            .
+          </p>
+          <details className="cs-more">
+            <summary>Про онлайн-формат и сроки</summary>
+            <p>
+              Каждый шаг опирается на предыдущий — вы не учите «куда-то в темноту», а на каждом
+              этапе видите, что уже умеете и сколько осталось до следующего уровня.
+            </p>
+            <p>
+              Онлайн-формат для китайского работает не хуже офлайна, а часто удобнее: занятия идут в
+              браузере без Zoom, уроки записываются, а произношение можно отрабатывать в
+              AI-тренажёре в любое время. Не нужно ехать через весь город после работы, можно
+              догнать пропущенное занятие по записи и заниматься с телефона, планшета или ноутбука.
+            </p>
+            <p>
+              При 4–6 часах занятий в неделю программа HSK 1–2 проходится примерно за полгода — это
+              разговорная база: представиться, спросить дорогу, заказать еду, написать простое
+              сообщение партнёру или знакомому. Дальше можно продолжить обучение на платформе вплоть
+              до HSK 6 или сделать паузу и вернуться позже. Мы намеренно не обещаем «китайский за
+              месяц»: устойчивый результат даёт регулярность, а не интенсивный рывок с последующим
+              откатом.
+            </p>
+          </details>
+        </div>
+      </section>
+    </CourseStudio>
   );
 }

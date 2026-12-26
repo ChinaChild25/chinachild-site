@@ -346,6 +346,10 @@ html[data-theme="dark"] .cs .cs-on {
   scroll-snap-align: start;
 }
 
+.cs-more {
+  margin-top: 18px;
+}
+
 .cs-more summary {
   display: inline-flex;
   align-items: center;
@@ -518,6 +522,29 @@ html[data-theme="dark"] .cs .cs-on {
   gap: clamp(32px, 5vw, 80px);
 }
 
+/* Шаги рядом с заголовком: номер стоит на полях, а не в карточке. */
+.cs-steps {
+  counter-reset: step;
+}
+
+.cs .cs-steps li {
+  counter-increment: step;
+  grid-template-columns: 56px 1fr;
+}
+
+.cs-steps li::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--s-mute);
+}
+
+.cs .cs-steps li p {
+  grid-column: 2;
+}
+
 .cs-module > div:first-child {
   display: grid;
   align-content: start;
@@ -525,7 +552,7 @@ html[data-theme="dark"] .cs .cs-on {
   max-width: 560px;
 }
 
-.cs-module li {
+.cs-list li {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px 24px;
@@ -533,14 +560,18 @@ html[data-theme="dark"] .cs .cs-on {
   border-top: 1px solid var(--s-line);
 }
 
-.cs-module li p {
+.cs-list li:last-child {
+  border-bottom: 1px solid var(--s-line);
+}
+
+.cs-list li p {
   grid-column: 1 / -1;
   max-width: 560px;
   font-size: 17px;
   color: var(--s-sub);
 }
 
-.cs-module li small {
+.cs-list li small {
   align-self: center;
   font-size: 16px;
 }
