@@ -5,6 +5,7 @@ import { generateCommercialEvidence } from "./commercial-evidence.mts";
 import { loadSeoConfig } from "./config.mts";
 import { buildComparisonRange } from "./date-range.mts";
 import { generateSeoReport } from "./reports.mts";
+import { collectSiteVisits, formatSiteVisits } from "./site-visits.mts";
 import {
   normalizeEnhancedPath,
   runYandexEnhancedExport,
@@ -143,6 +144,13 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === "visits") {
+    const { filename, history, dates, metrika } = await collectSiteVisits(config);
+    console.log(formatSiteVisits(history, dates, metrika));
+    console.log(`\nStored ${dates.length} complete days in ${filename}`);
+    return;
+  }
+
   if (command === "yandex-export") {
     const regionValues = csvOption(options, "regions");
     const result = await runYandexEnhancedExport(config, {
@@ -223,7 +231,7 @@ async function main(): Promise<void> {
   }
 
   throw new Error(
-    "Usage: cli.mts <check|collect|report|yandex-export|commercial-evidence|yandex-education> " +
+    "Usage: cli.mts <check|collect|report|visits|yandex-export|commercial-evidence|yandex-education> " +
       "[--days=90 | --start=YYYY-MM-DD --end=YYYY-MM-DD] [--run=RUN_ID] " +
       "[--urls=/,/courses | --urls-file=FILE] [--regions=ID,ID] " +
       "[--dry-run|--init-only|--resume|--download] [--retry-failed] " +
