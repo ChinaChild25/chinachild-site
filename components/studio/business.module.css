@@ -1,0 +1,401 @@
+.root {
+  --lg: #dfe9d9;
+  --mg: #b9cdaf;
+}
+
+:global(.cs) .hero {
+  background: var(--s-forest);
+  color: #fff;
+  min-height: min(840px, calc(100svh - 128px));
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+:global(.cs) .hero .heroText {
+  padding: var(--s-in);
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+:global(.cs) .hero .heroText :global(.cs-lead) {
+  max-width: 520px;
+  color: var(--lg);
+}
+
+:global(.cs) .hero .heroText :global(.cs-btn) {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+:global(.cs) .chat {
+  padding: var(--s-in) clamp(16px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+:global(.cs) .chat button {
+  background: var(--lg);
+  color: var(--s-forest);
+  border-radius: 26px 26px 6px 26px;
+  padding: 16px 24px;
+  max-width: 100%;
+  transition: background-color .2s, transform .2s var(--s-out);
+}
+
+:global(.cs) .chat button:nth-of-type(even) {
+  background: var(--mg);
+}
+
+:global(.cs) .chat button:active {
+  transform: scale(.98);
+}
+
+:global(.cs) .chat b {
+  display: block;
+  font-size: clamp(23px, 2.5vw, 38px);
+  line-height: 1.2;
+}
+
+:global(.cs) .chat span {
+  font-size: 17px;
+  line-height: 1.35;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s var(--s-out);
+}
+
+:global(.cs) .chat span i {
+  font-style: normal;
+  overflow: hidden;
+}
+
+:global(.cs) .chat .on span {
+  grid-template-rows: 1fr;
+}
+
+:global(.cs) .chat .on {
+  background: #fff !important;
+}
+
+:global(.cs) .chat p {
+  color: var(--mg);
+  font-size: 17px;
+  margin-top: 6px;
+}
+
+:global(.cs) .maybe {
+  text-align: center;
+}
+
+:global(.cs) .maybe h2 {
+  font-size: clamp(40px, 8.4vw, 132px);
+  letter-spacing: -.06em;
+  line-height: .96;
+  max-width: 1300px;
+}
+
+:global(.cs) .maybe p {
+  margin: 36px auto 0;
+  max-width: 640px;
+}
+
+:global(.cs) .words {
+  background: var(--s-pink);
+  padding: var(--s-in);
+}
+
+:global(.cs) .words .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+:global(.cs) .words :global(.cs-chips) button {
+  background: #fff;
+}
+
+:global(.cs) .words :global(.cs-chips) [aria-pressed=true] {
+  background: var(--s-ink);
+}
+
+:global(.cs) .wordList {
+  columns: 2;
+  column-gap: clamp(28px, 5vw, 80px);
+  margin-top: 48px;
+}
+
+:global(.cs) .wordList button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-top: 1px solid rgba(43, 61, 40, .2);
+  padding: 15px 2px;
+  break-inside: avoid;
+  min-height: 76px;
+}
+
+:global(.cs) .wordList b,
+:global(.cs) .wordList i {
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-style: normal;
+  letter-spacing: -.03em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+:global(.cs) .wordList b {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:global(.cs) .wordList small {
+  font-size: 17px;
+}
+
+:global(.cs) .words[data-l="zh"] i,
+:global(.cs) .words[data-l="ru"] b,
+:global(.cs) .words[data-l="ru"] small {
+  display: none;
+}
+
+:global(.cs) .needs article {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: clamp(18px, 3vw, 48px);
+  padding: clamp(26px, 3vw, 44px) 0;
+  border-top: 1px solid #dcdad3;
+}
+
+:global(.cs) .needs small {
+  display: block;
+  font-size: 15px;
+  color: var(--s-mute);
+  margin-bottom: 8px;
+}
+
+:global(.cs) .needs h3 {
+  max-width: 380px;
+}
+
+:global(.cs) .needs article p:last-child {
+  color: var(--s-forest);
+}
+
+:global(.cs) .demand {
+  padding: var(--s-in);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background: linear-gradient(#ecebf1, #eff3f6 50%, #ecebf0);
+  color: var(--s-ink);
+  min-height: min(740px, 56vw);
+}
+
+:global(.cs) .demand > b {
+  font-weight: 400;
+  letter-spacing: -.08em;
+  line-height: .8;
+  color: var(--s-blue);
+  font-size: clamp(110px, 23vw, 345px);
+}
+
+:global(.cs) .demand .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+:global(.cs) .demand .row p {
+  max-width: 620px;
+}
+
+:global(.cs) .modules {
+  display: grid;
+  gap: 12px;
+}
+
+:global(.cs) .modules div {
+  border-radius: var(--s-r);
+  padding: clamp(22px, 2.6vw, 38px);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--lg);
+}
+
+:global(.cs) .modules div:nth-child(1) {
+  width: 64%;
+}
+
+:global(.cs) .modules div:nth-child(2) {
+  width: 76%;
+}
+
+:global(.cs) .modules div:nth-child(3) {
+  width: 88%;
+  background: var(--mg);
+}
+
+:global(.cs) .modules div:nth-child(4) {
+  background: var(--s-forest);
+  color: #fff;
+}
+
+:global(.cs) .hr {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(24px, 4vw, 70px);
+  align-items: center;
+}
+
+:global(.cs) .hr .image {
+  background: var(--s-sky);
+  border-radius: var(--s-r);
+  padding: clamp(18px, 3.4vw, 54px);
+}
+
+:global(.cs) .hr img {
+  border-radius: 18px;
+  width: 100%;
+}
+
+:global(.cs) .hr ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+}
+
+:global(.cs) .hr li {
+  padding: 16px 0;
+  border-top: 1px solid #dcdad3;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  --i1: var(--s-blue);
+  --i2: #a9ccff;
+}
+
+:global(.cs) .hr li :global(.cs-ic) {
+  font-size: 42px;
+}
+
+:global(.cs) .demand > * {
+  position: relative;
+  z-index: 1;
+}
+
+:global(.cs) .demand .row:nth-of-type(3) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+:global(.cs) .demand .row:nth-of-type(3) p {
+  color: #4d5058 !important;
+}
+
+:global(.cs) .demand .row:nth-of-type(3) :global(.cs-lead) {
+  color: var(--s-ink) !important;
+}
+
+:global(.cs) .demand > :global(.cs-photo) {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  mask: linear-gradient(90deg, transparent, #000 16%);
+}
+
+:global(.cs) .demand > :global(.cs-photo) img {
+  object-position: 50% 14%;
+}
+
+@media (min-width: 761px) {
+  :global(.cs) .demand .row:nth-of-type(3) p {
+    max-width: min(620px, 54vw);
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  :global(.cs) .hero .heroText {
+    padding: 24px 20px 0;
+  }
+
+  :global(.cs) .hero .heroText :global(.cs-btn) {
+    margin-top: 4px;
+  }
+
+  :global(.cs) .chat {
+    padding: 20px 14px 24px;
+  }
+
+  :global(.cs) .wordList {
+    columns: 1;
+    margin-top: 28px;
+  }
+
+  :global(.cs) .wordList button {
+    min-height: 62px;
+    padding: 12px 2px;
+  }
+
+  :global(.cs) .needs article {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  :global(.cs) .modules div {
+    width: 100% !important;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  :global(.cs) .hr {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .demand {
+    min-height: 0;
+    padding-bottom: 430px;
+    justify-content: flex-start;
+    gap: 26px;
+    background: #eceef3;
+  }
+
+  :global(.cs) .demand > b {
+    margin: 20px 0;
+    font-size: 27vw;
+  }
+
+  :global(.cs) .demand > :global(.cs-photo) {
+    left: 0;
+    width: auto;
+    top: auto;
+    height: 440px;
+    mask: linear-gradient(transparent, #000 14%);
+  }
+
+  :global(.cs) .demand > :global(.cs-photo) img {
+    object-position: 50% 30%;
+  }
+}

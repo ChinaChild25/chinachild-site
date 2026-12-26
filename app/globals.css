@@ -2314,20 +2314,6 @@ html[data-theme="dark"] .theme-toggle-thumb {
   border: 0;
 }
 
-.lead-form-wrap--gray .lead-input {
-  background: #ffffff;
-}
-
-.lead-form-wrap--gray .lead-input:hover {
-  background: #fafafa;
-}
-
-.lead-form-wrap--gray .lead-input:focus {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.32);
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
-}
-
 @media (max-width: 767px) {
   .lead-form-wrap {
     padding: 18px;
@@ -2353,60 +2339,131 @@ html[data-theme="dark"] .theme-toggle-thumb {
   gap: 18px;
 }
 
+/* Поле: подпись внутри, при вводе встаёт в разрыв рамки. Рамку рисует
+   fieldset, разрыв — его legend, поэтому фон под полем может быть любым. */
+.lead-form {
+  --fl-text: var(--ink);
+  --fl-label: #5c5b58;
+  --fl-line: rgba(31, 31, 31, 0.28);
+  --fl-line-hover: rgba(31, 31, 31, 0.6);
+  --fl-focus: var(--ink);
+  --fl-hover: rgba(127, 127, 127, 0.08);
+  --fl-error: #e23b30;
+}
+
 .lead-field {
-  display: grid;
-  gap: 8px;
+  position: relative;
 }
 
 .lead-label {
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ink);
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 20px;
+  max-width: calc(100% - 40px);
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--fl-label);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s;
 }
 
 .lead-required {
-  color: #e23b30;
-  margin-right: 2px;
-  font-weight: 600;
+  color: var(--fl-error, #e23b30);
 }
 
 .lead-input {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
-  height: 48px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-input);
-  padding: 0 14px;
-  font-size: 1rem;
-  background: #f5f5f6;
-  color: var(--ink);
+  height: 64px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
   outline: none;
-  transition: background 160ms ease, border-color 160ms ease,
-    box-shadow 160ms ease;
+  background-color: transparent;
+  color: var(--fl-text);
+  font-size: 18px;
+  transition: background-color 0.18s;
+}
+
+.lead-notch {
+  position: absolute;
+  inset: -9px 0 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 13px;
+  border: 1.5px solid var(--fl-line);
+  border-radius: 12px;
+  pointer-events: none;
+  transition: border-color 0.18s;
+}
+
+.lead-notch legend {
+  max-width: 0.01px;
+  height: 18px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  visibility: hidden;
+  transition: max-width 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lead-notch legend > span {
+  padding: 0 7px;
 }
 
 .lead-input::placeholder {
-  color: rgba(30, 30, 30, 0.4);
+  color: transparent;
 }
 
-.lead-input:hover {
-  background: #ebeaed;
+.lead-input:focus::placeholder {
+  color: color-mix(in srgb, var(--fl-label) 70%, transparent);
 }
 
-.lead-input:focus {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.4);
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+@media (hover: hover) {
+  .lead-input:hover:not(:focus) {
+    background-color: var(--fl-hover);
+  }
+
+  .lead-field:hover .lead-notch {
+    border-color: var(--fl-line-hover);
+  }
 }
 
-.lead-input[aria-invalid="true"] {
-  border-color: #e23b30;
-  box-shadow: 0 0 0 3px rgba(226, 59, 48, 0.18);
+.lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-label {
+  transform: translateY(-32px) scale(0.778);
+}
+
+.lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-notch legend {
+  max-width: 100%;
+}
+
+.lead-input:focus ~ .lead-label {
+  color: var(--fl-focus);
+}
+
+.lead-field .lead-input:focus ~ .lead-notch {
+  border: 2px solid var(--fl-focus);
+}
+
+.lead-field .lead-input[aria-invalid="true"] ~ .lead-notch {
+  border: 2px solid var(--fl-error);
 }
 
 textarea.lead-input {
-  min-height: 96px;
-  padding: 12px 14px;
+  height: auto;
+  min-height: 116px;
+  padding: 20px;
+  line-height: 1.4;
   resize: vertical;
 }
 
@@ -2415,9 +2472,10 @@ textarea.lead-input {
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231a1a1a'><path d='M5 7l5 6 5-6z'/></svg>");
   background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 18px 18px;
-  padding-right: 40px;
+  background-position: right 18px center;
+  background-size: 20px 20px;
+  padding-right: 48px;
+  cursor: pointer;
 }
 
 .lead-select option {
@@ -2435,33 +2493,6 @@ textarea.lead-input {
   line-height: 1.5;
   color: rgba(30, 30, 30, 0.78);
   cursor: pointer;
-}
-
-.lead-checkbox .lead-required {
-  grid-column: 1 / 2;
-  grid-row: 1 / 2;
-  align-self: center;
-  text-align: center;
-  color: #e23b30;
-}
-
-.lead-checkbox .lead-required + .lead-checkbox-input {
-  grid-column: 1 / 2;
-  grid-row: 1 / 2;
-  visibility: hidden;
-}
-
-.lead-checkbox:has(> .lead-required) {
-  grid-template-columns: auto 22px 1fr;
-}
-
-.lead-checkbox:has(> .lead-required) .lead-required {
-  visibility: visible;
-}
-
-.lead-checkbox:has(> .lead-required) .lead-checkbox-input {
-  visibility: visible;
-  grid-column: 2 / 3;
 }
 
 .lead-checkbox-input {
@@ -2567,30 +2598,18 @@ textarea.lead-input {
    (брендовая оранжевая карточка). Перекрывает нейтральные дефолты.
    ---------------------------------------------------------------------- */
 
-.lead-dialog-card .lead-label {
-  color: #ffffff;
+.lead-dialog-card .lead-form {
+  --fl-text: #ffffff;
+  --fl-label: #ffffff;
+  --fl-line: rgba(255, 255, 255, 0.6);
+  --fl-line-hover: #ffffff;
+  --fl-focus: #ffffff;
+  --fl-hover: rgba(255, 255, 255, 0.1);
+  --fl-error: #ffffff;
 }
 
-.lead-dialog-card .lead-input {
-  border: 0;
-  /* Используем background-color (не shorthand!), чтобы НЕ сбрасывать
-     background-image/repeat/position/size, заданные в .lead-select.
-     Раньше с `background: #d65007` chevron в селекте размножался по всей
-     ширине поля. */
-  background-color: #d65007;
-  color: #ffffff;
-}
-.lead-dialog-card .lead-input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
-}
-.lead-dialog-card .lead-input:focus {
-  background-color: #c44604;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
-  border: 0;
-}
 .lead-dialog-card .lead-input[aria-invalid="true"] {
-  box-shadow: 0 0 0 2px #ff2d20;
-  border: 0;
+  background-color: rgba(122, 22, 0, 0.35);
 }
 
 .lead-dialog-card .lead-select {
@@ -2598,8 +2617,8 @@ textarea.lead-input {
   /* Подстраховка: явно задаём, чтобы chevron был один и в правильном месте,
      даже если кто-то выше переопределит `background:` shorthand'ом. */
   background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 18px 18px;
+  background-position: right 18px center;
+  background-size: 20px 20px;
 }
 
 .lead-dialog-card .lead-checkbox {
@@ -4631,36 +4650,11 @@ html[data-theme="dark"] {
     border: 0;
   }
 
-  .lead-form-wrap--gray .lead-input {
-    background-color: #141414;
-    color: var(--ink);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-
-  .lead-form-wrap--gray .lead-input:hover {
-    background-color: #181818;
-  }
-
-  .lead-form-wrap--gray .lead-input:focus {
-    background-color: #1a1a1a;
-    border-color: rgba(255, 255, 255, 0.24);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
-  }
-
-  .lead-input:not(.lead-dialog-card .lead-input) {
-    /* background-color (не shorthand!), чтобы не сбрасывать
-       background-image/repeat/position/size, заданные в .lead-select.
-       Иначе chevron в селекте размножается по всей ширине. */
-    background-color: #2a2a2a;
-    color: var(--ink);
-    border-color: var(--line);
-  }
-  .lead-input:not(.lead-dialog-card .lead-input)::placeholder {
-    color: rgba(237, 237, 237, 0.4);
-  }
-  .lead-input:not(.lead-dialog-card .lead-input):focus {
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  .lead-form:not(.lead-dialog-card .lead-form, .cs-on .lead-form) {
+    --fl-label: #b9b8b4;
+    --fl-line: rgba(255, 255, 255, 0.28);
+    --fl-line-hover: rgba(255, 255, 255, 0.6);
+    --fl-error: #ff7a6e;
   }
 
   .lead-select:not(.lead-dialog-card .lead-select) {
@@ -4668,8 +4662,8 @@ html[data-theme="dark"] {
     /* Подстраховка — явно задаём, чтобы chevron был один и в правильной
        позиции, даже если кто-то выше переопределит `background:` shorthand. */
     background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 18px 18px;
+    background-position: right 18px center;
+    background-size: 20px 20px;
   }
 
   .lead-select:not(.lead-dialog-card .lead-select) option {
@@ -4677,25 +4671,21 @@ html[data-theme="dark"] {
     color: var(--ink);
   }
 
-  .lead-submit:not(.lead-dialog-card .lead-submit) {
+  .lead-submit:not(.lead-dialog-card .lead-submit, .cs-on .lead-submit) {
     background: #ededed;
     color: #262626;
   }
-  .lead-submit:not(.lead-dialog-card .lead-submit):hover {
+  .lead-submit:not(.lead-dialog-card .lead-submit, .cs-on .lead-submit):hover {
     background: #ffffff;
   }
 
   /* Текст лейблов и чекбоксов — на dark был фактически чёрным
      (`rgba(30,30,30,0.78)`), не читался. Поднимаем до светлого. */
-  .lead-label:not(.lead-dialog-card .lead-label) {
-    color: var(--ink);
-  }
-
-  .lead-checkbox:not(.lead-dialog-card .lead-checkbox) {
+  .lead-checkbox:not(.lead-dialog-card .lead-checkbox, .cs-on .lead-checkbox) {
     color: rgba(237, 237, 237, 0.85);
   }
 
-  .lead-checkbox-input:not(.lead-dialog-card .lead-checkbox-input) {
+  .lead-checkbox-input:not(.lead-dialog-card .lead-checkbox-input, .cs-on .lead-checkbox-input) {
     accent-color: #ededed;
   }
 

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import LeadForm from "@/components/forms/LeadForm";
-import FAQSection from "@/components/sections/FAQSection";
+import { GoalChips, ToneDemo, TrialForm } from "@/components/studio/FreeTrialParts";
+import GlassHanzi from "@/components/studio/GlassHanzi";
+import { Icon, StudioFaq, StudioPage, TrialButton } from "@/components/studio/Studio";
+import s from "@/components/studio/free-trial.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import {
   CONTACT_EMAIL,
@@ -25,30 +27,43 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const trialSteps = [
+const goals = [
+  { value: "HSK", icon: "document-certificate" },
+  { value: "Работа", icon: "bag-suitcase-4" },
+  { value: "Переезд", icon: "map-location-star-pin" },
+  { value: "Путешествия", icon: "airplane-enabled" },
+  { value: "Школа", icon: "graduation-cap" },
+  { value: "Разговорная практика", icon: "chat-two-bubbles-oval" },
+] as const;
+
+const teachers = [
   {
-    title: "Диагностика цели",
-    body:
-      "Преподаватель уточняет, зачем вам китайский: HSK, работа, переезд, путешествия, школа или разговорная практика. От цели зависит темп и набор материалов.",
-    tone: "card-cream-soft" as const,
+    slug: "anastasia-ponomareva",
+    name: "Анастасия Пономарёва",
+    role: "HSK 1–2, старт с нуля",
+    image: "t-ponomareva",
+    shape: s.arch,
   },
   {
-    title: "Проверка уровня",
-    body:
-      "Если вы уже учили китайский, смотрим произношение, пиньинь, тоны, чтение и базовую грамматику. Если стартуете с нуля, объясняем маршрут HSK 1–2.",
-    tone: "card-sky-soft" as const,
+    slug: "zhao-li",
+    name: "Чжао Ли",
+    role: "Носитель путунхуа, разговорная практика",
+    image: "t-zhao",
+    shape: s.tall,
   },
   {
-    title: "Мини-урок",
-    body:
-      "Вы пробуете живой фрагмент занятия: как преподаватель объясняет, как исправляет ошибки и как работает платформа ChinaChild.",
-    tone: "card-lime-soft" as const,
+    slug: "milena-karlova",
+    name: "Милена-Мария Карлова",
+    role: "HSK 1–4, автор учебных пособий",
+    image: "t-karlova",
+    shape: s.corner,
   },
   {
-    title: "План на 4 недели",
-    body:
-      "В конце встречи вы получаете понятный первый план: сколько занятий в неделю, какой формат выбрать и когда реалистично выйти на следующий уровень.",
-    tone: "card-peach-soft" as const,
+    slug: "anastasia-erina",
+    name: "Анастасия Ерина",
+    role: "Бизнес-китайский, HSK 1–4",
+    image: "t-erina",
+    shape: s.dome,
   },
 ];
 
@@ -82,142 +97,241 @@ const trialFaqs: FaqItem[] = [
 
 export default function FreeTrialPage() {
   return (
-    <main>
-      <Breadcrumbs
-        items={[
-          { name: "Главная", path: "/" },
-          { name: "Пробный урок", path: "/free-trial" },
-        ]}
-      />
-
-      {/* ===== HERO: intro on the left, light-gray form card on the right ===== */}
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <div className="max-w-xl">
-            <span className="tag-pill">Бесплатное занятие</span>
-            <h1 className="mt-6 text-[2.25rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#262626] sm:text-[3rem]">
-              Бесплатный пробный урок китайского
-            </h1>
-            <p className="mt-5 text-base leading-[1.55] text-[#4b4b4b]">
-              За 60 минут с преподавателем-методистом вы поймёте текущий уровень,
-              увидите формат занятий и получите первый план обучения. Встреча
-              подходит тем, кто стартует с нуля, возвращается после перерыва или
-              хочет готовиться к HSK без хаотичного набора материалов.
-            </p>
-            <ul className="mt-4 grid gap-2 text-base leading-[1.55] text-[#4b4b4b]">
-              <li>— узнаете свой уровень по шкале HSK 1–6;</li>
-              <li>— получите рекомендации по программе и темпу;</li>
-              <li>— обсудите цели — туризм, работа, поступление в вуз КНР;</li>
-              <li>— попробуете живое занятие в формате нашей школы.</li>
-            </ul>
-
-            <div className="mt-10 grid gap-3 text-sm">
-              <a
-                href={`tel:${CONTACT_PHONE_TEL}`}
-                className="text-[1.5rem] font-medium tracking-[-0.01em] text-[#262626] leading-[1.2]"
-              >
-                {CONTACT_PHONE}
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-base text-[#6b6b6b] hover:text-[#262626]"
-              >
-                {CONTACT_EMAIL}
-              </a>
-              <p className="mt-4 text-xs leading-[1.55] text-[#9a9a9a]">
-                Без обязательств: после пробного занятия вы решаете, продолжать или нет.
-                Никаких автосписаний и подписок.
-              </p>
-              <p className="text-xs leading-[1.55] text-[#9a9a9a]">
-                Школа работает по лицензии № {LICENSE_DETAILS.registrationNumber}. После
-                оплаты курса при соблюдении условий закона можно оформить социальный
-                налоговый вычет; фактический возврат зависит от расходов и уплаченного НДФЛ.
-              </p>
-            </div>
-          </div>
-
-          <aside className="lg:sticky lg:top-24">
-            <div className="card-block card-block-lg lead-form-wrap lead-form-wrap--gray">
-              <header className="mb-6">
-                <p className="text-[1.15rem] font-medium leading-[1.25] text-[#1b1b1b]">
-                  Запишитесь на пробный урок
-                </p>
-                <p className="mt-1 text-sm leading-[1.45] text-[#4b4b4b]">
-                  Заявки обрабатываем ежедневно с 09:00 до 21:00 по московскому
-                  времени. Обычно отвечаем в течение 1–2 часов в этот период;
-                  на ночные заявки — с начала следующего рабочего периода.
-                </p>
-              </header>
-              <LeadForm source="free-trial-page" />
-            </div>
-          </aside>
+    <StudioPage
+      crumbs={[
+        { name: "Главная", path: "/" },
+        { name: "Пробный урок", path: "/free-trial" },
+      ]}
+    >
+      <section className={`cs-block ${s.hero}`}>
+        <video
+          src="/studio/teacher-hello.mp4"
+          poster="/studio/teacher-hello.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
+        <div className={s.heroText}>
+          <h1>Бесплатный пробный урок китайского</h1>
+          <p className="cs-lead">
+            За 60 минут с преподавателем-методистом вы поймёте свой уровень, попробуете занятие и
+            получите первый план обучения.
+          </p>
+          <a className="cs-btn cs-btn-w" href="#form">
+            Записаться на пробный
+          </a>
         </div>
+        <div className={s.bubble}>
+          Nǐ hǎo! <small>Здравствуйте</small>
+        </div>
+        <GlassHanzi text="你好" label="Иероглифы 你好, здравствуйте" className={s.glass} />
       </section>
 
-      {/* ===== 4 STEPS ============================================== */}
-      <section className="page-shell-wide section-space">
-        <div className="max-w-2xl">
-          <span className="tag-pill">Как пройдёт встреча</span>
-          <h2 className="mt-4 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-[2rem]">
-            Четыре шага за один пробный урок
-          </h2>
-          <p className="mt-3 text-base leading-[1.55] text-[#4b4b4b]">
-            Никакой обязательной программы и продажи курса — встреча задумана как полезная
-            короткая консультация, после которой понятно, что делать дальше.
+      <section className={`cs-block ${s.tones}`}>
+        <div className={s.tonesIntro}>
+          <h2>Попробуйте прямо сейчас</h2>
+          <p className="cs-lead">
+            Один слог, четыре тона, четыре разных слова. С этого начинается первое занятие.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {trialSteps.map((step, index) => (
-            <article key={step.title} className={`card-block h-full ${step.tone}`}>
-              <span className="text-[2rem] font-medium leading-none tracking-[-0.02em] text-[#262626]/30">
-                0{index + 1}
-              </span>
-              <h3 className="mt-5 text-[1.15rem] font-medium leading-[1.25] tracking-[-0.01em] text-[#262626]">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">{step.body}</p>
-            </article>
-          ))}
+        <ToneDemo />
+      </section>
+
+      <section>
+        <div className="cs-head cs-center">
+          <h2>
+            Четыре шага <span>за один пробный урок</span>
+          </h2>
+        </div>
+        <div className={s.steps}>
+          <article className={`cs-on ${s.stepGoal}`}>
+            <div className={s.text}>
+              <b>1</b>
+              <h3>Диагностика цели</h3>
+              <p>
+                Преподаватель уточняет, зачем вам китайский. От цели зависит темп и набор
+                материалов.
+              </p>
+            </div>
+            <div className={`${s.visual} ${s.goalsBox}`}>
+              <GoalChips
+                options={goals.map((goal) => ({
+                  value: goal.value,
+                  label: (
+                    <>
+                      <Icon name={goal.icon} />
+                      {goal.value}
+                    </>
+                  ),
+                }))}
+              />
+            </div>
+          </article>
+          <article className={`cs-on ${s.stepLevel}`}>
+            <div className={s.text}>
+              <b>2</b>
+              <h3>Проверка уровня</h3>
+              <p>
+                Уже учили китайский? Смотрим произношение, пиньинь, тоны, чтение и базовую
+                грамматику. Начинаете с нуля? Объясняем маршрут HSK 1–2.
+              </p>
+            </div>
+            <div className={s.visual}>
+              <div className={s.levels} aria-hidden="true">
+                {["HSK 1", "2", "3", "4", "5", "6"].map((level) => (
+                  <i key={level}>{level}</i>
+                ))}
+              </div>
+            </div>
+          </article>
+          <article className={s.stepLesson}>
+            <div className={s.text}>
+              <b>3</b>
+              <h3>Мини-урок</h3>
+              <p>
+                Живой фрагмент занятия: как преподаватель объясняет, как исправляет ошибки и как
+                работает платформа ChinaChild.
+              </p>
+            </div>
+            <div className={s.visual}>
+              <Image
+                src="/studio/platform-lesson.webp"
+                alt="Видеоурок на платформе ChinaChild"
+                width={1700}
+                height={967}
+                sizes="(max-width: 760px) 110vw, 900px"
+              />
+            </div>
+          </article>
+          <article className={`cs-on ${s.stepPlan}`}>
+            <div className={s.text}>
+              <b>4</b>
+              <h3>План на 4 недели</h3>
+              <p>
+                Сколько занятий в неделю, какой формат выбрать и когда реалистично выйти на
+                следующий уровень.
+              </p>
+            </div>
+            <div className={s.visual}>
+              <div className={s.plan}>
+                <h3>С чего обычно начинает новичок</h3>
+                <ul>
+                  <li>Пиньинь</li>
+                  <li>Тоны</li>
+                  <li>Первые 50 слов</li>
+                  <li>Базовые конструкции HSK 1</li>
+                </ul>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      {/* ===== TAKEAWAY CARD ========================================== */}
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-violet-soft">
-          <h2 className="text-[1.75rem] font-normal leading-[1.15] tracking-[-0.02em] text-[#262626] sm:text-[2rem]">
-            Чем заканчивается пробный урок
-          </h2>
-          <div className="mt-6 grid gap-4 text-base leading-[1.65] text-[#4b4b4b] md:grid-cols-2">
-            <p>
-              Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать,
-              сколько времени закладывать в неделю, какие слабые места закрыть первыми и
-              как отслеживать прогресс. Для новичков это обычно связка пиньинь, тоны,
-              первые 50 слов и базовые конструкции HSK 1.
-            </p>
-            <p>
-              Если цель — экзамен, преподаватель покажет ближайшую ступень HSK и объяснит,
-              какие задания надо тренировать: аудирование, чтение, письмо или устную часть.
-              Если цель рабочая, сразу обсудим лексику под переговоры, переписку и созвоны.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/courses" className="btn-pill btn-ink">
+      <section className="cs-split">
+        <h2>Чем заканчивается пробный урок</h2>
+        <div>
+          <p className="cs-lead">
+            Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать, сколько
+            времени закладывать в неделю, какие слабые места закрыть первыми и как отслеживать
+            прогресс.
+          </p>
+          <p>
+            Если цель — экзамен, преподаватель покажет ближайшую ступень HSK и объяснит, какие
+            задания надо тренировать: аудирование, чтение, письмо или устную часть. Если цель
+            рабочая, сразу обсудим лексику под переговоры, переписку и созвоны.
+          </p>
+          <div className="cs-actions">
+            <Link href="/courses" className="cs-btn">
               Посмотреть курсы
             </Link>
-            <Link href="/chinese/hsk-test" className="btn-pill btn-white">
+            <Link href="/chinese/hsk-test" className="cs-link">
               Пройти тест HSK
             </Link>
           </div>
         </div>
       </section>
 
-      <FAQSection
-        id="free-trial-faq"
-        title="Вопросы о пробном уроке"
-        description="Короткие ответы перед записью."
-        items={trialFaqs}
-        schemaId="free-trial-faq-schema"
-      />
-    </main>
+      <section className={`cs-block cs-on ${s.zero}`}>
+        <div className="cs-photo">
+          <Image
+            src="/studio/photo-probnyj-urok.webp"
+            alt="Смеющаяся девушка с рыжими кудрями"
+            width={2200}
+            height={1467}
+            sizes="(max-width: 760px) 170vw, 1200px"
+          />
+        </div>
+        <div className={s.zeroText}>
+          <h2>Вы сами решаете, продолжать или нет</h2>
+          <p className="cs-lead">
+            Без обязательств, автосписаний и подписок. Пробный урок и консультация бесплатные.
+          </p>
+          <TrialButton source="free-trial-zero" />
+        </div>
+        <b aria-hidden="true">0 ₽</b>
+      </section>
+
+      <section id="form" className={`cs-block cs-soft ${s.form}`} data-floating-cta-suppress="true">
+        <TrialForm
+          intro={
+            <>
+              <h2>Запишитесь на бесплатный урок</h2>
+              <p className={`cs-lead ${s.reason}`}>Зачем вам китайский?</p>
+            </>
+          }
+          note={
+            <div className={s.note}>
+              <p>
+                Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На
+                ночные заявки — с начала следующего рабочего периода.
+              </p>
+              <p>
+                <a href={`tel:${CONTACT_PHONE_TEL}`} className="cs-link">
+                  {CONTACT_PHONE}
+                </a>
+                <br />
+                <a href={`mailto:${CONTACT_EMAIL}`} className="cs-link">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+              <p>
+                Школа работает по лицензии № {LICENSE_DETAILS.registrationNumber}. После оплаты
+                курса при соблюдении условий закона можно оформить социальный налоговый вычет;
+                фактический возврат зависит от расходов и уплаченного НДФЛ.
+              </p>
+            </div>
+          }
+        />
+      </section>
+
+      <section>
+        <div className="cs-head cs-center">
+          <h2>Урок проведёт преподаватель или методист школы</h2>
+        </div>
+        <div className={`cs-snap ${s.teachers}`}>
+          {teachers.map((teacher) => (
+            <figure key={teacher.slug}>
+              <Link href={`/team/${teacher.slug}`} className={teacher.shape} tabIndex={-1} aria-hidden="true">
+                <Image
+                  src={`/studio/${teacher.image}.webp`}
+                  alt={teacher.name}
+                  width={900}
+                  height={900}
+                  sizes="(max-width: 760px) 66vw, 340px"
+                />
+              </Link>
+              <figcaption>
+                <Link href={`/team/${teacher.slug}`}>{teacher.name}</Link>
+                <small>{teacher.role}</small>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <StudioFaq title="Вопросы о пробном уроке" items={trialFaqs} schemaId="free-trial-faq-schema" />
+    </StudioPage>
   );
 }

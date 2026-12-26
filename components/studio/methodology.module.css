@@ -1,0 +1,510 @@
+:global(.cs) .hero {
+  text-align: center;
+  padding-top: clamp(28px, 4vw, 56px);
+}
+
+:global(.cs) .hero h1 {
+  max-width: 1120px;
+  margin: auto;
+}
+
+:global(.cs) .hero :global(.cs-lead) {
+  max-width: 640px;
+  margin: 24px auto 28px;
+}
+
+:global(.cs) .hero .screens {
+  background: var(--s-lilac);
+  margin-top: clamp(36px, 4vw, 60px);
+  padding: clamp(18px, 5vw, 80px) clamp(18px, 9vw, 150px) 0;
+  height: clamp(230px, 46vw, 640px);
+}
+
+:global(.cs) .hero .screens img {
+  position: absolute;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -18px rgba(50, 30, 120, .34);
+}
+
+:global(.cs) .hero .screens .a {
+  width: 66%;
+  left: 17%;
+  top: 9%;
+}
+
+:global(.cs) .hero .screens .b {
+  width: 25%;
+  left: 4%;
+  bottom: 9%;
+}
+
+:global(.cs) .hero .screens :global(.cs-center) {
+  width: 41%;
+  right: 3.5%;
+  bottom: 13%;
+}
+
+:global(.cs) .strokes {
+  background: #efeaff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 clamp(20px, 4vw, 60px);
+  gap: clamp(24px, 5vw, 80px);
+}
+
+:global(.cs) .strokes .sheet {
+  position: sticky;
+  top: 90px;
+  height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: start;
+}
+
+:global(.cs) .strokes .sheet :global(.cs-hanzi) {
+  width: min(100%, 560px, calc(100vh - 190px));
+  margin: auto;
+}
+
+:global(.cs) .strokes :global(.cs-hanzi) {
+  color: var(--s-violet);
+  background: linear-gradient(#cdbeff 0 0) 50%/2px 100% no-repeat, linear-gradient(#cdbeff 0 0) 50%/100% 2px no-repeat, #fff;
+  border-radius: var(--s-r);
+  padding: 5%;
+}
+
+:global(.cs) .strokes :global(.cs-hanzi) :global(.cs-stroke) {
+  stroke-dasharray: 1.05;
+  stroke-dashoffset: 1.05;
+  transition: stroke-dashoffset .55s cubic-bezier(.45, 0, .3, 1);
+}
+
+:global(.cs) .strokes :global(.cs-hanzi) :global(.cs-stroke).on {
+  stroke-dashoffset: 0;
+}
+
+:global(.cs) .strokes article {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 60px 0;
+}
+
+:global(.cs) .strokes article h2 {
+  font-size: clamp(30px, 3.6vw, 52px);
+}
+
+:global(.cs) .strokes article p {
+  max-width: 520px;
+}
+
+:global(.cs) .strokes article > img {
+  border-radius: 16px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+:global(.cs) .strokes :global(.cs-more) li {
+  margin: 10px 0;
+}
+
+:global(.cs) .strokes :global(.cs-more) ul {
+  padding-left: 20px;
+  max-width: 520px;
+}
+
+:global(.cs) .ai {
+  background: var(--s-ink);
+  color: #fff;
+  padding: var(--s-in);
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.cs) .ai h2 {
+  max-width: 900px;
+}
+
+:global(.cs) .ai h2 span {
+  color: #a9a7a2;
+}
+
+:global(.cs) .ai .phrase {
+  margin: auto 0;
+  font: 500 clamp(40px, 7.5vw, 112px)/1.2 "Studio Kai", "Kaiti SC", serif;
+  padding: 40px 0 14px;
+}
+
+:global(.cs) .ai mark {
+  background: none;
+  color: inherit;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+:global(.cs) .ai mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4% -4%;
+  border-radius: .14em;
+  background: var(--s-orange);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform .7s .35s var(--s-out);
+}
+
+:global(.cs) .ai.in mark::before {
+  transform: none;
+}
+
+:global(.cs) .ai .ru {
+  color: #a9a7a2;
+  font-size: clamp(17px, 1.5vw, 21px);
+  margin-bottom: 40px;
+}
+
+:global(.cs) .ai .mistake {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: clamp(20px, 3vw, 48px);
+  border-top: 1px solid #444;
+  padding-top: 26px;
+}
+
+:global(.cs) .ai .mistake small {
+  display: block;
+  color: #a9a7a2;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+:global(.cs) .ai .mistake div {
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+:global(.cs) .ai .mistake :global(.cs-zh) {
+  font-size: .96em;
+}
+
+:global(.cs) .roles {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: end;
+}
+
+:global(.cs) .roles .portrait {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+:global(.cs) .roles .portrait img {
+  width: 96%;
+}
+
+:global(.cs) .roles h3 {
+  margin-top: 22px;
+}
+
+:global(.cs) .roles p {
+  color: #5c5b58;
+  margin-top: 8px;
+  max-width: 400px;
+}
+
+:global(.cs) .practice {
+  min-height: min(860px, 92vh);
+}
+
+:global(.cs) .practice > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+:global(.cs) .practice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 18, 18, .78), rgba(18, 18, 18, .1) 62%);
+}
+
+:global(.cs) .practice .practiceText {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: var(--s-in);
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+:global(.cs) .practice .practiceText h2 {
+  max-width: 640px;
+}
+
+:global(.cs) .practice .practiceText p {
+  max-width: 460px;
+  margin-top: 20px;
+}
+
+:global(.cs) .practice ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+:global(.cs) .practice li {
+  background: #fff;
+  color: var(--s-ink);
+  padding: 14px 22px;
+  border-radius: 22px 22px 22px 4px;
+  font-size: 18px;
+  line-height: 1.3;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  max-width: 480px;
+  --i1: var(--s-violet);
+  --i2: var(--s-lilac);
+}
+
+:global(.cs) .practice li:nth-child(even) {
+  margin-left: clamp(0px, 4vw, 60px);
+  background: var(--s-lilac);
+  border-radius: 22px 22px 4px 22px;
+  --i2: #fff;
+}
+
+:global(.cs) .spiral {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 2.1fr;
+  gap: clamp(12px, 1.6vw, 24px);
+  align-items: end;
+}
+
+:global(.cs) .spiral .circle {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+:global(.cs) .spiral h3 {
+  margin-top: 22px;
+}
+
+:global(.cs) .spiral p {
+  color: #5c5b58;
+  margin-top: 8px;
+  max-width: 420px;
+}
+
+:global(.cs) .spiral > div {
+  display: grid;
+  grid-template-rows: auto 150px;
+}
+
+:global(.cs) .practice li :global(.cs-ic) {
+  font-size: 36px;
+}
+
+@media (min-width: 761px) and (max-width: 1200px) {
+  :global(.cs) .practice > img {
+    transform: scale(1.24);
+    transform-origin: 0 0;
+  }
+
+  :global(.cs) .practice h2,
+  :global(.cs) .practice h2 + p {
+    max-width: 44vw;
+  }
+
+  :global(.cs) .practice .practiceText h2 {
+    max-width: 35vw;
+  }
+
+  :global(.cs) .practice .practiceText p {
+    max-width: 33vw;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .hero .screens {
+    height: 360px;
+  }
+
+  :global(.cs) .hero .screens img {
+    border-radius: 12px;
+  }
+
+  :global(.cs) .hero .screens .a {
+    width: 92%;
+    left: 4%;
+    top: 4%;
+  }
+
+  :global(.cs) .hero .screens .b {
+    width: 44%;
+    left: 4%;
+    bottom: 5%;
+  }
+
+  :global(.cs) .hero .screens :global(.cs-center) {
+    right: 4%;
+    bottom: 9%;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+    object-position: 0 100%;
+    width: 58%;
+  }
+
+  :global(.cs) .strokes {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  :global(.cs) .strokes .sheet {
+    top: 70px;
+    height: auto;
+    z-index: 3;
+    background: #efeaff;
+    margin: 0 -20px;
+    padding: 6px 0 0;
+    border-radius: 0 0 24px 24px;
+  }
+
+  :global(.cs) .strokes .sheet :global(.cs-hanzi) {
+    width: 170px;
+    border-radius: 18px;
+  }
+
+  :global(.cs) .strokes article:last-child {
+    min-height: 0 !important;
+    padding-bottom: 60px;
+  }
+
+  :global(.cs) .strokes article {
+    min-height: 70vh;
+    padding: 34px 0;
+    justify-content: flex-start;
+  }
+
+  :global(.cs) .ai {
+    min-height: 640px;
+  }
+
+  :global(.cs) .ai .mistake {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :global(.cs) .ai .mistake div:last-child {
+    grid-column: 1/-1;
+  }
+
+  :global(.cs) .roles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :global(.cs) .roles > div:first-child {
+    grid-column: 1/-1;
+  }
+
+  :global(.cs) .roles h3 {
+    font-size: 20px;
+  }
+
+  :global(.cs) .roles p {
+    font-size: 16px;
+  }
+
+  :global(.cs) .practice > img {
+    top: 25%;
+    height: 58%;
+    object-position: 63% 0;
+  }
+
+  :global(.cs) .practice::after {
+    background: linear-gradient(#23282a 25%, rgba(35, 40, 42, 0) 38%, rgba(35, 40, 42, 0) 62%, #23282a 83%);
+  }
+
+  :global(.cs) .practice li:nth-child(even) {
+    margin-left: 20px;
+  }
+
+  :global(.cs) .spiral {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  :global(.cs) .spiral > div {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    align-items: start;
+  }
+
+  :global(.cs) .spiral .circle {
+    grid-row: 1/3;
+  }
+
+  :global(.cs) .spiral > div:nth-child(1) .circle {
+    width: 92px;
+  }
+
+  :global(.cs) .spiral > div:nth-child(2) .circle {
+    width: 132px;
+  }
+
+  :global(.cs) .spiral > div:nth-child(3) .circle {
+    width: 172px;
+  }
+
+  :global(.cs) .spiral h3 {
+    margin-top: 4px;
+  }
+
+  :global(.cs) .spiral p {
+    font-size: 16px;
+  }
+
+  :global(.cs) .strokes article > img:not([alt^="Тренажёр"]) {
+    aspect-ratio: 1.75;
+    object-fit: cover;
+    object-position: 0 100%;
+  }
+
+  :global(.cs) .practice li :global(.cs-ic) {
+    font-size: 30px;
+  }
+
+  :global(.cs) .practice,
+  :global(.cs) .practice .practiceText {
+    min-height: 900px;
+  }
+
+  :global(.cs) .practice {
+    background: #23282a;
+  }
+}

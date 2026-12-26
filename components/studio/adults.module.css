@@ -1,0 +1,385 @@
+:global(.cs) .hero {
+  background: var(--s-violet);
+  color: #fff;
+  min-height: min(840px, calc(100svh - 128px));
+  padding: var(--s-in);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+:global(.cs) .hero h1 {
+  max-width: 960px;
+}
+
+:global(.cs) .hero .action {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+  max-width: 760px;
+}
+
+:global(.cs) .hero .action :global(.cs-btn) {
+  flex: none;
+}
+
+:global(.cs) .phrase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(6px, 1.1vw, 18px);
+  margin: 0 -10px;
+}
+
+:global(.cs) .phrase button {
+  padding: 10px;
+  border-radius: 18px;
+  transition: background-color .2s, color .2s;
+}
+
+:global(.cs) .phrase b {
+  display: block;
+  font-size: clamp(44px, 7.6vw, 118px);
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+:global(.cs) .phrase span {
+  display: block;
+  font-size: clamp(16px, 1.35vw, 20px);
+  color: var(--s-lilac);
+  min-height: 1.45em;
+  transition: color .2s;
+}
+
+:global(.cs) .phrase .on {
+  background: #fff;
+  color: var(--s-violet);
+}
+
+:global(.cs) .phrase .on span {
+  color: var(--s-ink);
+}
+
+:global(.cs) .hero .phraseNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--s-lilac);
+}
+
+:global(.cs) .fears details {
+  border-top: 1px solid #dcd6f3;
+}
+
+:global(.cs) .fears details:last-child {
+  border-bottom: 1px solid #dcd6f3;
+}
+
+:global(.cs) .fears summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(20px, 2.4vw, 34px) 0;
+  font-size: clamp(30px, 5.4vw, 82px);
+  letter-spacing: -.05em;
+  line-height: 1.04;
+}
+
+:global(.cs) .fears summary::-webkit-details-marker {
+  display: none;
+}
+
+:global(.cs) .fears summary i {
+  background: linear-gradient(var(--s-violet) 0 0) 0 56%/0 .07em no-repeat;
+  transition: background-size .6s var(--s-out), color .3s;
+  font-style: normal;
+  justify-self: start;
+  -webkit-box-decoration-break: clone;
+}
+
+:global(.cs) .fears [open] summary i {
+  background-size: 100% .07em;
+  color: #a9a4bd;
+}
+
+:global(.cs) .fears summary::after {
+  content: "На самом деле";
+  font-size: 17px;
+  letter-spacing: -.01em;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: #efeaff;
+  color: var(--s-violet);
+}
+
+:global(.cs) .fears [open] summary::after {
+  background: var(--s-violet);
+  color: #fff;
+}
+
+:global(.cs) .fears p {
+  max-width: 760px;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.38;
+  padding: 0 0 40px;
+}
+
+:global(.cs) .week {
+  background: var(--s-lime);
+  padding: var(--s-in);
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 40px;
+  min-height: 640px;
+}
+
+:global(.cs) .week .weekText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:global(.cs) .week .weekText :global(.cs-chips) {
+  margin-top: auto;
+}
+
+:global(.cs) .week .weekText p {
+  max-width: 440px;
+}
+
+:global(.cs) .bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(5px, .8vw, 12px);
+  align-items: end;
+}
+
+:global(.cs) .bars div {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--s-forest);
+}
+
+:global(.cs) .bars i {
+  display: block;
+  border-radius: 14px;
+  background: #fff;
+  height: clamp(54px, 6vw, 90px);
+  transition: height .6s var(--s-out), background-color .3s;
+}
+
+:global(.cs) .bars .lesson i {
+  height: clamp(200px, 27vw, 400px);
+  background: var(--s-forest);
+}
+
+:global(.cs) .who {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+:global(.cs) .who .image {
+  overflow: hidden;
+  border-radius: var(--s-r);
+  aspect-ratio: 1.3;
+  background: #2e3c3d;
+}
+
+:global(.cs) .who .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 50%;
+}
+
+:global(.cs) .who dl {
+  margin: 36px 0 0;
+}
+
+:global(.cs) .who dt {
+  font-size: clamp(23px, 2.1vw, 30px);
+  letter-spacing: -.025em;
+}
+
+:global(.cs) .who dd {
+  margin: 8px 0 26px;
+  color: #5c5b58;
+  max-width: 560px;
+}
+
+:global(.cs) .promise {
+  background: var(--s-ink);
+  color: #fff;
+  padding: var(--s-in);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: end;
+  min-height: 420px;
+}
+
+:global(.cs) .promise h2 {
+  align-self: start;
+}
+
+:global(.cs) .promise h2 span {
+  color: #a9a7a2;
+}
+
+:global(.cs) .formats {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.4fr;
+  gap: 16px;
+  align-items: end;
+}
+
+:global(.cs) .formats > div {
+  border-radius: var(--s-r);
+  padding: clamp(22px, 2.6vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--s-sky);
+  min-height: 360px;
+}
+
+:global(.cs) .formats > div:nth-child(2) {
+  min-height: 460px;
+  background: var(--s-pink);
+}
+
+:global(.cs) .formats > div:nth-child(3) {
+  min-height: 560px;
+  background: var(--s-orange);
+}
+
+:global(.cs) .formats b {
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 70px);
+  letter-spacing: -.05em;
+  line-height: 1;
+  white-space: nowrap;
+  margin-top: auto;
+}
+
+:global(.cs) .who dl > div {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  --i1: #c98a00;
+  --i2: #ffe08a;
+}
+
+:global(.cs) .who dl :global(.cs-ic) {
+  font-size: 52px;
+}
+
+@media (hover: hover) {
+  :global(.cs) .phrase button:not(.on):hover {
+    background: rgba(255, 255, 255, .12);
+  }
+}
+
+@media (max-width: 1000px) {
+  :global(.cs) .who {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .who .image {
+    aspect-ratio: 1.5;
+  }
+}
+
+@media (max-width: 900px) {
+  :global(.cs) .formats h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .hero {
+    min-height: 0;
+    gap: 34px;
+  }
+
+  :global(.cs) .hero .action {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  :global(.cs) .hero .action :global(.cs-btn) {
+    order: 2;
+  }
+
+  :global(.cs) .phrase b {
+    font-size: 13.2vw;
+  }
+
+  :global(.cs) .hero .phraseNote {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  :global(.cs) .fears summary {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  :global(.cs) .fears summary::after {
+    justify-self: start;
+    font-size: 16px;
+    padding: 10px 18px;
+  }
+
+  :global(.cs) .week,
+  :global(.cs) .who,
+  :global(.cs) .promise,
+  :global(.cs) .formats {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .week .weekText :global(.cs-chips) {
+    margin-top: 8px;
+  }
+
+  :global(.cs) .formats > div {
+    min-height: 260px !important;
+  }
+
+  :global(.cs) .promise {
+    min-height: 0;
+  }
+
+  :global(.cs) .fears summary i {
+    background: none !important;
+  }
+
+  :global(.cs) .fears [open] summary i {
+    text-decoration: line-through;
+    text-decoration-color: var(--s-violet);
+    text-decoration-thickness: .07em;
+  }
+
+  :global(.cs) .who .image {
+    aspect-ratio: 1.28;
+  }
+
+  :global(.cs) .who dl :global(.cs-ic) {
+    font-size: 42px;
+  }
+
+  :global(.cs) .who dl > div {
+    gap: 16px;
+  }
+}

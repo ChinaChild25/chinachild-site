@@ -1,0 +1,625 @@
+:global(.cs) .hero {
+  background: var(--s-lime);
+  min-height: min(820px, calc(100svh - 128px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--s-forest);
+}
+
+:global(.cs) .hero .heroText {
+  padding: var(--s-in);
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+:global(.cs) .hero .heroText p {
+  max-width: 480px;
+}
+
+:global(.cs) .hero .heroText :global(.cs-btn) {
+  margin-top: auto;
+  align-self: flex-start;
+  background: var(--s-forest);
+}
+
+:global(.cs) .toy {
+  align-self: center;
+  width: 100%;
+  max-width: 760px;
+  justify-self: end;
+  display: block;
+  cursor: pointer;
+  padding: 0 4%;
+}
+
+:global(.cs) .toy :global(.cs-hanzi) {
+  width: 100%;
+}
+
+:global(.cs) .toy small {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+:global(.cs) .ages {
+  padding: clamp(20px, 4vw, 60px);
+  min-height: 760px;
+  transition: background-color .45s;
+  background: var(--s-orange);
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.cs) .ages[data-a="1"] {
+  background: var(--s-sky);
+}
+
+:global(.cs) .ages[data-a="2"] {
+  background: var(--s-forest);
+  color: #fff;
+}
+
+:global(.cs) .ages .tabs {
+  display: flex;
+  gap: clamp(14px, 3.4vw, 56px);
+  margin-top: 26px;
+}
+
+:global(.cs) .ages .tabs button {
+  font-size: clamp(38px, 8.6vw, 132px);
+  letter-spacing: -.065em;
+  line-height: 1;
+  opacity: .6;
+  transition: opacity .25s;
+  white-space: nowrap;
+  padding-bottom: .12em;
+  box-shadow: inset 0 -3px transparent;
+}
+
+:global(.cs) .ages .tabs [aria-selected=true] {
+  opacity: 1;
+  box-shadow: inset 0 -4px;
+}
+
+:global(.cs) .ages .panel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  margin-top: auto;
+  align-items: end;
+}
+
+:global(.cs) .ages .panel[hidden] {
+  display: none;
+}
+
+:global(.cs) .ages .panel p {
+  margin-top: 16px;
+  max-width: 460px;
+}
+
+:global(.cs) .ages .panel h3 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+:global(.cs) .game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+:global(.cs) .game p {
+  grid-column: 1/-1;
+  margin: 0 0 4px !important;
+  font-size: 22px;
+}
+
+:global(.cs) .game button {
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--s-ink);
+  font: 700 clamp(56px, 8vw, 118px)/1 "Studio Kai", "Kaiti SC", serif;
+  text-align: center;
+  transition: transform .2s var(--s-out), background-color .2s;
+}
+
+:global(.cs) .game button:active {
+  transform: scale(.95);
+}
+
+:global(.cs) .game .yes {
+  background: var(--s-lime);
+}
+
+:global(.cs) .game .no {
+  background: #ffd9cf;
+}
+
+:global(.cs) .exams {
+  font-size: clamp(76px, 12vw, 190px);
+  line-height: .86;
+  letter-spacing: -.07em;
+  color: var(--s-lime);
+  text-align: right;
+}
+
+:global(.cs) .exams span {
+  display: block;
+}
+
+:global(.cs) .parents {
+  min-height: 720px;
+  background: var(--s-soft);
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+}
+
+:global(.cs) .parents .screens {
+  background: var(--s-lilac);
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  padding: clamp(20px, 3.4vw, 56px);
+}
+
+:global(.cs) .parents .screens img {
+  border-radius: 22px;
+  width: 100%;
+}
+
+:global(.cs) .parents .screens img + img {
+  width: 86%;
+  justify-self: end;
+}
+
+:global(.cs) .parents .parentsText {
+  padding: clamp(24px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.cs) .parents ul {
+  list-style: none;
+  padding: 0;
+  margin-top: auto;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+:global(.cs) .parents li {
+  padding: 18px 0;
+  border-top: 1px solid #e8e6e0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  --i1: var(--s-violet);
+  --i2: var(--s-lilac);
+}
+
+:global(.cs) .classes {
+  background: var(--s-forest);
+  color: #fff;
+  padding: var(--s-in) clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px);
+}
+
+:global(.cs) .classes h2 {
+  max-width: 800px;
+  padding: 0 clamp(10px, 2.6vw, 40px);
+}
+
+:global(.cs) .classes h2 span {
+  color: #a9bf9f;
+}
+
+:global(.cs) .classes table {
+  margin-top: 50px;
+  border-spacing: 0 8px;
+  border-collapse: separate;
+}
+
+:global(.cs) .classes td,
+:global(.cs) .classes th {
+  padding: 26px clamp(14px, 2.6vw, 40px);
+  vertical-align: middle;
+}
+
+:global(.cs) .classes thead th {
+  padding-block: 0 6px;
+  color: #a9bf9f;
+  font-size: 15px;
+}
+
+:global(.cs) .classes tbody th {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -.03em;
+  width: 26%;
+}
+
+:global(.cs) .classes tbody td:last-child {
+  font-size: 20px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+:global(.cs) .classes thead th:last-child {
+  text-align: right;
+}
+
+:global(.cs) .classes tbody tr {
+  background: linear-gradient(90deg, var(--c) var(--w), rgba(255, 255, 255, .08) 0);
+  clip-path: inset(0 round 20px);
+}
+
+:global(.cs) .classes tbody tr > *:first-child {
+  color: var(--s-forest);
+}
+
+:global(.cs) .classes tbody tr.d > td:nth-child(2) {
+  color: var(--s-forest);
+}
+
+:global(.cs) .classes tbody tr.dd > * {
+  color: var(--s-forest);
+}
+
+:global(.cs) .classes .footnote {
+  padding: 22px clamp(10px, 2.6vw, 40px) 18px;
+  color: #a9bf9f;
+  font-size: 16px;
+  max-width: 860px;
+}
+
+:global(.cs) .start {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(30px, 6vw, 100px);
+}
+
+:global(.cs) .start h2 {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+:global(.cs) .start ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: s;
+}
+
+:global(.cs) .start li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: clamp(64px, 8vw, 120px) 1fr;
+  padding: 0 0 56px;
+}
+
+:global(.cs) .start li::before {
+  content: counter(s);
+  font-size: clamp(48px, 5.4vw, 80px);
+  line-height: .86;
+  letter-spacing: -.05em;
+  color: var(--s-orange);
+}
+
+:global(.cs) .start li p {
+  margin-top: 10px;
+  color: #5c5b58;
+}
+
+:global(.cs) .formats {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 16px;
+}
+
+:global(.cs) .formats > div {
+  border-radius: var(--s-r);
+  padding: clamp(22px, 3vw, 44px);
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.cs) .formats img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  width: min(400px, 86%);
+}
+
+:global(.cs) .formats h3,
+:global(.cs) .formats p {
+  position: relative;
+}
+
+:global(.cs) .formats b.no {
+  font-size: clamp(190px, 25vw, 380px);
+  line-height: .86;
+  letter-spacing: -.07em;
+  margin-top: 26px;
+  white-space: nowrap;
+}
+
+:global(.cs) .formats .no small {
+  font-size: .3em;
+  letter-spacing: -.04em;
+}
+
+:global(.cs) .formats .b p {
+  margin-top: 12px;
+}
+
+:global(.cs) .formats .b {
+  margin-top: auto;
+  padding-top: 30px;
+  position: relative;
+}
+
+:global(.cs) .formats b {
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 68px);
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+:global(.cs) .teacher {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: end;
+  background: var(--s-pink);
+  min-height: 600px;
+}
+
+:global(.cs) .teacher img {
+  width: min(600px, 96%);
+  justify-self: center;
+  align-self: end;
+}
+
+:global(.cs) .teacher > div {
+  padding: var(--s-in);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+:global(.cs) .review {
+  max-width: 1100px !important;
+}
+
+:global(.cs) .review blockquote {
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+:global(.cs) .review p {
+  margin-top: 28px;
+  color: var(--s-mute);
+}
+
+:global(.cs) .startSide {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+:global(.cs) .startSide img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  height: 520px;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: var(--s-r);
+}
+
+:global(.cs) .parents li :global(.cs-ic) {
+  font-size: 42px;
+}
+
+:global(.cs) .parents li span {
+  min-width: 0;
+}
+
+:global(.cs) .start .startSide h2 {
+  position: static;
+}
+
+@media (hover: hover) {
+  :global(.cs) .ages .tabs button:hover {
+    opacity: .75;
+  }
+}
+
+@media (min-width: 761px) {
+  :global(.cs) .start .startSide {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+
+  :global(.cs) .start .startSide img {
+    flex: none;
+    height: min(520px, 56vh);
+  }
+}
+
+@media (max-width: 1100px) {
+  :global(.cs) .parents li {
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  :global(.cs) .parents li :global(.cs-ic) {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  :global(.cs) .hero .heroText {
+    padding: 24px 22px 0;
+  }
+
+  :global(.cs) .hero .heroText :global(.cs-btn) {
+    order: 9;
+    margin-top: 0;
+    width: auto;
+  }
+
+  :global(.cs) .toy {
+    margin: -10px auto 0;
+  }
+
+  :global(.cs) .toy small {
+    padding: 0 16px 22px;
+    margin-top: 0;
+    font-size: 15px;
+  }
+
+  :global(.cs) .ages {
+    min-height: 740px;
+  }
+
+  :global(.cs) .ages .tabs {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  :global(.cs) .ages .tabs button {
+    font-size: 11.2vw;
+    min-height: 48px;
+  }
+
+  :global(.cs) .ages .panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: end;
+    flex: 1;
+    align-content: space-between;
+    padding-top: 26px;
+  }
+
+  :global(.cs) .exams {
+    text-align: left;
+    font-size: 25vw;
+  }
+
+  :global(.cs) .parents {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .parents .screens {
+    padding: 22px 14px;
+    gap: 12px;
+  }
+
+  :global(.cs) .parents .screens img {
+    border-radius: 14px;
+    aspect-ratio: 1.06;
+    object-fit: cover;
+    object-position: 0 50%;
+  }
+
+  :global(.cs) .parents .screens img + img {
+    width: 100%;
+    aspect-ratio: 1.75;
+    object-position: 0 100%;
+  }
+
+  :global(.cs) .parents ul {
+    margin-top: 18px;
+  }
+
+  :global(.cs) .parents li {
+    padding: 14px 0;
+    font-size: 17px;
+  }
+
+  :global(.cs) .classes thead {
+    display: none;
+  }
+
+  :global(.cs) .classes table,
+  :global(.cs) .classes tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  :global(.cs) .classes tr {
+    display: grid;
+    padding: 18px;
+    border-radius: 18px;
+    gap: 6px;
+    background: linear-gradient(90deg, var(--c) var(--w), rgba(255, 255, 255, .08) 0);
+  }
+
+  :global(.cs) .classes tbody tr {
+    background: none;
+    clip-path: none;
+    border-radius: 0;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+  }
+
+  :global(.cs) .classes tbody tr > * {
+    padding: 0 !important;
+    width: auto !important;
+    text-align: left !important;
+    color: #fff !important;
+    white-space: normal;
+  }
+
+  :global(.cs) .classes tbody td:last-child {
+    color: var(--c) !important;
+  }
+
+  :global(.cs) .start {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .start h2 {
+    position: static;
+  }
+
+  :global(.cs) .start li {
+    padding-bottom: 36px;
+  }
+
+  :global(.cs) .formats {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .formats > div {
+    min-height: 480px;
+  }
+
+  :global(.cs) .teacher {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .teacher img {
+    order: 2;
+  }
+
+  :global(.cs) .startSide img {
+    height: 400px;
+    flex: none;
+  }
+}

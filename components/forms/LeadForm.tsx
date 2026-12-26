@@ -5,7 +5,7 @@ import { prepareLeadMeasurement, flushMeasurementWithdrawals } from "@/lib/analy
 import { getLeadPageContext } from "@/lib/attribution/browser";
 
 import { SmartCaptcha } from "@yandex/smart-captcha";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   Goals,
   trackEducationOfferEvent,
@@ -64,7 +64,7 @@ function useSiteTheme(): "light" | "dark" {
 }
 
 const COURSE_OPTIONS = [
-  { value: "", label: "—" },
+  { value: "", label: "Пока не знаю" },
   { value: "online-chinese", label: "Онлайн-курс с нуля (HSK 1–2)" },
   { value: "hsk-preparation", label: "Подготовка к HSK" },
   { value: "chinese-for-adults", label: "Китайский для взрослых" },
@@ -81,14 +81,51 @@ export type LeadFormProps = {
   source?: string;
   compact?: boolean;
   offerContext?: EducationOfferAnalyticsContext;
+  /** Имя, телефон и согласие: форма в конце страницы. Остальное спросит менеджер. */
+  short?: boolean;
+  /** Что выбрано рядом с короткой формой (цель занятий) — уходит в комментарий. */
+  note?: string;
 };
 
+/** Поле с подписью внутри: при вводе подпись встаёт в разрыв рамки. */
+function Field({
+  id,
+  label,
+  required,
+  children,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  children: ReactNode;
+}) {
+  const mark = required ? <span className="lead-required">&nbsp;*</span> : null;
+  return (
+    <div className="lead-field">
+      {children}
+      <label htmlFor={id} className="lead-label">
+        {label}
+        {mark}
+      </label>
+      <fieldset aria-hidden="true" className="lead-notch">
+        <legend>
+          <span>
+            {label}
+            {mark}
+          </span>
+        </legend>
+      </fieldset>
+    </div>
+  );
+}
 
 export default function LeadForm({
   defaultCourse,
   source,
   compact,
   offerContext,
+  short = false,
+  note = "",
 }: LeadFormProps) {
   const nameId = useId();
   const phoneId = useId();
@@ -111,6 +148,8 @@ export default function LeadForm({
   const [captchaToken, setCaptchaToken] = useState<string>("");
   const [captchaResetKey, setCaptchaResetKey] = useState<number>(0);
   const [messengerLinks, setMessengerLinks] = useState<ApplicationMessengerLinks | null>(null);
+  // Короткая форма лежит внизу страницы: капчу (~2 МБ) грузим, только когда к ней обратились.
+  const [captchaWanted, setCaptchaWanted] = useState(!short);
   const captchaTheme = useSiteTheme();
 
   useEffect(() => {
@@ -123,6 +162,11 @@ export default function LeadForm({
   function resetCaptcha() {
     setCaptchaToken("");
     setCaptchaResetKey((k) => k + 1);
+  }
+
+  function handleFormFocus() {
+    setCaptchaWanted(true);
+    trackFormStart();
   }
 
   function trackFormStart() {
@@ -288,12 +332,9 @@ export default function LeadForm({
       noValidate
       className={`lead-form ${gap}`}
       aria-busy={status === "submitting"}
-      onFocusCapture={trackFormStart}
+      onFocusCapture={handleFormFocus}
     >
-      <div className="lead-field">
-        <label htmlFor={nameId} className="lead-label">
-          <span className="lead-required">*</span> Ваше имя
-        </label>
+      <Field id={nameId} label="Ваше имя" required>
         <input
           id={nameId}
           name="name"
@@ -302,15 +343,13 @@ export default function LeadForm({
           minLength={2}
           maxLength={120}
           autoComplete="name"
+          placeholder=" "
           className="lead-input"
           aria-invalid={error?.field === "name" || undefined}
         />
-      </div>
+      </Field>
 
-      <div className="lead-field">
-        <label htmlFor={phoneId} className="lead-label">
-          <span className="lead-required">*</span> Телефон
-        </label>
+      <Field id={phoneId} label="Телефон" required>
         <input
           id={phoneId}
           name="phone"
@@ -329,73 +368,73 @@ export default function LeadForm({
           }}
           aria-invalid={error?.field === "phone" || undefined}
         />
-      </div>
+      </Field>
 
-      <div className="lead-field">
-        <label htmlFor={emailId} className="lead-label">
-          Email
-        </label>
-        <input
-          id={emailId}
-          name="email"
-          type="email"
-          maxLength={200}
-          autoComplete="email"
-          className="lead-input"
-          onChange={() => {
-            if (error?.field === "email") setError(null);
-          }}
-          onBlur={(event) => {
-            event.target.value =
-              normalizeEmail(event.target.value) ?? event.target.value.trim();
-          }}
-          aria-invalid={error?.field === "email" || undefined}
-        />
-      </div>
+      {short ? (
+        <>
+          <input type="hidden" name="course" value={defaultCourse ?? ""} />
+          <input type="hidden" name="message" value={note} />
+        </>
+      ) : (
+        <>
+          <Field id={emailId} label="Email">
+            <input
+              id={emailId}
+              name="email"
+              type="email"
+              maxLength={200}
+              autoComplete="email"
+              placeholder=" "
+              className="lead-input"
+              onChange={() => {
+                if (error?.field === "email") setError(null);
+              }}
+              onBlur={(event) => {
+                event.target.value =
+                  normalizeEmail(event.target.value) ?? event.target.value.trim();
+              }}
+              aria-invalid={error?.field === "email" || undefined}
+            />
+          </Field>
 
-      <div className="lead-field">
-        <label htmlFor={courseId} className="lead-label">
-          Что вас интересует
-        </label>
-        <select
-          id={courseId}
-          name="course"
-          defaultValue={defaultCourse ?? ""}
-          className="lead-input lead-select"
-        >
-          {COURSE_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </div>
+          <Field id={courseId} label="Что вас интересует">
+            <select
+              id={courseId}
+              name="course"
+              defaultValue={defaultCourse ?? ""}
+              className="lead-input lead-select"
+            >
+              {COURSE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </Field>
 
-      <div className="lead-field">
-        <label htmlFor={timeId} className="lead-label">
-          Удобное время для звонка ({LEAD_RESPONSE_HOURS})
-        </label>
-        <input
-          id={timeId}
-          name="callTime"
-          type="text"
-          maxLength={120}
-          className="lead-input"
-        />
-      </div>
+          <Field id={timeId} label="Удобное время для звонка">
+            <input
+              id={timeId}
+              name="callTime"
+              type="text"
+              maxLength={120}
+              placeholder={LEAD_RESPONSE_HOURS}
+              className="lead-input"
+            />
+          </Field>
 
-      <div className="lead-field">
-        <label htmlFor={messageId} className="lead-label">
-          Комментарий
-        </label>
-        <textarea
-          id={messageId}
-          name="message"
-          maxLength={2000}
-          rows={3}
-          className="lead-input"
-        />
-      </div>
+          <Field id={messageId} label="Комментарий">
+            <textarea
+              id={messageId}
+              name="message"
+              maxLength={2000}
+              rows={3}
+              placeholder=" "
+              className="lead-input"
+            />
+          </Field>
+        </>
+      )}
 
       {/* Honeypot */}
       <div
@@ -414,22 +453,21 @@ export default function LeadForm({
         <input id={websiteHoneypotId} name="website" type="url" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label htmlFor={marketingId} className="lead-checkbox">
-        <input
-          id={marketingId}
-          name="consent_marketing"
-          type="checkbox"
-          className="lead-checkbox-input"
-        />
-        <span>
-          <MarketingConsentLabelText />
-        </span>
-      </label>
+      {short ? null : (
+        <label htmlFor={marketingId} className="lead-checkbox">
+          <input
+            id={marketingId}
+            name="consent_marketing"
+            type="checkbox"
+            className="lead-checkbox-input"
+          />
+          <span>
+            <MarketingConsentLabelText />
+          </span>
+        </label>
+      )}
 
       <label htmlFor={consentId} className="lead-checkbox">
-        <span className="lead-required" aria-hidden>
-          *
-        </span>
         <input
           id={consentId}
           name="consent_pd"
@@ -440,10 +478,11 @@ export default function LeadForm({
         />
         <span>
           <PdConsentLabelText />
+          <span className="lead-required">&nbsp;*</span>
         </span>
       </label>
 
-      {smartCaptchaSiteKey ? (
+      {smartCaptchaSiteKey && captchaWanted ? (
         <div className="lead-smart-captcha">
           <SmartCaptcha
             // Re-key on theme change so the iframe reloads with the new colour
@@ -469,7 +508,7 @@ export default function LeadForm({
         disabled={status === "submitting"}
         className="lead-submit"
       >
-        {status === "submitting" ? "Отправляем…" : "Отправить"}
+        {status === "submitting" ? "Отправляем…" : short ? "Записаться на пробный" : "Отправить"}
       </button>
     </form>
   );
