@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
+import CourseProgramSection from "@/components/sections/CourseProgramSection";
 import FAQSection from "@/components/sections/FAQSection";
 import PricingSection from "@/components/sections/PricingSection";
-import ReviewsSection from "@/components/sections/ReviewsSection";
+import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
+import TeachersSection, { TEACHERS_FACTS } from "@/components/sections/TeachersSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { courseMediaBySlug, type CourseMedia } from "@/lib/course-media";
-import { COURSE_PACKAGES } from "@/lib/course-packages";
+import { cities } from "@/lib/cities";
+import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createCoursesItemListSchema } from "@/lib/schema";
 
@@ -81,6 +84,8 @@ const coursesCardMediaOverride: Record<string, CourseMedia> = {
   },
 };
 
+const inlineLink = "font-medium text-[#1b1b1b] underline! underline-offset-4";
+
 const learningSteps = [
   {
     tone: "card-violet-soft",
@@ -104,10 +109,37 @@ const learningSteps = [
   },
 ];
 
+const { introduction, group, individual } = COURSE_PACKAGES;
+
+/** Rows of the format comparison: self-study, small group, one to one. */
+const formatRows: readonly [string, string, string, string][] = [
+  ["Цена", introduction.priceLabel, group.priceLabel, `от ${individual.priceLabel}`],
+  [
+    "Что входит",
+    `${introduction.lessonCount} урока по 22–30 минут`,
+    `${group.lessonCount} занятий, ${group.durationHours} академических часов`,
+    `${individual.lessonCount} занятий по ${individual.lessonMinutes} минут`,
+  ],
+  [
+    "Одно занятие",
+    `около ${lessonPriceLabel("introduction")}`,
+    `около ${lessonPriceLabel("group")}`,
+    `от ${lessonPriceLabel("individual")}`,
+  ],
+  ["Преподаватель", "Нет: голос сверяете с образцом в тренажёре", "Живой урок, группа до 5 человек", "Живой урок один на один"],
+  ["Расписание", "Когда удобно вам", "Общее для группы", "Подбирается под вас"],
+  [
+    "Кому подойдёт",
+    "Попробовать язык и поставить тоны",
+    "Нужны диалоги и цена ниже, чем у репетитора",
+    "Нужен быстрый темп, экзамен к дате или занятия для ребёнка",
+  ],
+];
+
 const coursesFaqs = [
   {
     question: "Сколько стоят курсы китайского языка?",
-    answer: `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, первые 3 урока бесплатно. Мини-группа до 5 человек — ${COURSE_PACKAGES.group.priceLabel} за 8 занятий. Индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за месяц и ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут.`,
+    answer: `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, первые 3 урока бесплатно. Мини-группа до 5 человек — ${COURSE_PACKAGES.group.priceLabel} за ${COURSE_PACKAGES.group.lessonCount} занятий, около ${lessonPriceLabel("group")} за урок. Индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за месяц и ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут.`,
   },
   {
     question: "Можно ли начать учить китайский с нуля?",
@@ -127,7 +159,12 @@ const coursesFaqs = [
   {
     question: "Кто преподаёт на курсах?",
     answer:
-      "Русскоязычные преподаватели, которые ставят произношение и объясняют грамматику по-русски, и носитель путунхуа Чжао Ли — для живой речи и аудирования.",
+      "Русскоязычные преподаватели, которые учились в университетах Китая: ставят произношение и объясняют грамматику по-русски. Для живой речи и аудирования — носитель путунхуа Чжао Ли.",
+  },
+  {
+    question: "В каком городе проходят курсы?",
+    answer:
+      "Занятия идут онлайн, поэтому учиться можно из любого города: понадобятся компьютер, планшет или телефон, наушники и интернет. Время уроков подбираем под ваш часовой пояс.",
   },
   {
     question: "С какого возраста принимают детей?",
@@ -212,28 +249,87 @@ export default function CoursesIndexPage() {
             <p>
               Программы школы ChinaChild построены на единой методике, лицензированной
               департаментом города Москвы. Если вы взрослый и никогда не учили китайский —
-              начинайте с курса для взрослых: лицензированная программа HSK 1–2, разговорный
-              уровень за 6 месяцев. Если ребёнку от 7 лет — доступен адаптированный по возрасту
+              начинайте с{" "}
+              <Link href="/courses/chinese-for-adults" className={inlineLink}>
+                курса для взрослых
+              </Link>
+              : лицензированная программа HSK 1–2, разговорный уровень за 6 месяцев. Если ребёнку от 7 лет — доступен адаптированный по возрасту
               индивидуальный модуль: от 17 990 ₽ за месяц и 8 занятий по 60 минут,
               без подписки и автоматического списания. После него можно продолжить
               обучение, отдельно оплатив следующий модуль.
             </p>
             <p>
               Если у вас уже есть какая-то база и вы готовитесь к экзамену HSK — переходите на
-              страницу подготовки к HSK. Там разобраны все шесть уровней и сроки. Если вы —
-              руководитель команды и хотите обучить сотрудников, посмотрите формат бизнес-
-              китайского: мини-группы под расписание команды, отчётность HR, закрывающие
+              страницу{" "}
+              <Link href="/courses/hsk-preparation" className={inlineLink}>
+                подготовки к HSK
+              </Link>
+              . Там разобраны все шесть уровней и сроки. Если вы —
+              руководитель команды и хотите обучить сотрудников, посмотрите{" "}
+              <Link href="/courses/business-chinese" className={inlineLink}>
+                курс бизнес-китайского
+              </Link>
+              : мини-группы под расписание команды, отчётность HR, закрывающие
               документы.
             </p>
             <p>
-              Если вы не уверены в своём уровне, пройдите бесплатный тест на уровень HSK на
-              сайте chinachild.ru. По результатам мы порекомендуем подходящий курс.
+              Если вы не уверены в своём уровне, пройдите{" "}
+              <Link href="/chinese/hsk-test" className={inlineLink}>
+                бесплатный тест на уровень HSK
+              </Link>
+              . По результатам мы порекомендуем подходящий курс. Только начинаете — прочитайте,{" "}
+              <Link href="/learn/beginners" className={inlineLink}>
+                как учить китайский с нуля
+              </Link>
+              .
             </p>
           </div>
         </div>
       </section>
 
+      <CourseProgramSection title="Программа курса китайского языка по уровням" />
+
       <PricingSection />
+
+      <section className="page-shell-wide section-space">
+        <div className="card-block card-block-lg card-cream-soft">
+          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
+            Сравнение форматов: самостоятельно, в группе или индивидуально
+          </h2>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm md:text-base">
+              <thead>
+                <tr className="border-b border-[rgba(0,0,0,0.12)]">
+                  <th scope="col" className="py-4 pr-4 font-medium text-[#1b1b1b]">
+                    <span className="sr-only">Параметр</span>
+                  </th>
+                  <th scope="col" className="py-4 pr-4 font-medium text-[#1b1b1b]">Самостоятельно</th>
+                  <th scope="col" className="py-4 pr-4 font-medium text-[#1b1b1b]">Мини-группа</th>
+                  <th scope="col" className="py-4 font-medium text-[#1b1b1b]">Индивидуально</th>
+                </tr>
+              </thead>
+              <tbody>
+                {formatRows.map(([label, ...cells]) => (
+                  <tr key={label} className="border-b border-[rgba(0,0,0,0.06)] last:border-0">
+                    <th scope="row" className="py-4 pr-4 align-top font-medium text-[#1b1b1b]">{label}</th>
+                    {cells.map((cell, index) => (
+                      <td key={index} className="py-4 pr-4 align-top text-[#4b4b4b]">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-base">
+            <Link href="/repetitor-kitayskogo" className={inlineLink}>
+              Репетитор 1 на 1
+            </Link>
+            <Link href="/compare/mini-group-vs-individual" className={inlineLink}>
+              Группа или индивидуально
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="page-shell-wide section-space">
         <div className="section-head-center mx-auto max-w-3xl">
@@ -254,7 +350,9 @@ export default function CoursesIndexPage() {
         </div>
       </section>
 
-      <ReviewsSection />
+      <TeachersSection description={TEACHERS_FACTS} />
+
+      <ReviewsSection note={REVIEWS_FACTS} />
 
       <FAQSection
         id="courses-faq"
@@ -262,6 +360,21 @@ export default function CoursesIndexPage() {
         items={coursesFaqs}
         schemaId="courses-faq-schema"
       />
+
+      <section className="page-shell-wide section-space">
+        <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] text-[#262626] leading-[1.2]">
+          Курсы китайского в вашем городе
+        </h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {cities.map((city) => (
+            <li key={city.slug}>
+              <Link href={`/cities/${city.slug}`} className="tag-pill">
+                {city.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

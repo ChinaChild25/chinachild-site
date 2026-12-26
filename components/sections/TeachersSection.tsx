@@ -5,12 +5,23 @@ import SectionShell from "@/components/ui/SectionShell";
 import TeacherCard from "@/components/ui/TeacherCard";
 import { teachers } from "@/lib/site-data";
 
-export default function TeachersSection() {
+const DEFAULT_DESCRIPTION =
+  "Команда прошла подготовку в ведущих вузах региона — ЮФУ и ДГТУ. Опыт индивидуального и группового обучения — более 10 лет.";
+
+/** The same facts as in the teachers' own profiles (`lib/site-data.ts`). */
+export const TEACHERS_FACTS =
+  "Русскоязычные преподаватели, которые учились в университетах Китая, и носитель путунхуа Чжао Ли. Образование, опыт и сертификаты — в профиле каждого.";
+
+export default function TeachersSection({
+  description = DEFAULT_DESCRIPTION,
+}: {
+  description?: string;
+}) {
   return (
     <SectionShell
       id="prepodavateli"
       title="Преподаватели китайского языка ChinaChild"
-      description="Команда прошла подготовку в ведущих вузах региона — ЮФУ и ДГТУ. Опыт индивидуального и группового обучения — более 10 лет."
+      description={description}
     >
       <div className="teacher-carousel">
         {teachers.map((teacher) => (

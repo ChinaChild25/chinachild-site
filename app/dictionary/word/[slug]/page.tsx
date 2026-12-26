@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import AudioButton from "@/components/content/AudioButton";
 import StrokeOrderPreview from "@/components/content/StrokeOrderPreview";
 import {
+  getPublicRelatedWords,
   getPublicWordBySlug,
   getPublicWordSlugs,
 } from "@/lib/content/dictionary";
@@ -81,6 +82,8 @@ export default async function WordDetailPage({ params }: Props) {
     simplified: word.simplified,
     defaultDisplay: word.defaultDisplay,
   });
+
+  const relatedWords = await getPublicRelatedWords(word);
 
   const url = absoluteUrl(`/dictionary/word/${word.slug}`);
   const firstHsk = word.hskBadges[0];
@@ -224,6 +227,28 @@ export default async function WordDetailPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              {relatedWords.length > 0 ? (
+                <>
+                  <h3 className="mt-6 text-base font-medium text-[#1b1b1b]">
+                    Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}
+                  </h3>
+                  <ul className="mt-3 grid gap-x-6 gap-y-2 text-base leading-7 text-[#262626] sm:grid-cols-2">
+                    {relatedWords.map((related) => (
+                      <li key={related.slug}>
+                        <Link
+                          href={`/dictionary/word/${related.slug}`}
+                          prefetch={false}
+                          className="font-medium text-[#1b1b1b] underline! underline-offset-4"
+                        >
+                          {related.simplified}
+                        </Link>
+                        {related.pinyin ? ` ${related.pinyin}` : null}
+                        {related.translation ? ` — ${related.translation}` : null}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
             </section>
           ) : null}
         </div>
@@ -321,6 +346,17 @@ export default async function WordDetailPage({ params }: Props) {
             </h2>
             <p className="mt-3 text-base leading-7 text-white/85">
               Сохраняйте слова в карточки, повторяйте их по SRS, тренируйте письмо и следите за личным прогрессом.
+            </p>
+            <p className="mt-3 text-base leading-7 text-white/85">
+              Хотите не только переводить, но и говорить? Посмотрите{" "}
+              <Link href="/courses" prefetch={false} className="text-white underline! underline-offset-4">
+                курсы китайского языка
+              </Link>{" "}
+              с преподавателем или проверьте себя в{" "}
+              <Link href="/chinese/hsk-test" prefetch={false} className="text-white underline! underline-offset-4">
+                бесплатном тесте HSK
+              </Link>
+              .
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a

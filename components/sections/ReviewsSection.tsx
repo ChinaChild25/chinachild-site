@@ -4,7 +4,14 @@ import ReviewYandexArrow from "@/components/ui/ReviewYandexArrow";
 import SectionShell from "@/components/ui/SectionShell";
 import { getReviewYandexUrl, reviews, siteFacts } from "@/lib/site-data";
 
-export default function ReviewsSection() {
+const DEFAULT_NOTE =
+  "Лицензированная программа, преподаватели ЮФУ и ДГТУ и удобный личный кабинет — три причины, по которым ученики продолжают обучение.";
+
+/** For course and city pages: only what the licence and price pages confirm. */
+export const REVIEWS_FACTS =
+  "Лицензированная программа, группы до 5 человек и личный кабинет с записями уроков.";
+
+export default function ReviewsSection({ note = DEFAULT_NOTE }: { note?: string }) {
   return (
     <SectionShell
       id="otzyvy"
@@ -25,8 +32,7 @@ export default function ReviewsSection() {
               ★★★★★
             </div>
             <p className="mt-6 text-sm leading-[1.55] text-[#262626]/72">
-              Лицензированная программа, преподаватели ЮФУ и ДГТУ и удобный
-              личный кабинет — три причины, по которым ученики продолжают обучение.
+              {note}
             </p>
           </article>
         </Reveal>

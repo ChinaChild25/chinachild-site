@@ -2,6 +2,7 @@ import "server-only";
 import { getPublicSupabaseClient } from "@/lib/supabase/public-content";
 import { fetchAudioUrls } from "@/lib/content/audio";
 import { getPublicContentSnapshot } from "@/lib/content/public-snapshot";
+import { createRelatedWordsFinder, type RelatedWord } from "@/lib/content/related-words";
 import {
   escapeForPostgrestOr,
   normalizeQuery,
@@ -420,6 +421,32 @@ export async function getPublicWordBySlug(slug: string): Promise<WordDetail | nu
     hskBadges,
     characters,
   };
+}
+
+let relatedWordsFinder: Promise<ReturnType<typeof createRelatedWordsFinder>> | undefined;
+
+/** Other dictionary words written with the same characters. */
+export async function getPublicRelatedWords(
+  word: Pick<WordDetail, "slug" | "simplified">,
+): Promise<RelatedWord[]> {
+  relatedWordsFinder ??= getPublicContentSnapshot().then(({ tables }) => {
+    const pinyinByTermId = new Map<string, string>();
+    for (const row of tables.vocabPronunciations as PronunciationRow[]) {
+      if (row.is_primary || !pinyinByTermId.has(row.term_id)) {
+        pinyinByTermId.set(row.term_id, row.pinyin_display);
+      }
+    }
+    return createRelatedWordsFinder(
+      (tables.vocabTerms as TermRow[]).map((term) => ({
+        slug: term.slug,
+        simplified: term.simplified,
+        pinyin: pinyinByTermId.get(term.id) ?? null,
+        translation: term.base_translation_ru,
+        frequencyRank: term.frequency_rank,
+      })),
+    );
+  });
+  return (await relatedWordsFinder)(word);
 }
 
 export async function getPublicDictionaryHomeData(): Promise<{

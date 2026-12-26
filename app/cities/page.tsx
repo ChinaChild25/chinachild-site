@@ -73,9 +73,11 @@ export default function CitiesIndexPage() {
                   <p className="mt-2 max-w-[68%] text-[clamp(0.72rem,1vw,0.86rem)] leading-[1.35] text-[#303030]">
                     {city.timezone}
                   </p>
-                  <span className="sr-only">
-                    Сдача HSK — {city.hskCenter}.
-                  </span>
+                  {city.hskCenters.length > 0 ? (
+                    <span className="sr-only">
+                      Сдача HSK — {city.hskCenters.map((center) => center.name).join(", ")}.
+                    </span>
+                  ) : null}
 
                   <span
                     className="absolute bottom-[7.5%] left-[7.5%] inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#171717] text-[#171717] opacity-60 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
