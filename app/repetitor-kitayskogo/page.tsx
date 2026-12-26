@@ -8,6 +8,7 @@ import ReviewsSection from "@/components/sections/ReviewsSection";
 import FAQSection from "@/components/sections/FAQSection";
 import Reveal from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createPageGraph } from "@/lib/schema";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
@@ -15,7 +16,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-conf
 export const metadata: Metadata = buildMetadata({
   title: "Репетитор китайского языка онлайн: занятия с нуля | ChinaChild",
   description:
-    "Репетитор китайского онлайн: индивидуально с нуля до HSK 6, преподаватели ЮФУ и ДГТУ, носители путунхуа. Лицензия Москвы и документы для социального налогового вычета.",
+    `Репетитор китайского языка онлайн: с нуля до HSK 6, взрослым и детям от 7 лет. ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут от ${COURSE_PACKAGES.individual.priceLabel}, лицензия, бесплатный пробный урок.`,
   path: "/repetitor-kitayskogo",
   keywords: [
     "репетитор китайского",

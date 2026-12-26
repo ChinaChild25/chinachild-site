@@ -72,7 +72,7 @@ export default async function GlossaryPage() {
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         illustration="/heroes/glossary.webp"
-        illustrationAlt="Иероглиф 汉"
+        illustrationAlt="Иероглиф 汉 (hàn) — глоссарий китайского языка"
         illustrationWidth={1201}
         illustrationHeight={1065}
       />

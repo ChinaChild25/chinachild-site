@@ -17,7 +17,7 @@ const orbitItems: Array<{
 }> = [
   {
     src: "/hero/orbit/asian%20male%20student%20portrait.webp",
-    alt: "Студент ChinaChild",
+    alt: "Студент учит китайский язык онлайн в ChinaChild",
     icon: "star",
     className: "home-hero-orbit-card--top-left",
     iconSide: "right",
@@ -26,7 +26,7 @@ const orbitItems: Array<{
   },
   {
     src: "/hero/orbit/purple-haired%20male%20student%20portrait.webp",
-    alt: "Студент ChinaChild",
+    alt: "Студент учит китайский язык онлайн в ChinaChild",
     icon: "chat",
     className: "home-hero-orbit-card--top-right",
     iconSide: "right",
@@ -35,7 +35,7 @@ const orbitItems: Array<{
   },
   {
     src: "/hero/orbit/female%20student%20with%20glasses.webp",
-    alt: "Студентка ChinaChild",
+    alt: "Студентка учит китайский язык онлайн в ChinaChild",
     icon: "mic",
     className: "home-hero-orbit-card--left",
     iconSide: "left",
@@ -43,7 +43,7 @@ const orbitItems: Array<{
   },
   {
     src: "/hero/orbit/smiling%20male%20student%20with%20backpack.webp",
-    alt: "Студент ChinaChild",
+    alt: "Студент учит китайский язык онлайн в ChinaChild",
     icon: "headphones",
     className: "home-hero-orbit-card--right",
     iconSide: "right",
@@ -51,7 +51,7 @@ const orbitItems: Array<{
   },
   {
     src: "/hero/orbit/smiling%20indian%20female%20student.webp",
-    alt: "Студентка ChinaChild",
+    alt: "Студентка учит китайский язык онлайн в ChinaChild",
     icon: "heart",
     className: "home-hero-orbit-card--bottom-left",
     iconSide: "left",
@@ -59,7 +59,7 @@ const orbitItems: Array<{
   },
   {
     src: "/hero/orbit/african%20college%20student%20portrait.webp",
-    alt: "Студент ChinaChild",
+    alt: "Студент учит китайский язык онлайн в ChinaChild",
     icon: "trophy",
     className: "home-hero-orbit-card--bottom-right",
     iconSide: "right",

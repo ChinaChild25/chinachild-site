@@ -81,7 +81,7 @@ export default async function LearnHskHub() {
         }}
         secondaryCta={{ label: "Курс подготовки", href: "/courses/hsk-preparation" }}
         illustration="/heroes/hsk.webp"
-        illustrationAlt="3D иллюстрация HSK в фиолетовом цвете"
+        illustrationAlt="HSK — международный экзамен по китайскому языку"
         illustrationWidth={1134}
         illustrationHeight={499}
       />

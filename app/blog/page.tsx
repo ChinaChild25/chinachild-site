@@ -8,9 +8,9 @@ import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Блог ChinaChild о китайском языке | Статьи для детей и взрослых",
+    title: "Блог о китайском языке: слова, иероглифы, HSK — ChinaChild",
     description:
-      "Практические статьи ChinaChild про китайский язык: как начать ребёнку, как готовиться к HSK и зачем бизнесу китайский в 2026 году.",
+      "Статьи о китайском языке для начинающих: фразы с пиньинем и переводом, иероглифы, грамматика, подготовка к HSK, праздники и культура Китая.",
     path: "/blog",
     keywords: [
       "блог про китайский язык",

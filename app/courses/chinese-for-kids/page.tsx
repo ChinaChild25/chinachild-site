@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Китайский язык для детей от 7 лет онлайн — ChinaChild",
     description:
-      "Курс китайского для детей от 7 лет и подростков: программа по возрасту, индивидуальный модуль от 17 990 ₽ за месяц и мини-группы. Налоговый вычет для родителя.",
+      `Китайский язык для детей и школьников от 7 лет онлайн: программа по возрасту, подготовка к ОГЭ и ЕГЭ, индивидуально от ${COURSE_PACKAGES.individual.priceLabel}. Бесплатный пробный урок.`,
     path: "/courses/chinese-for-kids",
     keywords: [
       "китайский язык для детей",

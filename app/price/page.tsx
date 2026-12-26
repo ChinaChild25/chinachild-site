@@ -4,16 +4,18 @@ import PageHero from "@/components/layout/PageHero";
 import PricingSection from "@/components/sections/PricingSection";
 import FAQSection from "@/components/sections/FAQSection";
 import TaxDeductionCalculator from "@/components/calculators/TaxDeductionCalculator";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { faqs } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Цены на курсы китайского языка ChinaChild — тарифы и оплата",
   description:
-    "Индивидуальный модуль ChinaChild — 17 990 ₽ за месяц и 8 занятий по 60 минут, без подписки и автоматического списания. Следующий модуль оплачивается отдельно по решению ученика.",
+    `Цены на курсы китайского языка: самостоятельно ${COURSE_PACKAGES.introduction.priceLabel}, мини-группа ${COURSE_PACKAGES.group.priceLabel}, индивидуально от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий. Без подписки, пробный урок бесплатно.`,
   path: "/price",
   keywords: [
     "цены на курсы китайского",
+    "сколько стоят курсы китайского языка",
     "стоимость HSK",
     "сколько стоит выучить китайский",
     "цена занятий с репетитором китайского",
@@ -41,7 +43,7 @@ export default function PricePage() {
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         illustration="/heroes/price.webp"
-        illustrationAlt="3D иллюстрация ценника в фиолетовом цвете"
+        illustrationAlt="Цены на курсы китайского языка: фиолетовый ценник"
         illustrationWidth={1254}
         illustrationHeight={1254}
       />
