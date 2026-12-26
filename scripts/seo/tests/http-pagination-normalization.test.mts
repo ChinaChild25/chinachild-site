@@ -7,7 +7,10 @@ import {
   validateGaZeroDimensionResponseForTest,
 } from "../collectors/google-analytics.mts";
 import { validateSearchConsoleResponseForTest } from "../collectors/google-search-console.mts";
-import { normalizeEmptyMetrikaGoalTotalsForTest } from "../collectors/yandex-metrika.mts";
+import {
+  dimensionCell,
+  normalizeEmptyMetrikaGoalTotalsForTest,
+} from "../collectors/yandex-metrika.mts";
 import { splitYandexQueryText } from "../collectors/yandex-webmaster.mts";
 import {
   ProviderHttpError,
@@ -66,6 +69,12 @@ test("configured zero-count goals and key events remain in normalized output", (
   assert.equal(metrika[0].goalName, "Configured goal");
   assert.equal(metrika[0].period, "previous");
   assert.equal(metrika[0].conversions, 0);
+});
+
+test("Metrika keeps unattributed rows and still rejects a malformed dimension", () => {
+  assert.deepEqual(dimensionCell({ name: null, id: null }, "row"), { name: "(not set)" });
+  assert.deepEqual(dimensionCell({ name: null, id: "organic" }, "row"), { id: "organic", name: "organic" });
+  assert.throws(() => dimensionCell({}, "row"), /missing dimension name and id/);
 });
 
 test("GA4 generate_lead is retained as an event-count lead candidate even when it is not a key event", () => {

@@ -107,7 +107,7 @@ function goalsFromResponse(raw: Record<string, unknown>): GoalDefinition[] {
   );
 }
 
-function dimensionCell(
+export function dimensionCell(
   value: unknown,
   context: string,
 ): { id?: string; name: string } {
@@ -119,7 +119,11 @@ function dimensionCell(
       : typeof record.id === "string" || typeof record.id === "number"
         ? String(record.id)
         : "";
-  if (!name) throw new Error(`${context}: missing dimension name and id`);
+  if (!name) {
+    // Metrica returns an explicit null name for visits it could not attribute.
+    if (record.name === null) return { name: "(not set)" };
+    throw new Error(`${context}: missing dimension name and id`);
+  }
   return {
     id:
       typeof record.id === "string" || typeof record.id === "number"
