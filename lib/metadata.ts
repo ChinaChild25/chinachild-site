@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { fitMetadataTitle } from "@/lib/metadata-title";
 
-const MAX_METADATA_TITLE_LENGTH = 60;
 
 type ArticleMeta = {
   publishedTime: string;
@@ -67,26 +67,6 @@ function hasCustomOgRoute(path: string) {
   }
 
   return DYNAMIC_CUSTOM_OG_PREFIXES.some((prefix) => path.startsWith(prefix));
-}
-
-function fitMetadataTitle(title: string) {
-  if (title.length <= MAX_METADATA_TITLE_LENGTH) {
-    return title;
-  }
-
-  const hardLimit = title.slice(0, MAX_METADATA_TITLE_LENGTH + 1);
-  const separatorIndex = Math.max(
-    hardLimit.lastIndexOf(" — "),
-    hardLimit.lastIndexOf(" | "),
-    hardLimit.lastIndexOf(": "),
-  );
-
-  if (separatorIndex >= 42) {
-    return title.slice(0, separatorIndex).trim();
-  }
-
-  const wordIndex = title.lastIndexOf(" ", MAX_METADATA_TITLE_LENGTH);
-  return title.slice(0, wordIndex >= 42 ? wordIndex : MAX_METADATA_TITLE_LENGTH).trim();
 }
 
 export function buildMetadata({

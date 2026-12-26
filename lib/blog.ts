@@ -4,6 +4,8 @@ import path from "node:path";
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Search-result title; the visible heading stays `title`. */
+  searchTitle: string;
   description: string;
   excerpt: string;
   category: string;
@@ -160,6 +162,7 @@ function buildBlogPost(slug: string, source: string): BlogPost {
   return {
     slug,
     title: fields.title ?? slug,
+    searchTitle: fields.seoTitle ?? fields.title ?? slug,
     description: fields.description ?? "",
     excerpt: fields.excerpt ?? fields.description ?? "",
     category: fields.category ?? "Блог",

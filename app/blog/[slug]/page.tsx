@@ -303,7 +303,7 @@ export async function generateMetadata({
   const author = teachers.find((t) => t.slug === post.authorSlug) ?? teachers[0];
 
   return buildMetadata({
-    title: `${post.title} | Блог ChinaChild`,
+    title: `${post.searchTitle} | Блог ChinaChild`,
     description: post.description,
     path: `/blog/${post.slug}`,
     keywords: post.keywords,

@@ -22,7 +22,7 @@ import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 const PAGE_PATH = "/chinese/hsk-test";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Тест на уровень HSK онлайн бесплатно — Яндекс Практикум ChinaChild",
+  title: "Тест на знание китайского языка онлайн: уровень HSK 1–4",
   description:
     "Пройдите бесплатный тест HSK онлайн за 10 минут. Определим ваш уровень китайского от HSK 1 до HSK 4 по словарному запасу, грамматике и чтению.",
   path: PAGE_PATH,

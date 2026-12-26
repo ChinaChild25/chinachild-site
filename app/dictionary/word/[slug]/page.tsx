@@ -137,9 +137,9 @@ export default async function WordDetailPage({ params }: Props) {
                 ) : null}
               </div>
             ) : null}
-            <p className={`${wordHanziDisplayClass} text-[#1b1b1b]`}>
+            <h1 className={`${wordHanziDisplayClass} leading-none! tracking-tight! text-[#1b1b1b]`}>
               {word.simplified}
-            </p>
+            </h1>
             {word.traditional && word.traditional !== word.simplified ? (
               <p className="mt-3 text-sm text-[#9a9a9a]">
                 Традиционное написание: <span className="text-[#4b4b4b]">{word.traditional}</span>

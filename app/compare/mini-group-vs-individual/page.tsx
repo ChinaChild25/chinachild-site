@@ -7,7 +7,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Мини-группа или индивидуально — какой формат китайского выбрать",
+  title: "Мини-группа или индивидуальные занятия китайским",
   description:
     "Мини-группа до 5 vs индивидуально по китайскому: темп, стоимость, гибкость, мотивация. Что выбрать новичку и занятому взрослому — таблица сравнения.",
   path: "/compare/mini-group-vs-individual",
