@@ -1,6 +1,6 @@
 :global(.cs) .hero {
   background: var(--s-lime);
-  min-height: min(820px, calc(100svh - 128px));
+  min-height: min(640px, calc(100svh - 128px));
   display: grid;
   grid-template-columns: 1fr 1fr;
   color: var(--s-forest);
@@ -27,11 +27,11 @@
 :global(.cs) .toy {
   align-self: center;
   width: 100%;
-  max-width: 760px;
-  justify-self: end;
+  max-width: 590px;
+  justify-self: center;
   display: block;
   cursor: pointer;
-  padding: 0 4%;
+  padding: 0 4% 24px;
 }
 
 :global(.cs) .toy :global(.cs-hanzi) {
@@ -121,13 +121,13 @@
 :global(.cs) .toy small {
   display: block;
   text-align: center;
-  font-size: 18px;
+  font-size: 17px;
   margin-top: 4px;
 }
 
 :global(.cs) .ages {
-  padding: clamp(20px, 4vw, 60px);
-  min-height: 760px;
+  padding: clamp(18px, 3.04vw, 46px);
+  min-height: 610px;
   transition: background-color .45s;
   background: var(--s-orange);
   display: flex;
@@ -160,18 +160,18 @@
 
 :global(.cs) .ages .panel img {
   width: 100%;
-  margin-bottom: calc(clamp(20px, 4vw, 60px) * -1 - 20px);
+  margin-bottom: calc(clamp(18px, 3.04vw, 46px) * -1 - 20px);
   border-radius: 18px;
 }
 
 :global(.cs) .ages .tabs {
   display: flex;
-  gap: clamp(14px, 3.4vw, 56px);
+  gap: clamp(14px, 2.58vw, 43px);
   margin-top: 26px;
 }
 
 :global(.cs) .ages .tabs button {
-  font-size: clamp(38px, 8.6vw, 132px);
+  font-size: clamp(34px, 6.36vw, 98px);
   letter-spacing: -.065em;
   line-height: 1;
   opacity: .6;
@@ -204,7 +204,7 @@
 }
 
 :global(.cs) .ages .panel h3 {
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: clamp(25px, 2.22vw, 31px);
 }
 
 :global(.cs) .game {
@@ -216,7 +216,7 @@
 :global(.cs) .game p {
   grid-column: 1/-1;
   margin: 0 0 4px !important;
-  font-size: 22px;
+  font-size: 19px;
 }
 
 :global(.cs) .game button {
@@ -224,7 +224,7 @@
   border-radius: 28px;
   background: #fff;
   color: #1f1f1f;
-  font: 700 clamp(56px, 8vw, 118px)/1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(50px, 5.92vw, 87px)/1 "Studio Kai", "Kaiti SC", serif;
   text-align: center;
   transition: transform .2s var(--s-out), background-color .2s;
 }
@@ -242,7 +242,7 @@
 }
 
 :global(.cs) .exams {
-  font-size: clamp(76px, 12vw, 190px);
+  font-size: clamp(68px, 8.88vw, 141px);
   line-height: .86;
   letter-spacing: -.07em;
   color: var(--s-lime);
@@ -253,45 +253,81 @@
   display: block;
 }
 
+/* Кабинет ребёнка: два окна лежат на круге и вылезают за него. */
 :global(.cs) .parents {
-  min-height: 720px;
   display: grid;
-  grid-template-columns: 1.75fr 1fr;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
 }
 
 :global(.cs) .parents .screens {
-  background: var(--s-lilac);
+  position: relative;
   display: grid;
   align-content: center;
-  gap: 20px;
-  padding: clamp(20px, 3.4vw, 56px);
+  padding: clamp(30px, 4vw, 64px) 0;
+}
+
+.parents .screens::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: clamp(-120px, -6vw, -50px);
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--s-lilac);
+  transform: translateY(-50%);
 }
 
 :global(.cs) .parents .screens img {
-  border-radius: 22px;
-  width: 100%;
+  position: relative;
+  justify-self: end;
+  width: 90%;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(31 31 31 / 0.14);
 }
 
 :global(.cs) .parents .screens img + img {
-  width: 86%;
-  justify-self: end;
+  justify-self: start;
+  width: 74%;
+  margin-top: -44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parents .screens img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    .parents .screens img + img {
+      --from: -9%;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(var(--from, 9%));
+  }
 }
 
 :global(.cs) .parents .parentsText {
-  padding: clamp(24px, 3vw, 44px);
   display: flex;
   flex-direction: column;
 }
 
 :global(.cs) .parents h2 {
-  font-size: clamp(28px, 3vw, 42px);
+  margin-bottom: 20px;
 }
 
 :global(.cs) .parents ul {
   list-style: none;
   padding: 0;
-  margin-top: auto;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.35;
 }
 
@@ -344,13 +380,13 @@
 :global(.cs) .classes tbody th {
   font-weight: 400;
   text-align: left;
-  font-size: clamp(22px, 2.2vw, 32px);
+  font-size: clamp(20px, 1.63vw, 24px);
   letter-spacing: -.03em;
   width: 26%;
 }
 
 :global(.cs) .classes tbody td:last-child {
-  font-size: 20px;
+  font-size: 18px;
   text-align: right;
   white-space: nowrap;
 }
@@ -386,7 +422,7 @@
 :global(.cs) .start {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: clamp(30px, 6vw, 100px);
+  gap: clamp(28px, 4.56vw, 76px);
 }
 
 :global(.cs) .start h2 {
@@ -410,7 +446,7 @@
 
 :global(.cs) .start li::before {
   content: counter(s);
-  font-size: clamp(48px, 5.4vw, 80px);
+  font-size: clamp(43px, 4vw, 59px);
   line-height: .86;
   letter-spacing: -.05em;
   color: var(--s-orange);
@@ -421,42 +457,46 @@
   color: var(--s-sub);
 }
 
+/* Один на один — круг, группа — капсула. */
 :global(.cs) .formats {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 16px;
+  grid-template-columns: 1fr 1.48fr;
+  gap: 12px;
 }
 
 :global(.cs) .formats > div {
-  border-radius: var(--s-r);
-  padding: clamp(22px, 3vw, 44px);
-  min-height: 600px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-:global(.cs) .formats img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -52%);
-  width: min(400px, 86%);
-}
-
-:global(.cs) .formats h3,
-:global(.cs) .formats p {
-  position: relative;
+  display: grid;
+  align-content: center;
+  color: #1f1f1f;
 }
 
 :global(.cs) .formats > .solo {
+  justify-items: center;
+  aspect-ratio: 1;
+  padding: 0 13%;
+  border-radius: 50%;
   background: var(--s-pink);
+  text-align: center;
 }
 
 :global(.cs) .formats > .group {
+  grid-template-columns: auto 1fr;
+  gap: 0 clamp(20px, 3vw, 48px);
+  align-items: center;
+  padding: 0 clamp(60px, 7vw, 116px);
+  border-radius: 999px;
   background: var(--s-violet);
   color: #fff;
+}
+
+.formats > .group h3 {
+  grid-column: 2;
+  align-self: end;
+}
+
+.formats > .group .size {
+  grid-row: 1 / 3;
+  grid-column: 1;
 }
 
 :global(.cs) .formatsNote {
@@ -468,10 +508,10 @@
 }
 
 :global(.cs) .formats b.size {
-  font-size: clamp(190px, 25vw, 380px);
+  margin: 6px 0 4px;
+  font-size: clamp(150px, 15.4vw, 236px);
   line-height: .86;
   letter-spacing: -.07em;
-  margin-top: 26px;
   white-space: nowrap;
 }
 
@@ -485,44 +525,45 @@
 }
 
 :global(.cs) .formats .sum {
-  margin-top: auto;
-  padding-top: 30px;
-  position: relative;
+  margin-top: 14px;
 }
 
 :global(.cs) .formats b {
   font-weight: 400;
-  font-size: clamp(38px, 4.6vw, 68px);
+  font-size: clamp(34px, 3.4vw, 50px);
   letter-spacing: -.05em;
   line-height: 1;
 }
 
+/* Портрет стоит в арке, текст открыт. */
 :global(.cs) .teacher {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: end;
-  background: var(--s-pink);
-  min-height: 600px;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
 }
 
 :global(.cs) .teacher :global(.cs-lead) {
-  max-width: 480px;
   margin-top: 18px;
 }
 
-:global(.cs) .teacher img {
-  width: min(600px, 96%);
-  justify-self: center;
-  align-self: end;
+.teacher > div {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
 }
 
-:global(.cs) .teacher > div {
-  padding: var(--s-in);
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 30px;
+.teacher > div > div > p:first-child {
+  color: var(--s-sub);
+}
+
+:global(.cs) .teacher img {
+  justify-self: end;
+  width: min(560px, 100%);
+  height: auto;
+  padding-top: 72px;
+  border-radius: 999px 999px var(--s-r) var(--s-r);
+  background: var(--s-sky);
 }
 
 :global(.cs) .startSide {
@@ -542,7 +583,7 @@
 }
 
 :global(.cs) .parents li :global(.cs-ic) {
-  font-size: 42px;
+  font-size: 32px;
 }
 
 :global(.cs) .parents li span {
@@ -559,16 +600,46 @@
   }
 }
 
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-height: 560px) {
   :global(.cs) .start .startSide {
     position: sticky;
     top: 100px;
     align-self: start;
   }
+}
 
+@media (min-width: 761px) {
   :global(.cs) .start .startSide img {
     flex: none;
     height: min(520px, 56vh);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  :global(.cs) .formats {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .formats > .solo,
+  :global(.cs) .formats > .group {
+    grid-template-columns: 250px 1fr;
+    justify-items: start;
+    gap: 0 40px;
+    aspect-ratio: auto;
+    padding: 34px 90px;
+    border-radius: 999px;
+    text-align: left;
+  }
+
+  .formats > .solo h3,
+  .formats > .solo .sum {
+    grid-column: 2;
+  }
+
+  .formats > .solo .size {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    align-self: center;
   }
 }
 
@@ -642,21 +713,20 @@
     grid-template-columns: 1fr;
   }
 
-  :global(.cs) .parents .screens {
-    padding: 22px 14px;
-    gap: 12px;
+  .parents .screens::before {
+    width: 88%;
   }
 
   :global(.cs) .parents .screens img {
-    border-radius: 14px;
-    aspect-ratio: 1.06;
+    width: 100%;
+    aspect-ratio: 1.2;
     object-fit: cover;
     object-position: 0 50%;
   }
 
   :global(.cs) .parents .screens img + img {
-    width: 100%;
-    aspect-ratio: 1.75;
+    width: 92%;
+    aspect-ratio: 1.9;
     object-position: 0 100%;
   }
 
@@ -724,8 +794,24 @@
     grid-template-columns: 1fr;
   }
 
-  :global(.cs) .formats > div {
-    min-height: 480px;
+  :global(.cs) .formats > .solo {
+    aspect-ratio: auto;
+    padding: 80px 34px;
+    border-radius: 190px;
+  }
+
+  :global(.cs) .formats > .group {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 80px 34px;
+    border-radius: 190px;
+    text-align: center;
+  }
+
+  .formats > .group h3,
+  .formats > .group .size {
+    grid-row: auto;
+    grid-column: 1;
   }
 
   :global(.cs) .teacher {

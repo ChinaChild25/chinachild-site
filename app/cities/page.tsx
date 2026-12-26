@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import FAQSection from "@/components/sections/FAQSection";
+import { StudioFaq, StudioFinal } from "@/components/studio/Studio";
 import Reveal from "@/components/ui/Reveal";
 import { cities } from "@/lib/cities";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
@@ -96,7 +96,7 @@ export default function CitiesIndexPage() {
                       {city.name}
                     </h2>
                     {city.licensedRegion ? (
-                      <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-semibold text-[#1b1b1b] shadow-sm backdrop-blur-sm">
+                      <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-semibold text-[#171717] shadow-sm backdrop-blur-sm">
                         Лицензия
                       </span>
                     ) : null}
@@ -135,11 +135,21 @@ export default function CitiesIndexPage() {
         </div>
       </section>
 
-      <FAQSection
-        title="Вопросы о курсах китайского в городах"
-        items={CITIES_FAQS}
-        schemaId="cities-faq-schema"
-      />
+      <div className="cs cs-under">
+        <StudioFaq title="Вопросы о курсах китайского в городах" items={CITIES_FAQS} schemaId="cities-faq-schema" />
+
+        <StudioFinal
+          title="Попробуйте урок в своём городе"
+          text="60 минут с преподавателем онлайн, в удобное для вас местное время. Проверим уровень, обсудим цель и покажем платформу."
+          pattern={["mi", "#1f5bff", "#cfe3ff"]}
+          background="#e3eeff"
+          source="cities-final"
+        >
+          <p className="cs-contacts">
+            <Link href="/courses">Все курсы</Link>
+          </p>
+        </StudioFinal>
+      </div>
     </main>
   );
 }

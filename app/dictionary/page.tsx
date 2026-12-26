@@ -3,7 +3,6 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import HskDeckCard from "@/components/content/HskDeckCard";
 import DictionaryAboutInfo from "@/components/content/DictionaryAboutInfo";
 import DictionaryHomeSearch from "@/components/content/DictionaryHomeSearch";
 import DictionarySearchResults from "@/components/content/DictionarySearchResults";
@@ -12,6 +11,8 @@ import {
   searchPublicDictionary,
 } from "@/lib/content/dictionary";
 import { formatWordCountRu } from "@/lib/content/labels";
+import { Essay } from "@/components/studio/Blocks";
+import { LevelBars } from "@/components/studio/Library";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
 
@@ -127,69 +128,43 @@ export default async function DictionaryPage({
 
       {searchResult ? <DictionarySearchResults result={searchResult} /> : null}
 
-      {!query
-        ? versions.map((version) => {
-            if (version.decks.length === 0) {
-              return (
-                <section key={version.id} className="page-shell-wide section-space">
-                  <header className="mb-6">
-                    <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-                      {version.label}
-                    </h2>
-                    <p className="mt-3 text-base leading-7 text-[#4b4b4b]">{version.description}</p>
-                  </header>
-                  <p className="text-sm text-[#9a9a9a]">
-                    Списки этого уровня появятся после импорта production-словаря.
-                  </p>
-                </section>
-              );
-            }
-            return (
-              <section key={version.id} className="page-shell-wide section-space">
-                <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                  <div className="max-w-2xl">
-                    <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-                      {version.label}
-                    </h2>
-                    <p className="mt-3 text-base leading-7 text-[#4b4b4b]">{version.description}</p>
-                  </div>
-                  <p className="text-sm text-[#9a9a9a]">
+      {!query ? (
+        <div className="cs cs-under">
+          {versions.map((version, index) => (
+            <section key={version.id}>
+              <div className="cs-head">
+                <h2>{version.label}</h2>
+                <p>{version.description}</p>
+                {version.decks.length > 0 ? (
+                  <p>
                     Всего по плану: {formatWordCountRu(version.totalPlanned)}.
                     {version.totalImported > 0 ? ` Загружено: ${version.totalImported}.` : null}
                   </p>
-                </header>
-                <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                  {version.decks.map((deck, index) => (
-                    <li key={deck.id}>
-                      <HskDeckCard deck={deck} paletteIndex={index} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })
-        : null}
+                ) : null}
+              </div>
+              {version.decks.length > 0 ? (
+                <LevelBars decks={version.decks} tone={index % 2 ? "orange" : "violet"} />
+              ) : (
+                <p>Списки этого уровня появятся после импорта production-словаря.</p>
+              )}
+            </section>
+          ))}
 
-      {!query ? (
-        <section className="page-shell-wide section-space">
-          <div className="card-block card-block-lg card-violet-soft">
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-              1000 самых частотных китайских слов
-            </h2>
-            <p className="mt-3 text-base leading-7 text-[#4b4b4b]">
+          <Essay title="1000 самых частотных китайских слов" sign={["词", "cí", "слово"]} tone="blue">
+            <p className="cs-lead">
               Частотный список появится после импорта production-словаря. Сейчас вы можете изучать
-              слова по уровням HSK выше — они охватывают основу активного словарного запаса.
+              слова по уровням HSK выше&nbsp;— они охватывают основу активного словарного запаса.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/dictionary/hsk/new-hsk/1" className="btn-pill btn-ink">
+            <div className="cs-actions">
+              <Link href="/dictionary/hsk/new-hsk/1" className="cs-btn">
                 Начать с Нового HSK 1
               </Link>
-              <Link href="/dictionary/hsk" className="btn-pill btn-white">
+              <Link href="/dictionary/hsk" className="cs-link">
                 Все версии HSK
               </Link>
             </div>
-          </div>
-        </section>
+          </Essay>
+        </div>
       ) : null}
     </main>
   );

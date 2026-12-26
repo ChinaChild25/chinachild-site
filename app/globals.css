@@ -2341,14 +2341,15 @@ html[data-theme="dark"] .theme-toggle-thumb {
 
 /* Поле: подпись внутри, при вводе встаёт в разрыв рамки. Рамку рисует
    fieldset, разрыв — его legend, поэтому фон под полем может быть любым. */
-.lead-form {
+.lead-form,
+.lead-fields {
   --fl-text: var(--ink);
   --fl-label: #5c5b58;
-  --fl-line: rgba(31, 31, 31, 0.28);
+  --fl-line: rgba(31, 31, 31, 0.26);
   --fl-line-hover: rgba(31, 31, 31, 0.6);
   --fl-focus: var(--ink);
-  --fl-hover: rgba(127, 127, 127, 0.08);
-  --fl-error: #e23b30;
+  --fl-hover: rgba(255, 255, 255, 0.72);
+  --fl-error: #c4271d;
 }
 
 .lead-field {
@@ -2357,7 +2358,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
 
 .lead-label {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 20px;
   left: 20px;
   max-width: calc(100% - 40px);
@@ -2395,6 +2396,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
 
 .lead-notch {
   position: absolute;
+  z-index: 2;
   inset: -9px 0 0;
   min-width: 0;
   margin: 0;
@@ -2426,6 +2428,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
 }
 
 .lead-input:focus::placeholder {
+  color: var(--fl-label);
   color: color-mix(in srgb, var(--fl-label) 70%, transparent);
 }
 
@@ -2511,14 +2514,14 @@ textarea.lead-input {
   text-underline-offset: 2px;
 }
 
+/* Рамку и углы рисует сам виджет: обрезка с нашей стороны срезала ему углы. */
 .lead-smart-captcha {
   min-height: 100px;
-  /* Закругляем углы контейнера так же, как у инпутов формы, и подрезаем
-     дочерний iframe Yandex'а, чтобы он не торчал прямыми краями за пределы
-     карточки. Сам виджет внутри тоже даёт радиус, но без overflow:hidden
-     наружный край у нас оставался острым. */
-  border-radius: var(--radius-input);
-  overflow: hidden;
+}
+
+/* Иначе в тёмной теме Chrome кладёт под виджет белую подложку. */
+.lead-smart-captcha iframe {
+  color-scheme: light;
 }
 
 .lead-error {
@@ -4650,10 +4653,12 @@ html[data-theme="dark"] {
     border: 0;
   }
 
+  .lead-fields,
   .lead-form:not(.lead-dialog-card .lead-form, .cs-on .lead-form) {
     --fl-label: #b9b8b4;
     --fl-line: rgba(255, 255, 255, 0.28);
     --fl-line-hover: rgba(255, 255, 255, 0.6);
+    --fl-hover: rgba(255, 255, 255, 0.06);
     --fl-error: #ff7a6e;
   }
 
@@ -4796,38 +4801,6 @@ html[data-theme="dark"] .violet-spotlight.is-violet-active .section-description 
   .violet-spotlight .section-title,
   .violet-spotlight .section-description {
     animation: none !important;
-  }
-}
-
-/* Hub-pill для навигации по разделам блога — отдельный класс,
-   чтобы корректно отрабатывал dark-mode. */
-.blog-hub-pill {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 10px;
-  padding: 8px 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  transition: background 160ms ease, color 160ms ease;
-}
-
-@media (hover: hover) {
-  .blog-hub-pill:hover {
-    background: #ffffff;
-  }
-}
-
-html[data-theme="dark"] {
-  .blog-hub-pill {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--ink);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-  .blog-hub-pill:hover {
-    background: rgba(255, 255, 255, 0.14);
   }
 }
 
@@ -10004,151 +9977,6 @@ img.hsk-quiz-art {
   max-height: 240px;
   margin: 0 auto 4px;
   filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.16));
-}
-
-/* ==========================================================================
-   YANDEX LOCAL WIDGETS — карта и отзывы из Яндекс.Бизнес.
-   Iframe от Яндекса не стилизуется напрямую (cross-origin),
-   поэтому даём ему светлый «карточный» фрейм с нашим radius/тенью.
-   В dark-теме оставляем фон фрейма светлым (иначе виджет смотрится
-   инородно), но окантовку и тень адаптируем под dark.
-   ========================================================================== */
-
-.yandex-widget-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-card-md);
-  background: #ffffff;
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  isolation: isolate;
-  width: 100%;
-}
-
-.yandex-widget-frame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #ffffff;
-}
-
-/* Карта — широкая короткая полоса (4:3 на мобиле, ~16:10 на десктопе). */
-.yandex-widget-frame--map {
-  aspect-ratio: 4 / 3;
-}
-
-@media (min-width: 640px) {
-  .yandex-widget-frame--map {
-    aspect-ratio: 16 / 11;
-  }
-}
-
-@media (min-width: 1024px) {
-  /* На десктопе карта живёт в flex-колонке (см. YandexLocalSection.tsx) —
-     `flex: 1` растягивает её до высоты блока отзывов. Снимаем aspect-ratio,
-     иначе ширина диктует высоту и колонки получаются разной длины. */
-  .yandex-widget-frame--map {
-    aspect-ratio: auto;
-    min-height: 420px;
-  }
-}
-
-/* Нативная карточка отзывов (заменяет сломанный Yandex iframe).
-   Светлый фон + мягкий бордер; в dark mode — тёмная поверхность с белым
-   текстом. Тени и радиус согласованы с .yandex-widget-frame, чтобы блок
-   с картой и блок с отзывами читались как пара. */
-.yandex-reviews-card {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-.yandex-reviews-card__item {
-  background: rgba(38, 38, 38, 0.04);
-}
-
-html[data-theme="dark"] .yandex-reviews-card {
-  background: #1f1c18;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-html[data-theme="dark"] .yandex-reviews-card__item {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Атрибуция Яндекса — обязательна по ToS виджета, но в дефолтном
-   embed это цветные «прозрачные» ссылки поверх карты. Прячем их
-   визуально под фреймом — оставляем clickable-полоску снизу, чтобы
-   выполнить требование атрибуции и не уродовать карточку. */
-.yandex-widget-attribution {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 6px 12px;
-  font-size: 11px;
-  line-height: 1.3;
-  color: rgba(38, 38, 38, 0.55);
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.0) 100%
-  );
-  text-align: center;
-  text-decoration: none;
-  letter-spacing: 0;
-  transition: color var(--t-base);
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.yandex-widget-attribution:hover {
-  color: rgba(38, 38, 38, 0.85);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Mobile: на тач-устройствах прокрутка iframe карты ломает
-   page-scroll. Накладываем «лоадер-плёнку» через pointer-events,
-   когда блок ещё не в фокусе — пользователь касается, и карта
-   становится интерактивной. На десктопе не нужно. */
-@media (max-width: 767px) {
-  .yandex-widget-frame iframe {
-    touch-action: pan-y;
-  }
-}
-
-/* Caption above each Yandex widget (`Карта и контакты`, `Отзывы …`).
-   Theme-aware so it reads on both the light cream card and its dark
-   equivalent. */
-.yandex-widget-caption {
-  color: rgba(38, 38, 38, 0.7);
-}
-
-html[data-theme="dark"] .yandex-widget-caption {
-  color: rgba(245, 240, 230, 0.78);
-}
-
-/* ----------------------------------------------------------------------
-   Dark mode — рамка адаптируется под тёмный фон карточки, но сам
-   iframe остаётся светлым (Яндекс не отдаёт dark-вариант через query
-   у map-widget v1, а инверсию через CSS filter применять нельзя —
-   карта станет нечитаемой). Делаем мягкий бордер и тонкое свечение,
-   чтобы виджет визуально «лежал» на тёмной подложке.
-   ---------------------------------------------------------------------- */
-html[data-theme="dark"] .yandex-widget-frame {
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-html[data-theme="dark"] .yandex-widget-attribution {
-  color: rgba(38, 38, 38, 0.55);
 }
 
 /* ==========================================================================

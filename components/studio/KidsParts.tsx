@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { glue } from "./glue";
 import { say } from "./voice";
 import s from "./kids.module.css";
 
@@ -50,7 +51,7 @@ export function AgeTabs({
     <section className={`cs-block cs-on ${s.ages}`} data-a={active}>
       <div className={s.agesHead}>
         <h2>{title}</h2>
-        <p>{lead}</p>
+        <p>{glue(lead)}</p>
       </div>
       <div className={s.tabs} role="tablist" aria-label="Возраст" onKeyDown={onKeyDown}>
         {tabs.map((tab, index) => (

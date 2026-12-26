@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { createBreadcrumbSchema, createFaqSchema, type BreadcrumbItem } from "@/lib/schema";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/site-data";
+import { glue } from "./glue";
 import { ICONS, type IconName } from "./icons";
 import { patternBackground, type PatternName } from "./patterns";
 import { STROKES, type StrokeName } from "./strokes";
@@ -64,7 +65,7 @@ export function StudioFaq({
         {items.map((item, index) => (
           <details key={item.question} open={index === 0}>
             <summary data-speakable>{item.question}</summary>
-            <p data-speakable>{item.answer}</p>
+            <p data-speakable>{glue(item.answer)}</p>
           </details>
         ))}
       </div>
@@ -78,11 +79,14 @@ export function StudioFinal({
   pattern,
   background,
   flip,
+  button,
   children,
   ...lead
 }: LeadContext & {
   title: string;
   text: ReactNode;
+  /** Текст кнопки формы, если это не запись на пробный. */
+  button?: string;
   pattern: readonly [name: PatternName, base: string, mark: string];
   background: string;
   /** Узор слева, форма справа. */
@@ -99,10 +103,16 @@ export function StudioFinal({
       <div>
         <div>
           <h2>{title}</h2>
-          <p className="cs-lead">{text}</p>
+          <p className="cs-lead">{glue(text)}</p>
           {children ?? <Contacts />}
         </div>
-        <LeadForm short source={lead.source} defaultCourse={lead.course} offerContext={lead.offerContext} />
+        <LeadForm
+          short
+          submitLabel={button}
+          source={lead.source}
+          defaultCourse={lead.course}
+          offerContext={lead.offerContext}
+        />
       </div>
       <Pattern of={pattern} />
     </section>
@@ -145,7 +155,7 @@ export function Team({ people }: { people: readonly { slug: keyof typeof TEAM; t
               <h3>
                 <Link href={`/team/${slug}`}>{name}</Link>
               </h3>
-              <p>{text}</p>
+              <p>{glue(text)}</p>
             </div>
           </li>
         );

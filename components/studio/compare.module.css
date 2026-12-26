@@ -1,5 +1,5 @@
 :global(.cs) .hero {
-  min-height: min(840px, calc(100svh - 128px));
+  min-height: min(660px, calc(100svh - 128px));
   background: #ffd9cf;
   transition: background-color .6s;
   display: grid;
@@ -35,7 +35,7 @@
 }
 
 :global(.cs) .hero h1 {
-  font-size: clamp(38px, 4.8vw, 72px);
+  font-size: clamp(34px, 3.55vw, 53px);
 }
 
 :global(.cs) .switch {
@@ -71,7 +71,7 @@
   position: relative;
   min-height: 60px;
   text-align: center;
-  font-size: 19px;
+  font-size: 17px;
   transition: color .25s;
 }
 
@@ -111,7 +111,7 @@
   right: clamp(20px, 3vw, 44px);
   bottom: clamp(18px, 2.4vw, 34px);
   text-align: right;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 :global(.cs) .hero .caption b {
@@ -126,8 +126,8 @@
 
 :global(.cs) .quiz > div {
   border-radius: var(--s-r);
-  padding: clamp(24px, 4vw, 56px);
-  min-height: 560px;
+  padding: clamp(22px, 3.04vw, 43px);
+  min-height: 450px;
   display: flex;
   flex-direction: column;
 }
@@ -152,13 +152,13 @@
   position: absolute;
   right: 4%;
   top: .02em;
-  font: 700 clamp(180px, 20vw, 310px)/1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(162px, 16.8vw, 260px)/1 "Studio Kai", "Kaiti SC", serif;
   color: rgba(255, 255, 255, .22);
 }
 
 :global(.cs) .quiz .answer h3 {
   margin-top: auto;
-  font-size: clamp(36px, 4.6vw, 68px);
+  font-size: clamp(32px, 3.4vw, 50px);
   letter-spacing: -.045em;
   line-height: 1;
 }
@@ -190,7 +190,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: clamp(18px, 1.6vw, 23px);
+  font-size: clamp(17px, 1.38vw, 20px);
   line-height: 1.25;
   letter-spacing: -.02em;
 }
@@ -209,12 +209,12 @@
 :global(.cs) .table tr > :first-child {
   width: 26%;
   padding-left: 6px;
-  color: var(--s-mute);
+  color: var(--s-note);
 }
 
 :global(.cs) .table thead th {
   border: 0;
-  font-size: clamp(24px, 2.6vw, 38px);
+  font-size: clamp(22px, 1.92vw, 28px);
   letter-spacing: -.03em;
   padding-block: 28px;
 }
@@ -250,12 +250,12 @@
 :global(.cs) .who {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: clamp(24px, 4vw, 64px);
+  gap: clamp(22px, 3.04vw, 49px);
   align-items: start;
 }
 
 :global(.cs) .who > div:nth-child(2) {
-  margin-top: clamp(0px, 12vw, 180px);
+  margin-top: clamp(0px, 9.12vw, 137px);
 }
 
 :global(.cs) .who .image {
@@ -285,7 +285,7 @@
 
 :global(.cs) .who h2 {
   margin-top: 30px;
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: clamp(25px, 2.22vw, 33px);
 }
 
 :global(.cs) .who > div > a {
@@ -357,7 +357,7 @@
   :global(.cs) .table thead tr > th {
     width: auto;
     padding: 16px 14px;
-    font-size: clamp(17px, 5.2vw, 21px);
+    font-size: clamp(17px, 4.47vw, 18px);
   }
 
   :global(.cs) .table tbody tr {

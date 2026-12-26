@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import Reveal from "@/components/ui/Reveal";
+import { TermIndex } from "@/components/studio/Library";
 import { getAllGlossaryTerms } from "@/lib/glossary";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
@@ -23,15 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
   });
 }
-
-const palette = [
-  "card-violet-soft",
-  "card-cream",
-  "card-lime-soft",
-  "card-sky",
-  "card-peach-soft",
-  "card-cream-soft",
-];
 
 export default async function GlossaryPage() {
   const terms = await getAllGlossaryTerms();
@@ -77,28 +67,11 @@ export default async function GlossaryPage() {
         illustrationHeight={1065}
       />
 
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {terms.map((term, idx) => (
-            <Reveal key={term.slug}>
-              <Link
-                href={`/glossary/${term.slug}`}
-                className={`card-block group flex h-full flex-col transition hover:-translate-y-1 ${palette[idx % palette.length]}`}
-              >
-                <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#262626]">
-                  {term.term}
-                </h2>
-                <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">
-                  {term.shortDefinition}
-                </p>
-                <div className="mt-auto pt-6 text-sm font-medium text-[#262626] underline-offset-4 group-hover:underline">
-                  Открыть →
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <div className="cs cs-under">
+        <section>
+          <TermIndex terms={terms} />
+        </section>
+      </div>
     </main>
   );
 }

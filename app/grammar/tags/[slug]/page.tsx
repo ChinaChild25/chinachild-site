@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import GrammarArticleCard from "@/components/content/GrammarArticleCard";
+import { Rules, toRule } from "@/components/studio/Library";
 import { getPublicGrammarTagBySlug, getPublicGrammarTags } from "@/lib/content/grammar";
 import { formatArticleCountRu, tagGroupLabel } from "@/lib/content/labels";
 import { buildMetadata } from "@/lib/metadata";
@@ -62,19 +62,15 @@ export default async function GrammarTagPage({ params }: Props) {
         secondaryCta={{ label: "Все теги", href: "/grammar/tags" }}
       />
 
-      <section className="page-shell-wide section-space">
-        {articles.length === 0 ? (
-          <p className="text-sm text-[#9a9a9a]">По этому тегу пока нет опубликованных статей.</p>
-        ) : (
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {articles.map((article, index) => (
-              <li key={article.id}>
-                <GrammarArticleCard article={article} paletteIndex={index} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <div className="cs cs-under">
+        <section>
+          {articles.length === 0 ? (
+            <p>По этому тегу пока нет опубликованных статей.</p>
+          ) : (
+            <Rules rules={articles.map(toRule)} />
+          )}
+        </section>
+      </div>
     </main>
   );
 }

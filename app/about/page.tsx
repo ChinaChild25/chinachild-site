@@ -2,16 +2,10 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  MAP_IFRAME_SRC,
-  YANDEX_RATING,
-  YANDEX_REVIEW_COUNT,
-  YANDEX_SHORT_URL,
-} from "@/components/sections/YandexLocalSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { OneCabinet } from "@/components/studio/AboutParts";
+import { Points, Quotes, Shapes } from "@/components/studio/Blocks";
 import { Screens, type Screen } from "@/components/studio/OnlineParts";
-import Quotes from "@/components/studio/Quotes";
 import {
   Icon,
   StudioFaq,
@@ -19,6 +13,7 @@ import {
   StudioPage,
   TrialButton,
 } from "@/components/studio/Studio";
+import YandexPlace from "@/components/studio/YandexPlace";
 import s from "@/components/studio/about.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -29,8 +24,6 @@ import {
   LICENSE_PROGRAM,
   LICENSE_REGION_INSTRUMENTAL,
   SITE_URL,
-  YANDEX_BUSINESS_PROFILE_URL,
-  YANDEX_BUSINESS_REVIEWS_URL,
 } from "@/lib/site-config";
 import { reviews } from "@/lib/site-data";
 
@@ -62,22 +55,26 @@ const facts = [
 
 const work = [
   {
+    icon: "graduation-cap",
     title: "Учим с нуля до разговорного",
     body: "По программе HSK 1–2, за 6 месяцев в мини-группах.",
   },
   {
+    icon: "document-certificate",
     title: "Работаем по лицензии Москвы",
     body: "По итогам выдаём документ для налогового вычета.",
   },
   {
+    icon: "camera-video",
     title: "Ведём уроки на своей платформе",
     body: "Видеозвонок, чат, домашка, записи занятий и тренажёр в одной вкладке браузера.",
   },
   {
+    icon: "user-multiple-accounts",
     title: "Ставим на каждый курс троих",
     body: "Русскоязычный методист, преподаватель-носитель из Китая и умный помощник в кабинете, который подсказывает между уроками.",
   },
-];
+] as const;
 
 const reasons = [
   {
@@ -223,18 +220,22 @@ const comparison = [
 
 const audiences = [
   {
+    hanzi: "童",
     title: "Детям от 7 лет",
     body: "И подросткам, которым нужен китайский для поступления, ОГЭ-сценариев или дополнительного языка. Индивидуальный модуль оплачивается за один месяц без подписки; следующий модуль приобретается отдельно.",
   },
   {
+    hanzi: "零",
     title: "Взрослым с нуля",
     body: "Бухгалтеры, дизайнеры, инженеры, мамы в декрете — все, кто хочет начать с чистого листа. Учим без академической муштры, но по структуре HSK.",
   },
   {
+    hanzi: "商",
     title: "Работающим с Китаем",
     body: "Закупки, логистика, маркетплейсы, фабрики. Курс «Бизнес-китайский» с Анастасией Ериной — лексика переговоров и переписки с поставщиками.",
   },
   {
+    hanzi: "考",
     title: "Готовящимся к HSK",
     body: "Поступление в китайский вуз, стажировка, виза. Преподаватель ведёт ученика к нужному уровню HSK по официальной структуре экзамена.",
   },
@@ -353,9 +354,9 @@ export default function AboutPage() {
           <div>
             <h2>Чтобы китайский перестал быть «когда-нибудь потом»</h2>
             <p className="cs-lead">
-              Большинство людей бросают китайский в первые два месяца — не из-за сложности языка, а
+              Большинство людей бросают китайский в первые два месяца&nbsp;— не из-за сложности языка, а
               из-за неудобных инструментов: ссылка на видеозвонок теряется, домашка лежит в одном
-              чате, преподаватель пишет в другом, конспект — в третьем.
+              чате, преподаватель пишет в другом, конспект&nbsp;— в третьем.
             </p>
             <p className="cs-lead">
               Мы собрали школу так, чтобы убрать это трение и оставить только то, что важно:
@@ -364,18 +365,9 @@ export default function AboutPage() {
           </div>
           <OneCabinet />
         </div>
-        <div className={`cs-split ${s.work}`}>
-          <div>
-            <h3>Онлайн-школа китайского с лицензией, платформой и программой</h3>
-          </div>
-          <ul className="cs-list">
-            {work.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className={s.work}>
+          <h3>Онлайн-школа китайского с лицензией, платформой и программой</h3>
+          <Points items={work} tone="violet" columns={4} />
         </div>
       </section>
 
@@ -479,8 +471,8 @@ export default function AboutPage() {
         <div className="cs-head">
           <h2>Методист, носитель и AI&nbsp;— три уровня преподавания</h2>
           <p>
-            Китайский нельзя выучить только с русскоязычным методистом — нужна живая речь. И только с
-            носителем тоже нельзя — взрослому ученику с русским языком в голове нужна логика и
+            Китайский нельзя выучить только с русскоязычным методистом&nbsp;— нужна живая речь. И только с
+            носителем тоже нельзя&nbsp;— взрослому ученику с русским языком в голове нужна логика и
             сравнение. Поэтому на каждом курсе работает связка людей и инструментов.
           </p>
         </div>
@@ -527,7 +519,7 @@ export default function AboutPage() {
             <div>
               <h3>Умный помощник в кабинете</h3>
               <p>
-                Не заменяет преподавателя — держит ритм между уроками: напоминает слабые слова, слушает
+                Не заменяет преподавателя&nbsp;— держит ритм между уроками: напоминает слабые слова, слушает
                 произношение и поднимает нужные задания в тренажёре. Работает круглосуточно.
               </p>
             </div>
@@ -543,21 +535,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <div>
+      <section>
+        <div className="cs-head">
           <h2>Кого мы учим в ChinaChild</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            Программа и темп подстраиваются под цель — поступление, экзамен, работа или просто интерес.
+          <p>
+            Программа и темп подстраиваются под цель&nbsp;— поступление, экзамен, работа или просто
+            интерес.
           </p>
         </div>
-        <ul className="cs-list">
-          {audiences.map((audience) => (
-            <li key={audience.title}>
-              <h3>{audience.title}</h3>
-              <p>{audience.body}</p>
-            </li>
-          ))}
-        </ul>
+        <Shapes items={audiences} />
       </section>
 
       <section>
@@ -566,14 +552,14 @@ export default function AboutPage() {
             <h2>Образовательная лицензия Москвы и налоговый вычет 13%</h2>
             <p className="cs-lead">
               Школа ведёт деятельность на основании лицензии {LICENSE_REGION_INSTRUMENTAL}. По итогам
-              обучения выдаём документ — его прикладывают к заявлению на налоговый вычет 13%.
+              обучения выдаём документ&nbsp;— его прикладывают к заявлению на налоговый вычет 13%.
             </p>
             <details className="cs-more">
               <summary>Подробнее</summary>
               <p>
                 Программа {LICENSE_PROGRAM} соответствует международной системе HSK и регулируется
                 ФЗ-273 «Об образовании в Российской Федерации». При наличии права можно вернуть до
-                19&nbsp;500 ₽ за своё обучение или до 14&nbsp;300 ₽ за обучение ребёнка; фактическая
+                19&nbsp;500&nbsp;₽ за своё обучение или до 14&nbsp;300&nbsp;₽ за обучение ребёнка; фактическая
                 сумма зависит от расходов, уплаченного НДФЛ и законных лимитов.
               </p>
             </details>
@@ -607,51 +593,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Quotes title="Отзывы учеников" items={reviews.slice(0, 2)} />
+      <Quotes title="Отзывы учеников" items={reviews.slice(0, 2)} tone="violet" />
 
-      <section id="yandex" className={s.place}>
-        <div>
-          <h2>ChinaChild на Яндекс.Картах</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            Школа зарегистрирована в Яндекс.Бизнесе как «Курсы китайского языка онлайн» — Москва.
-          </p>
-          <p className={s.rating}>
-            <b>{YANDEX_RATING}</b>
-            <span>
-              {YANDEX_REVIEW_COUNT} отзывов
-              <br />
-              на Яндексе
-            </span>
-          </p>
-          <div className="cs-actions">
-            <a href={YANDEX_SHORT_URL} target="_blank" rel="noopener noreferrer nofollow" className="cs-btn">
-              Открыть в Яндекс.Картах
-            </a>
-            <a
-              href={YANDEX_BUSINESS_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="cs-link"
-            >
-              Оставить отзыв
-            </a>
-            <a
-              href={YANDEX_BUSINESS_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="cs-link"
-            >
-              Карточка школы
-            </a>
-          </div>
-        </div>
-        <iframe
-          src={MAP_IFRAME_SRC}
-          title="Карта: ChinaChild — курсы китайского языка онлайн, Москва"
-          loading="lazy"
-          allowFullScreen
-        />
-      </section>
+      <YandexPlace />
 
       <StudioFaq title="Вопросы о школе" items={faqs} />
 

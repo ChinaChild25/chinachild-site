@@ -4,7 +4,7 @@ import { prepareLeadMeasurement, flushMeasurementWithdrawals } from "@/lib/analy
 
 import { getLeadPageContext } from "@/lib/attribution/browser";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { InvisibleSmartCaptcha } from "@yandex/smart-captcha";
 import { trackLeadSubmitted } from "@/lib/analytics";
 import {
@@ -32,6 +32,7 @@ import {
 } from "@/lib/leads/submission-gate";
 import { CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 import type { HskTestLevel } from "@/lib/hsk-test/types";
+import Field from "@/components/forms/Field";
 
 type Props = {
   level: HskTestLevel;
@@ -58,6 +59,8 @@ export default function HskTestLeadInline({
   const [captchaVisible, setCaptchaVisible] = useState(false);
   const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const smartCaptchaSiteKey = process.env.NEXT_PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY?.trim();
+  const nameId = useId();
+  const phoneId = useId();
   const submissionId = useRef<{ id: string; signature: string } | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -209,29 +212,31 @@ export default function HskTestLeadInline({
           ref={formRef}
           onSubmit={handleSubmit}
           noValidate
-          className="hsk-test-lead-form"
+          className="hsk-test-lead-form lead-fields"
           aria-busy={status === "submitting"}
         >
-          <label className="hsk-test-name-input">
-            <span>Ваше имя</span>
+          <Field id={nameId} label="Ваше имя" required>
             <input
+              id={nameId}
               type="text"
               name="name"
               required
               autoComplete="name"
               placeholder="Например, Анна"
+              className="lead-input"
             />
-          </label>
-          <label className="hsk-test-name-input">
-            <span>Телефон</span>
+          </Field>
+          <Field id={phoneId} label="Телефон" required>
             <input
+              id={phoneId}
               type="tel"
               name="phone"
               required
               autoComplete="tel"
-              placeholder="+7"
+              placeholder="+7 999 000 00 00"
               inputMode="tel"
               maxLength={25}
+              className="lead-input"
               onChange={() => {
                 if (error) setError(null);
               }}
@@ -239,7 +244,7 @@ export default function HskTestLeadInline({
                 event.target.value = formatPhoneInput(event.target.value);
               }}
             />
-          </label>
+          </Field>
           <label className="hsk-test-lead-consent">
             <input type="checkbox" name="consent_pd" />
             <span>

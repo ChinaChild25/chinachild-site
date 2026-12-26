@@ -1,0 +1,181 @@
+/* Результаты: круги растут от разговорного уровня к поступлению. */
+:global(.cs) .outcomes,
+:global(.cs) .cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.5fr;
+  gap: 0 clamp(20px, 2.8vw, 44px);
+}
+
+.outcomes li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+}
+
+@media (min-width: 761px) {
+  .outcomes li {
+    grid-row: 1 / 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+.outcomes b {
+  display: grid;
+  place-items: center;
+  align-self: end;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eef4d9;
+  color: #2b3d28;
+  font-size: clamp(30px, 4.2vw, 66px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.outcomes li:nth-child(2) b {
+  background: var(--s-lime);
+  font-size: clamp(120px, 15vw, 232px);
+}
+
+.outcomes li:nth-child(3) b {
+  background: #2b3d28;
+  color: var(--s-lime);
+  font-size: clamp(44px, 6.4vw, 100px);
+}
+
+:global(.cs) .outcomes h2 {
+  margin-top: 28px;
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.outcomes p {
+  max-width: 440px;
+  margin-top: 10px;
+  color: var(--s-sub);
+}
+
+/* Полоса длиной в срок обучения. */
+.cases li {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
+.cases li + li {
+  margin-top: 14px;
+}
+
+.months {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  width: calc(100% * var(--months) / 8);
+  position: relative;
+  padding: clamp(22px, 2.5vw, 38px) clamp(24px, 2.8vw, 44px);
+  border-radius: 0 999px 999px 0;
+  background: var(--s-pink);
+  color: #1f1f1f;
+}
+
+/* Полоса выезжает из-за края страницы на экране любой ширины. */
+.months::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% - 1px) 0 auto;
+  width: 50vw;
+  background: inherit;
+}
+
+.cases li:last-child .months {
+  background: var(--s-orange);
+}
+
+.months b {
+  font-size: clamp(56px, 6vw, 92px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.cases small {
+  font-size: 15px;
+  color: var(--s-note);
+}
+
+:global(.cs) .cases h3 {
+  margin-top: 4px;
+}
+
+.cases p {
+  color: var(--s-sub);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .months {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: translateX(-72%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .cases li {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 14px 28px;
+  }
+
+  .cases li + li {
+    margin-top: 40px;
+  }
+
+  .months {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .outcomes {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .outcomes li:nth-child(1) b {
+    width: 46vw;
+    font-size: 34px;
+  }
+
+  .outcomes li:nth-child(2) b {
+    width: 58vw;
+    font-size: 150px;
+  }
+
+  .outcomes li:nth-child(3) b {
+    width: 74vw;
+    font-size: 62px;
+  }
+
+  .cases li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .months {
+    margin-bottom: 8px;
+    padding: 22px 26px;
+  }
+}

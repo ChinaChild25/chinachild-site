@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import { glue } from "./glue";
 import { say } from "./voice";
 import s from "./online.module.css";
 
@@ -85,7 +86,7 @@ export function Screens({ items, color }: { items: readonly Screen[]; color: str
                 {item.title}
               </button>
             </h3>
-            <p>{item.text}</p>
+            <p>{glue(item.text)}</p>
           </li>
         ))}
       </ul>

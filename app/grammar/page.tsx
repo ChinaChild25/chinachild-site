@@ -3,10 +3,11 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import GrammarArticleCard from "@/components/content/GrammarArticleCard";
+import { Aside, Rules, toRule } from "@/components/studio/Library";
+import { StudioFaq } from "@/components/studio/Studio";
+import { glue } from "@/components/studio/glue";
 import GrammarFilterBar from "@/components/content/GrammarFilterBar";
 import GrammarLoadMore from "@/components/content/GrammarLoadMore";
-import FAQSection from "@/components/sections/FAQSection";
 import { getPublicGrammarHomeData } from "@/lib/content/grammar";
 import { formatArticleCountRu } from "@/lib/content/labels";
 import { buildMetadata } from "@/lib/metadata";
@@ -195,147 +196,85 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
         illustrationFill
       />
 
-      <section className="page-shell-wide section-space">
-        <header className="mb-8 max-w-2xl">
-          <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-            С чего начать
-          </h2>
-          <p className="mt-3 text-base leading-7 text-[#4b4b4b]">
-            Шесть базовых тем, без которых не обойтись на старте.
-          </p>
-        </header>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {featuredTopics.map((topic, index) =>
-            topic.article ? (
-              <GrammarArticleCard
-                key={topic.key}
-                article={{ ...topic.article, title: topic.title, summary: topic.description }}
-                paletteIndex={index}
-              />
-            ) : (
-              <div
-                key={topic.key}
-                className={`card-block opacity-80 ${[
-                  "card-violet-soft",
-                  "card-cream",
-                  "card-lime-soft",
-                  "card-sky",
-                  "card-peach-soft",
-                  "card-cream-soft",
-                ][index % 6]}`}
-              >
-                <div className="flex flex-wrap gap-2">
-                  {topic.chips.map((chip) => (
-                    <span
-                      key={chip}
-                      className="inline-flex items-center rounded-[10px] bg-white/95 px-3 py-1.5 text-sm font-medium leading-none text-[#262626]"
-                    >
-                      {chip}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="mt-4 text-[1.35rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#262626]">
-                  {topic.title}
-                </h3>
-                <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">{topic.description}</p>
-                <p className="mt-6 text-xs text-[#9a9a9a]">Статья скоро появится.</p>
-              </div>
-            ),
+      <div className="cs cs-under">
+        <section>
+          <div className="cs-head">
+            <h2>С чего начать</h2>
+            <p>Шесть базовых тем, без которых не обойтись на старте.</p>
+          </div>
+          <Rules
+            numbered
+            rules={featuredTopics.map((topic) => ({
+              ...(topic.article ? toRule(topic.article) : { labels: [...topic.chips, "Статья скоро появится"] }),
+              key: topic.key,
+              title: topic.title,
+              summary: topic.description,
+            }))}
+          />
+        </section>
+
+        <section>
+          <div className="cs-head cs-center">
+            <h2>Все правила</h2>
+            <p>
+              Найдено {formatArticleCountRu(data.totalArticles)}. Используйте теги и поиск, чтобы
+              сузить выборку.
+            </p>
+            <p>
+              <Link href="/grammar/tags" className="cs-link">
+                Все теги
+              </Link>
+            </p>
+          </div>
+
+          <GrammarFilterBar groups={data.filters} initialQuery={query} />
+
+          {articles.length === 0 ? (
+            <p className="mt-12">
+              Ничего не нашли. Попробуйте сбросить фильтры или другой запрос.
+            </p>
+          ) : (
+            <div className="mt-12">
+              <Rules rules={articles.map(toRule)} />
+              {remaining > 0 ? (
+                <GrammarLoadMore nextLimit={limit + 21} remaining={remaining} />
+              ) : null}
+            </div>
           )}
-        </div>
-      </section>
+        </section>
 
-      <section className="page-shell-wide section-space">
-        <header className="mx-auto mb-6 flex max-w-2xl flex-col items-center text-center">
-          <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-            Все правила
-          </h2>
-          <p className="mt-3 text-base leading-7 text-[#4b4b4b]">
-            Найдено {formatArticleCountRu(data.totalArticles)}. Используйте теги и поиск, чтобы
-            сузить выборку.
+        <Aside
+          title="Как устроена грамматика китайского языка"
+          text="Шесть особенностей, которые объясняют большинство правил начального уровня."
+        >
+          <ul>
+            {grammarBasics.map((basic) => (
+              <li key={basic.title}>
+                <h3>{basic.title}</h3>
+                <div>
+                  <p>{glue(basic.text)}</p>
+                  <div className="cs-actions">
+                    {basic.links.map((link) => (
+                      <Link key={link.slug} href={`/grammar/${link.slug}`} className="cs-link">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8">
+            Подробный разбор с таблицами&nbsp;— в статье{" "}
+            <Link href="/blog/grammatika-kitayskogo-s-nulya" className="cs-link">
+              грамматика китайского с нуля
+            </Link>
+            .
           </p>
-          <Link href="/grammar/tags" className="btn-pill btn-pill-compact btn-white mt-4">
-            Все теги
-          </Link>
-        </header>
+        </Aside>
 
-        <GrammarFilterBar groups={data.filters} initialQuery={query} />
-
-        {articles.length === 0 ? (
-          <p className="mt-12 text-sm text-[#9a9a9a]">
-            Ничего не нашли. Попробуйте сбросить фильтры или другой запрос.
-          </p>
-        ) : (
-          <>
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {articles.map((article, index) => (
-                <li key={article.id}>
-                  <GrammarArticleCard article={article} paletteIndex={index} />
-                </li>
-              ))}
-            </ul>
-            {remaining > 0 ? (
-              <GrammarLoadMore nextLimit={limit + 21} remaining={remaining} />
-            ) : null}
-          </>
-        )}
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <header className="mb-8 max-w-2xl">
-          <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-            Как устроена грамматика китайского языка
-          </h2>
-          <p className="mt-3 text-base leading-7 text-[#4b4b4b]">
-            Шесть особенностей, которые объясняют большинство правил начального уровня.
-          </p>
-        </header>
-        <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {grammarBasics.map((basic, index) => (
-            <li
-              key={basic.title}
-              className={`card-block ${
-                [
-                  "card-violet-soft",
-                  "card-cream",
-                  "card-lime-soft",
-                  "card-sky",
-                  "card-peach-soft",
-                  "card-cream-soft",
-                ][index]
-              }`}
-            >
-              <h3 className="text-[1.35rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#262626]">
-                {basic.title}
-              </h3>
-              <p className="mt-3 text-base leading-7 text-[#4b4b4b]">{basic.text}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {basic.links.map((link) => (
-                  <li key={link.slug}>
-                    <Link href={`/grammar/${link.slug}`} className="tag-pill bg-white/95">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 max-w-3xl text-base leading-7 text-[#4b4b4b]">
-          Подробный разбор с таблицами — в статье{" "}
-          <Link href="/blog/grammatika-kitayskogo-s-nulya" className="text-[#1b1b1b] underline underline-offset-4">
-            грамматика китайского с нуля
-          </Link>
-          .
-        </p>
-      </section>
-
-      <FAQSection
-        id="grammar-faq"
-        title="Вопросы о китайской грамматике"
-        items={grammarFaqs}
-        schemaId="grammar-faq-schema"
-      />
+        <StudioFaq title="Вопросы о китайской грамматике" items={grammarFaqs} schemaId="grammar-faq-schema" />
+      </div>
     </main>
   );
 }

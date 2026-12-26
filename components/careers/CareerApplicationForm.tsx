@@ -15,6 +15,7 @@ import {
   normalizePhone,
 } from "@/lib/careers/application-validation";
 import { formatPhoneInput } from "@/lib/leads/contact-validation";
+import Field from "@/components/forms/Field";
 
 const InvisibleSmartCaptcha = dynamic(
   () => import("@yandex/smart-captcha").then((module) => module.InvisibleSmartCaptcha),
@@ -268,7 +269,7 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
   }
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate aria-busy={status === "submitting"}>
+    <form ref={formRef} className={`${styles.form} lead-fields`} onSubmit={handleSubmit} noValidate aria-busy={status === "submitting"}>
       <div className={styles.profileCard}>
         <label className={styles.avatarUpload}>
           <input
@@ -289,22 +290,18 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
         </label>
 
         <div className={styles.profileFields}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={firstNameId}>Имя</label>
-            <input id={firstNameId} name="first_name" type="text" required maxLength={60} autoComplete="given-name" className={styles.input} value={firstName} onChange={(event) => setFirstName(event.target.value)} aria-invalid={(Boolean(firstName) && !validFirstName) || error?.field === "first_name" || undefined} />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={lastNameId}>Фамилия</label>
-            <input id={lastNameId} name="last_name" type="text" required maxLength={60} autoComplete="family-name" className={styles.input} value={lastName} onChange={(event) => setLastName(event.target.value)} aria-invalid={(Boolean(lastName) && !validLastName) || error?.field === "last_name" || undefined} />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={phoneId}>Телефон для связи</label>
-            <input id={phoneId} name="phone" type="tel" required maxLength={18} autoComplete="tel" placeholder="+7 999 000 00 00" className={styles.input} value={phone} onChange={(event) => setPhone(event.target.value)} onBlur={(event) => setPhone(formatPhoneInput(event.target.value))} aria-invalid={(Boolean(phone) && !validPhone) || error?.field === "phone" || undefined} />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={emailId}>Почта для связи</label>
-            <input id={emailId} name="email" type="email" required maxLength={200} autoComplete="email" className={styles.input} value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={(Boolean(email) && !validEmail) || error?.field === "email" || undefined} />
-          </div>
+          <Field id={firstNameId} label="Имя" required>
+            <input id={firstNameId} name="first_name" type="text" required maxLength={60} autoComplete="given-name" placeholder=" " className="lead-input" value={firstName} onChange={(event) => setFirstName(event.target.value)} aria-invalid={(Boolean(firstName) && !validFirstName) || error?.field === "first_name" || undefined} />
+          </Field>
+          <Field id={lastNameId} label="Фамилия" required>
+            <input id={lastNameId} name="last_name" type="text" required maxLength={60} autoComplete="family-name" placeholder=" " className="lead-input" value={lastName} onChange={(event) => setLastName(event.target.value)} aria-invalid={(Boolean(lastName) && !validLastName) || error?.field === "last_name" || undefined} />
+          </Field>
+          <Field id={phoneId} label="Телефон для связи" required>
+            <input id={phoneId} name="phone" type="tel" required maxLength={18} autoComplete="tel" placeholder="+7 999 000 00 00" className="lead-input" value={phone} onChange={(event) => setPhone(event.target.value)} onBlur={(event) => setPhone(formatPhoneInput(event.target.value))} aria-invalid={(Boolean(phone) && !validPhone) || error?.field === "phone" || undefined} />
+          </Field>
+          <Field id={emailId} label="Почта для связи" required>
+            <input id={emailId} name="email" type="email" required maxLength={200} autoComplete="email" placeholder=" " className="lead-input" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={(Boolean(email) && !validEmail) || error?.field === "email" || undefined} />
+          </Field>
         </div>
 
         <div className={styles.resumeField}>

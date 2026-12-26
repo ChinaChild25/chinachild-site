@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Steps } from "@/components/studio/Blocks";
 import { SupplierChat, TradeWords } from "@/components/studio/BusinessParts";
 import CourseStudio from "@/components/studio/CourseStudio";
 import { Icon, Team, TrialButton } from "@/components/studio/Studio";
@@ -90,9 +92,9 @@ const steps = [
 
 
 const paymentModels = [
-  { tone: "card-violet-soft", title: "За счёт компании", body: "Оплата по договору с закрывающими документами. Расходы на обучение — на бизнес." },
-  { tone: "card-cream-soft", title: "Софинансирование", body: "Часть оплачивает компания, часть — сотрудник. Гибкое распределение по политике HR." },
-  { tone: "card-lime-soft", title: "Сотрудник платит сам", body: "При наличии права сотрудник может оформить социальный вычет и вернуть до 19 500 ₽ за своё обучение; сумма зависит от расходов, уплаченного НДФЛ и законных лимитов." },
+  { share: "100%", title: "За счёт компании", body: "Оплата по договору с закрывающими документами. Расходы на обучение — на бизнес." },
+  { share: "50%", title: "Софинансирование", body: "Часть оплачивает компания, часть — сотрудник. Гибкое распределение по политике HR." },
+  { share: "0%", title: "Сотрудник платит сам", body: "При наличии права сотрудник может оформить социальный вычет и вернуть до 19 500 ₽ за своё обучение; сумма зависит от расходов, уплаченного НДФЛ и законных лимитов." },
 ];
 
 
@@ -184,7 +186,9 @@ export default function BusinessChinesePage() {
         timeRequiredIso: "PT80H",
         instructorSlug: "anastasia-erina",
       }}
+      tones={{ quotes: "blue", facts: "violet" }}
       final={{
+        button: "Оставить заявку",
         title: "Получите коммерческое предложение для команды",
         text: "Оставьте заявку — ежедневно с 09:00 до 21:00 МСК обычно отвечаем в течение 1–2 часов. Обсудим задачи, протестируем уровень сотрудников и подготовим расчёт с закрывающими документами.",
         pattern: ["shan", "#ff6338", "#ffd9cf"],
@@ -318,30 +322,20 @@ export default function BusinessChinesePage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <div>
-          <h2>Как запустить корпоративный курс</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы протестировать
-            уровень сотрудников и собрать группы.
-          </p>
-        </div>
-        <ol className="cs-list cs-steps">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Steps
+        title="Как запустить корпоративный курс"
+        lead="От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы протестировать уровень сотрудников и собрать группы."
+        items={steps}
+        shots={["schedule", "skills", "lesson", "summary"]}
+        tone="violet"
+      />
 
-      <section className={s.payments}>
+      <section className={`cs-block cs-on ${s.payments}`}>
         <div>
           <h2>Расчёт под вашу команду</h2>
           <p className="cs-lead">
             Стоимость зависит от числа сотрудников, формата групп и отраслевых модулей. Оставьте
-            заявку — после уточнения задачи пришлём коммерческое предложение с прозрачной разбивкой.
+            заявку&nbsp;— после уточнения задачи пришлём коммерческое предложение с прозрачной разбивкой.
           </p>
           <details className="cs-more">
             <summary>Документы для бухгалтерии и HR</summary>
@@ -360,9 +354,10 @@ export default function BusinessChinesePage() {
             </Link>
           </div>
         </div>
-        <ul className="cs-list">
+        <ul className={s.shares}>
           {paymentModels.map((model) => (
             <li key={model.title}>
+              <i style={{ "--share": model.share } as CSSProperties} aria-hidden="true" />
               <h3>{model.title}</h3>
               <p>{model.body}</p>
             </li>

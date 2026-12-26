@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import PageHero from "@/components/layout/PageHero";
-import LeadModal from "@/components/forms/LeadModal";
 import JsonLd from "@/components/seo/JsonLd";
-import FAQSection from "@/components/sections/FAQSection";
-import { buttonStyles } from "@/components/ui/button";
-import { buildMetadata } from "@/lib/metadata";
-import { absoluteUrl, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, SITE_URL } from "@/lib/site-config";
+import { Points } from "@/components/studio/Blocks";
+import { TeamGroups } from "@/components/studio/HubParts";
+import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
+import s from "@/components/studio/hubs.module.css";
 import { getAllPosts } from "@/lib/blog";
+import { buildMetadata } from "@/lib/metadata";
+import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 
 export const revalidate = false;
 
@@ -30,66 +29,69 @@ export const metadata: Metadata = buildMetadata({
 
 const FORMATS = [
   {
+    hanzi: "基",
     title: "HSK 1–2 для команды",
     description:
       "Базовая программа для сотрудников, которые впервые сталкиваются с китайским. 80 занятий, разговорный уровень за 6 месяцев, мини-группа до 5 человек.",
     href: "/courses/business-chinese",
-    tone: "card-violet-soft",
-    badge: "База",
     cta: "Подробнее о курсе",
   },
   {
+    hanzi: "谈",
     title: "Переговорщики и закупщики",
     description:
       "Углублённый курс для тех, кто ведёт переговоры с китайской стороной. Лексика контрактов, торговые термины, культурные паттерны, отказ без потери лица.",
     href: "/blog/business-chinese-online-courses",
-    tone: "card-cream",
-    badge: "B2B-переговоры",
     cta: "Кейсы импортёров",
   },
   {
+    hanzi: "信",
     title: "Письменный регистр и WeChat",
     description:
       "Деловая переписка, шаблоны писем, общение в WeChat, грамотный отказ, эскалация. Подходит для логистики и закупок.",
     href: "/courses/business-chinese",
-    tone: "card-lime-soft",
-    badge: "Переписка",
     cta: "Записаться на демо",
   },
 ];
 
 const ADVANTAGES = [
   {
+    icon: "document-certificate",
     title: "Образовательная лицензия",
     body:
       "Л035-01298-77/04021301 от Департамента образования и науки г. Москвы. Закрывающие документы для бухгалтерии — без вопросов.",
   },
   {
+    icon: "graph-bar-increase",
     title: "Отчёты HR раз в месяц",
     body:
       "Прогресс по каждому сотруднику: посещаемость, итоги модулей, рекомендации преподавателя. Формат — Excel или CSV, на выбор.",
   },
   {
+    icon: "fill-and-sign",
     title: "ЭДО через Контур / Диадок",
     body:
       "Подписываем договоры и акты по ЭДО — никаких бумажных оригиналов. Для крупных команд есть рамочные договоры.",
   },
   {
+    icon: "calendar-check",
     title: "Гибкий график под команду",
     body:
       "Уроки в удобное для команды время: рабочие часы, после работы или сплит — например, 50% индивидуально, 50% в группе.",
   },
   {
+    icon: "wallet",
     title: "Налоговый вычет и компенсация",
     body:
       "Сотрудники могут вернуть 13% НДФЛ как за обучение себя или ребёнка — это работает и при корпоративном обучении.",
   },
   {
+    icon: "user-podcast",
     title: "Носитель путунхуа",
     body:
       "Чжао Ли (носитель путунхуа, родом из Хэбэя) ведёт занятия по живой речи — обязательная часть программ для переговорщиков.",
   },
-];
+] as const;
 
 const FAQ = [
   {
@@ -163,182 +165,117 @@ export default async function CorporateHub() {
   };
 
   return (
-    <main>
-      <Breadcrumbs
-        items={[
-          { name: "Главная", path: "/" },
-          { name: "Бизнесу", path: "/corporate" },
-        ]}
-      />
+    <StudioPage
+      crumbs={[
+        { name: "Главная", path: "/" },
+        { name: "Бизнесу", path: "/corporate" },
+      ]}
+    >
       <JsonLd data={serviceGraph} id="corporate-service-graph" />
 
-      <PageHero
-        eyebrow="Для компаний"
-        title="Корпоративное обучение китайскому языку"
-        description="Учим сотрудников китайскому под задачи компании: базовый курс HSK 1–2, переговоры, закупки и деловая переписка. Группы до 5 человек, занятия онлайн. Для бухгалтерии — договор, акты и ЭДО, для HR — ежемесячный отчёт."
-        primaryCta={{
-          label: "Заявка для команды",
-          modal: true,
-          defaultCourse: "business-chinese",
-        }}
-        secondaryCta={{ label: "Курс бизнес-китайского", href: "/courses/business-chinese" }}
-        variant="sky"
-      />
-
-      <section className="page-shell-wide section-space">
-        <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-          Три формата под задачи бизнеса
-        </h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {FORMATS.map((f) => (
-            <Link
-              key={f.title}
-              href={f.href}
-              className={`card-block group flex h-full flex-col transition hover:-translate-y-1 ${f.tone}`}
-            >
-              <span className="tag-pill self-start">{f.badge}</span>
-              <h3 className="mt-5 text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-                {f.title}
-              </h3>
-              <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">{f.description}</p>
-              <div className="mt-auto pt-6 text-sm font-semibold text-[#1b1b1b] underline-offset-4 group-hover:underline">
-                {f.cta} →
-              </div>
+      <section className={`cs-block cs-on ${s.company}`}>
+        <div>
+          <h1>Корпоративное обучение китайскому языку</h1>
+          <p className="cs-lead">
+            Учим сотрудников под задачи компании: базовый курс{" "}
+            <span className="cs-nowrap">HSK 1–2</span>, переговоры, закупки и деловая переписка. Для
+            бухгалтерии&nbsp;— договор, акты и ЭДО, для HR&nbsp;— ежемесячный отчёт.
+          </p>
+          <div className="cs-actions">
+            <TrialButton source="corporate-hero" course="business-chinese">
+              Заявка для команды
+            </TrialButton>
+            <Link href="/courses/business-chinese" className="cs-link">
+              Курс бизнес-китайского
             </Link>
-          ))}
+          </div>
         </div>
+        <TeamGroups />
       </section>
 
-      <section className="page-shell-wide section-space">
-        <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-          Почему компании выбирают ChinaChild
-        </h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {ADVANTAGES.map((a, idx) => (
-            <article
-              key={a.title}
-              className={`card-block ${idx % 2 === 0 ? "card-cream-soft" : "card-violet-soft"}`}
-            >
-              <h3 className="text-[1.125rem] font-medium tracking-[-0.005em] text-[#262626] leading-[1.2]">
-                {a.title}
-              </h3>
-              <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">{a.body}</p>
-            </article>
-          ))}
+      <section>
+        <div className="cs-head">
+          <h2>Три формата под задачи бизнеса</h2>
         </div>
+        <ul className={s.formats}>
+          {FORMATS.map((format) => (
+            <li key={format.title}>
+              <b lang="zh" aria-hidden="true">
+                {format.hanzi}
+              </b>
+              <h3>{format.title}</h3>
+              <p>{format.description}</p>
+              <Link href={format.href} className="cs-link">
+                {format.cta}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <div className="cs-head">
+          <h2>Почему компании выбирают ChinaChild</h2>
+        </div>
+        <Points items={ADVANTAGES} tone="violet" />
       </section>
 
       {businessPost ? (
-        <section className="page-shell-wide section-space">
-          <div className="card-block card-block-lg card-cream">
-            <span className="tag-pill">Кейс</span>
-            <h2 className="mt-4 text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-              Как импортёр электроники окупил курс за 4 месяца
-            </h2>
-            <p className="mt-4 max-w-3xl text-base leading-[1.6] text-[#4b4b4b]">
-              Команда из 8 человек прошла программу HSK 1–2 с уклоном в переговоры.
-              Через 4 месяца сократили расходы на переводчика, начали вести
-              предварительные переговоры с поставщиками напрямую — и обнаружили
-              скидки, которые посредник не показывал. Полный кейс с цифрами —
-              в статье.
+        <section className={`cs-block ${s.case}`}>
+          <h2>Как импортёр электроники окупил курс за 4 месяца</h2>
+          <div>
+            <p>
+              Команда из 8 человек прошла программу HSK 1–2 с уклоном в переговоры. Через 4 месяца
+              сократили расходы на переводчика, начали вести предварительные переговоры с поставщиками
+              напрямую&nbsp;— и обнаружили скидки, которые посредник не показывал. Полный кейс с цифрами&nbsp;— в
+              статье.
             </p>
-            <div className="mt-6">
-              <Link
-                href={`/blog/${businessPost.slug}`}
-                className={buttonStyles({ variant: "secondary" })}
-              >
-                Прочитать кейс →
-              </Link>
-            </div>
+            <Link href={`/blog/${businessPost.slug}`} className="cs-link">
+              Прочитать кейс
+            </Link>
           </div>
         </section>
       ) : null}
 
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-lime-soft">
-          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-            Стоимость
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <div>
-              <h3 className="text-[1.125rem] font-medium text-[#262626]">
-                Базовая программа HSK 1–2
-              </h3>
-              <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">
-                Мини-группа до 5 человек, 80 занятий, программа лицензирована.
-                Стоимость зависит от размера команды, графика и формата (онлайн
-                или гибрид). Минимальный бюджет — 250 000 ₽ за группу.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-[1.125rem] font-medium text-[#262626]">
-                Модуль «Переговоры» или «Переписка»
-              </h3>
-              <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">
-                Короткая программа на 8–16 занятий для команд, у которых уже
-                есть HSK 1–2. От 120 000 ₽ за группу. Цена включает разбор
-                реальных кейсов команды.
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-3xl text-sm leading-[1.55] text-[#262626]/72">
-            Подробную смету готовим после первой встречи. На ней разбираем задачу
-            команды, формат, расписание, документооборот. Это бесплатно и без
-            обязательств.
+      <section>
+        <div className="cs-head">
+          <h2>Стоимость</h2>
+          <p>
+            Подробную смету готовим после первой встречи: разбираем задачу команды, формат, расписание,
+            документооборот. Это бесплатно и без обязательств.
           </p>
+        </div>
+        <div className={s.cost}>
+          <div>
+            <h3>Базовая программа HSK 1–2</h3>
+            <b>от 250&nbsp;000&nbsp;₽</b>
+            <p>
+              За мини-группу до 5 человек, 80 занятий, программа лицензирована. Стоимость зависит от
+              размера команды, графика и формата (онлайн или гибрид).
+            </p>
+          </div>
+          <div>
+            <h3>Модуль «Переговоры» или «Переписка»</h3>
+            <b>от 120&nbsp;000&nbsp;₽</b>
+            <p>
+              За группу. Короткая программа на 8–16 занятий для команд, у которых уже есть HSK 1–2. Цена
+              включает разбор реальных кейсов команды.
+            </p>
+          </div>
         </div>
       </section>
 
-      <FAQSection
-        id="corporate-faq"
-        title="Частые вопросы HR-директоров"
-        items={FAQ}
-        schemaId="corporate-faq-schema"
+      <StudioFaq title="Частые вопросы HR-директоров" items={FAQ} schemaId="corporate-faq-schema" />
+
+      <StudioFinal
+        title="Подобрать программу под вашу команду"
+        text="Расскажите про задачу — размер команды, цель, сроки, формат. В течение рабочего дня вернёмся с предварительной программой и сметой. Без обязательств."
+        pattern={["hui", "#2b3d28", "#d3f56b"]}
+        background="#eef4d9"
+        source="corporate-hub-cta"
+        course="business-chinese"
+        button="Заявка для команды"
       />
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-ink">
-          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-            Подобрать программу под вашу команду
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-white/85">
-            Расскажите про задачу — размер команды, цель, сроки, формат. В течение
-            рабочего дня вернёмся с предварительной программой и сметой.
-            Без обязательств.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LeadModal
-              triggerClassName={buttonStyles({
-                variant: "secondary",
-                size: "large",
-              })}
-              source="corporate-hub-cta"
-              defaultCourse="business-chinese"
-              suppressFloatingCta
-            >
-              Заявка для команды
-            </LeadModal>
-            <a
-              href={`tel:${CONTACT_PHONE_TEL}`}
-              className={buttonStyles({
-                size: "large",
-                className: "bg-white/15 text-white hover:bg-white/25",
-              })}
-            >
-              {CONTACT_PHONE}
-            </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className={buttonStyles({
-                size: "large",
-                className: "bg-white/15 text-white hover:bg-white/25",
-              })}
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+    </StudioPage>
   );
 }

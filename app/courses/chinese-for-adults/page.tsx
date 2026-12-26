@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PhraseWords, Week, type PhraseWord } from "@/components/studio/AdultsParts";
+import { Essay, Steps } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
 import { Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/adults.module.css";
@@ -147,6 +148,7 @@ export default function ChineseForAdultsPage() {
         instructorSlug: "anastasia-ponomareva",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.adults}
+      tones={{ module: "violet", quotes: "orange", facts: "lime" }}
       final={{
         title: "Начните с первого тона",
         text: "60 минут с преподавателем онлайн: проверим фонетику, обсудим цель и покажем личный кабинет. Никаких автосписаний и подписок — продолжать или нет, решаете вы.",
@@ -203,12 +205,12 @@ export default function ChineseForAdultsPage() {
         lead="Живые занятия плюс 20–30 минут тренажёра в день. Этот ритм реально совместить с работой, а HSK 1–2 проходится примерно за полгода."
       />
 
-      <section className="cs-split">
+      <section className={s.gives}>
         <div>
           <h2>Что даёт курс китайского для взрослых с нуля</h2>
           <p className="cs-lead" style={{ marginTop: 22 }}>
             Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
-            не нужно — мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
+            не нужно&nbsp;— мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
           </p>
           <p>
             Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
@@ -255,33 +257,28 @@ export default function ChineseForAdultsPage() {
         </div>
       </section>
 
-      <section className={`cs-block ${s.promise}`}>
+      <section className={s.promise}>
         <h2>
           Ищете «китайский за 30 дней»? <span>Это не к нам</span>
         </h2>
+        <div className={s.days} aria-hidden="true">
+          <div />
+          <small>30 дней</small>
+          <small>полгода</small>
+        </div>
         <p className="cs-lead">
-          HSK 1–2 — это около полугода регулярных занятий, зато без откатов и брошенных на полпути
+          HSK 1–2&nbsp;— это около полугода регулярных занятий, зато без откатов и брошенных на полпути
           тонов.
         </p>
       </section>
 
-      <section className="cs-split">
-        <div>
-          <h2>Как устроены занятия</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без
-            установки Zoom; записи уроков и тренажёры хранятся в личном кабинете.
-          </p>
-        </div>
-        <ol className="cs-list cs-steps">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Steps
+        title="Как устроены занятия"
+        lead="От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без установки Zoom; записи уроков и тренажёры хранятся в личном кабинете."
+        items={steps}
+        shots={["schedule", "lesson", "skills", "trainer"]}
+        tone="violet"
+      />
 
       <section>
         <div className={`cs-head ${s.fearsHead}`}>
@@ -340,7 +337,7 @@ export default function ChineseForAdultsPage() {
         <div className="cs-head">
           <h2>Кто будет вас учить</h2>
           <p>
-            Куратор подберёт преподавателя под вашу цель и характер — если не сложится, поменяем без
+            Куратор подберёт преподавателя под вашу цель и характер&nbsp;— если не сложится, поменяем без
             вопросов.
           </p>
         </div>
@@ -370,11 +367,9 @@ export default function ChineseForAdultsPage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <h2>Как взрослому выучить китайский с нуля</h2>
-        <div>
+      <Essay title="Как взрослому выучить китайский с нуля" sign={["步", "bù", "шаг"]} tone="blue">
           <p className="cs-lead">
-            Главный барьер для взрослого — не сам язык, а отсутствие системы. Программа HSK 1–2 и
+            Главный барьер для взрослого&nbsp;— не сам язык, а отсутствие системы. Программа HSK 1–2 и
             есть понятный маршрут: сначала фонетика и тоны, затем пиньинь и базовые иероглифы, потом
             грамматика и говорение.
           </p>
@@ -383,7 +378,7 @@ export default function ChineseForAdultsPage() {
             <Link href="/chinese/hsk-test" className="cs-link">
               бесплатный тест на уровень HSK
             </Link>{" "}
-            или запишитесь на пробное занятие — преподаватель оценит фонетику и поможет выбрать
+            или запишитесь на пробное занятие&nbsp;— преподаватель оценит фонетику и поможет выбрать
             формат: мини-группу или{" "}
             <Link href="/repetitor-kitayskogo" className="cs-link">
               индивидуальные занятия с репетитором
@@ -393,7 +388,7 @@ export default function ChineseForAdultsPage() {
           <details className="cs-more">
             <summary>Про онлайн-формат и сроки</summary>
             <p>
-              Каждый шаг опирается на предыдущий — вы не учите «куда-то в темноту», а на каждом
+              Каждый шаг опирается на предыдущий&nbsp;— вы не учите «куда-то в темноту», а на каждом
               этапе видите, что уже умеете и сколько осталось до следующего уровня.
             </p>
             <p>
@@ -403,7 +398,7 @@ export default function ChineseForAdultsPage() {
               догнать пропущенное занятие по записи и заниматься с телефона, планшета или ноутбука.
             </p>
             <p>
-              При 4–6 часах занятий в неделю программа HSK 1–2 проходится примерно за полгода — это
+              При 4–6 часах занятий в неделю программа HSK 1–2 проходится примерно за полгода&nbsp;— это
               разговорная база: представиться, спросить дорогу, заказать еду, написать простое
               сообщение партнёру или знакомому. Дальше можно продолжить обучение на платформе вплоть
               до HSK 6 или сделать паузу и вернуться позже. Мы намеренно не обещаем «китайский за
@@ -411,8 +406,7 @@ export default function ChineseForAdultsPage() {
               откатом.
             </p>
           </details>
-        </div>
-      </section>
+        </Essay>
     </CourseStudio>
   );
 }

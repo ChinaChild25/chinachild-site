@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Essay } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
+import { glue } from "@/components/studio/glue";
 import { HskGoal, HskHero, type HskRow } from "@/components/studio/HskParts";
-import { Icon, Team, TrialButton } from "@/components/studio/Studio";
+import { Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/hsk.module.css";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
@@ -49,10 +51,10 @@ const goals = [
 ];
 
 const processSteps = [
-  { icon: "target-3", title: "Диагностика уровня", body: "Бесплатный тест на сайте и пробное занятие определяют, с какого уровня стартовать и где пробелы." },
-  { icon: "calendar-check", title: "Программа под цель", body: "Куратор строит план под целевой уровень и дату экзамена. Лексику учим по частоте встречаемости в тестах, а не по порядку учебника." },
-  { icon: "class-lesson", title: "Занятия в формате HSK", body: "Аудирование, чтение и письмо в формате реального экзамена. AI-тренажёр ставит тоны и тренирует восприятие на слух в нормальном темпе." },
-  { icon: "file-check-alternate", title: "Пробники и разбор", body: "Пробные тесты на время и чек-пойнты каждые несколько недель. После каждого пробника — разбор, где и почему теряются баллы." },
+  { title: "Диагностика уровня", body: "Бесплатный тест на сайте и пробное занятие определяют, с какого уровня стартовать и где пробелы." },
+  { title: "Программа под цель", body: "Куратор строит план под целевой уровень и дату экзамена. Лексику учим по частоте встречаемости в тестах, а не по порядку учебника." },
+  { title: "Занятия в формате HSK", body: "Аудирование, чтение и письмо в формате реального экзамена. AI-тренажёр ставит тоны и тренирует восприятие на слух в нормальном темпе." },
+  { title: "Пробники и разбор", body: "Пробные тесты на время и чек-пойнты каждые несколько недель. После каждого пробника — разбор, где и почему теряются баллы." },
 ] as const;
 
 const { group, individual, introduction } = COURSE_PACKAGES;
@@ -146,6 +148,7 @@ export default function HskPreparationPage() {
         instructorSlug: "anastasia-erina",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.hsk}
+      tones={{ module: "orange", quotes: "blue", facts: "lime" }}
       final={{
         title: "Узнайте свой уровень",
         text: "60 минут с преподавателем онлайн: определим уровень, обсудим целевой балл и дату экзамена, покажем личный кабинет и тренажёры. Без обязательств.",
@@ -173,7 +176,7 @@ export default function HskPreparationPage() {
           />
         </div>
         <div className={s.heroText}>
-          <h1>Подготовка к&nbsp;HSK онлайн — все уровни от&nbsp;1 до&nbsp;6</h1>
+          <h1>Подготовка к&nbsp;HSK онлайн&nbsp;— все уровни от&nbsp;1 до&nbsp;6</h1>
           <p className="cs-lead">
             Мини-группы до 5 человек, преподаватели уровня HSK 4+, реальные форматы экзамена на
             каждом уроке и пробные тесты на время.
@@ -229,46 +232,50 @@ export default function HskPreparationPage() {
         </p>
       </section>
 
-      <section className={`cs-block ${s.route}`}>
+      <section className={s.sheet}>
         <h2>
           От диагностики <span>до пробного экзамена</span>
         </h2>
         <ol>
-          {processSteps.map((step) => (
+          {processSteps.map((step, index) => (
             <li key={step.title}>
-              <Icon name={step.icon} />
+              <div className={s.cells} aria-hidden="true">
+                {["A", "B", "C", "D"].map((letter, n) => (
+                  <i key={letter} className={n === index ? s.marked : undefined}>
+                    <span>{letter}</span>
+                  </i>
+                ))}
+              </div>
               <h3>{step.title}</h3>
-              <p>{step.body}</p>
+              <p>{glue(step.body)}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="cs-split">
-        <h2>Как готовиться к HSK онлайн и не завалить экзамен</h2>
-        <div>
+      <Essay title="Как готовиться к HSK онлайн и не завалить экзамен" sign={["练", "liàn", "тренироваться"]} tone="orange" flip>
           <p className="cs-lead">
-            HSK — это не «выучить язык вообще», а сдать конкретный экзамен на конкретный балл.
-            Поэтому подготовка строится от цели: дата, нужный уровень, формат заданий — и план,
+            HSK&nbsp;— это не «выучить язык вообще», а сдать конкретный экзамен на конкретный балл.
+            Поэтому подготовка строится от цели: дата, нужный уровень, формат заданий&nbsp;— и план,
             который к этому ведёт.
           </p>
           <p>
             HSK проверяет конкретные навыки в конкретном формате: аудирование на время, чтение с
-            ловушками, в HSK 3 и выше — письменная часть. Поэтому готовиться нужно не только по
+            ловушками, в HSK 3 и выше&nbsp;— письменная часть. Поэтому готовиться нужно не только по
             лексике, но и по формату каждого раздела.
           </p>
           <details className="cs-more">
             <summary>Про лексику, аудирование и сроки</summary>
             <p>
-              Второй типичный провал — лексика. На каждом уровне есть свой банк слов (от 150 на HSK
+              Второй типичный провал&nbsp;— лексика. На каждом уровне есть свой банк слов (от 150 на HSK
               1 до 5000 на HSK 6), и эффективнее учить их по частоте встречаемости в тестах с
               интервальными повторениями, а не подряд по учебнику. Аудирование тренируется в
               нормальном темпе речи: на HSK 4 запись играет один раз, и к этому нужно привыкнуть
               заранее.
             </p>
             <p>
-              Реалистичные сроки важнее обещаний. Базовый уровень HSK 1–2 — это около полугода
-              регулярных занятий; HSK 4 от старта — ориентировочно полтора года при 4–6 часах в
+              Реалистичные сроки важнее обещаний. Базовый уровень HSK 1–2&nbsp;— это около полугода
+              регулярных занятий; HSK 4 от старта&nbsp;— ориентировочно полтора года при 4–6 часах в
               неделю. Точные требования к баллу для поступления различаются по вузам и программам —
               проверяйте их на сайте конкретного университета, а мы поможем выстроить план под вашу
               дату и{" "}
@@ -278,8 +285,7 @@ export default function HskPreparationPage() {
               .
             </p>
           </details>
-        </div>
-      </section>
+        </Essay>
 
       <section className={s.where}>
         <h2 className="cs-vh">Зачем нужен экзамен и где его сдают</h2>
@@ -362,14 +368,14 @@ export default function HskPreparationPage() {
             <h3>Мини-группа до 5</h3>
             <b>{group.priceLabel}</b>
             <p>
-              {group.lessonCount} занятий с преподавателем уровня HSK 4+ — как с репетитором, но
+              {group.lessonCount} занятий с преподавателем уровня HSK 4+&nbsp;— как с репетитором, но
               дешевле. Записи уроков и закрытый чат.
             </p>
           </div>
         </div>
         <div className={s.formatsNote}>
           <p>
-            Базовый курс HSK 1–2 рассчитан примерно на полгода, дальше — подготовка к нужному
+            Базовый курс HSK 1–2 рассчитан примерно на полгода, дальше&nbsp;— подготовка к нужному
             уровню. Можно заниматься и самостоятельно: курс «{introduction.title}» за{" "}
             {introduction.priceLabel}. <Link href="/price" className="cs-link">Все цены</Link> и{" "}
             <Link href="/chinese/hsk-test" className="cs-link">тест на уровень</Link>.

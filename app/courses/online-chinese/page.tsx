@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Shapes, Steps } from "@/components/studio/Blocks";
 import CourseStudio from "@/components/studio/CourseStudio";
 import { FirstWords, Screens, type Screen } from "@/components/studio/OnlineParts";
 import Prices from "@/components/studio/Prices";
@@ -206,6 +207,7 @@ export default function OnlineChinesePage() {
         timeRequiredIso: "PT80H",
         instructorSlug: "anastasia-ponomareva",
       }}
+      tones={{ quotes: "violet", facts: "blue" }}
       final={{
         title: "Начните с бесплатного урока",
         text: "60 минут с преподавателем онлайн: проверим уровень, обсудим цель и покажем платформу. Поможем выбрать формат — самостоятельно, в группе или индивидуально.",
@@ -255,19 +257,7 @@ export default function OnlineChinesePage() {
             </Link>
           </p>
         </div>
-        <ul className={s.routes}>
-          {routes.map((route) => (
-            <li key={route.href}>
-              <div className={s.shape} lang="zh" aria-hidden="true">
-                {route.hanzi}
-              </div>
-              <h3>
-                <Link href={route.href}>{route.title}</Link>
-              </h3>
-              <p>{route.body}</p>
-            </li>
-          ))}
-        </ul>
+        <Shapes items={routes} />
       </section>
 
       <Prices
@@ -280,17 +270,20 @@ export default function OnlineChinesePage() {
         palette="sky"
       />
 
-      <section className="cs-split">
-        <div>
+      <section>
+        <div className="cs-head">
           <h2>Как выбрать формат</h2>
-          <div className="cs-actions">
+          <p>
             <Link href="/compare/mini-group-vs-individual" className="cs-link">
               Группа или индивидуально
             </Link>
-          </div>
+          </p>
         </div>
-        <ul className="cs-list">
+        <ul className={s.choice}>
           <li>
+            <svg viewBox="0 0 200 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="60" />
+            </svg>
             <h3>Самостоятельно</h3>
             <p>
               Если готовы учиться в своём ритме: {COURSE_PACKAGES.introduction.lessonCount} урока, первые
@@ -298,17 +291,33 @@ export default function OnlineChinesePage() {
             </p>
           </li>
           <li>
+            <svg viewBox="0 0 200 120" aria-hidden="true">
+              <circle className={s.teacher} cx="60" cy="60" r="60" />
+              <circle cx="146" cy="16" r="16" />
+              <circle cx="146" cy="60" r="16" />
+              <circle cx="146" cy="104" r="16" />
+              <circle cx="183" cy="38" r="16" />
+              <circle cx="183" cy="82" r="16" />
+            </svg>
             <h3>Мини-группа до 5 человек</h3>
             <p>Баланс цены и практики: живой диалог и поддержка группы.</p>
           </li>
           <li>
+            <svg viewBox="0 0 200 120" aria-hidden="true">
+              <circle className={s.teacher} cx="60" cy="60" r="60" />
+              <circle cx="140" cy="60" r="60" />
+            </svg>
             <h3>Индивидуально</h3>
             <p>Максимальный темп и гибкое расписание под вашу цель.</p>
           </li>
           <li>
+            <svg viewBox="0 0 200 120" aria-hidden="true">
+              <circle className={s.teacher} cx="60" cy="60" r="60" />
+              <path d="M60 60V0a60 60 0 0 1 43.7 18.9z" />
+            </svg>
             <h3>Налоговый вычет 13%</h3>
             <p>
-              При наличии права можно вернуть до 19 500 ₽ за своё обучение или до 14 300 ₽ за обучение
+              При наличии права можно вернуть до 19&nbsp;500&nbsp;₽ за своё обучение или до 14&nbsp;300&nbsp;₽ за обучение
               ребёнка. Фактическая сумма зависит от расходов, уплаченного НДФЛ и законных лимитов.
             </p>
           </li>
@@ -340,16 +349,20 @@ export default function OnlineChinesePage() {
             },
           ]}
         />
-        <div className={s.types}>
+        <div className={`cs-block ${s.types}`}>
           <div>
-            <h3>Русскоязычный методист — для чего</h3>
+            <b aria-hidden="true">Я</b>
+            <h3>Русскоязычный методист&nbsp;— для чего</h3>
             <p>
               Ставит фонетику с нуля, объясняет грамматику через русскую логику и заранее знает, где
               русскоязычный ученик ошибётся. Незаменим на старте.
             </p>
           </div>
           <div>
-            <h3>Носитель путунхуа — для чего</h3>
+            <b lang="zh" aria-hidden="true">
+              我
+            </b>
+            <h3>Носитель путунхуа&nbsp;— для чего</h3>
             <p>
               Даёт живую речь, естественные фразы и разговорную скорость, к которой не привыкнуть по
               учебнику. Подключается, когда у вас уже есть база.
@@ -366,22 +379,13 @@ export default function OnlineChinesePage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <div>
-          <h2>Как устроено обучение на платформе</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            От пробного урока до регулярных занятий — четыре шага.
-          </p>
-        </div>
-        <ol className="cs-list cs-steps">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Steps
+        title="Как устроено обучение на платформе"
+        lead="От пробного урока до регулярных занятий — четыре шага."
+        items={steps}
+        shots={["skills", "schedule", "lesson", "trainer"]}
+        tone="lime"
+      />
 
       <section className={s.statement}>
         <h2>Эффективно ли учить китайский онлайн</h2>
@@ -393,13 +397,13 @@ export default function OnlineChinesePage() {
         <details className="cs-more">
           <summary>Подробнее</summary>
           <p>
-            Личный кабинет — это не «видеозвонок раз в неделю», а учебная среда: живые уроки в
+            Личный кабинет&nbsp;— это не «видеозвонок раз в неделю», а учебная среда: живые уроки в
             браузере, расписание с напоминаниями, записи занятий, словарный тренажёр с интервальными
             повторениями и трек прогресса по HSK. Преподаватель подстраивается под ваше время.
           </p>
           <p>
-            Что выбрать — зависит от цели. Самостоятельный формат подходит дисциплинированным,
-            мини-группа даёт практику и поддержку дешевле, индивидуальные занятия — максимальный темп
+            Что выбрать&nbsp;— зависит от цели. Самостоятельный формат подходит дисциплинированным,
+            мини-группа даёт практику и поддержку дешевле, индивидуальные занятия&nbsp;— максимальный темп
             под дедлайн. Если не уверены в уровне, начните с{" "}
             <Link href="/chinese/hsk-test" className="cs-link">
               бесплатного теста на уровень HSK

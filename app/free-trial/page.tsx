@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Essay } from "@/components/studio/Blocks";
 import { GoalChips, ToneDemo, TrialForm } from "@/components/studio/FreeTrialParts";
 import GlassHanzi from "@/components/studio/GlassHanzi";
 import { Icon, StudioFaq, StudioPage, TrialButton } from "@/components/studio/Studio";
@@ -229,16 +230,14 @@ export default function FreeTrialPage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <h2>Чем заканчивается пробный урок</h2>
-        <div>
+      <Essay title="Чем заканчивается пробный урок" sign={["路", "lù", "путь"]} tone="blue">
           <p className="cs-lead">
             Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать, сколько
             времени закладывать в неделю, какие слабые места закрыть первыми и как отслеживать
             прогресс.
           </p>
           <p>
-            Если цель — экзамен, преподаватель покажет ближайшую ступень HSK и объяснит, какие
+            Если цель&nbsp;— экзамен, преподаватель покажет ближайшую ступень HSK и объяснит, какие
             задания надо тренировать: аудирование, чтение, письмо или устную часть. Если цель
             рабочая, сразу обсудим лексику под переговоры, переписку и созвоны.
           </p>
@@ -250,8 +249,7 @@ export default function FreeTrialPage() {
               Пройти тест HSK
             </Link>
           </div>
-        </div>
-      </section>
+        </Essay>
 
       <section className={`cs-block cs-on ${s.zero}`}>
         <div className="cs-photo">
@@ -285,7 +283,7 @@ export default function FreeTrialPage() {
             <div className={s.note}>
               <p>
                 Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На
-                ночные заявки — с начала следующего рабочего периода.
+                ночные заявки&nbsp;— с начала следующего рабочего периода.
               </p>
               <p>
                 <a href={`tel:${CONTACT_PHONE_TEL}`} className="cs-link">

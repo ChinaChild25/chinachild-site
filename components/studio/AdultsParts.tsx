@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { glue } from "./glue";
 import { ChoiceChips } from "./chips";
 import { say } from "./voice";
 import s from "./adults.module.css";
@@ -38,7 +39,7 @@ export function Week({ title, lead }: { title: string; lead: string }) {
     <section className={`cs-block cs-on ${s.week}`}>
       <div className={s.weekText}>
         <h2>{title}</h2>
-        <p className="cs-lead">{lead}</p>
+        <p className="cs-lead">{glue(lead)}</p>
         <ChoiceChips
           label="Занятий в неделю"
           options={[

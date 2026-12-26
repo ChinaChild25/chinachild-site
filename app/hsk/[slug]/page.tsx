@@ -3,10 +3,12 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
+import { Essay } from "@/components/studio/Blocks";
 import { Phrases } from "@/components/studio/ExamParts";
 import { StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/exam.module.css";
 import type { PatternName } from "@/components/studio/patterns";
+import type { ToneName } from "@/components/studio/tones";
 import ShareButtons from "@/components/ui/ShareButtons";
 import { hskLevels, getHskLevelBySlug, type HskLevel } from "@/lib/hsk-levels";
 import { buildMetadata } from "@/lib/metadata";
@@ -117,6 +119,8 @@ type LevelLook = {
   colors: readonly [background: string, sign: string, text: string, tab: string, tabHover: string];
   pattern: readonly [name: PatternName, base: string, mark: string];
   form: string;
+  /** Блок «Где применяется»: не того же цвета, что шапка и форма. */
+  use: ToneName;
 };
 
 const DARK = "#1f1f1f";
@@ -130,36 +134,42 @@ const LOOKS: Record<HskLevel["level"], LevelLook> = {
     colors: ["#d3f56b", "#2b3d28", DARK, ...ON_LIGHT],
     pattern: ["ton", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
+    use: "blue",
   },
   2: {
     numeral: "二",
     colors: ["#cfe3ff", "#1f5bff", DARK, ...ON_LIGHT],
     pattern: ["ren", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
+    use: "violet",
   },
   3: {
     numeral: "三",
     colors: ["#ffb9ae", "#ff6338", DARK, ...ON_LIGHT],
     pattern: ["shan", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
+    use: "lime",
   },
   4: {
     numeral: "四",
     colors: ["#cdbeff", "#5b45ea", DARK, ...ON_LIGHT],
     pattern: ["hui", "#5b45ea", "#cdbeff"],
     form: "#efeaff",
+    use: "blue",
   },
   5: {
     numeral: "五",
     colors: ["#1f5bff", "#cfe3ff", "#ffffff", ...ON_DARK],
     pattern: ["mi", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
+    use: "lime",
   },
   6: {
     numeral: "六",
     colors: ["#2b3d28", "#d3f56b", "#ffffff", ...ON_DARK],
     pattern: ["hui", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
+    use: "violet",
   },
 };
 
@@ -173,6 +183,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
   const nextLevel = getNeighbor(level, 1);
   const totalQuestions = level.examParts.reduce((sum, part) => sum + part.questions, 0);
   const taskMinutes = level.examParts.reduce((sum, part) => sum + part.timeMinutes, 0);
+  const longestPart = Math.max(...level.examParts.map((part) => part.timeMinutes));
   const name = `HSK ${level.level}`;
   const numbers = [
     { term: "Слов", value: formatWords(level) },
@@ -242,21 +253,21 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         </dl>
       </section>
 
-      <section>
-        <div className="cs-head">
+      <section
+        className={s.topics}
+        style={{ "--bg": background, "--fg": text, "--tint": look.form } as CSSProperties}
+      >
+        <div>
           <h2>Лексика и грамматика {name}</h2>
           <p>{level.outcome}</p>
-        </div>
-        <div className={s.topics}>
-          <div>
-            <h3>Темы лексики</h3>
+          <h3>Темы лексики</h3>
             <ul className={s.topicList}>
               {level.topicAreas.map((topic) => (
                 <li key={topic}>{topic}</li>
               ))}
             </ul>
-          </div>
-          <div className={s.grammar}>
+        </div>
+        <div className={s.grammar}>
             <h3>Грамматические конструкции</h3>
             <ul>
               {level.grammarPoints.map((point) => (
@@ -264,7 +275,6 @@ export default async function HskLevelPage({ params }: HskPageProps) {
               ))}
             </ul>
           </div>
-        </div>
       </section>
 
       <section className={`cs-block ${s.speech}`}>
@@ -276,13 +286,13 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         <div className="cs-head">
           <h2>Формат экзамена {name}</h2>
           <p>
-            Проходной балл — {level.passingScore}. Регистрационный сбор в России зависит от центра,
-            ориентир — {level.examFee}.
+            Проходной балл&nbsp;— {level.passingScore}. Регистрационный сбор в России зависит от центра,
+            ориентир&nbsp;— {level.examFee}.
           </p>
         </div>
         <div className={s.timeline} aria-hidden="true">
           {level.examParts.map((part) => (
-            <div key={part.name} style={{ "--minutes": part.timeMinutes } as CSSProperties}>
+            <div key={part.name} style={{ "--d": Math.sqrt(part.timeMinutes / longestPart).toFixed(3) } as CSSProperties}>
               {part.name}
               <b>
                 {part.timeMinutes} <small>мин</small>
@@ -290,7 +300,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
             </div>
           ))}
         </div>
-        <table>
+        <table className="cs-table">
           <thead>
             <tr>
               <th scope="col">Раздел</th>
@@ -340,21 +350,14 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         </div>
       </section>
 
-      <section className="cs-split">
-        <div>
-          <h2>Где применяется {name}</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            {level.realWorldUse}
-          </p>
-        </div>
-        <ul className="cs-list">
+      <Essay title={`Где применяется ${name}`} sign={["用", "yòng", "применять"]} tone={look.use}>
+        <p className="cs-lead">{level.realWorldUse}</p>
+        <ul className={s.uses}>
           {level.useCases.map((useCase) => (
-            <li key={useCase}>
-              <h3>{useCase[0].toUpperCase() + useCase.slice(1)}</h3>
-            </li>
+            <li key={useCase}>{useCase[0].toUpperCase() + useCase.slice(1)}</li>
           ))}
         </ul>
-      </section>
+      </Essay>
 
       <section>
         <div className="cs-head">
@@ -366,6 +369,9 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         </div>
         <div className={s.neighbours}>
           <div>
+            <b lang="zh" aria-hidden="true" style={{ background: "#ffb9ae" }}>
+              {LOOKS[previousLevel?.level ?? level.level].numeral}
+            </b>
             <h3>Что уже должно быть понятно</h3>
             <p>
               {level.diffFromPrev ??
@@ -378,6 +384,9 @@ export default async function HskLevelPage({ params }: HskPageProps) {
             ) : null}
           </div>
           <div>
+            <b lang="zh" aria-hidden="true" style={{ background: "#ff6338" }}>
+              {LOOKS[nextLevel?.level ?? level.level].numeral}
+            </b>
             <h3>Что добавит следующий уровень</h3>
             <p>
               {level.diffToNext ??

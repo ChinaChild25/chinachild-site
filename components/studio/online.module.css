@@ -1,7 +1,7 @@
 :global(.cs) .hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  min-height: min(800px, calc(100svh - 128px));
+  min-height: min(620px, calc(100svh - 128px));
   background: var(--s-pink);
 }
 
@@ -44,14 +44,14 @@
 }
 
 :global(.cs) .word b {
-  font: 700 clamp(150px, 21vw, 320px) / 1.08 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(135px, 17.64vw, 269px) / 1.08 "Studio Kai", "Kaiti SC", serif;
   white-space: nowrap;
 }
 
 :global(.cs) .word span {
   padding-bottom: 2px;
   border-bottom: 1.5px solid currentColor;
-  font-size: 20px;
+  font-size: 18px;
   color: #1f1f1f;
 }
 
@@ -72,7 +72,7 @@
 :global(.cs) .screens {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(26px, 3.8vw, 61px);
   align-items: center;
 }
 
@@ -102,7 +102,7 @@
 :global(.cs) .screens li p {
   margin-top: 8px;
   max-width: 460px;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--s-sub);
 }
 
@@ -111,7 +111,7 @@
   display: grid;
   align-items: center;
   aspect-ratio: 1.36;
-  padding: clamp(16px, 3vw, 44px);
+  padding: clamp(16px, 2.28vw, 33px);
   border-radius: var(--s-r);
 }
 
@@ -134,64 +134,60 @@
   transform: none;
 }
 
-:global(.cs) .routes {
+/* Кружки: большой светлый — преподаватель, яркие — ученики. */
+.choice {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(16px, 2.4vw, 36px);
+  gap: clamp(20px, 2.4vw, 36px);
 }
 
-:global(.cs) .shape {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  font: 700 clamp(90px, 13vw, 200px) / 1 "Studio Kai", "Kaiti SC", serif;
+.choice svg {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  margin-bottom: 24px;
+  fill: var(--s-violet);
 }
 
-:global(.cs) .routes h3 {
-  margin-top: 22px;
+.choice .teacher {
+  fill: var(--s-lilac);
 }
 
-:global(.cs) .routes p {
+.choice p {
   max-width: 320px;
   margin-top: 8px;
   color: var(--s-sub);
 }
 
-:global(.cs) .routes li:nth-child(1) .shape {
-  border-radius: 50%;
-  background: var(--s-lime);
-  color: var(--s-forest);
-}
-
-:global(.cs) .routes li:nth-child(2) .shape {
-  border-radius: var(--s-r);
-  background: var(--s-violet);
-  color: var(--s-lilac);
-}
-
-:global(.cs) .routes li:nth-child(3) .shape {
-  border-radius: 50% 50% var(--s-r) var(--s-r);
-  background: var(--s-sky);
-  color: var(--s-blue);
-}
-
-:global(.cs) .routes li:nth-child(4) .shape {
-  border-radius: var(--s-r) 50% var(--s-r) var(--s-r);
-  background: var(--s-forest);
-  color: #b9cdaf;
-}
-
+/* Одно и то же слово «я» на двух языках. */
 :global(.cs) .types {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 6vw, 100px);
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(36px, 4vw, 60px);
 }
 
-:global(.cs) .types p {
-  max-width: 560px;
+.types > div {
+  padding: var(--s-in);
+  background: var(--s-pink);
+  color: #1f1f1f;
+}
+
+.types > div + div {
+  background: var(--s-orange);
+}
+
+.types b {
+  display: block;
+  margin-bottom: clamp(24px, 3vw, 44px);
+  font-size: clamp(110px, 13vw, 190px);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.types p {
+  max-width: 480px;
   margin-top: 10px;
-  color: var(--s-sub);
 }
 
 :global(.cs) .statement {
@@ -201,7 +197,7 @@
 :global(.cs) .statement h2 {
   max-width: 980px;
   margin-inline: auto;
-  font-size: clamp(40px, 6.4vw, 92px);
+  font-size: clamp(36px, 4.74vw, 68px);
   line-height: 1;
 }
 
@@ -225,7 +221,7 @@
     order: -1;
   }
 
-  :global(.cs) .routes {
+  .choice {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -256,14 +252,6 @@
 
   :global(.cs) .stage img {
     border-radius: 10px;
-  }
-
-  :global(.cs) .routes h3 {
-    margin-top: 14px;
-  }
-
-  :global(.cs) .routes p {
-    font-size: 16px;
   }
 
   :global(.cs) .types {

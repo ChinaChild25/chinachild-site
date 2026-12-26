@@ -46,6 +46,14 @@ const pages = [
   "app/hsk/[slug]/page.tsx",
   "app/about/page.tsx",
   "app/app/page.tsx",
+  "app/cities/page.tsx",
+  "app/corporate/page.tsx",
+  "app/courses/page.tsx",
+  "app/learn/beginners/page.tsx",
+  "app/learn/hsk/page.tsx",
+  "app/results/page.tsx",
+  "app/dictionary/page.tsx",
+  "app/blog/category/[slug]/page.tsx",
 ];
 const text = [...SOURCES.flatMap((source) => [...files(source)]), ...pages]
   .map((file) => readFileSync(file, "utf8"))

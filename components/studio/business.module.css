@@ -6,7 +6,7 @@
 :global(.cs) .hero {
   background: var(--s-forest);
   color: #fff;
-  min-height: min(840px, calc(100svh - 128px));
+  min-height: min(660px, calc(100svh - 128px));
   display: grid;
   grid-template-columns: 1.1fr 1fr;
 }
@@ -30,7 +30,7 @@
 }
 
 :global(.cs) .chat {
-  padding: var(--s-in) clamp(16px, 3vw, 48px);
+  padding: var(--s-in) clamp(16px, 2.28vw, 36px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -57,12 +57,12 @@
 
 :global(.cs) .chat b {
   display: block;
-  font-size: clamp(23px, 2.5vw, 38px);
+  font-size: clamp(21px, 1.85vw, 28px);
   line-height: 1.2;
 }
 
 :global(.cs) .chat span {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.35;
   display: grid;
   grid-template-rows: 0fr;
@@ -84,7 +84,7 @@
 
 :global(.cs) .chat p {
   color: var(--mg);
-  font-size: 17px;
+  font-size: 16px;
   margin-top: 6px;
 }
 
@@ -93,7 +93,7 @@
 }
 
 :global(.cs) .maybe h2 {
-  font-size: clamp(40px, 8.4vw, 132px);
+  font-size: clamp(36px, 6.22vw, 98px);
   letter-spacing: -.06em;
   line-height: .96;
   max-width: 1300px;
@@ -127,7 +127,7 @@
 
 :global(.cs) .wordList {
   columns: 2;
-  column-gap: clamp(28px, 5vw, 80px);
+  column-gap: clamp(26px, 3.8vw, 61px);
   margin-top: 48px;
 }
 
@@ -145,7 +145,7 @@
 
 :global(.cs) .wordList b,
 :global(.cs) .wordList i {
-  font-size: clamp(24px, 2.6vw, 38px);
+  font-size: clamp(22px, 1.92vw, 28px);
   font-style: normal;
   letter-spacing: -.03em;
   font-weight: 400;
@@ -158,7 +158,7 @@
 }
 
 :global(.cs) .wordList small {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 :global(.cs) .words[data-l="zh"] i,
@@ -169,10 +169,32 @@
 
 :global(.cs) .needs article {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
-  gap: clamp(18px, 3vw, 48px);
-  padding: clamp(26px, 3vw, 44px) 0;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: clamp(17px, 2.28vw, 36px);
   border-top: 1px solid var(--s-line);
+}
+
+/* Последний столбец складывается в одну цветную полосу. */
+.needs article > * {
+  padding: clamp(22px, 2.4vw, 36px) 0;
+}
+
+.needs article p:last-child {
+  padding-inline: clamp(20px, 2.4vw, 36px);
+  background: var(--s-sky);
+  color: #1f1f1f;
+}
+
+.needs article:nth-of-type(1) p:last-child {
+  border-radius: var(--s-r) var(--s-r) 0 0;
+}
+
+.needs article:last-of-type p:last-child {
+  border-radius: 0 0 var(--s-r) var(--s-r);
+}
+
+:global(.cs) .needs article p:last-child small {
+  color: #3b5ba9;
 }
 
 :global(.cs) .needs small {
@@ -198,7 +220,7 @@
   position: relative;
   background: linear-gradient(#ecebf1, #eff3f6 50%, #ecebf0);
   color: #1f1f1f;
-  min-height: min(740px, 56vw);
+  min-height: min(590px, 45vw);
 }
 
 :global(.cs) .demand > b {
@@ -206,7 +228,7 @@
   letter-spacing: -.08em;
   line-height: .8;
   color: var(--s-blue);
-  font-size: clamp(110px, 23vw, 345px);
+  font-size: clamp(99px, 17.02vw, 255px);
 }
 
 :global(.cs) .demand .row {
@@ -265,14 +287,14 @@
 :global(.cs) .hr {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: clamp(24px, 4vw, 70px);
+  gap: clamp(22px, 3.04vw, 53px);
   align-items: center;
 }
 
 :global(.cs) .hr .image {
   background: var(--s-sky);
   border-radius: var(--s-r);
-  padding: clamp(18px, 3.4vw, 54px);
+  padding: clamp(17px, 2.58vw, 41px);
 }
 
 :global(.cs) .hr img {
@@ -281,13 +303,15 @@
 }
 
 :global(.cs) .hr h2 {
-  font-size: clamp(30px, 3.4vw, 48px);
+  font-size: clamp(27px, 2.52vw, 36px);
 }
 
 :global(.cs) .payments {
+  padding: var(--s-in);
+  background: #eef4d9;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 6vw, 100px);
+  gap: clamp(26px, 4.56vw, 76px);
 }
 
 :global(.cs) .payments > div:first-child {
@@ -295,6 +319,36 @@
   align-content: start;
   gap: 22px;
   max-width: 560px;
+}
+
+/* Тёмная часть круга — доля компании. */
+.shares {
+  display: grid;
+  gap: clamp(22px, 2.4vw, 34px);
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: clamp(72px, 7.4vw, 108px) 1fr;
+  gap: 0 24px;
+  align-items: center;
+}
+
+.shares i {
+  grid-row: 1 / 3;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--s-forest) var(--share), var(--s-lime) 0);
+}
+
+.shares h3 {
+  align-self: end;
+}
+
+.shares p {
+  align-self: start;
+  margin-top: 6px;
+  color: var(--s-sub);
 }
 
 :global(.cs) .payments :global(.cs-actions),
@@ -319,7 +373,7 @@
 }
 
 :global(.cs) .hr li :global(.cs-ic) {
-  font-size: 42px;
+  font-size: 32px;
 }
 
 :global(.cs) .demand > * {
@@ -392,6 +446,16 @@
   :global(.cs) .needs article {
     grid-template-columns: 1fr;
     gap: 14px;
+    padding: 24px 0 28px;
+  }
+
+  .needs article > * {
+    padding: 0;
+  }
+
+  .needs article p:last-child {
+    padding: 18px 20px 20px;
+    border-radius: 20px !important;
   }
 
   :global(.cs) .modules div {

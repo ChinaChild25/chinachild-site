@@ -2,7 +2,7 @@
   --z: min(calc(80vw / var(--n)), 226px);
   background: var(--bg);
   color: var(--fg);
-  min-height: min(820px, calc(100svh - 128px));
+  min-height: min(640px, calc(100svh - 128px));
   padding: var(--s-in);
   display: flex;
   flex-direction: column;
@@ -65,7 +65,7 @@
 :global(.cs) .name small {
   font-family: Inter, sans-serif;
   font-weight: 400;
-  font-size: clamp(15px, 1.5vw, 22px);
+  font-size: clamp(15px, 1.29vw, 19px);
   color: var(--fg);
   transition: background-color .2s;
   border-radius: 20px;
@@ -92,7 +92,7 @@
 :global(.cs) .about {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: clamp(32px, 6vw, 100px);
+  gap: clamp(29px, 4.56vw, 76px);
   align-items: center;
 }
 
@@ -125,7 +125,7 @@
 :global(.cs) .hsk {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
-  min-height: 540px;
+  min-height: 430px;
   background: var(--s-sky);
   color: #1f1f1f;
 }
@@ -158,7 +158,7 @@
 }
 
 :global(.cs) .cities a {
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: -.02em;
 }
 
@@ -168,8 +168,8 @@
 
 :global(.cs) .time {
   display: grid;
-  grid-template-columns: 1fr 1.9fr;
-  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(29px, 3.8vw, 61px);
   align-items: end;
   padding: var(--s-in);
   background: #1f1f1f;
@@ -190,8 +190,9 @@
 :global(.cs) .clock dl {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px clamp(24px, 3vw, 56px);
-  margin-top: clamp(36px, 6vw, 96px);
+  justify-content: space-between;
+  gap: 28px clamp(22px, 2.28vw, 43px);
+  margin-top: clamp(33px, 4.56vw, 73px);
 }
 
 :global(.cs) .clock dt {
@@ -200,7 +201,7 @@
 
 :global(.cs) .clock dd {
   margin-top: 4px;
-  font-size: clamp(56px, 5.6vw, 92px);
+  font-size: clamp(50px, 5.2vw, 82px);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -.06em;
@@ -213,7 +214,7 @@
 :global(.cs) .courses {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(36px, 4vw, 64px) clamp(28px, 4vw, 64px);
+  gap: clamp(33px, 3.04vw, 49px) clamp(26px, 3.04vw, 49px);
 }
 
 :global(.cs) .courses li {
@@ -222,7 +223,7 @@
 }
 
 :global(.cs) .courses :global(.cs-ic) {
-  font-size: 48px;
+  font-size: 36px;
 }
 
 :global(.cs) .courses h3 {

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Essay } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
 import { AgeTabs, MountainGame, Toy } from "@/components/studio/KidsParts";
 import { Hanzi, Icon, TrialButton } from "@/components/studio/Studio";
@@ -199,6 +200,7 @@ export default function ChineseForKidsPage() {
         instructorSlug: "milena-karlova",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.kids}
+      tones={{ module: "blue", quotes: "orange", facts: "violet" }}
       final={{
         title: "Пусть попробует",
         text: "60 минут онлайн: преподаватель оценит уровень ребёнка, покажет личный кабинет и формат занятий. Решение продолжать — за вами, без давления и автосписаний.",
@@ -234,7 +236,7 @@ export default function ChineseForKidsPage() {
         tabs={ages}
       />
 
-      <section className={`cs-block cs-soft ${s.parents}`}>
+      <section className={s.parents}>
         <div className={s.screens}>
           <Image
             src="/studio/platform-skills.webp"
@@ -293,7 +295,7 @@ export default function ChineseForKidsPage() {
         <p className={s.footnote}>
           Сроки приблизительные, зависят от старта и регулярности занятий. ОГЭ и ЕГЭ по китайскому
           проводятся по кодификатору ФИПИ и имеют собственную структуру. Соответствие уровням HSK
-          здесь — наш ориентир для планирования, а не официальная шкала.
+          здесь&nbsp;— наш ориентир для планирования, а не официальная шкала.
         </p>
       </section>
 
@@ -344,7 +346,7 @@ export default function ChineseForKidsPage() {
             <div className={s.sum}>
               <b>{group.priceLabel}</b>
               <p>
-                {group.lessonCount} занятий. Живой диалог со сверстниками и поддержка группы — как с
+                {group.lessonCount} занятий. Живой диалог со сверстниками и поддержка группы&nbsp;— как с
                 репетитором, но дешевле.
               </p>
             </div>
@@ -370,7 +372,7 @@ export default function ChineseForKidsPage() {
         </div>
       </section>
 
-      <section className={`cs-block cs-on ${s.teacher}`}>
+      <section className={s.teacher}>
         <div>
           <div>
             <h2>Кто будет учить ребёнка</h2>
@@ -387,7 +389,7 @@ export default function ChineseForKidsPage() {
               <Link href="/team/anastasia-ponomareva" className="cs-link">
                 Анастасия Пономарёва
               </Link>{" "}
-              спокойно проводит через первые тревожные недели — пиньинь, тоны, первые иероглифы и
+              спокойно проводит через первые тревожные недели&nbsp;— пиньинь, тоны, первые иероглифы и
               страх сказать фразу вслух. Между уроками ритм держит AI-помощник: слушает
               произношение, напоминает слабые слова и поднимает задания в тренажёре.
             </p>
@@ -410,11 +412,9 @@ export default function ChineseForKidsPage() {
         />
       </section>
 
-      <section className="cs-split">
-        <h2>Зачем ребёнку китайский и с чего начать</h2>
-        <div>
+      <Essay title="Зачем ребёнку китайский и с чего начать" sign={["学", "xué", "учиться"]} tone="violet">
           <p className="cs-lead">
-            Китайский для ребёнка — это не только второй иностранный. Младшим школьникам он
+            Китайский для ребёнка&nbsp;— это не только второй иностранный. Младшим школьникам он
             развивает слух, память и интерес к другой культуре; подросткам помогает готовиться к
             HSK, ОГЭ, ЕГЭ и программам с Китаем.
           </p>
@@ -425,7 +425,7 @@ export default function ChineseForKidsPage() {
               возраст ребёнка. Начинать можно с 7 лет. Для младших школьников урок строится
               короткими сменяющимися блоками: звук, игра, картинка, простая фраза и небольшая
               практика. По мере взросления добавляем иероглифику, системную грамматику, домашние
-              задания и экзаменационные цели. Темы подбираем по возрасту — от игр и историй до
+              задания и экзаменационные цели. Темы подбираем по возрасту&nbsp;— от игр и историй до
               музыки, технологий и дунхуа.
             </p>
             <p>
@@ -438,8 +438,7 @@ export default function ChineseForKidsPage() {
               .
             </p>
           </details>
-        </div>
-      </section>
+        </Essay>
     </CourseStudio>
   );
 }

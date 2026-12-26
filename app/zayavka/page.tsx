@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import LeadForm from "@/components/forms/LeadForm";
+import { glue } from "@/components/studio/glue";
+import "@/components/studio/studio.css";
+import s from "@/components/studio/request.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 
@@ -40,44 +43,28 @@ export default function ZayavkaPage() {
         ]}
       />
 
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="max-w-xl">
-            <span className="tag-pill">Заявка</span>
-            <h1 className="mt-6 text-[2.25rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#262626] sm:text-[3rem]">
-              Оставьте заявку — обычно отвечаем в течение 1–2 часов
-            </h1>
-            <p className="mt-5 text-base leading-[1.55] text-[#4b4b4b]">
-              Расскажите, что вас интересует — мы подберём формат обучения,
-              расскажем о ценах, расписании и программе. Бесплатная консультация
-              без обязательств.
+      <div className="cs">
+        <section className={s.request}>
+          <div>
+            <h1>{glue("Оставьте заявку — обычно отвечаем в течение 1–2 часов")}</h1>
+            <p className="cs-lead">
+              Расскажите, что вас интересует&nbsp;— мы подберём формат обучения, расскажем о ценах,
+              расписании и программе. Бесплатная консультация без обязательств.
             </p>
-
-            <div className="mt-10 grid gap-3 text-sm">
-              <a
-                href={`tel:${CONTACT_PHONE_TEL}`}
-                className="text-[1.5rem] font-medium tracking-[-0.01em] text-[#262626] leading-[1.2]"
-              >
-                {CONTACT_PHONE}
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-base text-[#6b6b6b] hover:text-[#262626]"
-              >
-                {CONTACT_EMAIL}
-              </a>
-              <p className="mt-4 text-xs leading-[1.55] text-[#9a9a9a]">
-                Заявки обрабатываем ежедневно с 09:00 до 21:00 МСК. На заявки,
-                поступившие ночью, отвечаем с начала следующего рабочего периода.
-              </p>
-            </div>
+            <p className={s.contacts}>
+              <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </p>
+            <p className={s.hours}>
+              Заявки обрабатываем ежедневно с 09:00 до 21:00 МСК. На заявки, поступившие ночью,
+              отвечаем с начала следующего рабочего периода.
+            </p>
           </div>
-
-          <div className="card-block lead-form-wrap">
+          <div className={`cs-block cs-on ${s.form}`}>
             <LeadForm source="zayavka-page" />
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

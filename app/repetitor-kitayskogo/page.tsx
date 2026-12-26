@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import { Points, Quotes, Steps } from "@/components/studio/Blocks";
 import Prices from "@/components/studio/Prices";
-import Quotes from "@/components/studio/Quotes";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
 import { LessonMinutes, TutorHero } from "@/components/studio/TutorParts";
 import s from "@/components/studio/tutor.module.css";
@@ -93,22 +93,26 @@ const pageSchema = createPageGraph({
 
 const why = [
   {
+    icon: "calendar-check",
     title: "Темп и расписание ваши",
     body: "Устали — повторили тему, быстро схватываете — пошли вперёд. Расписание подстраивается под рабочую неделю, командировки и часовой пояс, занятия переносятся без штрафа в установленные сроки.",
   },
   {
+    icon: "target-3",
     title: "Поездка, HSK, поступление или работа",
     body: "Перед стартом методист уточняет цель и собирает личный план: туристу — фразы и иероглифы для метро, соискателю в КНР — переписка и собеседование, абитуриенту — структура экзамена HSK.",
   },
   {
+    icon: "wave-signal-square",
     title: "Тоны, пиньинь и порядок черт",
     body: "Фонетика с первого урока. Тренажёр с AI-разбором показывает, на каком слоге сбивается тон, и предлагает упражнение под конкретную ошибку.",
   },
   {
+    icon: "graph-bar-increase",
     title: "Видно, что вы уже умеете",
     body: "Каждые 4 урока — короткий чек-пойнт: какие слова закреплены, какая грамматика проходит свободно, что повторить и сколько ещё до HSK 1, 2, 3.",
   },
-];
+] as const;
 
 const { individual } = COURSE_PACKAGES;
 
@@ -175,12 +179,7 @@ export default function RepetitorPage() {
           </p>
         </LessonMinutes>
         <div className={s.why}>
-          {why.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </div>
-          ))}
+          <Points items={why} tone="violet" />
         </div>
       </section>
 
@@ -235,7 +234,7 @@ export default function RepetitorPage() {
             <h3>Группа лучше, если…</h3>
             <ul>
               <li>бюджет на курс ограничен</li>
-              <li>цель — разговорный, не экзамен</li>
+              <li>цель&nbsp;— разговорный, не экзамен</li>
               <li>важна мотивация «не отстать» от одногруппников</li>
               <li>расписание стабильное и совпадает с группой</li>
             </ul>
@@ -254,23 +253,13 @@ export default function RepetitorPage() {
         </div>
       </section>
 
-      <section className="cs-split">
-        <div>
-          <h2>Четыре шага до первого урока</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            От заявки до первого занятия обычно проходит 2–3 рабочих дня: ровно столько, чтобы
-            согласовать время и подобрать репетитора под цель.
-          </p>
-        </div>
-        <ol className="cs-list cs-steps">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Steps
+        title="Четыре шага до первого урока"
+        lead="От заявки до первого занятия обычно проходит 2–3 рабочих дня: ровно столько, чтобы согласовать время и подобрать репетитора под цель."
+        items={steps}
+        shots={["schedule", "lesson", "summary", "skills"]}
+        tone="orange"
+      />
 
       <section>
         <div className="cs-head">
@@ -314,7 +303,7 @@ export default function RepetitorPage() {
         </div>
       </section>
 
-      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} />
+      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} tone="blue" />
 
       <StudioFaq title="Частые вопросы о репетиторе" items={faqs} />
 

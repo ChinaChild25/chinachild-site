@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
+import { Quotes } from "@/components/studio/Blocks";
 import { CityClock, CityName } from "@/components/studio/CityParts";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
-import Quotes from "@/components/studio/Quotes";
 import {
   Icon,
   Pattern,
@@ -18,6 +18,7 @@ import {
   TrialButton,
 } from "@/components/studio/Studio";
 import { CITY_LOOKS } from "@/components/studio/city-looks";
+import { glue } from "@/components/studio/glue";
 import s from "@/components/studio/city.module.css";
 import {
   cities,
@@ -275,9 +276,9 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           <h2>
             Обучение китайскому языку {city.inCity} <span>без дороги через город</span>
           </h2>
-          <p className="cs-lead">{city.about[0]}</p>
+          <p className="cs-lead">{glue(city.about[0])}</p>
           {city.about.slice(1).map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{glue(paragraph)}</p>
           ))}
           <details className="cs-more">
             <summary>Лицензия и документ об обучении</summary>
@@ -341,14 +342,14 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         palette={look.prices}
       />
 
-      <Program title="Чему вы научитесь на курсе китайского" />
+      <Program title="Чему вы научитесь на курсе китайского" tone={look.prices === "lime" ? "orange" : "lime"} />
 
       <section id="prepodavateli">
         <div className="cs-head">
           <h2>Преподаватели школы</h2>
           <p>
             Русскоязычные преподаватели, которые учились в университетах Китая, и носитель путунхуа.
-            Урок, материалы и запись занятия — в одном личном кабинете.
+            Урок, материалы и запись занятия&nbsp;— в одном личном кабинете.
           </p>
         </div>
         <Team people={people} />
@@ -359,7 +360,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
       </section>
 
-      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} />
+      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} tone="violet" />
 
       <section className={`cs-block ${s.hsk}`}>
         <Pattern of={["ren", "#1f5bff", "#cfe3ff"]} className={s.pattern} />

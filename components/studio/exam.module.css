@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   grid-template-rows: 1fr auto;
-  min-height: min(800px, calc(100svh - 128px));
+  min-height: min(620px, calc(100svh - 128px));
   background: var(--bg);
   color: var(--fg);
 }
@@ -23,7 +23,7 @@
 :global(.cs) .numeral {
   display: grid;
   place-items: center;
-  font: 700 clamp(260px, 38vw, 600px) / 1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(234px, 31.92vw, 504px) / 1 "Studio Kai", "Kaiti SC", serif;
   color: var(--sign);
 }
 
@@ -57,12 +57,32 @@
 :global(.cs) .topics {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: clamp(36px, 6vw, 100px);
+}
+
+.topics {
+  align-items: center;
+  gap: clamp(28px, 5vw, 84px);
+}
+
+/* Конструкции стоят в арке: у неё цвет уровня. */
+.topics > .grammar {
+  padding: clamp(110px, 12vw, 180px) clamp(28px, 4vw, 64px) var(--s-in);
+  border-radius: 999px 999px var(--s-r) var(--s-r);
+}
+
+.topics > div > p {
+  max-width: 560px;
+  margin: 14px 0 clamp(30px, 3.6vw, 56px);
+}
+
+.topics > .grammar {
+  background: var(--bg);
+  color: var(--fg);
 }
 
 :global(.cs) .topicList {
   margin-top: 18px;
-  font-size: clamp(32px, 4.1vw, 60px);
+  font-size: clamp(29px, 3.03vw, 44px);
   line-height: 1.12;
   letter-spacing: -0.04em;
 }
@@ -80,15 +100,15 @@
 }
 
 :global(.cs) .topics h3 {
-  color: var(--s-note);
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: -0.011em;
 }
 
 :global(.cs) .grammar li {
-  padding: 16px 0;
-  border-top: 1px solid var(--s-line);
-  font-size: clamp(19px, 1.6vw, 23px);
+  padding: 12px 0;
+  border-top: 1px solid;
+  border-color: rgba(128, 128, 128, 0.35);
+  font-size: clamp(18px, 1.38vw, 20px);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -109,7 +129,7 @@
 }
 
 :global(.cs) .phrases {
-  margin-top: clamp(40px, 7vw, 110px);
+  margin-top: clamp(37px, 5.32vw, 84px);
 }
 
 :global(.cs) .phrases li {
@@ -118,7 +138,7 @@
 }
 
 :global(.cs) .phrases button {
-  font: 700 clamp(28px, 4.4vw, 64px) / 1.25 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(25px, 3.26vw, 47px) / 1.25 "Studio Kai", "Kaiti SC", serif;
   text-align: left;
   color: #8d8c89;
   transition: color 0.2s;
@@ -146,23 +166,41 @@
   color: var(--s-lime);
 }
 
+/* Чем больше круг, тем больше минут на раздел. */
+@media (min-width: 1001px) {
+  :global(.cs) .format {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px 40px;
+    align-items: center;
+  }
+
+  .format > table {
+    grid-column: 1 / 3;
+  }
+}
+
 :global(.cs) .timeline {
   display: flex;
-  gap: 8px;
+  align-items: flex-end;
   margin-bottom: 36px;
 }
 
 :global(.cs) .timeline div {
-  display: flex;
-  flex: var(--minutes) 1 0;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(180px, 20vw, 290px);
-  padding: 22px 24px;
-  border-radius: var(--s-r);
+  display: grid;
+  flex: none;
+  align-content: center;
+  justify-items: center;
+  width: calc(var(--d) * clamp(210px, 22vw, 330px));
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: var(--s-sky);
   color: #1f1f1f;
-  font-size: clamp(18px, 1.6vw, 22px);
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+
+:global(.cs) .timeline div + div {
+  margin-left: -18px;
 }
 
 :global(.cs) .timeline div:nth-child(2) {
@@ -175,82 +213,124 @@
 }
 
 :global(.cs) .timeline b {
-  font-size: clamp(44px, 6vw, 92px);
+  font-size: clamp(40px, 4.44vw, 68px);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.06em;
 }
 
 :global(.cs) .timeline small {
-  font-size: 0.24em;
+  font-size: max(0.24em, 13px);
   letter-spacing: -0.02em;
 }
 
-:global(.cs) .format table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-:global(.cs) .format th,
-:global(.cs) .format td {
-  padding: 18px 20px 18px 0;
-  border-top: 1px solid var(--s-line);
-  font-weight: 400;
-  text-align: left;
-  vertical-align: top;
-}
-
-:global(.cs) .format thead th {
-  border: 0;
-  padding-block: 0 12px;
-  font-size: 16px;
-  color: var(--s-note);
-}
-
-:global(.cs) .format tbody th {
-  font-size: 21px;
-  letter-spacing: -0.02em;
-}
-
-:global(.cs) .format tbody td:last-child {
-  max-width: 520px;
-  color: var(--s-sub);
-}
-
+/* Ошибки лежат открыто, советы — в капсуле. */
 :global(.cs) .advice {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-:global(.cs) .advice > div {
-  padding: clamp(24px, 4vw, 56px);
-  border-radius: var(--s-r);
-  background: var(--s-pink);
-  color: #1f1f1f;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
 }
 
 :global(.cs) .advice > div:last-child {
+  padding: clamp(68px, 5.6vw, 84px) clamp(52px, 7.4vw, 116px);
+  border-radius: 999px;
   background: var(--s-lime);
+  color: #1f1f1f;
 }
 
 :global(.cs) .advice h2 {
-  font-size: clamp(30px, 3.4vw, 48px);
+  font-size: clamp(27px, 2.52vw, 36px);
 }
 
 :global(.cs) .advice ul {
-  margin-top: clamp(32px, 5vw, 80px);
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
 }
 
 :global(.cs) .advice li {
-  padding: 16px 0;
-  border-top: 1px solid rgba(31, 31, 31, 0.16);
+  position: relative;
+  padding-left: 38px;
+}
+
+:global(.cs) .format td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* Крестик у ошибки, галочка у совета. */
+.advice li::before,
+.advice li::after {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--s-orange);
+  transform: rotate(45deg);
+}
+
+.advice li::after {
+  transform: rotate(-45deg);
+}
+
+.advice > div:last-child li::before {
+  top: 0.78em;
+  width: 10px;
+  background: var(--s-forest);
+}
+
+.advice > div:last-child li::after {
+  left: 5px;
+  background: var(--s-forest);
 }
 
 :global(.cs) .neighbours {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 6vw, 100px);
+  gap: clamp(26px, 4.56vw, 76px);
+}
+
+:global(.cs) .uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.uses li {
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--t-soft);
+  color: #1f1f1f;
+}
+
+.neighbours > div {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  grid-template-columns: auto 1fr;
+  gap: 0 clamp(20px, 2.4vw, 36px);
+  align-content: start;
+}
+
+.neighbours b {
+  display: grid;
+  grid-row: 1 / 4;
+  place-items: center;
+  align-self: start;
+  width: clamp(96px, 11vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #1f1f1f;
+  font-size: clamp(60px, 6.8vw, 100px);
+  line-height: 1;
+}
+
+.neighbours a {
+  justify-self: start;
+  align-self: start;
 }
 
 :global(.cs) .neighbours p {
@@ -269,7 +349,7 @@
 
 :global(.cs) .share h2 {
   max-width: 620px;
-  font-size: clamp(23px, 2.1vw, 30px);
+  font-size: clamp(21px, 1.55vw, 22px);
 }
 
 @media (hover: hover) {
@@ -283,7 +363,7 @@
 }
 
 @media (max-width: 760px) {
-  :global(.cs) .hero {
+  :global(.cs) .hero.hero {
     grid-template-columns: 1fr;
     grid-template-rows: none;
     min-height: 0;
@@ -295,7 +375,7 @@
   }
 
   :global(.cs) .numeral {
-    font-size: 72vw;
+    font-size: 56vw;
     line-height: 1.02;
   }
 
@@ -315,7 +395,7 @@
   }
 
   :global(.cs) .scale span b {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   :global(.cs) .topics,
@@ -324,47 +404,29 @@
     grid-template-columns: 1fr;
   }
 
-  :global(.cs) .advice {
-    gap: 12px;
+  .topics > .grammar {
+    padding: 96px 30px 40px;
   }
 
-  :global(.cs) .timeline {
-    gap: 6px;
+  :global(.cs) .advice > div:last-child {
+    margin-inline: -6px;
+    padding: 72px 34px;
+    border-radius: 180px;
   }
 
   :global(.cs) .timeline div {
-    padding: 16px 14px;
-    border-radius: 18px;
-    font-size: 16px;
+    width: calc(var(--d) * 37vw);
+    font-size: 15px;
     letter-spacing: -0.03em;
+  }
+
+  :global(.cs) .timeline div + div {
+    margin-left: -8px;
   }
 
   :global(.cs) .timeline small {
     display: block;
     font-size: 16px;
-  }
-
-  :global(.cs) .format thead {
-    display: none;
-  }
-
-  :global(.cs) .format tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 12px;
-    padding: 16px 0;
-    border-top: 1px solid var(--s-line);
-  }
-
-  :global(.cs) .format tbody th,
-  :global(.cs) .format tbody td:last-child {
-    grid-column: 1 / -1;
-  }
-
-  :global(.cs) .format tbody th,
-  :global(.cs) .format tbody td {
-    padding: 0;
-    border: 0;
   }
 
   :global(.cs) .format tbody td:nth-child(2)::after {

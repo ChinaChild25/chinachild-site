@@ -1,10 +1,10 @@
 :global(.cs) .hero {
   display: grid;
   grid-template-columns: 1fr 1.32fr;
-  min-height: min(800px, calc(100svh - 128px));
+  min-height: min(620px, calc(100svh - 128px));
   background: var(--s-violet);
   color: #fff;
-  --s-chip: rgba(255, 255, 255, 0.16);
+  --s-chip: rgba(255, 255, 255, 0.12);
   --s-btn: #fff;
   --s-btn-fg: #1f1f1f;
 }
@@ -69,8 +69,8 @@
 :global(.cs) .write {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
-  gap: clamp(20px, 3vw, 48px);
-  padding: clamp(24px, 3vw, 44px);
+  gap: clamp(18px, 2.28vw, 36px);
+  padding: clamp(22px, 2.28vw, 33px);
   background: var(--s-lime);
 }
 
@@ -136,7 +136,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  padding: clamp(24px, 3vw, 44px);
+  padding: clamp(22px, 2.28vw, 33px);
   background: var(--s-lilac);
 }
 
@@ -147,14 +147,14 @@
 }
 
 :global(.cs) .word b {
-  font: 700 clamp(110px, 12vw, 180px) / 1.1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(99px, 10.08vw, 151px) / 1.1 "Studio Kai", "Kaiti SC", serif;
   color: var(--s-violet);
   white-space: nowrap;
 }
 
 :global(.cs) .word span {
   border-bottom: 1.5px solid currentColor;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 :global(.cs) .answers {
@@ -185,7 +185,7 @@
 :global(.cs) .access {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(26px, 3.8vw, 61px);
   padding: var(--s-in) var(--s-in) 0;
   background: var(--s-sky);
 }
@@ -214,6 +214,13 @@
   width: min(100%, 380px);
   height: auto;
   transform: translateX(-50%);
+}
+
+/* Место под переключатель экранов: он лежит внизу той же ячейки. */
+@media (min-width: 761px) {
+  :global(.cs) .heroText {
+    padding-bottom: 150px;
+  }
 }
 
 @media (max-width: 1000px) {

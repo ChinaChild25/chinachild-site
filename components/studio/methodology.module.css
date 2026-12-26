@@ -1,6 +1,6 @@
 :global(.cs) .hero {
   text-align: center;
-  padding-top: clamp(28px, 4vw, 56px);
+  padding-top: clamp(26px, 3.04vw, 43px);
 }
 
 :global(.cs) .hero h1 {
@@ -15,8 +15,8 @@
 
 :global(.cs) .hero .screens {
   background: var(--s-lilac);
-  margin-top: clamp(36px, 4vw, 60px);
-  padding: clamp(18px, 5vw, 80px) clamp(18px, 9vw, 150px) 0;
+  margin-top: clamp(33px, 3.04vw, 46px);
+  padding: clamp(17px, 3.8vw, 61px) clamp(17px, 6.84vw, 114px) 0;
   height: clamp(230px, 46vw, 640px);
 }
 
@@ -49,8 +49,8 @@
   color: #1f1f1f;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 0 clamp(20px, 4vw, 60px);
-  gap: clamp(24px, 5vw, 80px);
+  padding: 0 clamp(18px, 3.04vw, 46px);
+  gap: clamp(22px, 3.8vw, 61px);
 }
 
 :global(.cs) .strokes .sheet {
@@ -98,8 +98,12 @@
   color: #6d6785;
 }
 
+:global(.cs) .strokes article h2 span {
+  color: #6b6a67;
+}
+
 :global(.cs) .strokes article h2 {
-  font-size: clamp(30px, 3.6vw, 52px);
+  font-size: clamp(27px, 2.66vw, 38px);
 }
 
 :global(.cs) .strokes article p {
@@ -125,7 +129,7 @@
   background: #1f1f1f;
   color: #fff;
   padding: var(--s-in);
-  min-height: 760px;
+  min-height: 610px;
   display: flex;
   flex-direction: column;
 }
@@ -140,7 +144,7 @@
 
 :global(.cs) .ai .phrase {
   margin: auto 0;
-  font: 700 clamp(40px, 7.5vw, 112px)/1.2 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(36px, 5.55vw, 83px)/1.2 "Studio Kai", "Kaiti SC", serif;
   padding: 40px 0 14px;
 }
 
@@ -170,14 +174,14 @@
 
 :global(.cs) .ai .ru {
   color: #a9a7a2;
-  font-size: clamp(17px, 1.5vw, 21px);
+  font-size: clamp(17px, 1.29vw, 18px);
   margin-bottom: 40px;
 }
 
 :global(.cs) .ai .mistake {
   display: grid;
   grid-template-columns: 1fr 1fr 1.3fr;
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(18px, 2.28vw, 36px);
   border-top: 1px solid #444;
   padding-top: 26px;
 }
@@ -190,7 +194,7 @@
 }
 
 :global(.cs) .ai .mistake div {
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: clamp(19px, 1.55vw, 22px);
   line-height: 1.3;
   letter-spacing: -.02em;
 }
@@ -253,7 +257,7 @@
 }
 
 :global(.cs) .practice {
-  min-height: min(860px, 92vh);
+  min-height: min(690px, 74vh);
 }
 
 :global(.cs) .practice > img {
@@ -306,7 +310,7 @@
   color: #1f1f1f;
   padding: 14px 22px;
   border-radius: 22px 22px 22px 4px;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.3;
   display: flex;
   gap: 14px;
@@ -317,7 +321,7 @@
 }
 
 :global(.cs) .practice li:nth-child(even) {
-  margin-left: clamp(0px, 4vw, 60px);
+  margin-left: clamp(0px, 3.04vw, 46px);
   background: var(--s-lilac);
   border-radius: 22px 22px 4px 22px;
   --i2: #fff;
@@ -342,19 +346,19 @@
 :global(.cs) .spiral .seven {
   background: var(--s-pink);
   color: #1f1f1f;
-  font-size: clamp(40px, 7vw, 104px);
+  font-size: clamp(36px, 5.18vw, 77px);
 }
 
 :global(.cs) .spiral .thirty {
   background: var(--s-orange);
   color: #1f1f1f;
-  font-size: clamp(56px, 11vw, 164px);
+  font-size: clamp(50px, 8.14vw, 121px);
 }
 
 :global(.cs) .spiral .ninety {
   background: var(--s-violet);
   color: #fff;
-  font-size: clamp(76px, 16vw, 240px);
+  font-size: clamp(68px, 11.84vw, 178px);
 }
 
 :global(.cs) .spiral h3 {
@@ -369,11 +373,36 @@
 
 :global(.cs) .spiral > div {
   display: grid;
-  grid-template-rows: auto 150px;
+  grid-template-rows: auto minmax(150px, auto);
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    :global(.cs) .spiral {
+      align-items: stretch;
+      row-gap: 0;
+    }
+
+    :global(.cs) .spiral > div {
+      grid-row: 1 / 3;
+      grid-template-rows: subgrid;
+      align-items: end;
+    }
+
+    :global(.cs) .spiral > div > div:last-child {
+      align-self: start;
+    }
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  :global(.cs) .spiral {
+    grid-template-columns: 1.15fr 1.5fr 1.9fr;
+  }
 }
 
 :global(.cs) .practice li :global(.cs-ic) {
-  font-size: 36px;
+  font-size: 28px;
 }
 
 @media (min-width: 761px) and (max-width: 1200px) {
@@ -478,7 +507,7 @@
   }
 
   :global(.cs) .roles h3 {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   :global(.cs) .roles p {

@@ -40,7 +40,7 @@ export default function Prices({
   title: ReactNode;
   hanzi: string;
   palette?: keyof typeof PALETTES;
-  note?: string;
+  note?: ReactNode;
   formats?: readonly CoursePackageId[];
 }) {
   const [bg, sign, muted] = PALETTES[palette];

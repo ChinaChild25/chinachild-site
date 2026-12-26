@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Steps } from "./Blocks";
+import type { ToneName } from "./tones";
 import { getHskLevelBySlug } from "@/lib/hsk-levels";
 
 const hsk1 = getHskLevelBySlug("hsk-1");
@@ -34,28 +36,22 @@ const stages = [
 ];
 
 /** Путь ученика по ступеням: общий для каталога и городов. */
-export default function Program({ title }: { title: string }) {
+export default function Program({ title, tone }: { title: string; tone: ToneName }) {
   return (
-    <section id="programma" className="cs-split">
-      <div>
-        <h2>{title}</h2>
-        <p className="cs-lead" style={{ marginTop: 22 }}>
-          Базовый курс HSK 1–2 рассчитан на 6 месяцев. Если база уже есть, начнёте со своего уровня:
-          его определим на пробном уроке.
-        </p>
-      </div>
-      <ol className="cs-list cs-steps">
-        {stages.map((stage) => (
-          <li key={stage.href}>
-            <h3>
-              <Link href={stage.href}>{stage.title}</Link>
-            </h3>
-            <p>
-              {stage.result} {stage.topics}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <Steps
+      id="programma"
+      title={title}
+      lead="Базовый курс HSK 1–2 рассчитан на 6 месяцев. Если база уже есть, начнёте со своего уровня: его определим на пробном уроке."
+      items={stages.map((stage) => ({
+        title: (
+          <Link href={stage.href} className="cs-link">
+            {stage.title}
+          </Link>
+        ),
+        body: `${stage.result} ${stage.topics}`,
+      }))}
+      shots={["trainer", "lesson", "summary", "skills"]}
+      tone={tone}
+    />
   );
 }

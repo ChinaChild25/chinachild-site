@@ -1,7 +1,7 @@
 :global(.cs) .hero {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  min-height: min(800px, calc(100svh - 128px));
+  min-height: min(620px, calc(100svh - 128px));
   background: var(--s-orange);
 }
 
@@ -31,7 +31,7 @@
   position: absolute;
   top: 50%;
   right: clamp(16px, 4vw, 64px);
-  font: 700 clamp(220px, min(26vw, 42svh), 380px) / 0.98 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(198px, min(21.84vw, 35.28svh), 319px) / 0.98 "Studio Kai", "Kaiti SC", serif;
   transform: translateY(-50%);
 }
 
@@ -43,7 +43,7 @@
 :global(.cs) .mission {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: clamp(32px, 5vw, 80px);
+  gap: clamp(29px, 3.8vw, 61px);
   padding: var(--s-in);
   background: var(--s-lilac);
 }
@@ -74,13 +74,13 @@
   padding: 20px 24px;
   border-radius: 20px;
   background: #fff;
-  font-size: clamp(19px, 1.6vw, 23px);
+  font-size: clamp(18px, 1.38vw, 20px);
   letter-spacing: -0.02em;
   transition: transform 0.9s var(--s-out);
 }
 
 :global(.cs) .cabinet li span {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--s-note);
 }
 
@@ -89,19 +89,19 @@
 }
 
 :global(.cs) .cabinet[data-together="false"] li:nth-child(1) {
-  transform: translate(-4%, -18%) rotate(-7deg);
+  transform: translate(-3%, 0) rotate(-3.5deg);
 }
 
 :global(.cs) .cabinet[data-together="false"] li:nth-child(2) {
-  transform: translate(5%, -4%) rotate(5deg);
+  transform: translate(4%, 4%) rotate(3deg);
 }
 
 :global(.cs) .cabinet[data-together="false"] li:nth-child(3) {
-  transform: translate(-5%, 8%) rotate(4deg);
+  transform: translate(-4%, 6%) rotate(2.5deg);
 }
 
 :global(.cs) .cabinet[data-together="false"] li:nth-child(4) {
-  transform: translate(3%, 26%) rotate(-5deg);
+  transform: translate(3%, 12%) rotate(-3deg);
 }
 
 :global(.cs) .cabinet button {
@@ -112,7 +112,12 @@
 }
 
 :global(.cs) .work {
-  margin-top: clamp(48px, 6vw, 88px);
+  margin-top: clamp(40px, 4.4vw, 68px);
+}
+
+:global(.cs) .work > h3 {
+  max-width: 420px;
+  margin-bottom: clamp(24px, 2.6vw, 40px);
 }
 
 :global(.cs) .way {
@@ -149,7 +154,7 @@
   border-radius: 20px;
   background: var(--s-lime);
   color: #1f1f1f;
-  font-size: clamp(22px, 2.1vw, 32px);
+  font-size: clamp(20px, 1.55vw, 24px);
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
@@ -161,7 +166,7 @@
 
 :global(.cs) .way li p {
   padding-right: 16px;
-  font-size: 17px;
+  font-size: 16px;
   color: #cfdcc9;
 }
 
@@ -187,7 +192,7 @@
 
 :global(.cs) .versus tbody th {
   padding-left: 0;
-  font-size: clamp(19px, 1.6vw, 22px);
+  font-size: clamp(18px, 1.38vw, 19px);
   letter-spacing: -0.02em;
   text-align: left;
 }
@@ -221,7 +226,7 @@
 :global(.cs) .teachers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(28px, 4vw, 64px);
+  gap: clamp(26px, 3.04vw, 49px);
 }
 
 :global(.cs) .teachers img,
@@ -237,7 +242,7 @@
   place-items: center;
   background: var(--s-violet);
   color: var(--s-lilac);
-  font: 700 clamp(110px, 15vw, 230px) / 1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(99px, 12.6vw, 193px) / 1 "Studio Kai", "Kaiti SC", serif;
 }
 
 :global(.cs) .teachers h3 {
@@ -252,7 +257,7 @@
 :global(.cs) .license {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(26px, 3.8vw, 61px);
   background: var(--s-sky);
 }
 
@@ -272,7 +277,7 @@
 
 :global(.cs) .papers {
   position: relative;
-  min-height: clamp(420px, 40vw, 600px);
+  min-height: clamp(344px, 32vw, 480px);
 }
 
 :global(.cs) .papers img {
@@ -288,34 +293,6 @@
 :global(.cs) .papers img:last-child {
   top: clamp(110px, 13vw, 200px);
   left: 32%;
-}
-
-:global(.cs) .place {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: clamp(28px, 5vw, 80px);
-}
-
-:global(.cs) .place iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 460px;
-  border: 0;
-  border-radius: var(--s-r);
-}
-
-:global(.cs) .rating {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  margin-top: clamp(32px, 5vw, 80px);
-}
-
-:global(.cs) .rating b {
-  font-size: clamp(80px, 9vw, 136px);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
 }
 
 @media (max-width: 760px) {
@@ -344,8 +321,7 @@
   }
 
   :global(.cs) .mission,
-  :global(.cs) .license,
-  :global(.cs) .place {
+  :global(.cs) .license {
     grid-template-columns: 1fr;
   }
 
@@ -372,7 +348,8 @@
 
   :global(.cs) .bar {
     width: calc(var(--step) * 25%);
-    min-width: 118px;
+    min-width: 124px;
+    white-space: nowrap;
     height: auto;
     padding: 12px 16px;
     border-radius: 14px;
@@ -451,8 +428,4 @@
     margin-left: 20px;
   }
 
-  :global(.cs) .place iframe {
-    min-height: 380px;
-    border-radius: 24px;
-  }
 }

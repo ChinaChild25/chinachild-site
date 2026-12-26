@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
+import { glue } from "./glue";
 import { ChoiceChips } from "./chips";
 import s from "./hsk.module.css";
 
@@ -100,7 +101,7 @@ export function HskGoal({
         <div className={s.goalText} aria-live="polite">
           {goals.map((item, index) => (
             <p key={item.goal} className="cs-lead" hidden={index !== active}>
-              {item.text}
+              {glue(item.text)}
             </p>
           ))}
         </div>

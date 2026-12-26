@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import GrammarArticleCard from "@/components/content/GrammarArticleCard";
+import { Rules, toRule } from "@/components/studio/Library";
 import GrammarBlockRenderer from "@/components/content/GrammarBlockRenderer";
 import {
   getPublicGrammarArticleBySlug,
@@ -205,18 +205,14 @@ export default async function GrammarArticlePage({ params }: Props) {
       </article>
 
       {relatedArticles.length > 0 ? (
-        <section className="page-shell-wide section-space">
-          <h2 className="mb-8 text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
-            Похожие правила
-          </h2>
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {relatedArticles.map((related, index) => (
-              <li key={related.id}>
-                <GrammarArticleCard article={related} paletteIndex={index} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="cs cs-under">
+          <section>
+            <div className="cs-head">
+              <h2>Похожие правила</h2>
+            </div>
+            <Rules rules={relatedArticles.map(toRule)} />
+          </section>
+        </div>
       ) : null}
     </main>
   );

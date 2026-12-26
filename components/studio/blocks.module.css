@@ -1,0 +1,807 @@
+/* Блоки, общие для нескольких страниц. Пара цветов приходит из tones.ts. */
+
+/* --- Модуль на месяц: тропа --- */
+.moduleHead {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+
+:global(.cs) .moduleHead h2 {
+  max-width: 640px;
+}
+
+:global(.cs) .moduleHead :global(.cs-lead) {
+  max-width: 600px;
+  margin-top: 16px;
+}
+
+.price {
+  justify-self: end;
+  text-align: right;
+}
+
+:global(.cs) .price b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(40px, 4.6vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.module {
+  view-timeline: --trail block;
+}
+
+/* Линия выходит за края страницы, чтобы тропа не начиналась и не кончалась в блоке. */
+.trail {
+  --d: clamp(68px, 6.8vw, 100px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  height: clamp(210px, 21vw, 310px);
+  margin-top: clamp(8px, 1.4vw, 22px);
+}
+
+.trail svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trail path {
+  fill: none;
+  stroke: var(--t-soft);
+  stroke-width: 22px;
+  stroke-linecap: round;
+}
+
+:global(html[data-theme="dark"]) .trailBase path {
+  stroke: #363636;
+}
+
+.trailDone path {
+  stroke: var(--t-pale);
+}
+
+.trail i {
+  position: absolute;
+  top: calc(var(--y) - var(--d) / 2);
+  left: calc((var(--n) + 0.5) * 100% / var(--count) - var(--d) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--t-strong);
+  color: var(--t-on);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-style: normal;
+  letter-spacing: -0.04em;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 20px;
+}
+
+.stages li {
+  padding-right: clamp(16px, 2vw, 32px);
+}
+
+/* Кружки в самих шагах нужны только узкому экрану, где тропа идёт вниз. */
+.lessons {
+  display: none;
+}
+
+.stages small {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--s-note);
+}
+
+.stages p {
+  max-width: 300px;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--s-sub);
+}
+
+.terms {
+  max-width: 720px;
+  margin-top: clamp(28px, 3vw, 44px);
+  font-size: 16px;
+  color: var(--s-sub);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trailDone {
+      animation: trail linear both;
+      animation-timeline: --trail;
+      animation-range: cover 24% cover 62%;
+    }
+
+    .trail i {
+      animation: lesson linear both;
+      animation-timeline: --trail;
+      animation-range: cover calc(24% + (var(--n) + 0.2) * 38% / var(--count)) cover
+        calc(24% + (var(--n) + 0.9) * 38% / var(--count));
+    }
+  }
+}
+
+@keyframes trail {
+  from {
+    clip-path: inset(-40px 100% -40px -900px);
+  }
+
+  to {
+    clip-path: inset(-40px -900px -40px -900px);
+  }
+}
+
+@keyframes lesson {
+  from {
+    transform: scale(0.42);
+  }
+}
+
+/* --- Отзывы перепиской --- */
+.chat {
+  display: grid;
+  gap: 16px;
+}
+
+.chat figure {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  max-width: 860px;
+}
+
+.chat figure:nth-child(even) {
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+
+.chat figure > div:last-child {
+  padding: clamp(20px, 2vw, 30px) clamp(20px, 2.3vw, 34px);
+  border-radius: 28px 28px 28px 6px;
+  background: var(--t-pale);
+  color: #1f1f1f;
+}
+
+.chat figure:nth-child(even) > div:last-child {
+  border-radius: 28px 28px 6px 28px;
+  background: var(--t-strong);
+  color: var(--t-on);
+}
+
+.chat figcaption {
+  font-weight: 500;
+}
+
+.chat figcaption small {
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.chat blockquote {
+  margin: 10px 0 14px;
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.4;
+}
+
+.chat a {
+  font-size: 16px;
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.stars [role="img"] {
+  letter-spacing: 0.08em;
+}
+
+/* Инициалы вместо фотографии: в тёмной теме свои цвета аватара сливаются с фоном. */
+.chat .face[role="img"] {
+  background: var(--t-pale) !important;
+  color: #1f1f1f !important;
+}
+
+/* --- Факты о курсе --- */
+.facts {
+  --i1: var(--t-strong);
+  --i2: #fff;
+}
+
+.facts dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(30px, 3.2vw, 46px) clamp(24px, 3.4vw, 52px);
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.facts dl > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 76px 1fr;
+  gap: 2px 20px;
+}
+
+.facts dl > div > span {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--t-pale);
+  font-size: 40px;
+}
+
+/* Крупный значок из общих стилей телефона здесь закрывал весь круг. */
+.facts dl > div > span :global(.cs-ic) {
+  font-size: inherit;
+}
+
+.facts dt {
+  padding-top: 6px;
+  font-weight: 500;
+}
+
+.facts dd {
+  font-size: 16px;
+  color: var(--s-sub);
+}
+
+/* --- Шаги --- */
+.steps {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 6vw, 100px);
+}
+
+.stepsFlip {
+  grid-template-columns: 1fr 1.15fr;
+}
+
+.stepsFlip .side {
+  order: 1;
+}
+
+:global(.cs) .side :global(.cs-lead) {
+  max-width: 560px;
+  margin-top: 14px;
+}
+
+/* Окно платформы лежит на круге и вылезает за него. */
+.stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+
+.stage::before {
+  content: "";
+  width: min(74%, 58vh);
+  aspect-ratio: 1;
+  margin-left: calc(var(--s-pad) * -2);
+  border-radius: 50%;
+  background: var(--t-pale);
+}
+
+.stepsFlip .stage::before {
+  justify-self: end;
+  margin: 0 calc(var(--s-pad) * -2) 0 0;
+}
+
+.stage > div {
+  position: absolute;
+  right: 0;
+  left: 9%;
+  aspect-ratio: 16 / 10;
+  max-height: 50vh;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(31 31 31 / 0.14);
+}
+
+.stepsFlip .stage > div {
+  right: 9%;
+  left: 0;
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.steps ol {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(28px, 2.6vw, 40px);
+}
+
+.steps li h3 {
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.steps li b {
+  display: block;
+  margin-bottom: 18px;
+  font-size: clamp(64px, 7.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--t-strong);
+}
+
+:global(html[data-theme="dark"]) .steps li b {
+  color: var(--t-pale);
+}
+
+@media (min-width: 1001px) and (min-height: 720px) {
+  .side {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1001px) {
+  .steps ol {
+    gap: 0;
+  }
+
+  .steps li {
+    display: grid;
+    align-content: center;
+    min-height: min(56vh, 520px);
+  }
+
+  .steps li:first-child {
+    align-content: start;
+  }
+}
+
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  .stage img {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.3s,
+      transform 0.6s var(--s-out);
+  }
+
+  .steps li {
+    opacity: 0.32;
+    transition: opacity 0.35s;
+  }
+
+  .steps[data-step="1"] [data-n="1"],
+  .steps[data-step="2"] [data-n="2"],
+  .steps[data-step="3"] [data-n="3"],
+  .steps[data-step="4"] [data-n="4"],
+  .steps[data-step="1"] li:nth-child(1),
+  .steps[data-step="2"] li:nth-child(2),
+  .steps[data-step="3"] li:nth-child(3),
+  .steps[data-step="4"] li:nth-child(4) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .steps li:focus-within {
+    opacity: 1;
+  }
+}
+
+/* --- Доводы со значками --- */
+.points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 3vw, 44px) clamp(28px, 4.4vw, 72px);
+  --i1: var(--t-strong);
+  --i2: var(--t-pale);
+}
+
+.points4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px clamp(20px, 2.4vw, 36px);
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 0 22px;
+}
+
+.points4 li {
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.points :global(.cs-ic) {
+  font-size: 64px;
+}
+
+.points p {
+  max-width: 540px;
+  margin-top: 8px;
+  color: var(--s-sub);
+}
+
+/* --- Фигуры с иероглифами --- */
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2.4vw, 36px);
+}
+
+.shapes li > div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: clamp(76px, 11vw, 168px);
+  line-height: 1;
+}
+
+.shapes h3 {
+  margin-top: 20px;
+}
+
+.shapes p {
+  max-width: 320px;
+  margin-top: 8px;
+  color: var(--s-sub);
+}
+
+.shapes li:nth-child(1) > div {
+  border-radius: 50%;
+  background: var(--s-lime);
+  color: var(--s-forest);
+}
+
+.shapes li:nth-child(2) > div {
+  border-radius: var(--s-r);
+  background: var(--s-violet);
+  color: var(--s-lilac);
+}
+
+.shapes li:nth-child(3) > div {
+  border-radius: 50% 50% var(--s-r) var(--s-r);
+  background: var(--s-sky);
+  color: var(--s-blue);
+}
+
+.shapes li:nth-child(4) > div {
+  border-radius: var(--s-r) 50% var(--s-r) var(--s-r);
+  background: var(--s-forest);
+  color: #b9cdaf;
+}
+
+.steps li p {
+  max-width: 500px;
+  margin-top: 10px;
+  font-size: 18px;
+  color: var(--s-sub);
+}
+
+/* --- Статья: круг с иероглифом заходит из-за края страницы --- */
+.essay {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px clamp(28px, 5vw, 84px);
+  align-items: center;
+}
+
+.essayFlip {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+:global(.cs) .sign {
+  --side: -1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: clamp(360px, 38vw, 580px);
+  aspect-ratio: 1;
+  margin: 0 0 0 clamp(-120px, -7vw, -60px);
+  border-radius: 50%;
+  background: var(--t-pale);
+  color: #1f1f1f;
+}
+
+:global(.cs) .essayFlip .sign {
+  --side: 1;
+  order: 1;
+  justify-self: end;
+  margin: 0 clamp(-120px, -7vw, -60px) 0 0;
+}
+
+.sign b {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(170px, 18.5vw, 280px);
+  line-height: 0.95;
+  color: var(--t-strong);
+}
+
+.essay h2 {
+  max-width: 640px;
+  margin-bottom: 18px;
+}
+
+.essay > div > p {
+  max-width: 660px;
+}
+
+.essay > div > p + p {
+  margin-top: 14px;
+}
+
+.essay :global(.cs-more) {
+  max-width: 660px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sign {
+      animation: roll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+/* Круг катится: путь примерно равен длине дуги, на которую он повернулся. */
+@keyframes roll {
+  from {
+    transform: translateX(calc(var(--side) * 46%)) rotate(calc(var(--side) * 54deg));
+  }
+}
+
+@media (max-width: 1000px) {
+  .facts dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .steps,
+  .stepsFlip {
+    grid-template-columns: 1fr;
+  }
+
+  .stepsFlip .side {
+    order: 0;
+  }
+
+  .stage::before {
+    width: min(78%, 460px);
+  }
+
+  .stage img:not(:first-child) {
+    display: none;
+  }
+
+  .points4,
+  .shapes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .moduleHead,
+  .points,
+  .facts dl,
+  .essay,
+  .essayFlip {
+    grid-template-columns: 1fr;
+  }
+
+  .price {
+    justify-self: start;
+    text-align: left;
+  }
+
+  /* Тропа идёт вниз: линия слева, кружки на ней. */
+  .trail {
+    display: none;
+  }
+
+  .stages {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+
+  .stages li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 18px;
+    padding: 0 0 34px;
+  }
+
+  .stages li::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    bottom: -28px;
+    left: 22px;
+    width: 12px;
+    background: var(--t-pale);
+  }
+
+  .stages li:last-child::before {
+    bottom: 60px;
+  }
+
+  .lessons {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+
+  .lessons i {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--t-strong);
+    color: var(--t-on);
+    font-size: 21px;
+    font-style: normal;
+  }
+
+  .stages p {
+    max-width: none;
+  }
+
+  .points li {
+    grid-template-rows: none;
+    grid-template-columns: 48px 1fr;
+    gap: 0 16px;
+  }
+
+  .points :global(.cs-ic) {
+    font-size: 48px;
+  }
+
+  .shapes h3 {
+    margin-top: 14px;
+  }
+
+  .shapes p {
+    font-size: 15px;
+  }
+
+  .facts dl {
+    gap: 24px;
+  }
+
+  .facts dl > div {
+    grid-template-columns: 60px 1fr;
+    gap: 2px 16px;
+  }
+
+  .facts dl > div > span {
+    width: 60px;
+    height: 60px;
+    font-size: 32px;
+  }
+
+  .facts dt {
+    padding-top: 0;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 14px;
+  }
+
+  .steps li b {
+    grid-row: 1 / 3;
+    margin: 0;
+    font-size: 56px;
+  }
+
+  .chat figure {
+    gap: 10px;
+  }
+
+  .chat .face {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 17px !important;
+  }
+
+  .chat figcaption small {
+    display: block;
+    margin: 0;
+  }
+
+  :global(.cs) .sign,
+  :global(.cs) .essayFlip .sign {
+    order: 0;
+    justify-self: start;
+    width: 270px;
+    margin: 0 0 6px -52px;
+    padding-left: 24px;
+  }
+
+  :global(.cs) .essayFlip .sign {
+    justify-self: end;
+    margin: 0 -52px 6px 0;
+    padding: 0 24px 0 0;
+  }
+
+  .sign b {
+    margin-bottom: 8px;
+    font-size: 132px;
+  }
+}
+
+/* --- Карточка школы на Яндекс Картах --- */
+:global(.cs) .place {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(26px, 3.8vw, 61px);
+}
+
+:global(.cs) .place iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 370px;
+  border: 0;
+  border-radius: var(--s-r);
+}
+
+:global(.cs) .rating {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: clamp(29px, 3.8vw, 61px);
+}
+
+:global(.cs) .rating b {
+  font-size: clamp(72px, 6.66vw, 101px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .place {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .place iframe {
+    min-height: 380px;
+    border-radius: 24px;
+  }
+}

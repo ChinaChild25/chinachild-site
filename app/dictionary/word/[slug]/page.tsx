@@ -315,23 +315,18 @@ export default async function WordDetailPage({ params }: Props) {
               <h2 className="text-[1.35rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">
                 Связанные правила
               </h2>
-              <ul className="mt-4 grid gap-3">
+              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
                 {relatedGrammar.map((article) => (
                   <li key={article.id}>
                     <Link
                       href={`/grammar/${article.slug}`}
-                      className="card-block card-sky group flex h-full flex-col transition hover:-translate-y-0.5"
+                      className="text-base font-medium leading-tight text-[var(--foreground)] underline! decoration-[var(--line)] underline-offset-4 hover:decoration-current"
                     >
-                      <p className="text-base font-medium leading-tight text-[#1b1b1b]">
-                        {article.title}
-                      </p>
-                      {article.summary ? (
-                        <p className="mt-2 text-sm leading-[1.5] text-[#4b4b4b]">{article.summary}</p>
-                      ) : null}
-                      <span className="mt-auto pt-3 text-xs font-medium text-[#262626] underline-offset-4 group-hover:underline">
-                        Открыть правило →
-                      </span>
+                      {article.title}
                     </Link>
+                    {article.summary ? (
+                      <p className="mt-2 text-sm leading-[1.5] text-[#4b4b4b]">{article.summary}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>

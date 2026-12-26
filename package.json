@@ -27,6 +27,7 @@
     "gen:images": "node --env-file=.env.local scripts/generate-blog-images.mjs",
     "gen:audio": "node --env-file=.env.local scripts/generate-blog-audio.mjs",
     "gen:learning-audio": "node --env-file=.env.local scripts/generate-learning-audio.mjs",
+    "gen:studio-fonts": "node scripts/build-studio-fonts.mjs",
     "check:audio": "CHECK_ONLY=1 node scripts/generate-blog-audio.mjs && CHECK_ONLY=1 node scripts/generate-learning-audio.mjs",
     "gen:images:dry": "DRY_RUN=1 node --env-file=.env.local scripts/generate-blog-images.mjs",
     "gen:audio:dry": "DRY_RUN=1 node --env-file=.env.local scripts/generate-blog-audio.mjs",

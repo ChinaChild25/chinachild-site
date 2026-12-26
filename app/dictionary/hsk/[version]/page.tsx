@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import HskDeckCard from "@/components/content/HskDeckCard";
+import { LevelBars } from "@/components/studio/Library";
 import {
   getPublicHskLevels,
   getPublicHskVersions,
@@ -98,24 +98,22 @@ export default async function HskVersionPage({ params }: Props) {
         secondaryCta={{ label: "Все шкалы HSK", href: "/dictionary/hsk" }}
       />
 
-      <section className="page-shell-wide section-space">
-        {decks.length === 0 ? (
-          <p className="text-sm text-[#9a9a9a]">Уровни для этой шкалы ещё не подготовлены.</p>
-        ) : (
-          <>
-            <p className="mb-6 text-sm text-[#6b6b6b]">
-              Всего по плану: {formatWordCountRu(decks.reduce((sum, d) => sum + (d.displayCount ?? 0), 0))}.
-            </p>
-            <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {decks.map((deck, index) => (
-                <li key={deck.id}>
-                  <HskDeckCard deck={deck} paletteIndex={index} />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
+      <div className="cs cs-under">
+        <section>
+          {decks.length === 0 ? (
+            <p>Уровни для этой шкалы ещё не подготовлены.</p>
+          ) : (
+            <>
+              <div className="cs-head">
+                <p>
+                  Всего по плану: {formatWordCountRu(decks.reduce((sum, d) => sum + (d.displayCount ?? 0), 0))}.
+                </p>
+              </div>
+              <LevelBars decks={decks} tone="violet" />
+            </>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

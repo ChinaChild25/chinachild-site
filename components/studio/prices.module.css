@@ -18,7 +18,7 @@
   position: absolute;
   right: 1%;
   top: -.13em;
-  font: 700 clamp(210px, 27vw, 400px)/1 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(189px, 22.68vw, 336px)/1 "Studio Kai", "Kaiti SC", serif;
   color: var(--sign);
 }
 
@@ -49,7 +49,7 @@
   vertical-align: baseline;
   font-weight: 400;
   text-align: left;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 :global(.cs) .prices thead th {
@@ -60,13 +60,13 @@
 }
 
 :global(.cs) .prices tbody th {
-  font-size: clamp(24px, 2.9vw, 42px);
+  font-size: clamp(22px, 2.15vw, 31px);
   letter-spacing: -.03em;
   line-height: 1.1;
 }
 
 :global(.cs) .prices tbody td.sum {
-  font-size: clamp(24px, 2.9vw, 42px);
+  font-size: clamp(22px, 2.15vw, 31px);
   letter-spacing: -.03em;
   white-space: nowrap;
 }
@@ -98,7 +98,7 @@
 
   :global(.cs) .prices tbody th,
   :global(.cs) .prices tbody td.sum {
-    font-size: clamp(20px, 6vw, 24px);
+    font-size: clamp(19px, 5.16vw, 21px);
   }
 
   :global(.cs) .prices tr {

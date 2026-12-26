@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import LeadModal from "@/components/forms/LeadModal";
-import { buttonStyles } from "@/components/ui/button";
+import { StudioFinal } from "@/components/studio/Studio";
+import { glue } from "@/components/studio/glue";
+import s from "@/components/studio/results.module.css";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,46 +25,46 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const outcomes = [
   {
+    mark: "HSK 2",
     title: "Разговорный уровень за 6 месяцев",
     body:
       "Базовая лицензированная программа выводит на уровень HSK 2. Это около 300 слов, 347 иероглифов и уверенный диалог в типовых ситуациях.",
-    card: "card-violet-soft",
   },
   {
+    mark: "证",
     title: "Сертификат HSK как документ для резюме",
     body:
       "После HSK 2 многие ученики идут на официальный экзамен и получают международный сертификат, который признают вузы Китая и работодатели.",
-    card: "card-cream",
   },
   {
+    mark: "HSK 4–5",
     title: "Готовность к поступлению в Китае",
     body:
       "Дальнейшее обучение на платформе доводит до HSK 4–5 — уровней, признанных большинством университетов Китая для поступления на бакалавриат и магистратуру.",
-    card: "card-lime-soft",
   },
 ];
 
 const cases = [
   {
+    months: 4,
     name: "Школьник 12 лет",
     track: "Индивидуальный курс HSK 1",
     body:
       "За 4 месяца — постановка фонетики, 174 иероглифа уровня HSK 1, уверенный диалог о школе, увлечениях и семье. Сейчас готовится к HSK 2.",
-    card: "card-cream-soft",
   },
   {
+    months: 6,
     name: "Взрослый с нуля",
     track: "Мини-группа HSK 1–2",
     body:
       "За 6 месяцев — разговорный уровень HSK 2. По итогу программы запланирована поездка в Шанхай и сдача официального экзамена.",
-    card: "card-sky-soft",
   },
   {
+    months: 8,
     name: "Сотрудник логистической компании",
     track: "Корпоративная мини-группа",
     body:
       "За 8 месяцев — деловая переписка с китайскими поставщиками, понимание счетов и спецификаций, простые созвоны без переводчика.",
-    card: "card-peach-soft",
   },
 ];
 
@@ -89,63 +91,58 @@ export default function ResultsPage() {
         illustrationFill
       />
 
-      <section className="page-shell-wide section-space">
-        <div className="grid gap-5 md:grid-cols-3">
-          {outcomes.map((o) => (
-            <article key={o.title} className={`card-block h-full ${o.card}`}>
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-                {o.title}
-              </h2>
-              <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">{o.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="cs cs-under">
+        <section>
+          <ul className={s.outcomes}>
+            {outcomes.map((outcome) => (
+              <li key={outcome.title}>
+                <b aria-hidden="true" lang={outcome.mark === "证" ? "zh" : undefined}>
+                  {outcome.mark}
+                </b>
+                <h2>{glue(outcome.title)}</h2>
+                <p>{glue(outcome.body)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="page-shell-wide section-space">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="section-title">Кейсы учеников</h2>
-          <p className="section-description">
-            Маршруты, по которым проходят разные категории учеников — от школьников до
-            корпоративных команд.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {cases.map((c) => (
-            <article key={c.name} className={`card-block h-full ${c.card}`}>
-              <span className="tag-pill">{c.track}</span>
-              <h3 className="mt-6 text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-                {c.name}
-              </h3>
-              <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">{c.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-ink">
-          <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-            Хотите такой же результат?
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-white/85">
-            Запишитесь на бесплатное пробное занятие. Преподаватель оценит ваш уровень,
-            поставит цель и подберёт подходящий курс.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LeadModal
-              triggerClassName={buttonStyles({ variant: "secondary", size: "large" })}
-              source="results-cta"
-              suppressFloatingCta
-            >
-              Записаться на пробное
-            </LeadModal>
-            <Link href="/reviews" className={buttonStyles({ size: "large", className: "bg-white/15 text-white hover:bg-white/25" })}>
-              Отзывы учеников
-            </Link>
+        <section>
+          <div className="cs-head">
+            <h2>Кейсы учеников</h2>
+            <p>
+              Маршруты, по которым проходят разные категории учеников&nbsp;— от школьников до
+              корпоративных команд.
+            </p>
           </div>
-        </div>
-      </section>
+          <ul className={s.cases}>
+            {cases.map((item) => (
+              <li key={item.name}>
+                <div className={s.months} style={{ "--months": item.months } as CSSProperties} aria-hidden="true">
+                  <b>{item.months}</b>
+                  <span>{item.months === 4 ? "месяца" : "месяцев"}</span>
+                </div>
+                <div>
+                  <small>{item.track}</small>
+                  <h3>{item.name}</h3>
+                </div>
+                <p>{glue(item.body)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <StudioFinal
+          title="Хотите такой же результат?"
+          text="Запишитесь на бесплатное пробное занятие. Преподаватель оценит ваш уровень, поставит цель и подберёт подходящий курс."
+          pattern={["mi", "#1f5bff", "#cfe3ff"]}
+          background="#e3eeff"
+          source="results-cta"
+        >
+          <p className="cs-contacts">
+            <Link href="/reviews">Отзывы учеников</Link>
+          </p>
+        </StudioFinal>
+      </div>
     </main>
   );
 }

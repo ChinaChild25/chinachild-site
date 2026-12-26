@@ -1,0 +1,666 @@
+/* Разводящие страницы: каталог курсов, с нуля, экзамен HSK, города, компании. */
+
+/* --- С нуля: двенадцать недель --- */
+:global(.cs) .weeks {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: min(620px, calc(100svh - 128px));
+  background: var(--s-lilac);
+}
+
+:global(.cs) .weeksText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--s-in);
+  padding-right: 0;
+}
+
+:global(.cs) .weeksText :global(.cs-lead) {
+  max-width: 600px;
+}
+
+:global(.cs) .sign {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: var(--s-violet);
+}
+
+:global(.cs) .sign b {
+  font: 700 clamp(198px, min(23.52vw, 38.64svh), 353px) / 1.04 "Studio Kai", "Kaiti SC", serif;
+}
+
+:global(.cs) .sign span {
+  border-bottom: 1.5px solid currentColor;
+  font-size: 18px;
+  color: #1f1f1f;
+}
+
+:global(.cs) .ruler {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+  padding: 0 clamp(16px, 2vw, 28px) clamp(16px, 2vw, 28px);
+}
+
+:global(.cs) .ruler button {
+  flex: var(--span) 1 0;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: clamp(17px, 1.29vw, 18px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: background-color 0.18s;
+}
+
+:global(.cs) .ruler small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  opacity: 0.72;
+}
+
+:global(.cs) .ruler [aria-pressed="true"] {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+/* --- Экзамен HSK: каждая ступень вдвое длиннее по словам, поэтому подъём ровный --- */
+:global(.cs) .ladder {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(24px, 3vw, 48px);
+  min-height: min(560px, calc(100svh - 128px));
+  background: var(--s-blue);
+  color: #fff;
+}
+
+.ladderText {
+  align-self: center;
+  max-width: 560px;
+  padding: var(--s-in) 0 var(--s-in) var(--s-in);
+}
+
+:global(.cs) .ladderText :global(.cs-lead) {
+  max-width: 480px;
+  margin-top: 20px;
+}
+
+.ladder ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  padding-top: var(--s-in);
+}
+
+.ladder li {
+  display: flex;
+  align-items: end;
+  height: 100%;
+}
+
+.ladder ol a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(16% + 14% * var(--step));
+  padding: 14px 6px 18px 14px;
+  background: var(--s-sky);
+  color: #1f1f1f;
+  font-size: 16px;
+  transition: background-color 0.18s;
+}
+
+.ladder li:first-child a {
+  border-top-left-radius: 20px;
+}
+
+.ladder ol b {
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.ladder ol small {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+/* --- Шесть уровней текстом --- */
+:global(.cs) .levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(33px, 3.34vw, 52px) clamp(26px, 3.8vw, 61px);
+}
+
+:global(.cs) .levels li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: clamp(96px, 10vw, 150px) 1fr;
+  gap: 0 clamp(18px, 2vw, 32px);
+}
+
+:global(.cs) .levels b {
+  grid-row: 1 / 3;
+  font: 700 clamp(86px, 8.4vw, 126px) / 0.95 "Studio Kai", "Kaiti SC", serif;
+  color: var(--s-orange);
+}
+
+:global(.cs) .levels p {
+  margin-top: 10px;
+  color: var(--s-sub);
+}
+
+/* --- Статьи и термины --- */
+.reading {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: clamp(28px, 4.4vw, 72px);
+  align-items: start;
+}
+
+:global(.cs) .shelf {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(340px, 34vw, 500px);
+  padding: var(--s-in);
+  background: var(--t-pale);
+}
+
+.shelf b {
+  font-size: clamp(150px, 17vw, 250px);
+  line-height: 0.95;
+  color: var(--t-strong);
+}
+
+:global(.cs) .articles li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--s-line);
+}
+
+.articles li:first-child {
+  padding-top: 0;
+  border: 0;
+}
+
+:global(.cs) .articles h3 {
+  font-size: clamp(18px, 1.4vw, 20px);
+}
+
+.articles small {
+  font-size: 15px;
+  color: var(--s-note);
+}
+
+.articles p {
+  grid-column: 1;
+  max-width: 620px;
+  font-size: 16px;
+  color: var(--s-sub);
+}
+
+.reading details ul {
+  padding: 0;
+  list-style: none;
+}
+
+:global(.cs) .termsText {
+  max-width: 420px;
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--s-note);
+}
+
+/* --- Каталог --- */
+:global(.cs) .opening {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px clamp(26px, 3.8vw, 61px);
+  align-items: start;
+  padding: clamp(18px, 2.58vw, 43px) 0 clamp(26px, 2.58vw, 40px);
+}
+
+:global(.cs) .catalog {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+:global(.cs) .catalog li {
+  display: flex;
+  position: relative;
+  grid-column: span 2;
+  flex-direction: column;
+  overflow: clip;
+  min-height: clamp(312px, 26.4vw, 400px);
+  padding: clamp(22px, 2.6vw, 38px);
+  border-radius: var(--s-r);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:global(.cs) .catalog li:nth-child(1) {
+  grid-column: span 4;
+  min-height: clamp(328px, 29.6vw, 448px);
+}
+
+:global(.cs) .catalog h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  font-size: clamp(24px, 2vw, 30px);
+}
+
+:global(.cs) .catalog h2 a::after {
+  position: absolute;
+  inset: -40px -40px -1000px;
+  content: "";
+}
+
+:global(.cs) .catalog p {
+  position: relative;
+  max-width: 400px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.catalog li:nth-child(1) p {
+  max-width: 37%;
+}
+
+/* Шесть уровней растут слева направо. */
+.numerals {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  color: var(--sign);
+}
+
+.numerals i {
+  font: 700 calc(clamp(24px, 1.9vw, 30px) + var(--step) * clamp(7px, 0.62vw, 9px)) / 1 "Studio Kai",
+    "Kaiti SC", serif;
+}
+
+.talk {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  margin-top: auto;
+}
+
+.talk i {
+  padding: 10px 18px 12px;
+  border-radius: 20px 20px 0 20px;
+  background: var(--sign);
+  color: #2b3d28;
+  font: 700 clamp(24px, 2vw, 30px) / 1.2 "Studio Kai", "Kaiti SC", serif;
+}
+
+.talk i:first-child {
+  justify-self: start;
+  border-radius: 20px 20px 20px 0;
+  background: #fff;
+}
+
+:global(.cs) .catalog b {
+  position: absolute;
+  right: 4%;
+  bottom: -4%;
+  font: 700 clamp(150px, 14.4vw, 216px) / 1 "Studio Kai", "Kaiti SC", serif;
+  color: var(--sign);
+  transition: transform 0.6s var(--s-out);
+}
+
+:global(.cs) .catalog img {
+  position: absolute;
+  right: -8%;
+  bottom: -9%;
+  width: 66%;
+  height: auto;
+  border-radius: 20px;
+  transition: transform 0.6s var(--s-out);
+}
+
+/* --- Города --- */
+
+/* --- Компании --- */
+:global(.cs) .company {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: min(610px, calc(100svh - 128px));
+  background: var(--s-pink);
+}
+
+:global(.cs) .company > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--s-in);
+}
+
+:global(.cs) .company > div:first-child {
+  padding-right: 0;
+}
+
+:global(.cs) .company :global(.cs-lead) {
+  max-width: 580px;
+}
+
+:global(.cs) .company > div:first-child > :global(.cs-actions) {
+  margin-top: auto;
+}
+
+:global(.cs) .company .team {
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+:global(.cs) .team label span {
+  display: block;
+  font-size: clamp(23px, 1.92vw, 28px);
+  letter-spacing: -0.04em;
+}
+
+:global(.cs) .team input {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  accent-color: #1f1f1f;
+}
+
+:global(.cs) .groups {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  gap: 14px;
+  align-content: center;
+  width: 100%;
+  min-height: 260px;
+}
+
+:global(.cs) .groups div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
+  width: calc(50% - 7px);
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+:global(.cs) .groups i {
+  width: clamp(36px, 4.4vw, 64px);
+  aspect-ratio: 1 / 1.12;
+  background: radial-gradient(circle at 50% 27%, var(--s-orange) 26%, transparent 27%),
+    radial-gradient(ellipse 50% 42% at 50% 100%, var(--s-orange) 98%, transparent);
+}
+
+:global(.cs) .formats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(26px, 3.04vw, 49px);
+}
+
+:global(.cs) .formats b {
+  display: block;
+  margin-bottom: 14px;
+  font: 700 clamp(90px, 9.24vw, 141px) / 1 "Studio Kai", "Kaiti SC", serif;
+  color: var(--s-blue);
+}
+
+:global(.cs) .formats p {
+  margin: 12px 0 16px;
+  color: var(--s-sub);
+}
+
+:global(.cs) .case {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(26px, 3.8vw, 61px);
+  align-items: end;
+  padding: var(--s-in);
+  background: var(--s-forest);
+  color: #fff;
+}
+
+:global(.cs) .case h2 {
+  color: var(--s-lime);
+}
+
+:global(.cs) .case p {
+  margin-bottom: 18px;
+}
+
+/* Ширина блоков — как у программ: длинная и короткая. */
+:global(.cs) .cost {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+
+.cost > div {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(280px, 24vw, 360px);
+  padding: clamp(24px, 2.6vw, 38px);
+  border-radius: var(--s-r);
+  background: var(--s-sky);
+  color: #1f1f1f;
+}
+
+.cost > div + div {
+  background: var(--s-orange);
+}
+
+.cost b {
+  margin-top: auto;
+  padding-top: 32px;
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.cost p {
+  max-width: 520px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+/* Номера маршрута «с нуля». */
+.number {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(56px, 5.4vw, 80px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+@media (hover: hover) {
+  :global(.cs) .ruler button:not([aria-pressed="true"]):hover {
+    background: #fff;
+  }
+
+  :global(.cs) .ladder a:hover {
+    background: #fff;
+  }
+
+  :global(.cs) .catalog li:hover b,
+  :global(.cs) .catalog li:hover img {
+    transform: translateY(-3%);
+  }
+}
+
+@media (max-width: 1000px) {
+  :global(.cs) .levels,
+  :global(.cs) .formats {
+    grid-template-columns: 1fr;
+  }
+
+  .reading {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .catalog li,
+  :global(.cs) .catalog li:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .articles li {
+    grid-template-columns: 1fr;
+  }
+
+  .articles small {
+    grid-row: 1;
+  }
+
+  :global(.cs) .shelf {
+    min-height: 250px;
+  }
+
+  .shelf b {
+    align-self: flex-end;
+  }
+
+  :global(.cs) .weeks,
+  :global(.cs) .company {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    min-height: 0;
+  }
+
+  :global(.cs) .weeksText,
+  :global(.cs) .company > div:first-child {
+    gap: 16px;
+    padding: 24px 20px 0;
+  }
+
+  :global(.cs) .sign {
+    padding: 20px 0 28px;
+  }
+
+  :global(.cs) .sign b {
+    font-size: 58vw;
+  }
+
+  :global(.cs) .ruler {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 0 12px 12px;
+  }
+
+  :global(.cs) .ruler button {
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+
+  :global(.cs) .ladderText {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 20px 0;
+  }
+
+  :global(.cs) .ladder {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .ladder ol {
+    height: 300px;
+    padding: 0;
+  }
+
+  .ladder ol a {
+    padding: 10px 2px 12px 8px;
+    font-size: 13px;
+  }
+
+  .ladder ol b {
+    font-size: 18px;
+  }
+
+  .ladder ol small {
+    font-size: 13px;
+  }
+
+  :global(.cs) .levels li {
+    grid-template-columns: 84px 1fr;
+  }
+
+  :global(.cs) .levels b {
+    font-size: 84px;
+  }
+
+  :global(.cs) .opening,
+  :global(.cs) .case,
+  :global(.cs) .cost {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.cs) .opening {
+    gap: 16px;
+    padding: 10px 4px 24px;
+  }
+
+  :global(.cs) .catalog {
+    gap: 12px;
+  }
+
+  :global(.cs) .catalog li {
+    min-height: 310px;
+  }
+
+  :global(.cs) .catalog li:nth-child(1) {
+    min-height: 400px;
+  }
+
+  .catalog li:nth-child(1) p {
+    max-width: none;
+  }
+
+  :global(.cs) .catalog img {
+    width: 96%;
+    bottom: -4%;
+  }
+
+  :global(.cs) .company > div {
+    padding: 28px 20px;
+  }
+
+  :global(.cs) .groups {
+    gap: 8px;
+    min-height: 240px;
+  }
+
+  :global(.cs) .groups div {
+    width: calc(50% - 4px);
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  :global(.cs) .case {
+    padding: 28px 20px;
+  }
+}

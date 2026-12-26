@@ -5,7 +5,7 @@ import { prepareLeadMeasurement, flushMeasurementWithdrawals } from "@/lib/analy
 import { getLeadPageContext } from "@/lib/attribution/browser";
 
 import { SmartCaptcha } from "@yandex/smart-captcha";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import {
   Goals,
   trackEducationOfferEvent,
@@ -43,22 +43,28 @@ import {
   LEAD_RESPONSE_FULL,
   LEAD_RESPONSE_HOURS,
 } from "@/lib/site-config";
+import Field from "./Field";
 
 // Reads the current theme from `<html data-theme="…">` and subscribes to
 // changes so the captcha widget re-renders with the matching colour scheme
-// when the user toggles the site theme.
-function useSiteTheme(): "light" | "dark" {
+// when the user toggles the site theme. Blocks marked `cs-on` stay light in
+// both themes, so the widget inside them stays light too.
+function useSiteTheme(form: RefObject<HTMLFormElement | null>): "light" | "dark" {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     const root = document.documentElement;
     const read = () =>
-      setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      setTheme(
+        root.getAttribute("data-theme") === "dark" && !form.current?.closest(".cs-on")
+          ? "dark"
+          : "light",
+      );
     read();
     const observer = new MutationObserver(read);
     observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     return () => observer.disconnect();
-  }, []);
+  }, [form]);
 
   return theme;
 }
@@ -83,41 +89,11 @@ export type LeadFormProps = {
   offerContext?: EducationOfferAnalyticsContext;
   /** Имя, телефон и согласие: форма в конце страницы. Остальное спросит менеджер. */
   short?: boolean;
+  /** Текст кнопки, если это не запись на пробный. */
+  submitLabel?: string;
   /** Что выбрано рядом с короткой формой (цель занятий) — уходит в комментарий. */
   note?: string;
 };
-
-/** Поле с подписью внутри: при вводе подпись встаёт в разрыв рамки. */
-function Field({
-  id,
-  label,
-  required,
-  children,
-}: {
-  id: string;
-  label: string;
-  required?: boolean;
-  children: ReactNode;
-}) {
-  const mark = required ? <span className="lead-required">&nbsp;*</span> : null;
-  return (
-    <div className="lead-field">
-      {children}
-      <label htmlFor={id} className="lead-label">
-        {label}
-        {mark}
-      </label>
-      <fieldset aria-hidden="true" className="lead-notch">
-        <legend>
-          <span>
-            {label}
-            {mark}
-          </span>
-        </legend>
-      </fieldset>
-    </div>
-  );
-}
 
 export default function LeadForm({
   defaultCourse,
@@ -125,6 +101,7 @@ export default function LeadForm({
   compact,
   offerContext,
   short = false,
+  submitLabel,
   note = "",
 }: LeadFormProps) {
   const nameId = useId();
@@ -150,7 +127,8 @@ export default function LeadForm({
   const [messengerLinks, setMessengerLinks] = useState<ApplicationMessengerLinks | null>(null);
   // Короткая форма лежит внизу страницы: капчу (~2 МБ) грузим, только когда к ней обратились.
   const [captchaWanted, setCaptchaWanted] = useState(!short);
-  const captchaTheme = useSiteTheme();
+  const formRef = useRef<HTMLFormElement>(null);
+  const captchaTheme = useSiteTheme(formRef);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -328,6 +306,7 @@ export default function LeadForm({
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       noValidate
       className={`lead-form ${gap}`}
@@ -508,7 +487,9 @@ export default function LeadForm({
         disabled={status === "submitting"}
         className="lead-submit"
       >
-        {status === "submitting" ? "Отправляем…" : short ? "Записаться на пробный" : "Отправить"}
+        {status === "submitting"
+          ? "Отправляем…"
+          : (submitLabel ?? (short ? "Записаться на пробный" : "Отправить"))}
       </button>
     </form>
   );
