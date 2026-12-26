@@ -17,8 +17,10 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
 
   const copyLink = async () => {
     const link = window.location.href || url;
-    if (navigator.clipboard?.writeText) {
+    try {
       await navigator.clipboard.writeText(link);
+    } catch {
+      return; // Nothing was copied, so nothing to confirm.
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);

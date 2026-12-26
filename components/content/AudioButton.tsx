@@ -93,6 +93,8 @@ export default function AudioButton({
   const [state, setState] = useState<AudioState>("idle");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const resolvedSrcRef = useRef<string | null>(null);
+  // Changes when this clip is started or stopped: a slow address must not start a clip already left behind.
+  const attemptRef = useRef(0);
   const idRef = useRef<string>(`audio-${Math.random().toString(36).slice(2)}`);
 
   // Stop this button if another button starts.
@@ -100,6 +102,7 @@ export default function AudioButton({
     function handle(event: Event) {
       const detail = (event as CustomEvent<{ id: string }>).detail;
       if (detail?.id === idRef.current) return;
+      attemptRef.current += 1;
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current.currentTime = 0;
@@ -107,7 +110,11 @@ export default function AudioButton({
       setState((current) => (current === "playing" || current === "loading" ? "idle" : current));
     }
     window.addEventListener(STOP_EVENT, handle);
-    return () => window.removeEventListener(STOP_EVENT, handle);
+    return () => {
+      window.removeEventListener(STOP_EVENT, handle);
+      attemptRef.current += 1;
+      audioRef.current?.pause();
+    };
   }, []);
 
   async function resolveSrc(): Promise<string | null> {
@@ -139,9 +146,11 @@ export default function AudioButton({
     }
 
     emitStop(idRef.current);
+    const attempt = ++attemptRef.current;
     try {
       setState("loading");
       const resolvedSrc = await resolveSrc();
+      if (attempt !== attemptRef.current) return;
       if (!resolvedSrc) {
         setState("error");
         return;
@@ -154,7 +163,7 @@ export default function AudioButton({
       el.onplaying = () => setState("playing");
       await el.play();
     } catch {
-      setState("error");
+      if (attempt === attemptRef.current) setState("error");
     }
   }
 

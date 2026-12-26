@@ -12,7 +12,8 @@ export default function JsonLd({
       id={id}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data),
+        // Data can hold text from the address bar: «<» must not be able to close this script.
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
     />
   );

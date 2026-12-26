@@ -2000,9 +2000,12 @@ html[data-theme="dark"] .theme-toggle-thumb {
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
+/* Invisible also means out of reach for the pointer and the Tab key. */
 .floating-cta-shell--hidden {
   opacity: 0;
+  visibility: hidden;
   transform: translate(-50%, 12px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
 }
 
 .floating-cta-glass {

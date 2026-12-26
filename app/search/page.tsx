@@ -6,14 +6,18 @@ import { getAllGlossaryTerms } from "@/lib/glossary";
 import { buildMetadata } from "@/lib/metadata";
 
 type SearchPageProps = {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 };
+
+/** A repeated `q` in the address comes as a list: the first one counts. */
+function readQuery(q: string | string[] | undefined): string {
+  return (Array.isArray(q) ? q[0] : q) ?? "";
+}
 
 export async function generateMetadata({
   searchParams,
 }: SearchPageProps): Promise<Metadata> {
-  const { q = "" } = await searchParams;
-  const query = q.trim();
+  const query = readQuery((await searchParams).q).trim();
 
   return buildMetadata({
     title: query
@@ -31,7 +35,7 @@ function normalize(s: string): string {
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const { q = "" } = await searchParams;
+  const q = readQuery((await searchParams).q);
   const query = normalize(q);
   const hasQuery = query.length > 0;
 
