@@ -179,7 +179,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         heroToneClass="city-detail-hero"
         illustration={`/cities/${city.slug}.webp`}
-        illustrationAlt={`${city.name}: городская достопримечательность`}
+        illustrationAlt={city.imageAlt}
         illustrationWidth={748}
         illustrationHeight={734}
         illustrationFill

@@ -3,14 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
+import FAQSection from "@/components/sections/FAQSection";
 import Reveal from "@/components/ui/Reveal";
 import { cities } from "@/lib/cities";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
+import type { FaqItem } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Курсы китайского языка по городам России — школа ChinaChild онлайн",
   description:
-    "Онлайн-школа китайского ChinaChild с программой HSK 1–2. Доступна в Москве, Санкт-Петербурге, Казани, Екатеринбурге, Новосибирске и других городах России.",
+    "Курсы китайского языка онлайн в Москве, Санкт-Петербурге, Казани, Краснодаре и других городах России: занятия по местному времени, бесплатный пробный урок.",
   path: "/cities",
   keywords: [
     "курсы китайского по городам",
@@ -18,6 +21,35 @@ export const metadata: Metadata = buildMetadata({
     "школа китайского регионы",
   ],
 });
+
+const { introduction, group, individual } = COURSE_PACKAGES;
+
+const CITIES_FAQS: FaqItem[] = [
+  {
+    question: "Есть ли у школы очные курсы китайского в моём городе?",
+    answer:
+      "Нет, все занятия проходят онлайн с живым преподавателем. Поэтому программа, цена и преподаватели одинаковы для любого города, а время на дорогу не тратится.",
+  },
+  {
+    question: "Моего города нет в списке. Можно ли учиться?",
+    answer:
+      "Да. Нужны компьютер, планшет или телефон, наушники и стабильный интернет. Список городов показывает только местные подробности: часовой пояс и где сдают HSK.",
+  },
+  {
+    question: "По какому времени идут уроки?",
+    answer:
+      "Расписание подбираем под ваш часовой пояс: можно заниматься утром, вечером или в выходные. В заявке укажите город, и мы сразу предложим местное время.",
+  },
+  {
+    question: "Сколько стоят курсы китайского языка?",
+    answer: `Цена не зависит от города. Самостоятельный курс с нуля — ${introduction.priceLabel}, мини-группа до 5 человек — ${group.priceLabel} за ${group.lessonCount} занятий, индивидуально — от ${individual.priceLabel} за ${individual.lessonCount} занятий по ${individual.lessonMinutes} минут. Пробный урок бесплатный.`,
+  },
+  {
+    question: "Где сдать экзамен HSK?",
+    answer:
+      "Даты и площадки публикует chinesetest.cn. На страницах городов мы называем только те центры, которые сами подтверждают приём экзамена. ChinaChild готовит к HSK, но экзамен не принимает.",
+  },
+];
 
 export default function CitiesIndexPage() {
   return (
@@ -31,7 +63,7 @@ export default function CitiesIndexPage() {
       <PageHero
         eyebrow="Города"
         title="Курсы китайского языка в России"
-        description="Учим онлайн со всей России. Подбираем расписание под ваш часовой пояс, готовим к ближайшему центру сдачи HSK. Выберите свой город, чтобы посмотреть локальную информацию."
+        description="Учим китайскому онлайн детей от 7 лет и взрослых по всей России. Уроки ставим по вашему местному времени. Выберите город: на его странице есть расписание, цены и место сдачи HSK."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         heroToneClass="card-hero-cities"
@@ -102,6 +134,12 @@ export default function CitiesIndexPage() {
           ))}
         </div>
       </section>
+
+      <FAQSection
+        title="Вопросы о курсах китайского в городах"
+        items={CITIES_FAQS}
+        schemaId="cities-faq-schema"
+      />
     </main>
   );
 }

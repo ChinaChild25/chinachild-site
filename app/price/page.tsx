@@ -4,9 +4,9 @@ import PageHero from "@/components/layout/PageHero";
 import PricingSection from "@/components/sections/PricingSection";
 import FAQSection from "@/components/sections/FAQSection";
 import TaxDeductionCalculator from "@/components/calculators/TaxDeductionCalculator";
-import { COURSE_PACKAGES } from "@/lib/course-packages";
+import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
-import { faqs } from "@/lib/site-data";
+import { faqs, type FaqItem } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Цены на курсы китайского языка ChinaChild — тарифы и оплата",
@@ -23,9 +23,28 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const pricingFaqs = faqs.filter((f) =>
-  /стоимост|оплат|вычет|цен/i.test(f.question + f.answer),
-);
+const { introduction, group, individual } = COURSE_PACKAGES;
+
+const pricingFaqs: FaqItem[] = [
+  ...faqs.filter((f) => /стоимост|оплат|вычет|цен/i.test(f.question + f.answer)),
+  {
+    question: "Сколько стоит один урок китайского языка?",
+    answer: `В мини-группе — около ${lessonPriceLabel("group")} за занятие, индивидуально — от ${lessonPriceLabel("individual")} за 60 минут. Самостоятельный урок обходится примерно в ${lessonPriceLabel("introduction")}: ${introduction.priceLabel} за ${introduction.lessonCount} урока.`,
+  },
+  {
+    question: "Что дешевле: курсы в группе или репетитор?",
+    answer: `Группа: ${group.lessonCount} занятий стоят ${group.priceLabel}, индивидуальный модуль из ${individual.lessonCount} занятий — от ${individual.priceLabel}. В группе до 5 человек темп общий, зато есть с кем практиковать диалоги. С репетитором программа и расписание строятся под вас.`,
+  },
+  {
+    question: "Почему у индивидуальных занятий цена «от»?",
+    answer: `${individual.priceLabel} — это модуль с русскоязычным преподавателем. С преподавателем-носителем, при сжатых сроках или особой цели занятия стоят дороже. Точную сумму называем до начала курса и закрепляем в договоре.`,
+  },
+  {
+    question: "Нужно ли платить за весь курс китайского сразу?",
+    answer:
+      "Нет. Вы оплачиваете один модуль, а после него решаете, продолжать ли. Подписки и автоматического списания нет. До оплаты можно прийти на бесплатный пробный урок.",
+  },
+];
 
 export default function PricePage() {
   return (
@@ -69,7 +88,7 @@ export default function PricePage() {
         id="price-faq"
         title="О ценах и оплате"
         description="Если вашего вопроса нет — позвоните или оставьте заявку. Заявки обрабатываем ежедневно с 09:00 до 21:00 МСК, обычно отвечаем в течение 1–2 часов в этот период."
-        items={pricingFaqs.length > 0 ? pricingFaqs : faqs.slice(0, 4)}
+        items={pricingFaqs}
         schemaId="price-faq-schema"
       />
     </main>
