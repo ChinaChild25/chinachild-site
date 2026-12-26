@@ -61,6 +61,7 @@ export default function CourseStudio({
   related,
 }: CourseStudioProps) {
   const { slug } = schemaCourse;
+  const reviews = getReviewsForCourse(slug);
   const offerContext = individualModule ? courseOfferContext(individualModule) : undefined;
   const courseFacts = [
     { term: "Для кого", value: schemaCourse.audience },
@@ -90,7 +91,42 @@ export default function CourseStudio({
           <EducationOfferTracker context={offerContext} />
         </>
       ) : null}
-      <Quotes title="Что говорят выпускники курса" items={getReviewsForCourse(slug)} />
+      {reviews.length > 0 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": reviews.map((review) => createReviewNode(review)),
+          }}
+          id={`course-${slug}-reviews-schema`}
+        />
+      ) : null}
+
+      {children}
+
+      {individualModule ? (
+        <section id="individual-module" aria-labelledby="individual-module-title" className="cs-module">
+          <div>
+            <h2 id="individual-module-title">
+              {individualModule.name} <span>{INDIVIDUAL_MODULE_TERMS.priceLabel} за месяц</span>
+            </h2>
+            <p className="cs-lead">{individualModule.description}</p>
+            <p>
+              Это не подписка и не рассрочка. {INDIVIDUAL_MODULE_CONTINUATION_COPY}
+            </p>
+          </div>
+          <ol>
+            {individualModule.stages.map((stage) => (
+              <li key={stage.order}>
+                <h3>{stage.title}</h3>
+                <small>{stage.hours}&nbsp;часа</small>
+                <p>{stage.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <Quotes title="Что говорят выпускники курса" items={reviews} />
 
       <section aria-labelledby="course-facts-title" className="cs-facts">
         <h2 id="course-facts-title">Коротко о курсе</h2>
