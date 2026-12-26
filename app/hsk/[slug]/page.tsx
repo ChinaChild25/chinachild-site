@@ -473,7 +473,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
             ))}
           <li>
             <Link href="/learn/hsk" className="tag-pill">
-              Хаб HSK
+              Экзамен HSK
             </Link>
           </li>
         </ul>

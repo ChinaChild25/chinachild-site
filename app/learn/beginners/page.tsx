@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
+import FAQSection from "@/components/sections/FAQSection";
 import LeadModal from "@/components/forms/LeadModal";
 import JsonLd from "@/components/seo/JsonLd";
 import { buttonStyles } from "@/components/ui/button";
@@ -9,17 +10,19 @@ import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 import { getAllPosts } from "@/lib/blog";
 import { getAllGlossaryTerms } from "@/lib/glossary";
+import type { FaqItem } from "@/lib/site-data";
 
 export const revalidate = false;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Китайский с нуля — хаб для начинающих | ChinaChild",
+  title: "Китайский язык с нуля: пошаговый план для начинающих",
   description:
-    "Хаб «Китайский с нуля»: пиньинь, тоны, первые иероглифы, грамматика HSK 1, материалы и статьи. Реалистичный план для детей от 7 лет, подростков, студентов и взрослых.",
+    "С чего начать учить китайский язык с нуля: пиньинь и тоны, первые иероглифы, грамматика HSK 1 и план на 12 недель. Для детей от 7 лет, подростков и взрослых.",
   path: "/learn/beginners",
   keywords: [
-    "китайский с нуля",
-    "китайский для начинающих",
+    "китайский язык с нуля",
+    "китайский язык для начинающих",
+    "обучение китайскому языку с нуля",
     "как начать учить китайский",
     "пиньинь",
     "тоны китайского",
@@ -55,6 +58,34 @@ const ROADMAP = [
     href: "/blog/podgotovka-k-hsk-1-za-3-mesyatsa",
     tone: "card-lime-soft",
     cta: "12-недельный план",
+  },
+];
+
+const FAQS: FaqItem[] = [
+  {
+    question: "С чего начать учить китайский язык с нуля?",
+    answer:
+      "Первые две недели учите пиньинь и тоны. Затем подключайте первые слова и простые фразы, а с седьмой недели — иероглифы и аудирование. К концу третьего месяца можно попробовать пробный HSK 1.",
+  },
+  {
+    question: "Сколько времени нужно начинающему, чтобы заговорить?",
+    answer:
+      "На HSK 1 обычно уходит 3–4 месяца, на разговорный уровень HSK 2 — около 6 месяцев при двух занятиях в неделю и самостоятельной практике. Срок зависит от темпа и регулярности.",
+  },
+  {
+    question: "Можно ли учить китайский с нуля самостоятельно?",
+    answer:
+      "Слова, иероглифы и базовую грамматику можно учить самостоятельно. Произношение и тоны лучше сразу проверять с преподавателем: ошибка в тоне меняет смысл слова, и переучиваться потом труднее.",
+  },
+  {
+    question: "С какого возраста можно начинать?",
+    answer:
+      "В ChinaChild учатся с 7 лет. Для детей и подростков программа подстраивается под возраст, интересы и школьную нагрузку, взрослые могут начать без подготовки.",
+  },
+  {
+    question: "Сколько стоит обучение китайскому языку с нуля?",
+    answer:
+      "Индивидуальный модуль стоит от 17 990 ₽ за месяц: 8 занятий по 60 минут. Есть мини-группы и курс для самостоятельного обучения, пробный урок бесплатный.",
   },
 ];
 
@@ -104,7 +135,7 @@ export default async function LearnBeginnersHub() {
         "@type": "CollectionPage",
         "@id": `${absoluteUrl("/learn/beginners")}#hub`,
         url: absoluteUrl("/learn/beginners"),
-        name: "Китайский с нуля — хаб для начинающих",
+        name: "Китайский язык с нуля: пошаговый план для начинающих",
         description:
           "Все материалы ChinaChild для тех, кто только начинает: пиньинь, тоны, иероглифы, грамматика HSK 1, статьи преподавателей.",
         inLanguage: "ru-RU",
@@ -137,8 +168,8 @@ export default async function LearnBeginnersHub() {
       <JsonLd data={hubGraph} id="learn-beginners-hub-graph" />
 
       <PageHero
-        eyebrow="Хаб для начинающих"
-        title="Китайский с нуля — всё в одном месте"
+        eyebrow="Для начинающих"
+        title="Китайский язык с нуля: план для начинающих"
         description="Если вы только начинаете учить китайский, не пытайтесь сразу зубрить иероглифы. Сначала пиньинь и тоны — это фундамент. Здесь — пошаговый маршрут, статьи преподавателей и базовые термины. Подходит детям от 7 лет, подросткам, студентам и взрослым."
         primaryCta={{
           label: "Записаться на пробное",
@@ -158,7 +189,7 @@ export default async function LearnBeginnersHub() {
       <section className="page-shell-wide section-space">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-[#1b1b1b] sm:text-4xl">
-            Маршрут «с нуля до HSK 1»
+            С чего начать: маршрут с нуля до HSK 1
           </h2>
           <Link
             href="/courses/online-chinese"
@@ -260,10 +291,16 @@ export default async function LearnBeginnersHub() {
         </section>
       ) : null}
 
+      <FAQSection
+        items={FAQS}
+        title="Частые вопросы начинающих"
+        schemaId="learn-beginners-faq-schema"
+      />
+
       <section className="page-shell-wide section-space">
         <div className="card-block card-block-lg card-ink">
           <h2 className="text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.15] text-white sm:text-4xl">
-            Хотите начать структурно?
+            Обучение китайскому языку с нуля с преподавателем
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-white/85">
             На бесплатном пробном уроке преподаватель оценит ваше произношение, поможет

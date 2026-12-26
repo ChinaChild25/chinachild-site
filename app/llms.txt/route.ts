@@ -48,7 +48,7 @@ export async function GET() {
 - [Google Play](${GOOGLE_PLAY_URL})
 
 ## HSK cluster
-- [Хаб HSK](${absoluteUrl("/learn/hsk")}): все материалы по HSK
+- [Экзамен HSK](${absoluteUrl("/learn/hsk")}): все материалы по HSK
 ${hskList}
 
 ## Geo / Cities

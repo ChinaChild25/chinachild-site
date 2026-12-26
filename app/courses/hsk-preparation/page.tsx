@@ -505,7 +505,7 @@ export default function HskPreparationPage() {
       related={[
         { title: "HSK 1: старт с нуля", href: "/hsk/hsk-1" },
         { title: "HSK 4: уровень для вузов Китая", href: "/hsk/hsk-4" },
-        { title: "Все уровни HSK — хаб", href: "/learn/hsk" },
+        { title: "Экзамен HSK: все уровни", href: "/learn/hsk" },
         { title: "Бесплатный тест на уровень HSK", href: "/chinese/hsk-test" },
         { title: "Где сдать HSK в России в 2026", href: "/blog/gde-sdat-hsk-v-rossii-2026" },
         { title: "Курс китайского для взрослых", href: "/courses/chinese-for-adults" },

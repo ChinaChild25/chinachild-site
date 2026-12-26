@@ -14,7 +14,7 @@ import { getAllGlossaryTerms } from "@/lib/glossary";
 export const revalidate = false;
 
 export const metadata: Metadata = buildMetadata({
-  title: "HSK — все уровни экзамена и подготовка | Хаб ChinaChild",
+  title: "Экзамен HSK по китайскому: уровни, слова и подготовка",
   description:
     "Гид по HSK от ChinaChild: 6 уровней, программа подготовки, словарный запас, центры сдачи в РФ. Курсы, статьи блога и глоссарий — в одном месте.",
   path: "/learn/hsk",
@@ -47,7 +47,7 @@ export default async function LearnHskHub() {
         url: absoluteUrl("/learn/hsk"),
         name: "HSK — все уровни и подготовка",
         description:
-          "Хаб всех материалов по HSK на сайте ChinaChild: уровни 1–6, курсы, статьи блога, термины глоссария.",
+          "Все материалы по HSK на сайте ChinaChild: уровни 1–6, курсы, статьи блога, термины глоссария.",
         inLanguage: "ru-RU",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
@@ -71,8 +71,8 @@ export default async function LearnHskHub() {
       <JsonLd data={hubGraph} id="learn-hsk-hub-graph" />
 
       <PageHero
-        eyebrow="Хаб HSK"
-        title="HSK — всё, что нужно знать"
+        eyebrow="HSK 1–6"
+        title="Экзамен HSK: уровни, слова и подготовка"
         description="HSK (汉语水平考试) — международный экзамен по китайскому языку для иностранцев. 6 уровней — от 150 слов на HSK 1 до 5000+ на HSK 6. Сертификат признают университеты Китая и работодатели. Здесь — все наши материалы про HSK в одном месте."
         primaryCta={{
           label: "Записаться на подготовку",

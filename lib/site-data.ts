@@ -842,7 +842,8 @@ export const faqs: FaqItem[] = [
 export const footerLinks = [
   { title: "Все курсы", href: "/courses" },
   { title: "Репетитор китайского", href: "/repetitor-kitayskogo" },
-  { title: "Хаб HSK", href: "/learn/hsk" },
+  { title: "Китайский с нуля", href: "/learn/beginners" },
+  { title: "Экзамен HSK", href: "/learn/hsk" },
   { title: "Тест на уровень HSK", href: "/chinese/hsk-test" },
   { title: "Подготовка к HSK", href: "/courses/hsk-preparation" },
   { title: "Детям от 7 лет", href: "/courses/chinese-for-kids" },

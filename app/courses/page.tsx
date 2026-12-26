@@ -10,11 +10,12 @@ import { createCoursesItemListSchema } from "@/lib/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Все программы китайского в ChinaChild",
+    title: "Курсы китайского языка — все программы ChinaChild",
     description:
-      "Программы школы ChinaChild: HSK 1–6, для детей от 7 лет, подростков, студентов, взрослых и бизнеса. Налоговый вычет: до 19 500 ₽ за себя или до 14 300 ₽ за ребёнка.",
+      "Курсы китайского языка для детей от 7 лет, подростков, взрослых и бизнеса, подготовка к HSK 1–6. Налоговый вычет: до 19 500 ₽ за себя или до 14 300 ₽ за ребёнка.",
     path: "/courses",
     keywords: [
+      "курсы китайского языка",
       "курсы китайского для детей",
       "курсы китайского для взрослых",
       "обучение китайскому языку",
@@ -87,7 +88,7 @@ export default function CoursesIndexPage() {
       />
       <PageHero
         eyebrow="Курсы школы"
-        title="Все программы китайского в ChinaChild"
+        title="Курсы китайского языка: все программы ChinaChild"
         description="Подбираем формат под уровень, возраст и темп: мини-группа до 5 человек, индивидуальные занятия или корпоративное обучение. Программа лицензирована департаментом города Москвы."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "О школе", href: "/about" }}

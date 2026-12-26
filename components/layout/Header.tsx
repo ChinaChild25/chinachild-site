@@ -62,7 +62,7 @@ const desktopDropdowns: Array<{
       { label: "Грамматика", href: "/grammar" },
       { label: "Словарь", href: "/dictionary" },
       { label: "Методика", href: "/methodology" },
-      { label: "Хаб HSK", href: "/learn/hsk" },
+      { label: "Экзамен HSK", href: "/learn/hsk" },
       {
         label: "Тест HSK",
         href: "/chinese/hsk-test",

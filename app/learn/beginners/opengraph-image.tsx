@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Китайский с нуля — хаб ChinaChild";
+export const alt = "Китайский язык с нуля — план для начинающих от ChinaChild";
 
 export default async function LearnBeginnersOgImage() {
   return renderGenericOg({

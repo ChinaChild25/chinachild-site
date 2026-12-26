@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "HSK 1–6 — хаб подготовки ChinaChild";
+export const alt = "Экзамен HSK 1–6 — материалы для подготовки ChinaChild";
 
 export default async function LearnHskOgImage() {
   const heroBytes = readFileSync(
@@ -93,7 +93,7 @@ export default async function LearnHskOgImage() {
               fontWeight: 700,
             }}
           >
-            Открыть хаб HSK
+            Всё об экзамене HSK
           </div>
         </div>
       </div>
