@@ -5,10 +5,10 @@ import JsonLd from "@/components/seo/JsonLd";
 import type { EducationOfferAnalyticsContext } from "@/lib/analytics";
 import { INDIVIDUAL_MODULE_TERMS, type IndividualCourseModule } from "@/lib/course-modules";
 import { createCourseSchema, createIndividualModuleSchema, createReviewNode } from "@/lib/schema";
-import { LICENSE_DETAILS } from "@/lib/site-config";
 import { getReviewsForCourse, type Course, type FaqItem } from "@/lib/site-data";
-import { Facts, ModulePlan, Quotes } from "./Blocks";
-import { StudioFaq, StudioFinal, StudioPage } from "./Studio";
+import { ModulePlan, Quotes } from "./Blocks";
+import Brief from "./Brief";
+import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "./Studio";
 import type { PatternName } from "./patterns";
 import type { ToneName } from "./tones";
 
@@ -29,7 +29,7 @@ type CourseStudioProps = {
   /** Шапка и собственные блоки страницы. */
   children: ReactNode;
   /** «Коротко о курсе»: то, что у страниц отличается. Остальные факты общие для школы. */
-  facts: { formats: string; price: string };
+  facts: { formats: string; prices: readonly (readonly [format: string, price: string])[]; priceText?: string };
   faqTitle: string;
   faqs: FaqItem[];
   schemaCourse: Course;
@@ -67,14 +67,8 @@ export default function CourseStudio({
   const courseFacts = [
     { icon: "user-multiple-accounts", term: "Для кого", value: schemaCourse.audience },
     { icon: "chat-two-bubbles-oval", term: "Форматы", value: facts.formats },
-    // Неразрывные пробелы: «17 990 ₽» не должно рваться между строками на телефоне.
-    { icon: "wallet", term: "Цена", value: facts.price.replace(/(\d) (?=\d|₽)/g, "$1\u00a0") },
     { icon: "graduation-cap", term: "Программа", value: "HSK 1–2 по лицензированной программе, дальше подготовка к HSK 3–6 с преподавателем" },
     { icon: "user-podcast", term: "Преподаватели", value: "Русскоязычные преподаватели и носитель путунхуа" },
-    { icon: "class-lesson", term: "Платформа", value: "Собственная: уроки в браузере без Zoom, записи занятий, словарный тренажёр и AI-тренажёр тонов" },
-    { icon: "phone-vibrate", term: "Приложение", value: "Для iPhone и Android, бесплатно для учеников от 13 лет с оплаченным курсом" },
-    { icon: "document-certificate", term: "Лицензия", value: `№ ${LICENSE_DETAILS.registrationNumber}, документы для налогового вычета выдаём` },
-    { icon: "calendar-check", term: "Пробный урок", value: "Бесплатно, онлайн с преподавателем" },
   ] as const;
 
   return (
@@ -108,7 +102,19 @@ export default function CourseStudio({
 
       <Quotes title="Что говорят выпускники курса" items={reviews} tone={tones.quotes} />
 
-      <Facts id="course-facts-title" title="Коротко о курсе" items={courseFacts} tone={tones.facts} />
+      <Brief
+        id="course-facts-title"
+        title="Коротко о курсе"
+        prices={facts.prices}
+        priceText={facts.priceText ?? "Пробный урок бесплатно, онлайн с преподавателем"}
+        action={
+          <TrialButton source={`course-facts-${slug}`} course={slug} offerContext={offerContext} light>
+            {final.button}
+          </TrialButton>
+        }
+        items={courseFacts}
+        tone={tones.facts}
+      />
 
       <StudioFaq title={faqTitle} items={faqs} schemaId={`course-${slug}-faq`} />
 

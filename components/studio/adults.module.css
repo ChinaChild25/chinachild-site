@@ -62,47 +62,58 @@
   color: #1f1f1f;
 }
 
-.gives {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 32px clamp(28px, 4.4vw, 72px);
-  align-items: center;
-}
-
-/* Фразы лежат в круге, который уходит за край страницы. */
-.gives > div:last-child {
-  display: grid;
-  align-content: center;
-  justify-self: end;
-  width: clamp(560px, 50vw, 760px);
-  aspect-ratio: 1;
-  --out: clamp(40px, 5vw, 96px);
-  margin-right: calc(var(--out) * -1);
-  padding: 0 calc(var(--out) + 5%) 0 13%;
-  border-radius: 50%;
+/* Фразы на листах ступенями: с каждым уровнем говорите больше. */
+:global(.cs) .gives {
+  padding: var(--s-in) var(--s-in) 0;
   background: var(--s-orange);
-  color: #1f1f1f;
 }
 
-.gives p + p {
+.givesText {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px clamp(28px, 4.4vw, 72px);
+}
+
+.givesText p + p {
   margin-top: 14px;
 }
 
 :global(.cs) .phrases {
   display: grid;
-  gap: 34px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+  margin-top: clamp(28px, 3vw, 48px);
+}
+
+.phrases li {
+  min-height: calc(190px + var(--step, 0) * 40px);
+  padding: clamp(20px, 1.9vw, 28px);
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  font-size: 16px;
+}
+
+.phrases li:nth-child(2) {
+  --step: 1;
+}
+
+.phrases li:nth-child(3) {
+  --step: 2;
 }
 
 :global(.cs) .phrases b {
   display: block;
-  font-size: clamp(25px, 2.3vw, 35px);
-  line-height: 1.2;
+  font-size: clamp(22px, 1.72vw, 25px);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 :global(.cs) .phrases i {
   display: block;
-  margin: 6px 0 2px;
+  margin: 10px 0 4px;
   font-style: normal;
+  color: var(--s-note);
 }
 
 :global(html[data-theme="dark"] .cs) .fears {
@@ -434,17 +445,18 @@
 }
 
 @media (max-width: 760px) {
-  .gives {
+  .givesText,
+  :global(.cs) .phrases {
     grid-template-columns: 1fr;
   }
 
-  .gives > div:last-child {
-    justify-self: stretch;
-    width: auto;
-    aspect-ratio: auto;
-    margin: 0 -6px;
-    padding: 84px 22px 84px 30px;
-    border-radius: 190px;
+  .phrases li {
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  :global(.cs) .gives {
+    padding-bottom: var(--s-in);
   }
 
   :global(.cs) .hero {

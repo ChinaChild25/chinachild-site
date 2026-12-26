@@ -116,7 +116,8 @@ export default function BusinessChinesePage() {
       breadcrumb={{ name: "Бизнес-китайский", path: "/courses/business-chinese" }}
       facts={{
         formats: "Корпоративная мини-группа от 3 до 5 человек, индивидуально для руководителей",
-        price: "Рассчитывается под размер команды и набор отраслевых модулей",
+        prices: [],
+        priceText: "Рассчитывается под размер команды и набор отраслевых модулей",
       }}
       faqTitle="Компании спрашивают"
       faqs={[
@@ -326,7 +327,7 @@ export default function BusinessChinesePage() {
         title="Как запустить корпоративный курс"
         lead="От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы протестировать уровень сотрудников и собрать группы."
         items={steps}
-        shots={["schedule", "skills", "lesson", "summary"]}
+        shots={["hours", "skills", "lesson", "summary"]}
         tone="violet"
       />
 

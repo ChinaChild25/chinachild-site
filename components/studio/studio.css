@@ -528,29 +528,63 @@ html[data-theme="dark"] .cs .cs-on {
   font-size: 16px;
 }
 
-/* Три преподавателя строками: портрет в круге, имя, чем полезен именно здесь. */
+/* Преподаватели: портреты в плитках одной высоты, имена на одной линии. */
 .cs-team {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 12px;
 }
 
-.cs-team-4 {
-  grid-template-columns: repeat(4, 1fr);
+.cs-team[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.cs-team img {
-  width: clamp(120px, 12vw, 176px);
-  aspect-ratio: 1;
-  margin-bottom: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 0;
+.cs-team[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cs-team-pic {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(300px, 27vw, 400px);
+  overflow: hidden;
+  border-radius: var(--s-r);
+}
+
+.cs-team-pic img {
+  width: auto;
+  max-width: none;
+  height: 94%;
+}
+
+.cs-team-ai {
+  --tc: var(--s-lime);
+  --tw: 6;
+  align-items: center;
+  background: var(--s-violet);
+  color: #fff;
+}
+
+.cs-team-ai svg {
+  width: 62%;
+}
+
+.cs-team h3 {
+  margin-top: 20px;
+  font-size: clamp(20px, 1.55vw, 24px);
 }
 
 .cs-team p {
-  margin-top: 10px;
+  max-width: 440px;
+  margin-top: 8px;
   color: var(--s-sub);
+}
+
+@media (max-width: 1000px) {
+  .cs-team[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cs-related {
@@ -806,20 +840,28 @@ html[data-theme="dark"] .cs .cs-on {
 
   .cs-fin,
   .cs-related,
-  .cs-team,
-  .cs-team-4 {
+  .cs-team[data-count] {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
 
   .cs-team li {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 112px 1fr;
     gap: 0 18px;
   }
 
-  .cs-team img {
-    width: 96px;
-    margin: 0;
+  .cs-team-pic {
+    height: 128px;
+    border-radius: 20px;
+  }
+
+  .cs-team h3 {
+    margin-top: 2px;
+  }
+
+  .cs-team p {
+    font-size: 16px;
   }
 
   .cs-pattern {

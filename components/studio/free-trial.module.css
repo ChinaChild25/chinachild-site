@@ -63,7 +63,7 @@
 
 :global(.cs) .bubble small {
   display: block;
-  color: var(--s-note);
+  color: #6b6a67;
   font-size: 15px;
 }
 
@@ -289,39 +289,6 @@
   font-size: clamp(135px, 19.61vw, 296px);
 }
 
-:global(.cs) .teachers {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  align-items: end;
-}
-
-:global(.cs) .teachers figure > a {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--s-r);
-  display: flex;
-  align-items: flex-end;
-}
-
-:global(.cs) .teachers img {
-  width: 100%;
-  transform: scale(1.04);
-  transform-origin: 50% 100%;
-}
-
-:global(.cs) .teachers figcaption {
-  padding: 18px 6px 0;
-  line-height: 1.35;
-}
-
-:global(.cs) .teachers small {
-  display: block;
-  color: var(--s-note);
-  font-size: 16px;
-  margin-top: 4px;
-}
-
 :global(.cs) .form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -436,29 +403,6 @@
 
 :global(.cs) .zero .zeroText :global(.cs-btn) {
   margin-top: 26px;
-}
-
-:global(.cs) .teachers figure > .arch {
-  height: clamp(300px, 31vw, 470px);
-  border-radius: 999px 999px var(--s-r) var(--s-r);
-  background: var(--s-sky);
-}
-
-:global(.cs) .teachers figure > .tall {
-  height: clamp(340px, 36vw, 540px);
-  background: var(--s-orange);
-}
-
-:global(.cs) .teachers figure > .corner {
-  height: clamp(300px, 29vw, 440px);
-  border-radius: var(--s-r) 240px var(--s-r) var(--s-r);
-  background: var(--s-lime);
-}
-
-:global(.cs) .teachers figure > .dome {
-  height: clamp(320px, 34vw, 510px);
-  border-radius: 50% 50% var(--s-r) var(--s-r) / 42% 42% var(--s-r) var(--s-r);
-  background: var(--s-lilac);
 }
 
 @media (min-width: 761px) and (max-width: 1200px) {
@@ -600,18 +544,6 @@
     min-height: 0;
     display: block;
     padding-bottom: 450px;
-  }
-
-  :global(.cs) .teachers {
-    display: flex;
-  }
-
-  :global(.cs) .teachers figure {
-    width: 66vw;
-  }
-
-  :global(.cs) .teachers figure > a:is(.arch, .tall, .corner, .dome) {
-    height: 88vw;
   }
 
   :global(.cs) .form {

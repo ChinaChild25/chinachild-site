@@ -174,7 +174,7 @@
   font-size: clamp(34px, 6.36vw, 98px);
   letter-spacing: -.065em;
   line-height: 1;
-  opacity: .6;
+  opacity: .68;
   transition: opacity .25s;
   white-space: nowrap;
   padding-bottom: .12em;
@@ -254,91 +254,63 @@
 }
 
 /* Кабинет ребёнка: два окна лежат на круге и вылезают за него. */
+/* Доводы сверху, под ними отчёт с урока поднимается из-за нижнего края. */
 :global(.cs) .parents {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: clamp(28px, 5vw, 84px);
-  align-items: center;
-}
-
-:global(.cs) .parents .screens {
-  position: relative;
-  display: grid;
-  align-content: center;
-  padding: clamp(30px, 4vw, 64px) 0;
-}
-
-.parents .screens::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: clamp(-120px, -6vw, -50px);
-  width: 74%;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(32px, 4vw, 64px);
+  padding: var(--s-in) var(--s-in) 0;
   background: var(--s-lilac);
-  transform: translateY(-50%);
 }
 
-:global(.cs) .parents .screens img {
-  position: relative;
-  justify-self: end;
-  width: 90%;
-  border-radius: 20px;
+:global(.cs) .parents ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(20px, 2.6vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:global(.cs) .parents li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  --i1: var(--s-violet);
+  --i2: #fff;
+}
+
+:global(.cs) .parents li :global(.cs-ic) {
+  font-size: 40px;
+}
+
+.report {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  padding: clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px) 0;
+  border-radius: 20px 20px 0 0;
   background: #fff;
-  box-shadow: 0 24px 70px rgb(31 31 31 / 0.14);
 }
 
-:global(.cs) .parents .screens img + img {
-  justify-self: start;
-  width: 74%;
-  margin-top: -44px;
+.report img {
+  width: 100%;
+  height: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .parents .screens img {
-      animation: drift linear both;
+    .report {
+      animation: report linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
-
-    .parents .screens img + img {
-      --from: -9%;
+      animation-range: entry 0% cover 40%;
     }
   }
 }
 
-@keyframes drift {
+@keyframes report {
   from {
-    transform: translateX(var(--from, 9%));
+    transform: translateY(24%);
   }
-}
-
-:global(.cs) .parents .parentsText {
-  display: flex;
-  flex-direction: column;
-}
-
-:global(.cs) .parents h2 {
-  margin-bottom: 20px;
-}
-
-:global(.cs) .parents ul {
-  list-style: none;
-  padding: 0;
-  font-size: 17px;
-  line-height: 1.35;
-}
-
-:global(.cs) .parents li {
-  padding: 18px 0;
-  border-top: 1px solid var(--s-line);
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  --i1: var(--s-violet);
-  --i2: var(--s-lilac);
 }
 
 :global(.cs) .classes {
@@ -419,97 +391,38 @@
   max-width: 860px;
 }
 
-:global(.cs) .start {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: clamp(28px, 4.56vw, 76px);
-}
-
-:global(.cs) .start h2 {
-  position: sticky;
-  top: 120px;
-  align-self: start;
-}
-
-:global(.cs) .start ol {
-  list-style: none;
-  padding: 0;
-  counter-reset: s;
-}
-
-:global(.cs) .start li {
-  counter-increment: s;
-  display: grid;
-  grid-template-columns: clamp(64px, 8vw, 120px) 1fr;
-  padding: 0 0 56px;
-}
-
-:global(.cs) .start li::before {
-  content: counter(s);
-  font-size: clamp(43px, 4vw, 59px);
-  line-height: .86;
-  letter-spacing: -.05em;
-  color: var(--s-orange);
-}
-
-:global(.cs) .start li p {
-  margin-top: 10px;
-  color: var(--s-sub);
-}
-
-/* Один на один — круг, группа — капсула. */
+/* Два формата: крупно, сколько человек на уроке, внизу цена. */
 :global(.cs) .formats {
   display: grid;
-  grid-template-columns: 1fr 1.48fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
 :global(.cs) .formats > div {
   display: grid;
-  align-content: center;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--s-in);
+  border-radius: var(--s-r);
+  background: var(--s-pink);
   color: #1f1f1f;
 }
 
-:global(.cs) .formats > .solo {
-  justify-items: center;
-  aspect-ratio: 1;
-  padding: 0 13%;
-  border-radius: 50%;
-  background: var(--s-pink);
-  text-align: center;
-}
-
 :global(.cs) .formats > .group {
-  grid-template-columns: auto 1fr;
-  gap: 0 clamp(20px, 3vw, 48px);
-  align-items: center;
-  padding: 0 clamp(60px, 7vw, 116px);
-  border-radius: 999px;
   background: var(--s-violet);
   color: #fff;
 }
 
-.formats > .group h3 {
-  grid-column: 2;
-  align-self: end;
-}
-
-.formats > .group .size {
-  grid-row: 1 / 3;
-  grid-column: 1;
-}
-
 :global(.cs) .formatsNote {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 16px 32px;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
   margin-top: 28px;
   color: var(--s-sub);
 }
 
 :global(.cs) .formats b.size {
-  margin: 6px 0 4px;
-  font-size: clamp(150px, 15.4vw, 236px);
+  margin: clamp(28px, 3vw, 48px) 0 clamp(36px, 5vw, 84px);
+  font-size: clamp(130px, 14vw, 210px);
   line-height: .86;
   letter-spacing: -.07em;
   white-space: nowrap;
@@ -521,11 +434,8 @@
 }
 
 :global(.cs) .formats .sum p {
+  max-width: 460px;
   margin-top: 12px;
-}
-
-:global(.cs) .formats .sum {
-  margin-top: 14px;
 }
 
 :global(.cs) .formats b {
@@ -535,122 +445,15 @@
   line-height: 1;
 }
 
-/* Портрет стоит в арке, текст открыт. */
-:global(.cs) .teacher {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(28px, 5vw, 84px);
-  align-items: center;
-}
-
-:global(.cs) .teacher :global(.cs-lead) {
-  margin-top: 18px;
-}
-
-.teacher > div {
-  display: grid;
-  gap: 24px;
-  max-width: 640px;
-}
-
-.teacher > div > div > p:first-child {
-  color: var(--s-sub);
-}
-
-:global(.cs) .teacher img {
-  justify-self: end;
-  width: min(560px, 100%);
-  height: auto;
-  padding-top: 72px;
-  border-radius: 999px 999px var(--s-r) var(--s-r);
-  background: var(--s-sky);
-}
-
-:global(.cs) .startSide {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-:global(.cs) .startSide img {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  height: 520px;
-  object-fit: cover;
-  object-position: 50% 0;
-  border-radius: var(--s-r);
-}
-
-:global(.cs) .parents li :global(.cs-ic) {
-  font-size: 32px;
-}
-
-:global(.cs) .parents li span {
-  min-width: 0;
-}
-
-:global(.cs) .start .startSide h2 {
-  position: static;
-}
-
 @media (hover: hover) {
   :global(.cs) .ages .tabs button:hover {
-    opacity: .75;
-  }
-}
-
-@media (min-width: 761px) and (min-height: 560px) {
-  :global(.cs) .start .startSide {
-    position: sticky;
-    top: 100px;
-    align-self: start;
-  }
-}
-
-@media (min-width: 761px) {
-  :global(.cs) .start .startSide img {
-    flex: none;
-    height: min(520px, 56vh);
-  }
-}
-
-@media (min-width: 761px) and (max-width: 1100px) {
-  :global(.cs) .formats {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .formats > .solo,
-  :global(.cs) .formats > .group {
-    grid-template-columns: 250px 1fr;
-    justify-items: start;
-    gap: 0 40px;
-    aspect-ratio: auto;
-    padding: 34px 90px;
-    border-radius: 999px;
-    text-align: left;
-  }
-
-  .formats > .solo h3,
-  .formats > .solo .sum {
-    grid-column: 2;
-  }
-
-  .formats > .solo .size {
-    grid-row: 1 / 3;
-    grid-column: 1;
-    align-self: center;
+    opacity: .85;
   }
 }
 
 @media (max-width: 1100px) {
-  :global(.cs) .parents li {
-    gap: 12px;
-    font-size: 16px;
-  }
-
-  :global(.cs) .parents li :global(.cs-ic) {
-    font-size: 34px;
+  :global(.cs) .parents {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -709,34 +512,22 @@
     font-size: 25vw;
   }
 
-  :global(.cs) .parents {
+  :global(.cs) .parents ul {
     grid-template-columns: 1fr;
   }
 
-  .parents .screens::before {
-    width: 88%;
-  }
-
-  :global(.cs) .parents .screens img {
-    width: 100%;
-    aspect-ratio: 1.2;
-    object-fit: cover;
-    object-position: 0 50%;
-  }
-
-  :global(.cs) .parents .screens img + img {
-    width: 92%;
-    aspect-ratio: 1.9;
-    object-position: 0 100%;
-  }
-
   :global(.cs) .parents ul {
-    margin-top: 18px;
+    gap: 18px;
   }
 
-  :global(.cs) .parents li {
-    padding: 14px 0;
-    font-size: 17px;
+  .report {
+    margin-right: calc(var(--s-in) * -1);
+    border-radius: 20px 0 0;
+  }
+
+  .report img {
+    width: 190%;
+    max-width: none;
   }
 
   :global(.cs) .classes thead {
@@ -776,54 +567,9 @@
     color: var(--c) !important;
   }
 
-  :global(.cs) .start {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .start h2 {
-    position: static;
-  }
-
-  :global(.cs) .start li {
-    padding-bottom: 36px;
-  }
-
   :global(.cs) .formats,
   :global(.cs) .formatsNote,
   :global(.cs) .agesHead {
     grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .formats > .solo {
-    aspect-ratio: auto;
-    padding: 80px 34px;
-    border-radius: 190px;
-  }
-
-  :global(.cs) .formats > .group {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    padding: 80px 34px;
-    border-radius: 190px;
-    text-align: center;
-  }
-
-  .formats > .group h3,
-  .formats > .group .size {
-    grid-row: auto;
-    grid-column: 1;
-  }
-
-  :global(.cs) .teacher {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .teacher img {
-    order: 2;
-  }
-
-  :global(.cs) .startSide img {
-    height: 400px;
-    flex: none;
   }
 }

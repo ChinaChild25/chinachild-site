@@ -212,7 +212,7 @@ export default async function LearnBeginnersHub() {
         </div>
       </section>
 
-      <Articles title="Статьи для начинающих" posts={beginnersPosts} tone="blue" />
+      <Articles title="Статьи для начинающих" posts={beginnersPosts} />
 
       <StudioFaq title="Частые вопросы начинающих" items={FAQS} schemaId="learn-beginners-faq-schema" />
 

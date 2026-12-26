@@ -203,59 +203,6 @@
   font-size: .96em;
 }
 
-:global(.cs) .roles {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: clamp(16px, 2vw, 32px);
-  align-items: end;
-}
-
-:global(.cs) .roles .portrait {
-  overflow: hidden;
-  position: relative;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-:global(.cs) .roles .portrait img {
-  width: 96%;
-}
-
-:global(.cs) .roles .orange {
-  background: var(--s-orange);
-  border-radius: var(--s-r);
-}
-
-:global(.cs) .roles .sky {
-  background: var(--s-sky);
-  border-radius: 50%;
-}
-
-:global(.cs) .roles .violet {
-  align-items: center;
-  background: var(--s-violet);
-  border-radius: var(--s-r) 50% var(--s-r) var(--s-r);
-}
-
-:global(.cs) .roles .violet > * {
-  width: 66%;
-  color: #fff;
-  --tc: var(--s-lime);
-  --tw: 7;
-}
-
-:global(.cs) .roles h3 {
-  margin-top: 22px;
-}
-
-:global(.cs) .roles p {
-  color: var(--s-sub);
-  margin-top: 8px;
-  max-width: 400px;
-}
-
 :global(.cs) .practice {
   min-height: min(690px, 74vh);
 }
@@ -496,22 +443,6 @@
 
   :global(.cs) .ai .mistake div:last-child {
     grid-column: 1/-1;
-  }
-
-  :global(.cs) .roles {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  :global(.cs) .roles > div:first-child {
-    grid-column: 1/-1;
-  }
-
-  :global(.cs) .roles h3 {
-    font-size: 18px;
-  }
-
-  :global(.cs) .roles p {
-    font-size: 16px;
   }
 
   :global(.cs) .practice > img {

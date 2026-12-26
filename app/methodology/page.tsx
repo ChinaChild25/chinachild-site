@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { MistakeBlock, StrokeStory } from "@/components/studio/MethodologyParts";
-import { Hanzi, Icon, StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
-import Tone from "@/components/studio/Tone";
+import { Hanzi, Icon, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/methodology.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
@@ -269,57 +268,22 @@ export default function MethodologyPage() {
         <div className="cs-head cs-center">
           <h2>Методист объясняет, носитель оживляет, AI держит ритм</h2>
         </div>
-        <div className={s.roles}>
-          <div>
-            <div className={`${s.portrait} ${s.orange}`}>
-              <Image
-                src="/studio/t-ponomareva.webp"
-                alt="Анастасия Пономарёва"
-                width={900}
-                height={900}
-                sizes="(max-width: 760px) 92vw, 520px"
-              />
-            </div>
-            <h3>
-              <Link href="/team/anastasia-ponomareva">Анастасия Пономарёва</Link>
-            </h3>
-            <p>
-              Русскоязычный методист, выпускница Даляньского университета иностранных языков. Ставит
-              фонетику, объясняет грамматику через русский язык и заранее знает, где русскоязычный
-              ученик ошибётся.
-            </p>
-          </div>
-          <div>
-            <div className={`${s.portrait} ${s.sky}`}>
-              <Image
-                src="/studio/t-zhao.webp"
-                alt="Чжао Ли"
-                width={900}
-                height={900}
-                sizes="(max-width: 760px) 46vw, 420px"
-              />
-            </div>
-            <h3>
-              <Link href="/team/zhao-li">Чжао Ли</Link>
-            </h3>
-            <p>
-              Преподаватель-носитель путунхуа из Хэбэя. Даёт живую речь, культурный контекст,
-              естественные реакции и разговорную скорость.
-            </p>
-          </div>
-          <div>
-            <div className={`${s.portrait} ${s.violet}`}>
-              <Tone tone={2} />
-            </div>
-            <h3>
-              <Link href="/blog/ai-trainer-chinese-pronunciation">AI-ассистент</Link>
-            </h3>
-            <p>
-              Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает
-              произношение и поднимает нужные задания.
-            </p>
-          </div>
-        </div>
+        <Team
+          people={[
+            {
+              slug: "anastasia-ponomareva",
+              text: "Русскоязычный методист, выпускница Даляньского университета иностранных языков. Ставит фонетику, объясняет грамматику через русский язык и заранее знает, где русскоязычный ученик ошибётся.",
+            },
+            {
+              slug: "zhao-li",
+              text: "Преподаватель-носитель путунхуа из Хэбэя. Даёт живую речь, культурный контекст, естественные реакции и разговорную скорость.",
+            },
+          ]}
+          helper={{
+            title: <Link href="/blog/ai-trainer-chinese-pronunciation">AI-ассистент</Link>,
+            text: "Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает произношение и поднимает нужные задания.",
+          }}
+        />
       </section>
 
       <section className={`cs-block ${s.practice}`}>

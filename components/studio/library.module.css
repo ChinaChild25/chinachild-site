@@ -30,12 +30,14 @@
   place-items: center;
   width: clamp(84px, 8vw, 124px);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 24px;
   background: var(--t-pale);
   color: var(--t-strong);
-  font-size: clamp(44px, 4.3vw, 66px);
+  font-size: clamp(48px, 4.7vw, 72px);
   line-height: 1;
-  transition: transform 0.5s var(--s-out);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 :global(.cs) .posts h2,
@@ -100,48 +102,67 @@
 
 .hub {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 32px clamp(32px, 6vw, 100px);
-  align-items: center;
+  grid-template-columns: 1.35fr 1fr;
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: var(--t-soft);
+  color: #1f1f1f;
 }
 
 .hub > div {
-  max-width: 820px;
+  align-self: center;
+  max-width: 860px;
+  padding: clamp(32px, 4vw, 60px) var(--s-in);
 }
 
 .hub > div > p {
   margin-top: 22px;
   font-size: clamp(17px, 1.3vw, 19px);
-  color: var(--s-sub);
 }
 
 .hub > b {
   display: grid;
   place-items: center;
-  width: clamp(240px, 27vw, 400px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--t-pale);
-  color: var(--t-strong);
-  font-size: clamp(130px, 15vw, 220px);
+  min-height: clamp(300px, 27vw, 400px);
+  background: var(--t-strong);
+  color: var(--t-pale);
+  font-size: clamp(170px, 18vw, 270px);
   line-height: 1;
 }
 
+/* Свежая статья — обложка во всю ширину. */
 .withLead li:first-child {
   grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 0.8fr) 1fr;
-  gap: clamp(28px, 5vw, 84px);
-  align-items: center;
-  padding-bottom: clamp(12px, 2vw, 30px);
+  grid-template-columns: 1.35fr 1fr;
+  gap: 0;
+  min-height: clamp(380px, 31vw, 460px);
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: var(--t-strong);
+  color: var(--t-on);
+}
+
+.withLead li:first-child > div {
+  display: flex;
+  grid-row: 1;
+  flex-direction: column;
+  align-self: stretch;
+  padding: var(--s-in);
 }
 
 .withLead li:first-child > b {
-  justify-self: end;
-  width: min(100%, 460px);
-  font-size: clamp(170px, 19vw, 300px);
+  grid-column: 2;
+  align-self: stretch;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--t-pale);
+  font-size: clamp(200px, 23vw, 350px);
 }
 
 :global(.cs) .withLead li:first-child h3 {
+  max-width: 720px;
   font-size: clamp(28px, 2.95vw, 44px);
   line-height: 1.12;
 }
@@ -151,9 +172,25 @@
   font-size: clamp(17px, 1.3vw, 19px);
 }
 
+.withLead li:first-child p,
+.withLead li:first-child small {
+  color: inherit;
+}
+
+.withLead strong {
+  margin-top: auto;
+  padding-top: 24px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
 @media (hover: hover) {
-  .posts li:hover > b {
-    transform: rotate(-10deg);
+  .posts li:not(:first-child):hover > b,
+  .posts:not(.withLead) li:hover > b {
+    background: var(--t-strong);
+    color: var(--t-on);
   }
 
   .posts li:hover a,
@@ -234,28 +271,17 @@
 }
 
 .bar {
-  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   width: calc(26% + 74% * var(--share));
   min-height: clamp(72px, 6.4vw, 100px);
   padding: 0 clamp(18px, 2vw, 32px);
-  border-radius: 0 999px 999px 0;
+  border-radius: 24px;
   background: var(--t-pale);
   color: #1f1f1f;
   transition:
     background-color 0.2s,
     color 0.2s;
-}
-
-/* Полоса выезжает из-за края страницы на экране любой ширины. */
-.bar::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(100% - 1px) 0 auto;
-  width: 50vw;
-  background: inherit;
 }
 
 .bar b {
@@ -299,16 +325,19 @@
 
 @keyframes grow {
   from {
-    transform: translateX(-72%);
+    clip-path: inset(0 62% 0 0 round 24px);
+  }
+
+  to {
+    clip-path: inset(0 round 24px);
   }
 }
 
 /* --- Шкалы HSK --- */
 .scales {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: clamp(28px, 5vw, 84px);
-  align-items: end;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -316,25 +345,25 @@
 
 .scales li {
   position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(380px, 32vw, 480px);
+  padding: var(--s-in);
+  border-radius: var(--s-r);
+  background: var(--s-blue);
+  color: #fff;
+}
+
+.scales li:nth-child(even) {
+  background: var(--s-sky);
+  color: #1f1f1f;
 }
 
 .scales li > b {
-  display: grid;
-  place-items: center;
-  width: calc(clamp(260px, 44vw, 640px) * var(--size));
-  aspect-ratio: 1;
-  margin-bottom: 28px;
-  border-radius: 50%;
-  background: var(--s-sky);
-  color: var(--s-blue);
-  font-size: calc(clamp(260px, 44vw, 640px) * var(--size) * 0.27);
+  font-size: clamp(96px, 14vw, 210px);
   font-weight: 400;
-  letter-spacing: -0.06em;
-}
-
-.scales li:nth-child(even) > b {
-  background: var(--s-blue);
-  color: #fff;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
 }
 
 .scales a {
@@ -357,7 +386,11 @@
 .scales p {
   max-width: 460px;
   margin-top: 10px;
-  color: var(--s-sub);
+}
+
+.scales .labels,
+.scales .labels span:first-child {
+  color: inherit;
 }
 
 @media (hover: hover) {
@@ -466,16 +499,6 @@
     grid-template-columns: 1fr;
   }
 
-  .withLead li:first-child {
-    grid-template-columns: auto 1fr;
-    gap: 24px;
-  }
-
-  .withLead li:first-child > b {
-    width: clamp(180px, 30vw, 280px);
-    font-size: clamp(96px, 16vw, 150px);
-  }
-
   .index ul {
     grid-template-columns: 1fr;
   }
@@ -491,8 +514,9 @@
   }
 
   .posts li > b {
-    width: 64px;
-    font-size: 34px;
+    width: 72px;
+    border-radius: 18px;
+    font-size: 40px;
   }
 
   /* Рубрику на телефоне показывает знак, поэтому строка помещается целиком. */
@@ -508,26 +532,26 @@
     -webkit-line-clamp: 3;
   }
 
-  .withLead li:first-child {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
+  .withLead li:first-child,
   .hub {
     grid-template-columns: 1fr;
   }
 
-  .hub > b {
-    order: -1;
-    width: 40vw;
-    font-size: 22vw;
+  .withLead li:first-child > b {
+    grid-row: 2;
+    grid-column: 1;
+    padding-bottom: 24px;
+    font-size: 48vw;
   }
 
-  .withLead li:first-child > b {
-    justify-self: start;
-    width: 62vw;
-    margin-left: -52px;
-    font-size: 34vw;
+  .withLead li:first-child > div {
+    padding-bottom: 12px;
+  }
+
+  .hub > b {
+    order: -1;
+    min-height: 200px;
+    font-size: 36vw;
   }
 
   .index > div {

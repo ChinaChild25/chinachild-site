@@ -71,7 +71,11 @@ export default function ChineseForAdultsPage() {
       breadcrumb={{ name: "Китайский для взрослых", path: "/courses/chinese-for-adults" }}
       facts={{
         formats: "Мини-группа до 5 человек, индивидуально или самостоятельно",
-        price: `Самостоятельный курс — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+        prices: [
+          [`Индивидуально, ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`, `от ${COURSE_PACKAGES.individual.priceLabel}`],
+          [`Мини-группа до 5 человек, ${COURSE_PACKAGES.group.lessonCount} занятий`, COURSE_PACKAGES.group.priceLabel],
+          [`Самостоятельно, ${COURSE_PACKAGES.introduction.lessonCount} урока`, COURSE_PACKAGES.introduction.priceLabel],
+        ],
       }}
       faqTitle="Взрослые спрашивают"
       faqs={[
@@ -205,30 +209,30 @@ export default function ChineseForAdultsPage() {
         lead="Живые занятия плюс 20–30 минут тренажёра в день. Этот ритм реально совместить с работой, а HSK 1–2 проходится примерно за полгода."
       />
 
-      <section className={s.gives}>
-        <div>
+      <section className={`cs-block cs-on ${s.gives}`}>
+        <div className={s.givesText}>
           <h2>Что даёт курс китайского для взрослых с нуля</h2>
-          <p className="cs-lead" style={{ marginTop: 22 }}>
-            Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
-            не нужно&nbsp;— мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
-          </p>
-          <p>
-            Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
-            диалоги и чтение коротких текстов с опорой на пиньинь.
-          </p>
+          <div>
+            <p className="cs-lead">
+              Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
+              не нужно&nbsp;— мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
+            </p>
+            <p>
+              Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
+              диалоги и чтение коротких текстов с опорой на пиньинь.
+            </p>
+          </div>
         </div>
-        <div>
-          <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
-          <ul className={s.phrases}>
-            {milestones.map((item) => (
-              <li key={item.hanzi}>
-                <b lang="zh">{item.hanzi}</b>
-                <i>{item.pinyin}</i>
-                {item.ru}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
+        <ol className={s.phrases}>
+          {milestones.map((item) => (
+            <li key={item.hanzi}>
+              <b lang="zh">{item.hanzi}</b>
+              <i>{item.pinyin}</i>
+              {item.ru}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className={s.who}>
@@ -276,7 +280,7 @@ export default function ChineseForAdultsPage() {
         title="Как устроены занятия"
         lead="От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без установки Zoom; записи уроков и тренажёры хранятся в личном кабинете."
         items={steps}
-        shots={["schedule", "lesson", "skills", "trainer"]}
+        shots={["hours", "lesson", "schedule", "trainer"]}
         tone="violet"
       />
 

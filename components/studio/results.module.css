@@ -74,23 +74,12 @@
 .months {
   display: flex;
   align-items: baseline;
-  justify-content: flex-end;
   gap: 10px;
   width: calc(100% * var(--months) / 8);
-  position: relative;
-  padding: clamp(22px, 2.5vw, 38px) clamp(24px, 2.8vw, 44px);
-  border-radius: 0 999px 999px 0;
+  padding: clamp(22px, 2.5vw, 38px) clamp(24px, 2.4vw, 38px);
+  border-radius: var(--s-r);
   background: var(--s-pink);
   color: #1f1f1f;
-}
-
-/* Полоса выезжает из-за края страницы на экране любой ширины. */
-.months::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(100% - 1px) 0 auto;
-  width: 50vw;
-  background: inherit;
 }
 
 .cases li:last-child .months {
@@ -129,7 +118,11 @@
 
 @keyframes grow {
   from {
-    transform: translateX(-72%);
+    clip-path: inset(0 62% 0 0 round 28px);
+  }
+
+  to {
+    clip-path: inset(0 round 28px);
   }
 }
 

@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import {
   INDIVIDUAL_MODULE_CONTINUATION_COPY,
@@ -10,9 +9,9 @@ import {
 import { YANDEX_BUSINESS_REVIEWS_URL } from "@/lib/site-config";
 import { getReviewYandexUrl, REVIEW_SOURCE_LABELS, type Review } from "@/lib/site-data";
 import { glue } from "./glue";
-import ScrollSteps from "./ScrollSteps";
 import { Icon } from "./Studio";
 import type { IconName } from "./icons";
+import type { StudioPhoto } from "./photos";
 import { toneStyle, type ToneName } from "./tones";
 import { YANDEX_RATING, YANDEX_REVIEW_COUNT } from "./YandexPlace";
 import s from "./blocks.module.css";
@@ -24,7 +23,7 @@ function trailPath(points: readonly number[]) {
   // Концы далеко за краями страницы: линия приходит слева и уходит вправо.
   const xy = [
     [-300, points[0] - 30],
-    ...points.map((y, i) => [i * 100 + 50, y]),
+    ...points.map((y, i) => [i * 100, y]),
     [points.length * 100 + 300, points[points.length - 1] + 40],
   ];
   return xy.slice(1).reduce((d, [x, y], i) => {
@@ -34,7 +33,7 @@ function trailPath(points: readonly number[]) {
   }, `M${xy[0].join(" ")}`);
 }
 
-/** Тропа: линия с кружками, которая загорается по мере прокрутки. */
+/** Тропа: линия с кружками, которая загорается по мере прокрутки. Кружки стоят по левому краю колонок текста под ней. */
 function Trail({ points }: { points: readonly number[] }) {
   const d = trailPath(points);
   return (
@@ -45,7 +44,7 @@ function Trail({ points }: { points: readonly number[] }) {
         </svg>
       ))}
       {points.map((y, i) => (
-        <i key={y} style={{ "--n": i, "--y": `${y}%` } as CSSProperties}>
+        <i key={i} style={{ "--n": i, "--y": `${y}%` } as CSSProperties}>
           {i + 1}
         </i>
       ))}
@@ -208,46 +207,33 @@ function Rating({ review }: { review: Review }) {
   );
 }
 
-/** Факты о курсе: значки в кружках, на фоне страницы. */
-export function Facts({
-  id,
-  title,
-  items,
-  tone,
-}: {
-  id: string;
-  title: string;
-  items: readonly { icon: IconName; term: string; value: ReactNode }[];
-  tone: ToneName;
-}) {
+// Кадры платформы для шагов. fill — видео занимает всё окно, остальное лежит на белом листе.
+const SHOTS = {
+  lesson: { src: "/studio/platform-lesson.webp", alt: "Видеоурок в личном кабинете ChinaChild", width: 1700, height: 967, fill: true },
+  schedule: { src: "/studio/platform-schedule.webp", alt: "Расписание ближайших уроков в личном кабинете", width: 1500, height: 405, fill: false },
+  skills: { src: "/studio/platform-skills.webp", alt: "Оценка навыков ученика: говорение, лексика, грамматика", width: 1500, height: 656, fill: false },
+  summary: { src: "/studio/platform-summary.webp", alt: "Резюме урока в личном кабинете", width: 1500, height: 411, fill: false },
+  trainer: { src: "/studio/platform-trainer.webp", alt: "Тренажёр иероглифов в личном кабинете", width: 1500, height: 970, fill: false },
+} as const;
+
+/** Сутки двадцатью четырьмя полосками: подсвечено время, когда школа отвечает. */
+function Hours() {
   return (
-    <section aria-labelledby={id} className={s.facts} style={toneStyle(tone)}>
-      <h2 id={id}>{title}</h2>
-      <dl>
-        {items.map((item) => (
-          <div key={item.term}>
-            <span aria-hidden="true">
-              <Icon name={item.icon} />
-            </span>
-            <dt>{item.term}</dt>
-            <dd>{glue(item.value)}</dd>
-          </div>
+    <div className={`${s.window} ${s.hours}`} aria-hidden="true">
+      <b>09:00–21:00</b>
+      <span>по Москве, каждый день</span>
+      <div>
+        {Array.from({ length: 24 }, (_, hour) => (
+          <i key={hour} data-on={hour >= 9 && hour < 21} />
         ))}
-      </dl>
-    </section>
+      </div>
+    </div>
   );
 }
 
-// Кадры платформы для шагов: у окна одна форма, лишнее справа и снизу обрезано.
-const SHOTS = {
-  lesson: { src: "/studio/platform-lesson.webp", alt: "Видеоурок в личном кабинете ChinaChild", width: 1700, height: 967 },
-  schedule: { src: "/studio/platform-schedule.webp", alt: "Расписание ближайших уроков в личном кабинете", width: 1500, height: 405 },
-  skills: { src: "/studio/platform-skills.webp", alt: "Оценка навыков ученика: говорение, лексика, грамматика", width: 1500, height: 656 },
-  summary: { src: "/studio/platform-summary.webp", alt: "Резюме урока в личном кабинете", width: 1500, height: 411 },
-  trainer: { src: "/studio/platform-trainer.webp", alt: "Тренажёр иероглифов в личном кабинете", width: 1500, height: 970 },
-} as const;
+const STEP_COLORS = ["soft", "pale", "strong"] as const;
 
-/** Шаги: окно платформы стоит на месте и меняет кадр, пока посетитель идёт по шагам. */
+/** Шаги карточками во всю ширину: следующая ложится на предыдущую. */
 export function Steps({
   id,
   title,
@@ -256,7 +242,6 @@ export function Steps({
   marks,
   shots,
   tone,
-  flip,
 }: {
   id?: string;
   title: ReactNode;
@@ -264,66 +249,80 @@ export function Steps({
   items: readonly { title: ReactNode; body: ReactNode; key?: string }[];
   /** Иероглифы вместо номеров. */
   marks?: readonly string[];
-  /** Кадр к каждому шагу. */
-  shots: readonly (keyof typeof SHOTS)[];
+  /** Кадр к каждому шагу; hours — часы, в которые отвечаем на заявку. */
+  shots: readonly (keyof typeof SHOTS | "hours")[];
   tone: ToneName;
-  flip?: boolean;
 }) {
   return (
-    <ScrollSteps id={id} className={flip ? `${s.steps} ${s.stepsFlip}` : s.steps} style={toneStyle(tone)}>
-      <div className={s.side}>
+    <section id={id} style={toneStyle(tone)}>
+      <div className="cs-head">
         <h2>{title}</h2>
-        {lead ? <p className="cs-lead">{glue(lead)}</p> : null}
-        <div className={s.stage}>
-          <div>
-            {shots.map((name, index) => (
-              <Image key={name} {...SHOTS[name]} alt={SHOTS[name].alt} data-n={index + 1} sizes="(max-width: 1000px) 120vw, 1100px" />
-            ))}
-          </div>
-        </div>
+        {lead ? <p>{glue(lead)}</p> : null}
       </div>
-      <ol>
-        {items.map((item, index) => (
-          <li key={item.key ?? index}>
-            <b lang={marks ? "zh" : undefined} aria-hidden="true">
-              {marks ? marks[index] : index + 1}
-            </b>
-            <h3>{item.title}</h3>
-            <p>{glue(item.body)}</p>
-          </li>
-        ))}
+      <ol className={s.steps}>
+        {items.map((item, index) => {
+          const name = shots[index];
+          const { fill, ...shot } = SHOTS[name === "hours" ? "schedule" : name];
+          return (
+            <li
+              key={item.key ?? index}
+              className="cs-on"
+              data-color={STEP_COLORS[index % STEP_COLORS.length]}
+              style={{ "--n": index } as CSSProperties}
+            >
+              <div>
+                <b lang={marks ? "zh" : undefined} aria-hidden="true">
+                  {marks ? marks[index] : index + 1}
+                </b>
+                <h3>{item.title}</h3>
+                <p>{glue(item.body)}</p>
+              </div>
+              {name === "hours" ? (
+                <Hours />
+              ) : (
+                <div className={fill ? `${s.window} ${s.fill}` : s.window}>
+                  <Image {...shot} alt={shot.alt} sizes="(max-width: 760px) 150vw, 960px" />
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
-    </ScrollSteps>
+    </section>
   );
 }
 
-/** Короткая статья: иероглиф вкатывается в круге из-за края страницы. */
+/** Короткая статья: слева слово в клетке прописей или снимок, справа текст. */
 export function Essay({
   title,
   sign,
   tone,
-  flip,
+  photo,
   children,
 }: {
   title: string;
   /** Иероглиф, чтение и перевод. */
   sign: readonly [hanzi: string, pinyin: string, ru: string];
   tone: ToneName;
-  flip?: boolean;
+  /** Снимок вместо слова. */
+  photo?: StudioPhoto;
   children: ReactNode;
 }) {
   return (
-    <section
-      className={flip ? `${s.essay} ${s.essayFlip}` : s.essay}
-      style={toneStyle(tone)}
-    >
-      <p className={s.sign}>
-        <b lang="zh">{sign[0]}</b>
-        <span>
-          {sign[1]}, {sign[2]}
-        </span>
-      </p>
-      <div>
+    <section className={`cs-block cs-on ${s.essay}`} style={toneStyle(tone)}>
+      <div className={s.essayPic}>
+        {photo ? (
+          <Image {...photo} alt={photo.alt} sizes="(max-width: 760px) 100vw, 740px" />
+        ) : (
+          <>
+            <b lang="zh">{sign[0]}</b>
+            <span>
+              {sign[1]}, {sign[2]}
+            </span>
+          </>
+        )}
+      </div>
+      <div className={s.essayText}>
         <h2>{title}</h2>
         {children}
       </div>
@@ -350,27 +349,6 @@ export function Points({
             <h3>{item.title}</h3>
             <p>{glue(item.body)}</p>
           </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Кому и какой курс: иероглиф в крупной фигуре, под ней подпись. */
-export function Shapes({
-  items,
-}: {
-  items: readonly { hanzi: string; title: string; body: string; href?: string }[];
-}) {
-  return (
-    <ul className={s.shapes}>
-      {items.map((item) => (
-        <li key={item.title}>
-          <div lang="zh" aria-hidden="true">
-            {item.hanzi}
-          </div>
-          <h3>{item.href ? <Link href={item.href}>{item.title}</Link> : item.title}</h3>
-          <p>{glue(item.body)}</p>
         </li>
       ))}
     </ul>

@@ -84,7 +84,7 @@ export function TrialForm({ intro, note }: { intro: ReactNode; note: ReactNode }
         <ChoiceChips label="Зачем вам китайский" options={REASONS} value={reason} onChange={setReason} />
         {note}
       </div>
-      <LeadForm short source="free-trial-page" note={reason ? `Цель: ${reason}` : ""} />
+      <LeadForm short marketing source="free-trial-page" note={reason ? `Цель: ${reason}` : ""} />
     </>
   );
 }

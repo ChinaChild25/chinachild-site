@@ -131,118 +131,73 @@
   margin-top: clamp(30px, 3.4vw, 52px);
 }
 
-:global(.cs) .whom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(37px, 3.8vw, 61px) clamp(26px, 3.8vw, 61px);
-}
-
-:global(.cs) .whom li {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: clamp(110px, 12vw, 180px) 1fr;
-  gap: 0 clamp(18px, 2vw, 32px);
-}
-
-:global(.cs) .whom b {
-  grid-row: 1 / 3;
-  font: 700 clamp(99px, 10.08vw, 151px) / 0.95 "Studio Kai", "Kaiti SC", serif;
-  color: var(--s-orange);
-}
-
-:global(.cs) .whom p {
-  margin-top: 10px;
-  color: var(--s-sub);
-}
-
-/* Два круга с общей частью: форматы пересекаются, а не противопоставлены. */
+/* Два формата рядом: кружки показывают, сколько людей на уроке. */
 :global(.cs) .versus {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  max-width: 1360px;
-  margin-inline: auto;
-  isolation: isolate;
+  gap: 12px;
 }
 
-:global(.cs) .versus > div {
+.versus > div {
+  --mark: var(--s-forest);
   display: grid;
-  align-content: center;
-  aspect-ratio: 1;
-  margin-right: -3.4vw;
-  padding: 0 clamp(70px, 9.4vw, 150px) 0 clamp(60px, 7.6vw, 120px);
-  border-radius: 50%;
+  grid-template-rows: auto auto 1fr;
+  gap: 0;
+  padding: var(--s-in);
+  border-radius: var(--s-r);
   background: var(--s-lime);
   color: #1f1f1f;
 }
 
-:global(.cs) .versus > div:last-child {
-  margin: 0 0 0 -3.4vw;
-  padding: 0 clamp(60px, 7.6vw, 120px) 0 clamp(70px, 9.4vw, 150px);
+.versus > div + div {
+  --mark: var(--s-blue);
   background: var(--s-sky);
-  mix-blend-mode: multiply;
+}
+
+.versus svg {
+  width: clamp(180px, 17vw, 250px);
+  margin-bottom: clamp(36px, 5vw, 84px);
+  fill: var(--mark);
+}
+
+.versus svg circle:first-child {
+  fill: #fff;
 }
 
 :global(.cs) .versus h3 {
-  font-size: clamp(24px, 2.4vw, 36px);
+  font-size: clamp(24px, 2.2vw, 32px);
 }
 
-:global(.cs) .versus ul {
+.versus ul {
   display: grid;
-  gap: 14px;
-  margin-top: 24px;
+  align-content: start;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-:global(.cs) .versus li {
-  font-size: clamp(17px, 1.29vw, 19px);
-  line-height: 1.35;
+.versus li {
+  position: relative;
+  padding-left: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .versus > div {
-      animation: meet linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-
-    .versus > div:first-child {
-      --from: -16%;
-    }
-
-    .versus > div:last-child {
-      --from: 16%;
-    }
-  }
-}
-
-@keyframes meet {
-  from {
-    transform: translateX(var(--from));
-  }
-}
-
-@media (max-width: 1000px) {
-  :global(.cs) .whom {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .versus > div,
-  :global(.cs) .versus > div:last-child {
-    margin: 0;
-    padding: 0 54px;
-  }
-
-  :global(.cs) .versus ul {
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  :global(.cs) .versus li {
-    font-size: 16px;
-  }
+.versus li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 2px;
+  width: 14px;
+  height: 7px;
+  border: solid var(--mark);
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
 }
 
 @media (max-width: 760px) {
+  :global(.cs) .versus {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
   :global(.cs) .hero {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -266,33 +221,7 @@
     padding: 12px 16px;
   }
 
-  :global(.cs) .minutes,
-  :global(.cs) .versus {
+  :global(.cs) .minutes {
     grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .versus > div,
-  :global(.cs) .versus > div:last-child {
-    aspect-ratio: auto;
-    margin: 0;
-    padding: 76px 44px;
-    border-radius: 190px;
-  }
-
-  :global(.cs) .versus > div:last-child {
-    margin-top: -44px;
-  }
-
-  .versus > div:first-child,
-  .versus > div:last-child {
-    --from: 0;
-  }
-
-  :global(.cs) .whom li {
-    grid-template-columns: 84px 1fr;
-  }
-
-  :global(.cs) .whom b {
-    font-size: 84px;
   }
 }

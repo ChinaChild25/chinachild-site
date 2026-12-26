@@ -4,6 +4,7 @@ import { formatPostDate, type BlogPost } from "@/lib/blog";
 import { formatHskBadge, formatWordCountRu, hskVersionSlug } from "@/lib/content/labels";
 import type { GrammarArticleCard, HskDeckSummary, HskVersionSummary } from "@/lib/content/types";
 import { glue } from "./glue";
+import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
 import "./studio.css";
 import s from "./library.module.css";
@@ -27,7 +28,7 @@ const RUBRICS: Record<string, readonly [hanzi: string, tone: ToneName]> = {
 
 type Heading = "h2" | "h3";
 
-/** Статьи блога списком: знак рубрики в круге, заголовок, краткое содержание. */
+/** Статьи блога списком: обложка со знаком, заголовок, краткое содержание. */
 export function PostList({
   posts,
   as: Title = "h3",
@@ -43,13 +44,13 @@ export function PostList({
 }) {
   return (
     <ul className={`${s.posts} ${lead ? s.withLead : ""} ${plain ? s.plain : ""}`}>
-      {posts.map((post) => {
+      {posts.map((post, index) => {
         const [hanzi, tone] = RUBRICS[post.category] ?? ["读", "violet"];
         return (
           <li key={post.slug} style={toneStyle(tone)}>
             {plain ? null : (
               <b lang="zh" aria-hidden="true">
-                {hanzi}
+                {articleSign(post.title, hanzi)}
               </b>
             )}
             <div>
@@ -62,6 +63,7 @@ export function PostList({
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span>{post.readingTime}</span>
               </small>
+              {lead && index === 0 ? <strong aria-hidden="true">Читать статью</strong> : null}
             </div>
           </li>
         );
@@ -195,16 +197,12 @@ export function Rules({
   );
 }
 
-/** Шкалы HSK: площадь круга равна числу слов. */
+/** Шкалы HSK: две плитки, крупно число слов. */
 export function Scales({ versions }: { versions: readonly HskVersionSummary[] }) {
-  const largest = Math.max(1, ...versions.map((version) => version.totalPlanned));
   return (
     <ul className={s.scales}>
       {versions.map((version) => (
-        <li
-          key={version.id}
-          style={{ "--size": Math.sqrt(version.totalPlanned / largest) } as CSSProperties}
-        >
+        <li key={version.id}>
           <b aria-hidden="true">{version.totalPlanned}</b>
           <div>
             <h2>

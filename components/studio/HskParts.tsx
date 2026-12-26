@@ -88,8 +88,9 @@ export function HskGoal({
   goals: { goal: string; level: string; text: string }[];
 }) {
   const [active, setActive] = useState(2);
+  const [from, to = from] = goals[active].level.split("–").map(Number);
   return (
-    <section className={s.goal}>
+    <section className={`cs-block cs-on ${s.goal}`}>
       <div>
         <h2>{title}</h2>
         <ChoiceChips
@@ -98,6 +99,8 @@ export function HskGoal({
           value={String(active)}
           onChange={(value) => setActive(Number(value))}
         />
+      </div>
+      <div>
         <div className={s.goalText} aria-live="polite">
           {goals.map((item, index) => (
             <p key={item.goal} className="cs-lead" hidden={index !== active}>
@@ -107,11 +110,12 @@ export function HskGoal({
         </div>
         <p className={s.goalNote}>{note}</p>
       </div>
-      <div className={s.circle} aria-hidden="true">
-        <div>
-          <small>HSK</small>
-          <span>{goals[active].level}</span>
-        </div>
+      <div className={s.scale} aria-hidden="true">
+        {[1, 2, 3, 4, 5, 6].map((level) => (
+          <span key={level} data-on={level >= from && level <= to}>
+            {level}
+          </span>
+        ))}
       </div>
     </section>
   );

@@ -66,7 +66,10 @@ export default function HskPreparationPage() {
       breadcrumb={{ name: "Подготовка к HSK", path: "/courses/hsk-preparation" }}
       facts={{
         formats: "Мини-группа до 5 человек или индивидуально",
-        price: `Мини-группа — ${group.priceLabel}, индивидуальный модуль — от ${individual.priceLabel} за ${individual.lessonCount} занятий по ${individual.lessonMinutes} минут`,
+        prices: [
+          [`Индивидуально, ${individual.lessonCount} занятий по ${individual.lessonMinutes} минут`, `от ${individual.priceLabel}`],
+          [`Мини-группа до 5 человек, ${group.lessonCount} занятий`, group.priceLabel],
+        ],
       }}
       faqTitle="Вопросы об экзамене и подготовке"
       faqs={[
@@ -253,7 +256,7 @@ export default function HskPreparationPage() {
         </ol>
       </section>
 
-      <Essay title="Как готовиться к HSK онлайн и не завалить экзамен" sign={["练", "liàn", "тренироваться"]} tone="orange" flip>
+      <Essay title="Как готовиться к HSK онлайн и не завалить экзамен" sign={["练", "liàn", "тренироваться"]} tone="orange">
           <p className="cs-lead">
             HSK&nbsp;— это не «выучить язык вообще», а сдать конкретный экзамен на конкретный балл.
             Поэтому подготовка строится от цели: дата, нужный уровень, формат заданий&nbsp;— и план,

@@ -262,8 +262,8 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
       </section>
 
-      <section className={s.about}>
-        <div className={s.circle}>
+      <section className={`cs-block cs-on ${s.about}`}>
+        <div className={s.portrait}>
           <Image
             src="/studio/teacher-cut.webp"
             alt="Преподаватель ведёт онлайн-урок"
@@ -272,7 +272,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             sizes="(max-width: 760px) 140vw, 1000px"
           />
         </div>
-        <div>
+        <div className={s.aboutText}>
           <h2>
             Обучение китайскому языку {city.inCity} <span>без дороги через город</span>
           </h2>

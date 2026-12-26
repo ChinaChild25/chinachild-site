@@ -223,37 +223,6 @@
   color: var(--s-mute);
 }
 
-:global(.cs) .teachers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(26px, 3.04vw, 49px);
-}
-
-:global(.cs) .teachers img,
-:global(.cs) .helper {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-:global(.cs) .helper {
-  display: grid;
-  place-items: center;
-  background: var(--s-violet);
-  color: var(--s-lilac);
-  font: 700 clamp(99px, 12.6vw, 193px) / 1 "Studio Kai", "Kaiti SC", serif;
-}
-
-:global(.cs) .teachers h3 {
-  margin-top: 26px;
-}
-
-:global(.cs) .teachers p {
-  margin-top: 10px;
-  color: var(--s-sub);
-}
-
 :global(.cs) .license {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -295,7 +264,101 @@
   left: 32%;
 }
 
+/* Доводы: у каждого своя картинка, все одной высоты. */
+:global(.cs) .why {
+  gap: 40px 12px;
+}
+
+.whyPic {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  height: clamp(280px, 24vw, 360px);
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: var(--s-sky);
+}
+
+.why li:nth-child(2) .whyPic {
+  background: var(--s-pink);
+}
+
+.why li:nth-child(3) .whyPic {
+  background: var(--s-lilac);
+}
+
+:global(.cs) .why > li > p {
+  max-width: 420px;
+}
+
+/* Экран телефона выровнен по рамке: исходный снимок стоит в перспективе. */
+.whyPic > div {
+  width: min(62%, 250px);
+  height: 88%;
+  overflow: hidden;
+  border: solid #1f1f1f;
+  border-width: 9px 9px 0;
+  border-radius: 44px 44px 0 0;
+}
+
+.whyPic img {
+  width: 114%;
+  max-width: none;
+  height: auto;
+  margin: -5% 0 0 -9%;
+}
+
+:global(.cs) .whyPic p {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: calc(100% - 48px);
+  height: 68%;
+  margin: 0;
+  padding: 28px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  color: #1f1f1f;
+  font-size: 16px;
+}
+
+.whyPic b {
+  color: var(--s-orange);
+  font-size: clamp(40px, 5.2vw, 82px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.whyPic svg {
+  width: calc(100% - 48px);
+  max-width: 420px;
+  fill: #fff;
+}
+
+.whyPic svg [data-speaks="true"] {
+  fill: var(--s-violet);
+}
+
+.whyPic text {
+  fill: #fff;
+  font-size: 24px;
+}
+
+@media (max-width: 1000px) {
+  :global(.cs) .whyPic p {
+    width: calc(100% - 28px);
+    padding: 20px;
+  }
+}
+
 @media (max-width: 760px) {
+  .whyPic b {
+    font-size: 64px;
+  }
+
   :global(.cs) .hero {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -397,26 +460,6 @@
     border: 0;
     border-radius: 12px;
     font-size: 16px;
-  }
-
-  :global(.cs) .teachers {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  :global(.cs) .teachers li {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 0 18px;
-    align-items: start;
-  }
-
-  :global(.cs) .teachers h3 {
-    margin-top: 0;
-  }
-
-  :global(.cs) .helper {
-    font-size: 56px;
   }
 
   :global(.cs) .license > div:first-child {

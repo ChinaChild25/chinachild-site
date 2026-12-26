@@ -1,51 +1,72 @@
 import Link from "next/link";
+import Deck from "./Deck";
 import { glue } from "./glue";
+import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
+import deck from "./deck.module.css";
 import s from "./hubs.module.css";
 
-type Article = { slug: string; category: string; title: string; description: string };
-
-/** Статьи блога по теме: первые шесть сразу, остальные раскрываются. */
-export function Articles({
-  title,
-  posts,
-  tone,
-}: {
+type Article = {
+  slug: string;
+  category: string;
   title: string;
-  posts: readonly Article[];
-  tone: ToneName;
-}) {
+  description: string;
+  readingTime: string;
+};
+
+const DECK = 6;
+const COVER_TONES: readonly ToneName[] = ["violet", "orange", "blue", "lime"];
+
+/** Статьи блога по теме: стопка обложек, остальные раскрываются списком. */
+export function Articles({ title, posts }: { title: string; posts: readonly Article[] }) {
   if (posts.length === 0) return null;
-  const list = (items: readonly Article[]) => (
-    <ul className={s.articles}>
-      {items.map((post) => (
-        <li key={post.slug}>
-          <h3>
-            <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-          </h3>
-          <small>{post.category}</small>
-          <p>{post.description}</p>
-        </li>
-      ))}
-    </ul>
-  );
+  const rest = posts.slice(DECK);
   return (
-    <section className={s.reading} style={toneStyle(tone)}>
-      <div className={`cs-block cs-on ${s.shelf}`}>
+    <section>
+      <div className="cs-head">
         <h2>{title}</h2>
-        <b lang="zh" aria-hidden="true">
-          读
-        </b>
       </div>
-      <div>
-        {list(posts.slice(0, 6))}
-        {posts.length > 6 ? (
-          <details className="cs-more">
-            <summary>Ещё статьи: {posts.length - 6}</summary>
-            {list(posts.slice(6))}
-          </details>
-        ) : null}
-      </div>
+      <Deck
+        label={title}
+        items={posts.slice(0, DECK).map((post, index) => ({
+          key: post.slug,
+          style: toneStyle(COVER_TONES[index % COVER_TONES.length]),
+          card: (
+            <article className={deck.article}>
+              <small>
+                <span>{post.category}</span>
+                <span>{post.readingTime}</span>
+              </small>
+              <h3>
+                <Link href={`/blog/${post.slug}`} draggable={false}>
+                  {glue(post.title)}
+                </Link>
+              </h3>
+              <p>{glue(post.description)}</p>
+              <strong aria-hidden="true">Читать статью</strong>
+              <b lang="zh" aria-hidden="true">
+                {articleSign(post.title)}
+              </b>
+            </article>
+          ),
+        }))}
+      />
+      {rest.length > 0 ? (
+        <details className="cs-more">
+          <summary>Ещё статьи: {rest.length}</summary>
+          <ul className={s.articles}>
+            {rest.map((post) => (
+              <li key={post.slug}>
+                <h3>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
+                <small>{post.readingTime}</small>
+                <p>{post.description}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </section>
   );
 }

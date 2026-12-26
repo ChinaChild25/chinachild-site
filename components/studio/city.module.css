@@ -91,26 +91,34 @@
 
 :global(.cs) .about {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(29px, 4.56vw, 76px);
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  background: #efeaff;
 }
 
-:global(.cs) .circle {
-  border-radius: 50%;
-  aspect-ratio: 1;
+.portrait {
+  position: relative;
+  min-height: clamp(440px, 40vw, 600px);
   overflow: hidden;
   background: var(--s-lilac);
-  position: relative;
 }
 
-:global(.cs) .circle img {
+.portrait img {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 146%;
+  width: auto;
   max-width: none;
+  height: min(92%, 52vw);
   transform: translateX(-47%);
+}
+
+.aboutText {
+  align-self: center;
+  padding: clamp(28px, 4vw, 64px);
+}
+
+:global(.cs) .about h2 span {
+  color: #6b6a67;
 }
 
 :global(.cs) .about :global(.cs-lead) {
@@ -288,6 +296,14 @@
 
   :global(.cs) .about {
     grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    min-height: 340px;
+  }
+
+  .portrait img {
+    height: 92%;
   }
 
   :global(.cs) .hsk {

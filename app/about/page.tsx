@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { OneCabinet } from "@/components/studio/AboutParts";
-import { Points, Quotes, Shapes } from "@/components/studio/Blocks";
+import { Points, Quotes } from "@/components/studio/Blocks";
+import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
 import { Screens, type Screen } from "@/components/studio/OnlineParts";
 import {
-  Icon,
   StudioFaq,
   StudioFinal,
   StudioPage,
+  Team,
   TrialButton,
 } from "@/components/studio/Studio";
 import YandexPlace from "@/components/studio/YandexPlace";
@@ -21,6 +22,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
+  LICENSE_DETAILS,
   LICENSE_PROGRAM,
   LICENSE_REGION_INSTRUMENTAL,
   SITE_URL,
@@ -78,24 +80,49 @@ const work = [
 
 const reasons = [
   {
-    icon: "airplane-enabled",
-    colors: ["#1f5bff", "#cfe3ff"],
+    picture: (
+      <div>
+        <Image
+          src="/studio/app-lesson.webp"
+          alt="Видеоурок с преподавателем на экране телефона"
+          width={505}
+          height={1007}
+          sizes="300px"
+        />
+      </div>
+    ),
     title: "Учим из дома, с работы и из дороги",
     body: "Уроки идут прямо в браузере: ничего ставить и обновлять не нужно, ссылка на занятие живёт в личном кабинете. Платформа работает на компьютере, планшете и телефоне, поэтому пропустить урок из-за командировки или переезда практически невозможно.",
   },
   {
-    icon: "document-certificate",
-    colors: ["#ff6338", "#ffb9ae"],
+    picture: (
+      <p>
+        <b>HSK 1–2</b>
+        Лицензия № {LICENSE_DETAILS.registrationNumber}
+      </p>
+    ),
     title: "Программа HSK\u00a01\u2060–\u20602 в реестре Москвы",
     body: "Школа работает по лицензии Департамента образования и науки Москвы. Программа дополнительного профессионального образования соответствует HSK 1–2. При наличии права на вычет можно вернуть до 19 500 ₽ за своё обучение или до 14 300 ₽ за обучение ребёнка.",
   },
   {
-    icon: "user-multiple-accounts",
-    colors: ["#5b45ea", "#cdbeff"],
+    picture: (
+      <svg viewBox="0 0 300 150" aria-hidden="true">
+        {[30, 90, 150, 210, 270].map((x, index) => (
+          <g key={x} data-speaks={index === 2}>
+            <circle cx={x} cy="72" r="19" />
+            <path d={`M${x - 27} 150v-22a27 27 0 0 1 54 0v22z`} />
+          </g>
+        ))}
+        <path data-speaks="true" d="M112 0h76a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-30l-8 9-8-9h-30a12 12 0 0 1-12-12V12a12 12 0 0 1 12-12z" />
+        <text x="150" y="29" textAnchor="middle" lang="zh">
+          我说！
+        </text>
+      </svg>
+    ),
     title: "До 5 человек — у каждого есть голос",
     body: "70% урока — практика речи. В группе на 30 человек ученик молчит и слушает; у нас каждый успевает 5–8 раз произнести фразу, услышать поправку и снова сказать. Для детей от 7 лет и подростков доступен индивидуальный модуль на месяц: 8 занятий по 60 минут.",
   },
-] as const;
+];
 
 const screens: Screen[] = [
   {
@@ -218,24 +245,24 @@ const comparison = [
   },
 ];
 
-const audiences = [
+const audiences: CourseTile[] = [
   {
-    hanzi: "童",
+    look: "kids",
     title: "Детям от 7 лет",
     body: "И подросткам, которым нужен китайский для поступления, ОГЭ-сценариев или дополнительного языка. Индивидуальный модуль оплачивается за один месяц без подписки; следующий модуль приобретается отдельно.",
   },
   {
-    hanzi: "零",
+    look: "adults",
     title: "Взрослым с нуля",
     body: "Бухгалтеры, дизайнеры, инженеры, мамы в декрете — все, кто хочет начать с чистого листа. Учим без академической муштры, но по структуре HSK.",
   },
   {
-    hanzi: "商",
+    look: "business",
     title: "Работающим с Китаем",
     body: "Закупки, логистика, маркетплейсы, фабрики. Курс «Бизнес-китайский» с Анастасией Ериной — лексика переговоров и переписки с поставщиками.",
   },
   {
-    hanzi: "考",
+    look: "hsk",
     title: "Готовящимся к HSK",
     body: "Поступление в китайский вуз, стажировка, виза. Преподаватель ведёт ученика к нужному уровню HSK по официальной структуре экзамена.",
   },
@@ -379,13 +406,10 @@ export default function AboutPage() {
             не «вебинарами с Zoom-усталостью».
           </p>
         </div>
-        <ul className="cs-trio">
+        <ul className={`cs-trio ${s.why}`}>
           {reasons.map((reason) => (
-            <li
-              key={reason.title}
-              style={{ "--i1": reason.colors[0], "--i2": reason.colors[1] } as CSSProperties}
-            >
-              <Icon name={reason.icon} />
+            <li key={reason.title}>
+              <div className={`cs-on ${s.whyPic}`}>{reason.picture}</div>
               <h3>{reason.title}</h3>
               <p>{reason.body}</p>
             </li>
@@ -476,55 +500,24 @@ export default function AboutPage() {
             сравнение. Поэтому на каждом курсе работает связка людей и инструментов.
           </p>
         </div>
-        <ul className={s.teachers}>
-          <li>
-            <Image
-              src="/studio/t-ponomareva.webp"
-              alt="Анастасия Пономарёва, методист ChinaChild"
-              width={900}
-              height={900}
-              sizes="(max-width: 760px) 96px, 440px"
-              style={{ background: "#cfe3ff" }}
-            />
-            <div>
-              <h3>Русскоязычный методист</h3>
-              <p>
-                Выпускники Даляньского университета и других китайских вузов. Ставят фонетику,
-                объясняют грамматику через русский язык и заранее знают, где русскоязычный ученик
-                ошибётся.
-              </p>
-            </div>
-          </li>
-          <li>
-            <Image
-              src="/studio/t-zhao.webp"
-              alt="Чжао Ли, преподаватель-носитель путунхуа"
-              width={900}
-              height={900}
-              sizes="(max-width: 760px) 96px, 440px"
-              style={{ background: "#ff6338" }}
-            />
-            <div>
-              <h3>Носитель путунхуа</h3>
-              <p>
-                Преподаватель-носитель из Китая даёт живую речь, культурный контекст и разговорную
-                скорость, к которой не привыкаешь по учебнику.
-              </p>
-            </div>
-          </li>
-          <li>
-            <div className={s.helper} lang="zh" aria-hidden="true">
-              智
-            </div>
-            <div>
-              <h3>Умный помощник в кабинете</h3>
-              <p>
-                Не заменяет преподавателя&nbsp;— держит ритм между уроками: напоминает слабые слова, слушает
-                произношение и поднимает нужные задания в тренажёре. Работает круглосуточно.
-              </p>
-            </div>
-          </li>
-        </ul>
+        <Team
+          people={[
+            {
+              slug: "anastasia-ponomareva",
+              title: "Русскоязычный методист",
+              text: "Выпускники Даляньского университета и других китайских вузов. Ставят фонетику, объясняют грамматику через русский язык и заранее знают, где русскоязычный ученик ошибётся.",
+            },
+            {
+              slug: "zhao-li",
+              title: "Носитель путунхуа",
+              text: "Преподаватель-носитель из Китая даёт живую речь, культурный контекст и разговорную скорость, к которой не привыкаешь по учебнику.",
+            },
+          ]}
+          helper={{
+            title: "Умный помощник в кабинете",
+            text: "Не заменяет преподавателя — держит ритм между уроками: напоминает слабые слова, слушает произношение и поднимает нужные задания в тренажёре. Работает круглосуточно.",
+          }}
+        />
         <div className="cs-actions">
           <Link href="/team" className="cs-link">
             Все преподаватели
@@ -543,7 +536,7 @@ export default function AboutPage() {
             интерес.
           </p>
         </div>
-        <Shapes items={audiences} />
+        <CourseTiles items={audiences} />
       </section>
 
       <section>

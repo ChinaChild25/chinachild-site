@@ -160,28 +160,6 @@
 }
 
 /* --- Статьи и термины --- */
-.reading {
-  display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  gap: clamp(28px, 4.4vw, 72px);
-  align-items: start;
-}
-
-:global(.cs) .shelf {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  min-height: clamp(340px, 34vw, 500px);
-  padding: var(--s-in);
-  background: var(--t-pale);
-}
-
-.shelf b {
-  font-size: clamp(150px, 17vw, 250px);
-  line-height: 0.95;
-  color: var(--t-strong);
-}
 
 :global(.cs) .articles li {
   display: grid;
@@ -212,11 +190,6 @@
   color: var(--s-sub);
 }
 
-.reading details ul {
-  padding: 0;
-  list-style: none;
-}
-
 :global(.cs) .termsText {
   max-width: 420px;
   margin-top: 12px;
@@ -231,108 +204,6 @@
   gap: 24px clamp(26px, 3.8vw, 61px);
   align-items: start;
   padding: clamp(18px, 2.58vw, 43px) 0 clamp(26px, 2.58vw, 40px);
-}
-
-:global(.cs) .catalog {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-}
-
-:global(.cs) .catalog li {
-  display: flex;
-  position: relative;
-  grid-column: span 2;
-  flex-direction: column;
-  overflow: clip;
-  min-height: clamp(312px, 26.4vw, 400px);
-  padding: clamp(22px, 2.6vw, 38px);
-  border-radius: var(--s-r);
-  background: var(--bg);
-  color: var(--fg);
-}
-
-:global(.cs) .catalog li:nth-child(1) {
-  grid-column: span 4;
-  min-height: clamp(328px, 29.6vw, 448px);
-}
-
-:global(.cs) .catalog h2 {
-  position: relative;
-  z-index: 1;
-  max-width: 480px;
-  font-size: clamp(24px, 2vw, 30px);
-}
-
-:global(.cs) .catalog h2 a::after {
-  position: absolute;
-  inset: -40px -40px -1000px;
-  content: "";
-}
-
-:global(.cs) .catalog p {
-  position: relative;
-  max-width: 400px;
-  margin-top: 14px;
-  font-size: 16px;
-}
-
-.catalog li:nth-child(1) p {
-  max-width: 37%;
-}
-
-/* Шесть уровней растут слева направо. */
-.numerals {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-top: auto;
-  color: var(--sign);
-}
-
-.numerals i {
-  font: 700 calc(clamp(24px, 1.9vw, 30px) + var(--step) * clamp(7px, 0.62vw, 9px)) / 1 "Studio Kai",
-    "Kaiti SC", serif;
-}
-
-.talk {
-  display: grid;
-  gap: 8px;
-  justify-items: end;
-  margin-top: auto;
-}
-
-.talk i {
-  padding: 10px 18px 12px;
-  border-radius: 20px 20px 0 20px;
-  background: var(--sign);
-  color: #2b3d28;
-  font: 700 clamp(24px, 2vw, 30px) / 1.2 "Studio Kai", "Kaiti SC", serif;
-}
-
-.talk i:first-child {
-  justify-self: start;
-  border-radius: 20px 20px 20px 0;
-  background: #fff;
-}
-
-:global(.cs) .catalog b {
-  position: absolute;
-  right: 4%;
-  bottom: -4%;
-  font: 700 clamp(150px, 14.4vw, 216px) / 1 "Studio Kai", "Kaiti SC", serif;
-  color: var(--sign);
-  transition: transform 0.6s var(--s-out);
-}
-
-:global(.cs) .catalog img {
-  position: absolute;
-  right: -8%;
-  bottom: -9%;
-  width: 66%;
-  height: auto;
-  border-radius: 20px;
-  transition: transform 0.6s var(--s-out);
 }
 
 /* --- Города --- */
@@ -503,10 +374,6 @@
     background: #fff;
   }
 
-  :global(.cs) .catalog li:hover b,
-  :global(.cs) .catalog li:hover img {
-    transform: translateY(-3%);
-  }
 }
 
 @media (max-width: 1000px) {
@@ -515,14 +382,6 @@
     grid-template-columns: 1fr;
   }
 
-  .reading {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.cs) .catalog li,
-  :global(.cs) .catalog li:nth-child(1) {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 760px) {
@@ -532,14 +391,6 @@
 
   .articles small {
     grid-row: 1;
-  }
-
-  :global(.cs) .shelf {
-    min-height: 250px;
-  }
-
-  .shelf b {
-    align-self: flex-end;
   }
 
   :global(.cs) .weeks,
@@ -622,27 +473,6 @@
   :global(.cs) .opening {
     gap: 16px;
     padding: 10px 4px 24px;
-  }
-
-  :global(.cs) .catalog {
-    gap: 12px;
-  }
-
-  :global(.cs) .catalog li {
-    min-height: 310px;
-  }
-
-  :global(.cs) .catalog li:nth-child(1) {
-    min-height: 400px;
-  }
-
-  .catalog li:nth-child(1) p {
-    max-width: none;
-  }
-
-  :global(.cs) .catalog img {
-    width: 96%;
-    bottom: -4%;
   }
 
   :global(.cs) .company > div {

@@ -22,14 +22,40 @@
   margin-top: auto;
 }
 
+/* Стопка карточек слов: верхняя живая, две под ней ждут своей очереди. */
 :global(.cs) .lesson {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: var(--s-in);
+  justify-self: center;
+  align-self: center;
+  gap: 16px;
+  width: calc(100% - 2 * var(--s-in));
+  max-width: 500px;
+  margin: var(--s-in);
+  padding: clamp(24px, 2.4vw, 36px);
+  border-radius: var(--s-r);
+  background: #fff;
   text-align: center;
+  isolation: isolate;
+}
+
+.lesson::before,
+.lesson::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+}
+
+.lesson::before {
+  z-index: -2;
+  background: var(--s-orange);
+  rotate: 6deg;
 }
 
 :global(.cs) .word {
@@ -44,7 +70,7 @@
 }
 
 :global(.cs) .word b {
-  font: 700 clamp(135px, 17.64vw, 269px) / 1.08 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(135px, 13.4vw, 200px) / 1.08 "Studio Kai", "Kaiti SC", serif;
   white-space: nowrap;
 }
 
@@ -53,6 +79,10 @@
   border-bottom: 1.5px solid currentColor;
   font-size: 18px;
   color: #1f1f1f;
+}
+
+:global(.cs) .lesson :global(.cs-chips) button:not([aria-pressed="true"]) {
+  background: #ffe9e3;
 }
 
 :global(.cs) .lesson :global(.cs-chips) {

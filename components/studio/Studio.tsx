@@ -11,6 +11,7 @@ import { glue } from "./glue";
 import { ICONS, type IconName } from "./icons";
 import { patternBackground, type PatternName } from "./patterns";
 import { STROKES, type StrokeName } from "./strokes";
+import Tone from "./Tone";
 import type { LeadContext } from "./TrialButton";
 
 export { TrialButton } from "./TrialButton";
@@ -136,30 +137,48 @@ const TEAM = {
   "anastasia-erina": ["Анастасия Ерина", "t-erina", "#cdbeff"],
 } as const;
 
-export function Team({ people }: { people: readonly { slug: keyof typeof TEAM; text: ReactNode }[] }) {
+/** Преподаватели ровным рядом: портреты одной высоты, имена на одной линии. */
+export function Team({
+  people,
+  helper,
+}: {
+  people: readonly { slug: keyof typeof TEAM; text: ReactNode; title?: ReactNode }[];
+  /** Последней плиткой AI-ассистент: контур тона, который он слушает. */
+  helper?: { title: ReactNode; text: ReactNode };
+}) {
   return (
-    <ul className={people.length === 4 ? "cs-team cs-team-4" : "cs-team"}>
-      {people.map(({ slug, text }) => {
+    <ul className="cs-team" data-count={people.length + (helper ? 1 : 0)}>
+      {people.map(({ slug, text, title }) => {
         const [name, image, color] = TEAM[slug];
         return (
           <li key={slug}>
-            <Image
-              src={`/studio/${image}.webp`}
-              alt={name}
-              width={900}
-              height={900}
-              sizes="176px"
-              style={{ background: color }}
-            />
+            <div className="cs-team-pic" style={{ background: color }}>
+              <Image
+                src={`/studio/${image}.webp`}
+                alt={name}
+                width={900}
+                height={900}
+                sizes="(max-width: 760px) 120px, 460px"
+              />
+            </div>
             <div>
-              <h3>
-                <Link href={`/team/${slug}`}>{name}</Link>
-              </h3>
+              <h3>{title ?? <Link href={`/team/${slug}`}>{name}</Link>}</h3>
               <p>{glue(text)}</p>
             </div>
           </li>
         );
       })}
+      {helper ? (
+        <li>
+          <div className="cs-team-pic cs-team-ai">
+            <Tone tone={2} />
+          </div>
+          <div>
+            <h3>{helper.title}</h3>
+            <p>{glue(helper.text)}</p>
+          </div>
+        </li>
+      ) : null}
     </ul>
   );
 }

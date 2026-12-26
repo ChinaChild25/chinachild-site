@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { Points, Quotes, Steps } from "@/components/studio/Blocks";
+import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
 import Prices from "@/components/studio/Prices";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
 import { LessonMinutes, TutorHero } from "@/components/studio/TutorParts";
@@ -116,24 +117,24 @@ const why = [
 
 const { individual } = COURSE_PACKAGES;
 
-const whom = [
+const whom: CourseTile[] = [
   {
-    hanzi: "童",
+    look: "kids",
     title: "Детям от 7 лет",
     body: `Детям и подросткам, которые учат китайский для поступления, олимпиад или как второй иностранный. Модуль на месяц: ${individual.lessonCount} занятий по ${individual.lessonMinutes} минут за ${individual.priceLabel}. Следующий оплачивается отдельно, автоматического списания нет. Родителям — отчёт о прогрессе раз в 4 урока.`,
   },
   {
-    hanzi: "零",
+    look: "adults",
     title: "Взрослым с нуля",
     body: "Если вы никогда не учили иероглифический язык — нормально. Репетитор начинает с пиньиня, постепенно вводит знаки и сравнивает грамматику с русской логикой, чтобы система выстроилась с первой недели.",
   },
   {
-    hanzi: "考",
+    look: "hsk",
     title: "Готовящимся к HSK",
     body: "От HSK 1 до HSK 6: репетитор разбирает структуру экзамена, тренирует аудирование в реальном темпе и собирает портфолио модельных ответов.",
   },
   {
-    hanzi: "商",
+    look: "business",
     title: "Работающим с Китаем",
     body: "Закупки, фабрики, маркетплейсы. Репетитор подбирает лексику переговоров и переписки с поставщиками, разбирает реальные кейсы: WeChat, Alibaba, документы.",
   },
@@ -188,17 +189,7 @@ export default function RepetitorPage() {
           <h2>Кого учат наши репетиторы</h2>
           <p>Преподаватель подбирается под возраст, цель и темп.</p>
         </div>
-        <ul className={s.whom}>
-          {whom.map((item) => (
-            <li key={item.title}>
-              <b lang="zh" aria-hidden="true">
-                {item.hanzi}
-              </b>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
+        <CourseTiles items={whom} />
       </section>
 
       <Prices
@@ -222,6 +213,10 @@ export default function RepetitorPage() {
         </div>
         <div className={s.versus}>
           <div>
+            <svg viewBox="0 0 122 60" aria-hidden="true">
+              <circle cx="30" cy="30" r="30" />
+              <circle cx="90" cy="30" r="30" />
+            </svg>
             <h3>Репетитор подойдёт, если…</h3>
             <ul>
               <li>нужна конкретная цель к дате: HSK, поступление, поездка</li>
@@ -231,6 +226,12 @@ export default function RepetitorPage() {
             </ul>
           </div>
           <div>
+            <svg viewBox="0 0 122 60" aria-hidden="true">
+              <circle cx="30" cy="30" r="30" />
+              {[0, 1, 2, 3, 4].map((seat) => (
+                <circle key={seat} cx={74 + (seat % 3) * 19} cy={seat < 3 ? 20 : 40} r="8.5" />
+              ))}
+            </svg>
             <h3>Группа лучше, если…</h3>
             <ul>
               <li>бюджет на курс ограничен</li>
@@ -257,7 +258,7 @@ export default function RepetitorPage() {
         title="Четыре шага до первого урока"
         lead="От заявки до первого занятия обычно проходит 2–3 рабочих дня: ровно столько, чтобы согласовать время и подобрать репетитора под цель."
         items={steps}
-        shots={["schedule", "lesson", "summary", "skills"]}
+        shots={["hours", "lesson", "schedule", "skills"]}
         tone="orange"
       />
 

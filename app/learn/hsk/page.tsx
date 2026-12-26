@@ -126,7 +126,7 @@ export default async function LearnHskHub() {
         </ul>
       </section>
 
-      <Articles title="Статьи по HSK" posts={hskPosts} tone="violet" />
+      <Articles title="Статьи по HSK" posts={hskPosts} />
 
       <StudioFinal
         title="Готовитесь к HSK?"

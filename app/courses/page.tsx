@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import { TEACHERS_FACTS } from "@/components/sections/TeachersSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { Essay, Quotes, TrailSteps } from "@/components/studio/Blocks";
+import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
@@ -33,45 +32,41 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const courses = [
+const courses: CourseTile[] = [
   {
     title: "Курсы китайского языка онлайн",
-    description:
+    body:
       "Лицензированная программа HSK 1–2 для детей от 7 лет, подростков, студентов и взрослых. Мини-группы до 5 человек или индивидуально.",
     href: "/courses/online-chinese",
-    colors: ["#5b45ea", "#ffffff", "#cdbeff"],
+    look: "online",
   },
   {
     title: "Китайский язык для детей",
-    description:
+    body:
       "Индивидуальный модуль для детей от 7 лет и подростков: от 17 990 ₽ за месяц и 8 занятий по 60 минут. Продолжение — отдельным модулем по решению ученика.",
     href: "/courses/chinese-for-kids",
-    hanzi: "玩",
-    colors: ["#d3f56b", "#1f1f1f", "#2b3d28"],
+    look: "kids",
   },
   {
     title: "Китайский для взрослых",
-    description:
+    body:
       "Курс для взрослых без подготовки: разговорный уровень за 6 месяцев. Гибкий формат, налоговый вычет 13%.",
     href: "/courses/chinese-for-adults",
-    hanzi: "说",
-    colors: ["#ffb9ae", "#1f1f1f", "#ff6338"],
+    look: "adults",
   },
   {
     title: "Подготовка к HSK 1–6",
-    description:
+    body:
       "Все уровни международного экзамена. Базовый курс HSK 1–2 за 6 месяцев, далее на платформе до HSK 6.",
     href: "/courses/hsk-preparation",
-    levels: ["一", "二", "三", "四", "五", "六"],
-    colors: ["#cfe3ff", "#1f1f1f", "#1f5bff"],
+    look: "hsk",
   },
   {
     title: "Бизнес-китайский для команд",
-    description:
+    body:
       "Корпоративное обучение по программе HSK 1–2. Отчётность для HR, закрывающие документы, ЭДО.",
     href: "/courses/business-chinese",
-    chat: ["价格是多少？", "能打折吗？"],
-    colors: ["#2b3d28", "#ffffff", "#d3f56b"],
+    look: "business",
   },
 ];
 
@@ -198,53 +193,7 @@ export default function CoursesIndexPage() {
             </div>
           </div>
         </div>
-        <ul className={s.catalog}>
-          {courses.map((course) => (
-            <li
-              key={course.href}
-              style={
-                {
-                  "--bg": course.colors[0],
-                  "--fg": course.colors[1],
-                  "--sign": course.colors[2],
-                } as CSSProperties
-              }
-            >
-              <h2>
-                <Link href={course.href}>{course.title}</Link>
-              </h2>
-              <p>{course.description}</p>
-              {course.hanzi ? (
-                <b lang="zh" aria-hidden="true">
-                  {course.hanzi}
-                </b>
-              ) : course.levels ? (
-                <div className={s.numerals} lang="zh" aria-hidden="true">
-                  {course.levels.map((level, index) => (
-                    <i key={level} style={{ "--step": index } as CSSProperties}>
-                      {level}
-                    </i>
-                  ))}
-                </div>
-              ) : course.chat ? (
-                <div className={s.talk} lang="zh" aria-hidden="true">
-                  {course.chat.map((line) => (
-                    <i key={line}>{line}</i>
-                  ))}
-                </div>
-              ) : (
-                <Image
-                  src="/studio/platform-lesson.webp"
-                  alt="Видеоурок в личном кабинете ChinaChild"
-                  width={1700}
-                  height={967}
-                  sizes="(max-width: 760px) 92vw, 640px"
-                  priority
-                />
-              )}
-            </li>
-          ))}
-        </ul>
+        <CourseTiles items={courses} heading="h2" />
       </section>
 
       <Essay title="Какой курс китайского выбрать" sign={["选", "xuǎn", "выбирать"]} tone="blue">

@@ -2,10 +2,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Essay } from "@/components/studio/Blocks";
+import { Essay, Steps } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
 import { AgeTabs, MountainGame, Toy } from "@/components/studio/KidsParts";
-import { Hanzi, Icon, TrialButton } from "@/components/studio/Studio";
+import { Hanzi, Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/kids.module.css";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
@@ -119,7 +119,10 @@ export default function ChineseForKidsPage() {
       breadcrumb={{ name: "Китайский для детей", path: "/courses/chinese-for-kids" }}
       facts={{
         formats: "Индивидуально или мини-группа до 5 человек",
-        price: `Мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+        prices: [
+          [`Индивидуально, ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`, `от ${COURSE_PACKAGES.individual.priceLabel}`],
+          [`Мини-группа до 5 человек, ${COURSE_PACKAGES.group.lessonCount} занятий`, COURSE_PACKAGES.group.priceLabel],
+        ],
       }}
       faqTitle="Родители спрашивают"
       faqs={[
@@ -236,33 +239,24 @@ export default function ChineseForKidsPage() {
         tabs={ages}
       />
 
-      <section className={s.parents}>
-        <div className={s.screens}>
-          <Image
-            src="/studio/platform-skills.webp"
-            alt="Навыки ученика в личном кабинете: говорение, фразы, лексика, аудирование"
-            width={1500}
-            height={656}
-            sizes="(max-width: 760px) 90vw, 840px"
-          />
+      <section className={`cs-block cs-on ${s.parents}`}>
+        <h2>Родитель видит, что происходит на уроках</h2>
+        <ul>
+          {parentPoints.map((point) => (
+            <li key={point.text}>
+              <Icon name={point.icon} />
+              <span>{point.text}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={s.report}>
           <Image
             src="/studio/platform-summary.webp"
             alt="Резюме урока в личном кабинете"
             width={1500}
             height={411}
-            sizes="(max-width: 760px) 90vw, 720px"
+            sizes="(max-width: 760px) 200vw, 1320px"
           />
-        </div>
-        <div className={s.parentsText}>
-          <h2>Родитель видит, что происходит на уроках</h2>
-          <ul>
-            {parentPoints.map((point) => (
-              <li key={point.text}>
-                <Icon name={point.icon} />
-                <span>{point.text}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -299,28 +293,12 @@ export default function ChineseForKidsPage() {
         </p>
       </section>
 
-      <section className={s.start}>
-        <div className={s.startSide}>
-          <h2>Как устроены занятия для школьника</h2>
-          <Image
-            src="/studio/photo-detyam.webp"
-            alt="Девочка с рюкзаком идёт по площадке"
-            width={1300}
-            height={1353}
-            sizes="(max-width: 760px) 92vw, 620px"
-          />
-        </div>
-        <ol>
-          {steps.map((step) => (
-            <li key={step.title}>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Steps
+        title="Как устроены занятия для школьника"
+        items={steps}
+        shots={["hours", "lesson", "schedule", "skills"]}
+        tone="blue"
+      />
 
       <section>
         <h2 className="cs-vh">Индивидуально или в мини-группе</h2>
@@ -372,44 +350,34 @@ export default function ChineseForKidsPage() {
         </div>
       </section>
 
-      <section className={s.teacher}>
-        <div>
-          <div>
-            <h2>Кто будет учить ребёнка</h2>
-            <p className="cs-lead">
-              Со школьниками работает{" "}
-              <Link href="/team/milena-karlova" className="cs-link">
-                Милена&#8209;Мария Карлова
-              </Link>
-              : автор детских учебных пособий и самоучителей, преподаёт 13 лет, сертификат HSK 4.
-            </p>
-          </div>
-          <div>
-            <p>
-              <Link href="/team/anastasia-ponomareva" className="cs-link">
-                Анастасия Пономарёва
-              </Link>{" "}
-              спокойно проводит через первые тревожные недели&nbsp;— пиньинь, тоны, первые иероглифы и
-              страх сказать фразу вслух. Между уроками ритм держит AI-помощник: слушает
-              произношение, напоминает слабые слова и поднимает задания в тренажёре.
-            </p>
-            <div className="cs-actions">
-              <Link href="/team" className="cs-link">
-                Все преподаватели
-              </Link>
-              <Link href="/methodology" className="cs-link">
-                Методика школы
-              </Link>
-            </div>
-          </div>
+      <section>
+        <div className="cs-head">
+          <h2>Кто будет учить ребёнка</h2>
         </div>
-        <Image
-          src="/studio/t-karlova.webp"
-          alt="Милена-Мария Карлова, преподаватель китайского"
-          width={900}
-          height={900}
-          sizes="(max-width: 760px) 96vw, 600px"
+        <Team
+          people={[
+            {
+              slug: "milena-karlova",
+              text: "Работает со школьниками: автор детских учебных пособий и самоучителей, преподаёт 13 лет, сертификат HSK 4.",
+            },
+            {
+              slug: "anastasia-ponomareva",
+              text: "Спокойно проводит через первые тревожные недели — пиньинь, тоны, первые иероглифы и страх сказать фразу вслух.",
+            },
+          ]}
+          helper={{
+            title: "AI-помощник",
+            text: "Держит ритм между уроками: слушает произношение, напоминает слабые слова и поднимает задания в тренажёре.",
+          }}
         />
+        <div className="cs-actions">
+          <Link href="/team" className="cs-link">
+            Все преподаватели
+          </Link>
+          <Link href="/methodology" className="cs-link">
+            Методика школы
+          </Link>
+        </div>
       </section>
 
       <Essay title="Зачем ребёнку китайский и с чего начать" sign={["学", "xué", "учиться"]} tone="violet">

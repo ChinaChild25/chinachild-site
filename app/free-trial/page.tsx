@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Essay } from "@/components/studio/Blocks";
 import { GoalChips, ToneDemo, TrialForm } from "@/components/studio/FreeTrialParts";
 import GlassHanzi from "@/components/studio/GlassHanzi";
-import { Icon, StudioFaq, StudioPage, TrialButton } from "@/components/studio/Studio";
+import { Icon, StudioFaq, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/free-trial.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -40,33 +40,21 @@ const goals = [
 const teachers = [
   {
     slug: "anastasia-ponomareva",
-    name: "Анастасия Пономарёва",
-    role: "HSK 1–2, старт с нуля",
-    image: "t-ponomareva",
-    shape: s.arch,
+    text: "HSK 1–2, старт с нуля",
   },
   {
     slug: "zhao-li",
-    name: "Чжао Ли",
-    role: "Носитель путунхуа, разговорная практика",
-    image: "t-zhao",
-    shape: s.tall,
+    text: "Носитель путунхуа, разговорная практика",
   },
   {
     slug: "milena-karlova",
-    name: "Милена-Мария Карлова",
-    role: "HSK 1–4, автор учебных пособий",
-    image: "t-karlova",
-    shape: s.corner,
+    text: "HSK 1–4, автор учебных пособий",
   },
   {
     slug: "anastasia-erina",
-    name: "Анастасия Ерина",
-    role: "Бизнес-китайский, HSK 1–4",
-    image: "t-erina",
-    shape: s.dome,
+    text: "Бизнес-китайский, HSK 1–4",
   },
-];
+] as const;
 
 const trialFaqs: FaqItem[] = [
   {
@@ -308,25 +296,7 @@ export default function FreeTrialPage() {
         <div className="cs-head cs-center">
           <h2>Урок проведёт преподаватель или методист школы</h2>
         </div>
-        <div className={`cs-snap ${s.teachers}`}>
-          {teachers.map((teacher) => (
-            <figure key={teacher.slug}>
-              <Link href={`/team/${teacher.slug}`} className={teacher.shape} tabIndex={-1} aria-hidden="true">
-                <Image
-                  src={`/studio/${teacher.image}.webp`}
-                  alt={teacher.name}
-                  width={900}
-                  height={900}
-                  sizes="(max-width: 760px) 66vw, 340px"
-                />
-              </Link>
-              <figcaption>
-                <Link href={`/team/${teacher.slug}`}>{teacher.name}</Link>
-                <small>{teacher.role}</small>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Team people={teachers} />
       </section>
 
       <StudioFaq title="Вопросы о пробном уроке" items={trialFaqs} schemaId="free-trial-faq-schema" />

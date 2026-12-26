@@ -89,6 +89,8 @@ export type LeadFormProps = {
   offerContext?: EducationOfferAnalyticsContext;
   /** Имя, телефон и согласие: форма в конце страницы. Остальное спросит менеджер. */
   short?: boolean;
+  /** Галочка согласия на рекламу; в короткой форме её по умолчанию нет. */
+  marketing?: boolean;
   /** Текст кнопки, если это не запись на пробный. */
   submitLabel?: string;
   /** Что выбрано рядом с короткой формой (цель занятий) — уходит в комментарий. */
@@ -101,6 +103,7 @@ export default function LeadForm({
   compact,
   offerContext,
   short = false,
+  marketing = !short,
   submitLabel,
   note = "",
 }: LeadFormProps) {
@@ -432,7 +435,7 @@ export default function LeadForm({
         <input id={websiteHoneypotId} name="website" type="url" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {short ? null : (
+      {marketing ? (
         <label htmlFor={marketingId} className="lead-checkbox">
           <input
             id={marketingId}
@@ -444,7 +447,7 @@ export default function LeadForm({
             <MarketingConsentLabelText />
           </span>
         </label>
-      )}
+      ) : null}
 
       <label htmlFor={consentId} className="lead-checkbox">
         <input

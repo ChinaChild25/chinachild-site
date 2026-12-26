@@ -93,7 +93,7 @@ export default function CompareFormatsPage() {
               alt="Люди за общим столом, на экране видеоурок"
               width={1200}
               height={800}
-              sizes="(max-width: 760px) 92vw, 800px"
+              sizes="(max-width: 760px) 92vw, 720px"
             />
           </div>
           <h2>Кому подходит мини-группа</h2>
@@ -113,7 +113,7 @@ export default function CompareFormatsPage() {
               alt="Занятие с конспектом за ноутбуком"
               width={1200}
               height={800}
-              sizes="(max-width: 760px) 140vw, 960px"
+              sizes="(max-width: 760px) 120vw, 920px"
             />
           </div>
           <h2>Кому подходит индивидуально</h2>

@@ -183,7 +183,6 @@ export default async function HskLevelPage({ params }: HskPageProps) {
   const nextLevel = getNeighbor(level, 1);
   const totalQuestions = level.examParts.reduce((sum, part) => sum + part.questions, 0);
   const taskMinutes = level.examParts.reduce((sum, part) => sum + part.timeMinutes, 0);
-  const longestPart = Math.max(...level.examParts.map((part) => part.timeMinutes));
   const name = `HSK ${level.level}`;
   const numbers = [
     { term: "Слов", value: formatWords(level) },
@@ -292,7 +291,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         </div>
         <div className={s.timeline} aria-hidden="true">
           {level.examParts.map((part) => (
-            <div key={part.name} style={{ "--d": Math.sqrt(part.timeMinutes / longestPart).toFixed(3) } as CSSProperties}>
+            <div key={part.name} style={{ "--d": part.timeMinutes } as CSSProperties}>
               {part.name}
               <b>
                 {part.timeMinutes} <small>мин</small>

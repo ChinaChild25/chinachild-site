@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Shapes, Steps } from "@/components/studio/Blocks";
+import { Steps } from "@/components/studio/Blocks";
 import CourseStudio from "@/components/studio/CourseStudio";
+import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
 import { FirstWords, Screens, type Screen } from "@/components/studio/OnlineParts";
 import Prices from "@/components/studio/Prices";
 import { Team, TrialButton } from "@/components/studio/Studio";
@@ -69,27 +70,27 @@ const screens: Screen[] = [
   },
 ];
 
-const routes = [
+const routes: CourseTile[] = [
   {
-    hanzi: "玩",
+    look: "kids",
     title: "Детям от 7 лет",
     body: "Программа по возрасту: игровой старт с 7 лет, HSK 1–2 и подготовка к ОГЭ/ЕГЭ для старших.",
     href: "/courses/chinese-for-kids",
   },
   {
-    hanzi: "说",
+    look: "adults",
     title: "Взрослым с нуля",
     body: "Старт без подготовки: тоны, пиньинь, простые диалоги и разбор страхов новичка.",
     href: "/courses/chinese-for-adults",
   },
   {
-    hanzi: "考",
+    look: "hsk",
     title: "Подготовка к HSK",
     body: "Все уровни 1–6: структура экзамена, лексика по частотности и пробные тесты.",
     href: "/courses/hsk-preparation",
   },
   {
-    hanzi: "商",
+    look: "business",
     title: "Бизнес-китайский",
     body: "Корпоративные мини-группы: переписка с поставщиками, отчётность и документы.",
     href: "/courses/business-chinese",
@@ -121,7 +122,11 @@ export default function OnlineChinesePage() {
       breadcrumb={{ name: "Курсы китайского языка онлайн", path: "/courses/online-chinese" }}
       facts={{
         formats: "Мини-группа до 5 человек, индивидуально или самостоятельно",
-        price: `Самостоятельный курс — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа — ${COURSE_PACKAGES.group.priceLabel}, индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+        prices: [
+          [`Индивидуально, ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`, `от ${COURSE_PACKAGES.individual.priceLabel}`],
+          [`Мини-группа до 5 человек, ${COURSE_PACKAGES.group.lessonCount} занятий`, COURSE_PACKAGES.group.priceLabel],
+          [`Самостоятельно, ${COURSE_PACKAGES.introduction.lessonCount} урока`, COURSE_PACKAGES.introduction.priceLabel],
+        ],
       }}
       faqTitle="Вопросы об онлайн-курсах"
       faqs={[
@@ -257,7 +262,7 @@ export default function OnlineChinesePage() {
             </Link>
           </p>
         </div>
-        <Shapes items={routes} />
+        <CourseTiles items={routes} />
       </section>
 
       <Prices
