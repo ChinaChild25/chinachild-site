@@ -81,6 +81,8 @@ const VOICE: Readonly<Record<string, string>> = {
 const STOP_EVENT = "chinachild:audio:stop";
 let current: HTMLAudioElement | null = null;
 
+export const hasVoice = (text: string): boolean => text in VOICE;
+
 /** Plays the recording of a word or phrase; any other clip on the page stops. */
 export function say(text: string): void {
   const file = VOICE[text];

@@ -83,12 +83,12 @@
 
 @media (max-width: 760px) {
 :global(.cs) .prices .top {
-    min-height: 330px;
+    min-height: 350px;
   }
 
   :global(.cs) .prices .sign {
     right: -10px;
-    top: 84px;
+    top: 104px;
     font-size: 230px;
   }
 

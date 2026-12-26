@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, Mic, NotebookPen } from "lucide-react";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import PageHero from "@/components/layout/PageHero";
-import LeadModal from "@/components/forms/LeadModal";
-import JsonLd from "@/components/seo/JsonLd";
 import AppShowcase, { type AppShowcaseSlide } from "@/components/sections/AppShowcase";
-import FAQSection from "@/components/sections/FAQSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { AppHero, WordCard, WriteWater } from "@/components/studio/AppParts";
+import { Icon, StudioFaq, StudioFinal, StudioPage } from "@/components/studio/Studio";
+import s from "@/components/studio/app.module.css";
 import StoreBadges from "@/components/ui/StoreBadges";
-import { buttonStyles } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
 import { createMobileAppNode, createPageGraph } from "@/lib/schema";
 import { APP_STORE_ID } from "@/lib/site-config";
-import styles from "./page.module.css";
 
 const description =
   "Приложение ChinaChild для iPhone и Android: видеоуроки, тренажёр иероглифов, карточки HSK и проверка тонов. Бесплатно для учеников школы с оплаченным курсом.";
@@ -83,21 +80,24 @@ const features: AppShowcaseSlide[] = [
 
 const more = [
   {
-    icon: Mic,
+    icon: "wave-signal-square",
+    colors: ["#5b45ea", "#cdbeff"],
     title: "Проверка произношения с AI",
     body: "Скажите слово в микрофон. AI распознаёт, что прозвучало, а тон приложение проверяет отдельно, по высоте вашего голоса.",
   },
   {
-    icon: NotebookPen,
+    icon: "fill-and-sign",
+    colors: ["#ff6338", "#ffb9ae"],
     title: "Домашние задания",
     body: "Ответьте текстом, голосом или фотографией тетради. Преподаватель увидит работу в очереди на проверку.",
   },
   {
-    icon: BookOpen,
+    icon: "class-lesson",
+    colors: ["#1f5bff", "#cfe3ff"],
     title: "Справочник по грамматике",
     body: "Правила и примеры под рукой, когда делаете задание или забыли конструкцию с прошлого занятия.",
   },
-];
+] as const;
 
 const steps = [
   {
@@ -167,107 +167,86 @@ const pageSchema = {
 
 export default function AppPage() {
   return (
-    <main>
-      <Breadcrumbs items={breadcrumbs} />
+    <StudioPage crumbs={breadcrumbs}>
       <JsonLd data={pageSchema} id="app-page-schema" />
 
-      <PageHero
-        eyebrow="Бесплатно для учеников"
-        title="Приложение для изучения китайского"
-        description="Уроки с преподавателем, тренажёр иероглифов, карточки HSK и проверка произношения в одном телефоне. Отдельная подписка не нужна: приложение входит в обучение в ChinaChild."
-        actions={<StoreBadges solid />}
-        variant="violet"
-        heroToneClass="card-hero-beginners"
-        illustration="/app/hero-screens.webp"
-        illustrationAlt="Экраны приложения ChinaChild: тренажёр иероглифов, карточка слова и список слов нового HSK 1"
-        illustrationWidth={1345}
-        illustrationHeight={980}
-        illustrationFill
-      />
+      <AppHero>
+        <h1>Приложение для изучения китайского</h1>
+        <p className="cs-lead">
+          Уроки с преподавателем, тренажёр иероглифов, карточки HSK и проверка произношения в одном
+          телефоне. Отдельная подписка не нужна: приложение входит в обучение в ChinaChild.
+        </p>
+        <StoreBadges solid />
+      </AppHero>
 
-      <section className="page-shell-wide section-space">
+      <section>
         <AppShowcase title="Всё для китайского на уроке и после" slides={features} />
-        <div className={styles.more}>
-          {more.map(({ icon: Icon, title, body }) => (
-            <div key={title}>
-              <Icon aria-hidden size={26} strokeWidth={1.75} className={styles.moreIcon} />
-              <h3 className="mt-3 text-[1.125rem] font-medium leading-[1.25] text-[var(--ink)]">
-                {title}
-              </h3>
-              <p className="mt-2 text-base leading-[1.55] text-[var(--muted-strong)]">{body}</p>
-            </div>
-          ))}
+      </section>
+
+      <section>
+        <div className="cs-head">
+          <h2>Попробуйте прямо здесь</h2>
+          <p>Так устроены две тренировки в приложении: письмо по порядку черт и карточки слов.</p>
+        </div>
+        <div className={s.try}>
+          <WriteWater />
+          <WordCard />
         </div>
       </section>
 
-      <section className="page-shell-wide section-space">
-        <div className={`card-block card-block-lg card-ink ${styles.access}`}>
-          <div className={styles.accessCopy}>
-            <h2 className="section-title">
-              Учитесь в школе — приложение бесплатно
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-[1.6] text-white/75">
-              Во многих приложениях для китайского карточки и тренажёр письма открываются по
-              подписке. У нас вы платите только за курс, а всё для практики получаете вместе с ним.
+      <section>
+        <h2 className="cs-vh">Что ещё есть в приложении</h2>
+        <ul className="cs-trio">
+          {more.map((item) => (
+            <li
+              key={item.title}
+              style={{ "--i1": item.colors[0], "--i2": item.colors[1] } as CSSProperties}
+            >
+              <Icon name={item.icon} />
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <div className={`cs-block cs-on ${s.access}`}>
+          <div>
+            <h2>Учитесь в школе&nbsp;— приложение бесплатно</h2>
+            <p className="cs-lead">
+              Во многих приложениях для китайского карточки и тренажёр письма открываются по подписке. У
+              нас вы платите только за курс, а всё для практики получаете вместе с ним.
             </p>
-            <ol className={styles.steps}>
-              {steps.map((step, index) => (
-                <li key={step.title} className={styles.step}>
-                  <span className={styles.stepNumber} aria-hidden>
-                    {index + 1}
-                  </span>
-                  <div className="pt-1">
-                    <h3 className="text-[1.125rem] font-medium leading-[1.3] text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 max-w-md text-base leading-[1.5] text-white/75">
-                      {step.body}
-                    </p>
-                  </div>
+            <ol className="cs-list cs-steps">
+              {steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
                 </li>
               ))}
             </ol>
           </div>
-          <div className={styles.phone} aria-hidden>
-            <Image src="/app/phone-words.webp" alt="" width={600} height={1205} sizes="300px" />
+          <div className={s.phone}>
+            <Image src="/app/phone-words.webp" alt="" width={600} height={1205} sizes="380px" />
           </div>
         </div>
       </section>
 
-      <FAQSection items={faqs} title="Вопросы о приложении" schema={false} schemaId="app-faq" />
+      <StudioFaq title="Вопросы о приложении" items={faqs} />
 
-      <section className="page-shell-wide section-space">
-        <div className="card-block card-block-lg card-violet-soft">
-          <div className="max-w-3xl">
-            <h2 className="section-title">
-              Начните с бесплатного пробного урока
-            </h2>
-            <p className="mt-4 text-base leading-7 text-[var(--muted-strong)]">
-              Познакомитесь с преподавателем, узнаете свой уровень и решите, подходит ли вам школа.
-              Подробнее о приложении — в{" "}
-              <Link href="/blog/prilozhenie-chinachild" className="underline underline-offset-4">
-                статье о запуске
-              </Link>
-              .
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <LeadModal
-                triggerClassName={buttonStyles({ size: "large" })}
-                source="app-page-cta"
-                suppressFloatingCta
-              >
-                Записаться на урок
-              </LeadModal>
-              <Link
-                href="/courses"
-                className={buttonStyles({ variant: "secondary", size: "large" })}
-              >
-                Выбрать курс
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <StudioFinal
+        title="Начните с бесплатного пробного урока"
+        text="Познакомитесь с преподавателем, узнаете свой уровень и решите, подходит ли вам школа."
+        pattern={["ton", "#5b45ea", "#cdbeff"]}
+        background="#efeaff"
+        source="app-page-cta"
+      >
+        <p className="cs-contacts">
+          <Link href="/courses">Выбрать курс</Link>
+          <Link href="/blog/prilozhenie-chinachild">Статья о запуске приложения</Link>
+        </p>
+      </StudioFinal>
+    </StudioPage>
   );
 }

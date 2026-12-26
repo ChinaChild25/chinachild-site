@@ -34,19 +34,21 @@ export default function Prices({
   title,
   hanzi,
   palette = "pink",
+  note = "Пробный урок бесплатный.",
   formats = ["introduction", "group", "individual"],
 }: {
   title: ReactNode;
   hanzi: string;
   palette?: keyof typeof PALETTES;
+  note?: string;
   formats?: readonly CoursePackageId[];
 }) {
-  const [bg, sign, note] = PALETTES[palette];
+  const [bg, sign, muted] = PALETTES[palette];
   return (
     <section
       id="tseny"
       className={`cs-block cs-on ${s.prices}`}
-      style={{ "--bg": bg, "--sign": sign, "--note": note } as CSSProperties}
+      style={{ "--bg": bg, "--sign": sign, "--note": muted } as CSSProperties}
     >
       <b className={s.sign} lang="zh" aria-hidden="true">
         {hanzi}
@@ -76,7 +78,7 @@ export default function Prices({
         </tbody>
       </table>
       <p className={s.foot}>
-        Пробный урок бесплатный.{" "}
+        {note}{" "}
         <Link href="/price" className="cs-link">
           Все тарифы
         </Link>

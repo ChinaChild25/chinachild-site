@@ -51,11 +51,12 @@ export function StudioFaq({
 }: {
   title: string;
   items: FaqItem[];
-  schemaId: string;
+  /** Не указан, если вопросы уже есть в общей разметке страницы. */
+  schemaId?: string;
 }) {
   return (
     <section id="faq">
-      <JsonLd data={createFaqSchema(items)} id={schemaId} />
+      {schemaId ? <JsonLd data={createFaqSchema(items)} id={schemaId} /> : null}
       <div className="cs-head cs-center">
         <h2>{title}</h2>
       </div>
@@ -127,7 +128,7 @@ const TEAM = {
 
 export function Team({ people }: { people: readonly { slug: keyof typeof TEAM; text: ReactNode }[] }) {
   return (
-    <ul className="cs-team">
+    <ul className={people.length === 4 ? "cs-team cs-team-4" : "cs-team"}>
       {people.map(({ slug, text }) => {
         const [name, image, color] = TEAM[slug];
         return (

@@ -583,6 +583,10 @@ html[data-theme="dark"] .cs .cs-on {
   gap: clamp(28px, 4vw, 64px);
 }
 
+.cs-team-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .cs-team img {
   width: clamp(120px, 12vw, 176px);
   aspect-ratio: 1;
@@ -633,6 +637,46 @@ html[data-theme="dark"] .cs .cs-on {
   .cs-team h3 a:hover {
     text-decoration-color: currentColor;
   }
+}
+
+/* Три коротких довода со значками, без карточек. */
+.cs-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.cs-trio .cs-ic {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 26px;
+}
+
+.cs-trio p {
+  margin-top: 12px;
+  color: var(--s-sub);
+}
+
+/* Крупные цифры под шапкой. */
+.cs-numbers {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 36px 8px 0;
+}
+
+.cs-numbers dt {
+  color: var(--s-note);
+}
+
+.cs-numbers dd {
+  margin-top: 6px;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
 }
 
 /* --- Рисунки -------------------------------------------------------------- */
@@ -724,6 +768,25 @@ html[data-theme="dark"] .cs .cs-on {
 }
 
 @media (max-width: 760px) {
+  .cs-trio {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cs-trio .cs-ic {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  .cs-numbers {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    gap: 22px;
+    padding: 24px 6px 0;
+  }
+
   .cs {
     --s-r: 24px;
     font-size: 17px;
@@ -737,6 +800,7 @@ html[data-theme="dark"] .cs .cs-on {
   .cs-quotes,
   .cs-related,
   .cs-team,
+  .cs-team-4,
   .cs-facts dl {
     grid-template-columns: 1fr;
   }

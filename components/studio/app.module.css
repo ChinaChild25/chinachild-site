@@ -1,0 +1,278 @@
+:global(.cs) .hero {
+  display: grid;
+  grid-template-columns: 1fr 1.32fr;
+  min-height: min(800px, calc(100svh - 128px));
+  background: var(--s-violet);
+  color: #fff;
+  --s-chip: rgba(255, 255, 255, 0.16);
+  --s-btn: #fff;
+  --s-btn-fg: #1f1f1f;
+}
+
+:global(.cs) .heroText {
+  display: flex;
+  z-index: 1;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--s-in);
+  padding-right: 0;
+}
+
+:global(.cs) .heroText :global(.cs-lead) {
+  max-width: 480px;
+}
+
+:global(.cs) .scene {
+  position: relative;
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, calc((min(800px, 100svh - 128px) - 24px) * 1.126));
+  aspect-ratio: 1480 / 1314;
+}
+
+:global(.cs) .scene img:first-child {
+  width: 100%;
+  height: auto;
+}
+
+:global(.cs) .screen {
+  position: absolute;
+  top: 7.15%;
+  left: 58.1%;
+  width: 34.12%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+:global(.cs) .screen[data-active="true"] {
+  opacity: 1;
+}
+
+:global(.cs) .screens {
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  padding: var(--s-in);
+  padding-right: 0;
+}
+
+:global(.cs) .try {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+:global(.cs) .write {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--s-lime);
+}
+
+:global(.cs) .write p,
+:global(.cs) .card p {
+  max-width: 340px;
+  margin-top: 12px;
+}
+
+:global(.cs) .write > div {
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.cs) .write :global(.cs-actions) {
+  margin-top: auto;
+}
+
+:global(.cs) .write svg {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+:global(.cs) .grid {
+  fill: none;
+  stroke: #e4e8d6;
+  stroke-width: 3;
+  stroke-dasharray: 12 14;
+}
+
+:global(.cs) .write g path {
+  fill: #edf0e4;
+  transition: fill 0.3s;
+}
+
+:global(.cs) .write g path[data-state="next"] {
+  fill: #cdd8b4;
+}
+
+:global(.cs) .write g path[data-state="done"] {
+  fill: var(--s-forest);
+}
+
+:global(.cs) .write circle {
+  fill: var(--s-orange);
+}
+
+:global(.cs) .write g .ink {
+  fill: none;
+  stroke: var(--s-orange);
+  stroke-width: 44;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:global(.cs) .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--s-lilac);
+}
+
+:global(.cs) .word {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+:global(.cs) .word b {
+  font: 700 clamp(110px, 12vw, 180px) / 1.1 "Studio Kai", "Kaiti SC", serif;
+  color: var(--s-violet);
+  white-space: nowrap;
+}
+
+:global(.cs) .word span {
+  border-bottom: 1.5px solid currentColor;
+  font-size: 20px;
+}
+
+:global(.cs) .answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+:global(.cs) .answers button {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 500;
+}
+
+:global(.cs) .answers button:last-child {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+:global(.cs) .answers[data-open="false"] {
+  opacity: 0.35;
+}
+
+:global(.cs) .access {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(28px, 5vw, 80px);
+  padding: var(--s-in) var(--s-in) 0;
+  background: var(--s-sky);
+}
+
+:global(.cs) .access > div {
+  padding-bottom: var(--s-in);
+}
+
+:global(.cs) .access :global(.cs-lead) {
+  max-width: 620px;
+  margin: 20px 0 40px;
+}
+
+:global(.cs) .access :global(.cs-list) {
+  --s-line: rgba(31, 31, 31, 0.14);
+}
+
+:global(.cs) .phone {
+  position: relative;
+}
+
+:global(.cs) .phone img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 380px);
+  height: auto;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1000px) {
+  :global(.cs) .try {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(.cs) .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  :global(.cs) .heroText {
+    gap: 16px;
+    padding: 24px 20px 0;
+  }
+
+  :global(.cs) .screens {
+    order: 1;
+    padding: 20px 20px 24px;
+  }
+
+  :global(.cs) .scene {
+    order: 2;
+    width: 112%;
+    margin-right: -4%;
+  }
+
+  :global(.cs) .write {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 20px;
+  }
+
+  :global(.cs) .write p {
+    min-height: 3em;
+  }
+
+  :global(.cs) .card {
+    padding: 24px 20px 20px;
+  }
+
+  :global(.cs) .access {
+    grid-template-columns: 1fr;
+    padding: 28px 20px 0;
+  }
+
+  :global(.cs) .access > div:first-child {
+    padding-bottom: 0;
+  }
+
+  :global(.cs) .phone {
+    height: 380px;
+    overflow: clip;
+  }
+
+  :global(.cs) .phone img {
+    width: 260px;
+  }
+}

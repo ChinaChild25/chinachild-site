@@ -6,9 +6,9 @@ import {
   YANDEX_BUSINESS_REVIEWS_URL,
 } from "@/lib/site-config";
 
-const YANDEX_RATING = "4,8";
+export const YANDEX_RATING = "4,8";
 const YANDEX_RATING_NUMERIC = 4.8;
-const YANDEX_REVIEW_COUNT = 9;
+export const YANDEX_REVIEW_COUNT = 9;
 
 /**
  * Yandex Local block: map + reviews from Yandex Business profile.
@@ -18,13 +18,13 @@ const YANDEX_REVIEW_COUNT = 9;
  * CSS-обёртку (см. .yandex-widget-frame в globals.css).
  */
 
-const YANDEX_SHORT_URL = "https://yandex.ru/maps/-/CPDQBLKT";
+export const YANDEX_SHORT_URL = "https://yandex.ru/maps/-/CPDQBLKT";
 
 // Center on Moscow (Red Square — long, lat in Yandex order) at city zoom.
 // Yandex Maps requires `ll=<lon>%2C<lat>` and integer-ish `z` for embeds.
 // The previous URL pointed at Yunnan / Myanmar with `z=2` — that came from
 // a share generated while panning, not from the org page.
-const MAP_IFRAME_SRC =
+export const MAP_IFRAME_SRC =
   "https://yandex.ru/map-widget/v1/org/kursy_kitayskogo_yazyka_onlayn/129397906214/?ll=37.6173%2C55.7558&z=11&utm_source=share";
 
 // The Yandex Maps reviews iframe widget collapses on many browsers (tracker
