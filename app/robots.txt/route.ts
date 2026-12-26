@@ -65,7 +65,11 @@ export async function GET() {
   const lines = [
     ...robotGroup("*"),
     "",
-    ...robotGroup("Yandex", [`Clean-param: ${cleanParams}`]),
+    ...robotGroup("Yandex", [
+      `Clean-param: ${cleanParams}`,
+      // Dictionary search results are noindex; keep the robot on the word pages instead.
+      "Clean-param: q /dictionary",
+    ]),
     "",
     ...robotGroup("Googlebot"),
     "",
