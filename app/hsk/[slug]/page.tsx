@@ -35,7 +35,7 @@ export async function generateMetadata({
   }
 
   return buildMetadata({
-    title: `HSK ${level.level}: всё об уровне — слова, иероглифы, экзамен, подготовка | ChinaChild`,
+    title: `HSK ${level.level}: подготовка, слова и формат экзамена | ChinaChild`,
     description: `HSK ${level.level}: ${formatWords(level)} слов, ${level.hanziCount} иероглифов, CEFR ${level.cefrEquivalent}. Темы экзамена и план подготовки ChinaChild.`,
     path: `/hsk/${level.slug}`,
     keywords: [
@@ -91,8 +91,9 @@ function buildLevelGraph(level: HskLevel) {
         educationalCredentialAwarded: `Подготовка к экзамену HSK ${level.level}`,
         hasCourseInstance: {
           "@type": "CourseInstance",
-          courseMode: "online",
-          courseWorkload: level.hours,
+          courseMode: "Online",
+          // "≈ 480-560 часов" → нижняя граница в ISO 8601.
+          courseWorkload: `PT${level.hours.match(/\d+/)?.[0]}H`,
           inLanguage: "ru-RU",
           eventStatus: "https://schema.org/EventScheduled",
           eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
@@ -101,7 +102,7 @@ function buildLevelGraph(level: HskLevel) {
         offers: {
           "@type": "Offer",
           url,
-          priceCurrency: "RUB",
+          category: "Paid",
           availability: "https://schema.org/InStock",
         },
       },

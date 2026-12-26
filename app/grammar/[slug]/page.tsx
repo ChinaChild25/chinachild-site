@@ -3,8 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import GrammarArticleCard from "@/components/content/GrammarArticleCard";
 import GrammarBlockRenderer from "@/components/content/GrammarBlockRenderer";
-import { getPublicGrammarArticleBySlug, getPublicGrammarSlugs } from "@/lib/content/grammar";
+import {
+  getPublicGrammarArticleBySlug,
+  getPublicGrammarSlugs,
+  getRelatedGrammarArticles,
+} from "@/lib/content/grammar";
 import { formatHskBadge, tagGroupLabel } from "@/lib/content/labels";
 import { platformLinks } from "@/lib/content/platform-links";
 import { buildMetadata } from "@/lib/metadata";
@@ -37,8 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: { canonical: absoluteUrl("/grammar") },
     };
   }
+  const summary = article.summary ?? `Правило китайской грамматики: ${article.title}.`;
   const description =
-    article.summary ?? `Правило китайской грамматики: ${article.title}. Объяснение и примеры.`;
+    summary.length < 110 ? `${summary} Правило и примеры с пиньинем и переводом.` : summary;
   return buildMetadata({
     title: `${article.title} — грамматика китайского | ChinaChild`,
     description,
@@ -55,6 +61,8 @@ export default async function GrammarArticlePage({ params }: Props) {
   const { slug } = await params;
   const article = await getPublicGrammarArticleBySlug(slug);
   if (!article) notFound();
+  const hasRelatedBlock = article.blocks.some((block) => block.blockType === "related");
+  const relatedArticles = hasRelatedBlock ? [] : await getRelatedGrammarArticles(article.slug);
 
   const url = absoluteUrl(`/grammar/${article.slug}`);
   const badge = formatHskBadge(article.difficultyHskVersion, article.difficultyHskLevel);
@@ -184,6 +192,21 @@ export default async function GrammarArticlePage({ params }: Props) {
           </div>
         </aside>
       </article>
+
+      {relatedArticles.length > 0 ? (
+        <section className="page-shell-wide section-space">
+          <h2 className="mb-8 text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
+            Похожие правила
+          </h2>
+          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {relatedArticles.map((related, index) => (
+              <li key={related.id}>
+                <GrammarArticleCard article={related} paletteIndex={index} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </main>
   );
 }

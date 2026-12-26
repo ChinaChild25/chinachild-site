@@ -50,13 +50,14 @@ export async function generateMetadata({
   }
 
   return buildMetadata({
-    title: `Тест HSK ${meta.level} онлайн бесплатно — проверь уровень китайского`,
+    title: `Тест HSK ${meta.level} онлайн: пробный тест бесплатно, без регистрации`,
     description: `Бесплатный тест HSK ${meta.level}: ${meta.vocabSize}, ${meta.hanziCount}. 10–20 вопросов, результат без регистрации и рекомендации по подготовке.`,
     path: `/chinese/hsk-test/${meta.slug}`,
     keywords: [
       `тест HSK ${meta.level}`,
       `HSK ${meta.level} онлайн`,
       `HSK ${meta.level} тест`,
+      `пробный тест HSK ${meta.level}`,
       `проверить уровень HSK ${meta.level}`,
       `как сдать HSK ${meta.level}`,
       `словарный запас HSK ${meta.level}`,
@@ -315,7 +316,7 @@ export default async function HskTestLevelPage({ params }: LevelPageProps) {
       </section>
 
       {/* FAQ */}
-      <section id="faq">
+      <section>
         <FAQSection
           title={`Частые вопросы про HSK\u00A0${meta.level}`}
           description="Если не нашли ответа — напишите, и куратор подскажет, какой уровень подойдёт именно вам."

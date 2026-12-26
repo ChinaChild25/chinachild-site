@@ -635,7 +635,7 @@ export const reviews: Review[] = [
     course: "business-chinese",
   },
   {
-    author: "Алина Толкачева",
+    author: "Алина Т.",
     result: "Доступная цена и удобное приложение",
     body:
       "Обучение проходит замечательно! Материал легко усваивается. Приложение очень удобное, а преподаватели весёлые и урок проходит не скучно, а главное доступная цена за такое качество.",
@@ -654,7 +654,7 @@ export const reviews: Review[] = [
     result: "Дочь занимается с удовольствием",
     body:
       "Спасибо огромное! Дочь очень довольна. Очень нравятся преподаватели, хорошая подача материала, позитивные, креативные, находят общий язык с детьми. Молодцы!",
-    // Аватарка из Яндекса — см. комментарий у отзыва Алины Толкачевой выше.
+    // Аватарка из Яндекса — см. комментарий у отзыва Алины Т. выше.
     image: "https://avatars.mds.yandex.net/get-yapic/28439/El0ni2gQCDA40s9cCB4G3AJvxnA-1/orig",
     date: "2022-11-01",
     source: "yandex-maps",
@@ -849,6 +849,7 @@ export const footerLinks = [
   { title: "Детям от 7 лет", href: "/courses/chinese-for-kids" },
   { title: "Взрослым с нуля", href: "/courses/chinese-for-adults" },
   { title: "Бизнес-китайский", href: "/courses/business-chinese" },
+  { title: "Обучение сотрудников", href: "/corporate" },
   { title: "Онлайн-курсы", href: "/courses/online-chinese" },
   { title: "Цены", href: "/price" },
   { title: "Бесплатный пробный", href: "/free-trial" },

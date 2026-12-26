@@ -91,10 +91,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     };
   }
   const metadata = buildMetadata({
-    title: `${heading} — список слов с пиньинем и переводом | ChinaChild`,
+    title: `Слова ${version === "3.0" ? "нового " : ""}HSK ${level}: список с переводом и пиньинем | ChinaChild`,
     description: `Полный список слов уровня ${heading} (${versionLabel}). Пиньинь, переводы и примеры — бесплатно и без регистрации.`,
     path,
-    keywords: [heading.toLowerCase(), "HSK слова", "китайский словарь", "пиньинь"],
+    keywords: [heading.toLowerCase(), `${heading.toLowerCase()} слова`, "китайский словарь", "пиньинь"],
   });
   if (!query) return metadata;
   return {
@@ -161,7 +161,7 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
       <PageHero
         variant="lime"
         eyebrow={hskVersionLabel(version)}
-        title={heading}
+        title={`Слова ${version === "3.0" ? "нового " : ""}HSK ${level}`}
         description={
           planned > 0
             ? `Список из ${formatWordCountRu(planned)} уровня ${heading}. Пиньинь, переводы и примеры.`

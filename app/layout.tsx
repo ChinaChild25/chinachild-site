@@ -37,7 +37,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   ...buildMetadata({
     title:
-      "ChinaChild — онлайн-школа китайского языка HSK 1–6",
+      "Онлайн-школа китайского языка — курсы с нуля | ChinaChild",
     description:
       "Онлайн-школа китайского ChinaChild: программа HSK 1–2, разговорный уровень за 6 месяцев, мини-группы до 5. Лицензия Москвы и документы для социального налогового вычета.",
     path: "/",

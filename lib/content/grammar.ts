@@ -406,6 +406,34 @@ export async function getPublicGrammarArticles(): Promise<GrammarArticleCard[]> 
   return sortArticlesForLibrary(snap.articles).map((article) => mapArticleCard(article, snap));
 }
 
+/** Neighbouring rules for an article: most shared tags first, then the closest HSK level. */
+export async function getRelatedGrammarArticles(
+  slug: string,
+  limit = 6,
+): Promise<GrammarArticleCard[]> {
+  const snap = await getCachedSnapshot();
+  const current = snap.articles.find((article) => article.slug === slug);
+  if (!current) return [];
+  const tagIds = new Set(tagsForArticle(snap, current.id).map((tag) => tag.id));
+  const level = Number(current.difficulty_hsk_level) || 0;
+  return snap.articles
+    .filter((article) => article.id !== current.id)
+    .map((article) => ({
+      article,
+      shared: tagsForArticle(snap, article.id).filter((tag) => tagIds.has(tag.id)).length,
+      distance: Math.abs((Number(article.difficulty_hsk_level) || 0) - level),
+    }))
+    .filter((candidate) => candidate.shared > 0)
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        a.distance - b.distance ||
+        a.article.title.localeCompare(b.article.title, "ru"),
+    )
+    .slice(0, limit)
+    .map((candidate) => mapArticleCard(candidate.article, snap));
+}
+
 export async function getPublicGrammarSlugs(): Promise<string[]> {
   const snap = await getCachedSnapshot();
   return snap.articles.map((article) => article.slug);

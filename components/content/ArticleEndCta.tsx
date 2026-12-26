@@ -55,7 +55,7 @@ export default function ArticleEndCta({ slug, category }: ArticleEndCtaProps) {
             href={examOriented ? "/chinese/hsk-test" : "/courses"}
             className={buttonStyles({ variant: "secondary", size: "large" })}
           >
-            {examOriented ? "Пройти бесплатный тест" : "Посмотреть программы"}
+            {examOriented ? "Пройти бесплатный тест" : "Курсы китайского языка"}
           </Link>
         </div>
       </div>

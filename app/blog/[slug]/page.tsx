@@ -27,6 +27,7 @@ import {
   type ArticleBlock,
 } from "@/lib/blog";
 import { makeAutolinker } from "@/lib/blog-autolinker";
+import { BLOG_HUBS, isPostInHub } from "@/lib/blog-hubs";
 import { getBlogHowTo } from "@/lib/blog-howto";
 import { buildMetadata } from "@/lib/metadata";
 import { createArticleGraph, createBlogHowToNode } from "@/lib/schema";
@@ -327,6 +328,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const author = teachers.find((t) => t.slug === post.authorSlug) ?? teachers[0];
   const relatedPosts = await getRelatedPosts(post.slug, post.category);
+  const categoryHub = BLOG_HUBS.find((hub) => isPostInHub(hub, post));
   const blocks = parseArticleBlocks(post.content);
   const autolink = makeAutolinker(post.slug);
   const howto = getBlogHowTo(post.slug);
@@ -393,7 +395,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <article className="page-shell section-space pt-10">
         <header className="mx-auto max-w-3xl">
-          <span className="tag-pill">{post.category}</span>
+          {categoryHub ? (
+            <Link href={`/blog/category/${categoryHub.slug}`} className="tag-pill">
+              {post.category}
+            </Link>
+          ) : (
+            <span className="tag-pill">{post.category}</span>
+          )}
           <h1 className="mt-6 text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-[#262626] sm:text-[2.6rem]">
             {post.title}
           </h1>

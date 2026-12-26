@@ -52,7 +52,7 @@ export default async function LearnHskHub() {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
         hasPart: hskLevels.map((l) => ({
-          "@type": "Course",
+          "@type": "WebPage",
           name: `HSK ${l.level}`,
           url: absoluteUrl(`/hsk/${l.slug}`),
         })),

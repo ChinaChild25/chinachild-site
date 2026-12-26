@@ -13,7 +13,7 @@ export type CityData = {
   timezone: string;
   /** Where you can take HSK in this city — Confucius Institute or other */
   hskCenter: string;
-  /** Surrounding suburbs / commuter belt mentioned in body */
+  /** Surrounding suburbs / commuter belt, in the prepositional case ("в пригородах: Химках") */
   suburbs: string;
   /** Whether the school's licence specifically applies to this region */
   licensedRegion: boolean;
@@ -52,7 +52,7 @@ export const cities: CityData[] = [
     wikipedia: "https://ru.wikipedia.org/wiki/Санкт-Петербург",
     timezone: "Московское время (MSK / UTC+3)",
     hskCenter: "Институт Конфуция при СПбГУ",
-    suburbs: "Кудрово, Мурино, Девяткино, Шушары, Колпино",
+    suburbs: "Кудрово, Мурино, Девяткино, Шушарах, Колпино",
     licensedRegion: false,
     metaDescription:
       "Онлайн-курсы китайского в Санкт-Петербурге: HSK 1–2 за 6 месяцев, мини-группы до 5, носитель путунхуа Чжао Ли. Подготовка к HSK в Институте Конфуция СПбГУ.",

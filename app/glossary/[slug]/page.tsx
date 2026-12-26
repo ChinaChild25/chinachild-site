@@ -35,7 +35,9 @@ export async function generateMetadata({
     });
   }
   return buildMetadata({
-    title: `${term.term} — что это в китайском языке | Глоссарий ChinaChild`,
+    title: term.seoTitle
+      ? `${term.seoTitle} | ChinaChild`
+      : `${term.term} — что это в китайском языке | Глоссарий ChinaChild`,
     description: term.shortDefinition,
     path: `/glossary/${term.slug}`,
     keywords: [term.term.toLowerCase(), `${term.term.toLowerCase()} что это`, "китайский язык"],

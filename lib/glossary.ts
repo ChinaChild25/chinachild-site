@@ -10,6 +10,8 @@ marked.setOptions({ gfm: true, breaks: false });
 export type GlossaryTerm = {
   slug: string;
   term: string;
+  /** Заголовок для поиска, если общий шаблон не отвечает на запрос. */
+  seoTitle?: string;
   shortDefinition: string;
   /** Raw markdown body (без frontmatter). */
   body: string;
@@ -47,10 +49,15 @@ function build(slug: string, source: string): GlossaryTerm {
   // Контент в .mdx-файлах — обычный GFM-markdown. Парсим его в HTML здесь,
   // чтобы на странице не приходилось тащить markdown-парсер в клиентский бандл
   // и не было соблазна вывести raw-маркдаун `<p>`-параграфами (как было раньше).
-  const bodyHtml = marked.parse(content, { async: false }) as string;
+  // Таблицы получают ту же прокручиваемую обёртку, что и в статьях блога:
+  // без неё широкая таблица выталкивает страницу за экран телефона.
+  const bodyHtml = (marked.parse(content, { async: false }) as string)
+    .replaceAll("<table>", '<div class="prose-table-wrap"><table class="prose-table">')
+    .replaceAll("</table>", "</table></div>");
   return {
     slug,
     term: fm.term ?? slug,
+    seoTitle: fm.seoTitle,
     shortDefinition: fm.shortDefinition ?? "",
     body: content,
     bodyHtml,

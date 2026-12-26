@@ -35,14 +35,14 @@ export async function generateMetadata({
   const base = buildMetadata({
     title: query
       ? `Поиск по словарю — «${query}» | ChinaChild`
-      : "Китайский словарь — HSK списки слов, пиньинь, переводы | ChinaChild",
+      : "Китайско-русский словарь: перевод, пиньинь и слова HSK | ChinaChild",
     description: query
       ? `Результаты поиска по китайскому словарю ChinaChild: «${query}». Иероглифы, пиньинь, переводы и примеры.`
       : "Бесплатный китайский словарь ChinaChild: HSK 1–6 и Новый HSK 3.0, пиньинь, значения, примеры, аудио и карточки слов. Поиск по иероглифу и переводу.",
     path: query ? `/dictionary?q=${encodeURIComponent(query)}` : "/dictionary",
     keywords: query
       ? [query, "поиск китайский словарь", "китайские слова"]
-      : ["китайский словарь", "HSK словарь", "Новый HSK", "пиньинь", "китайские иероглифы"],
+      : ["китайский словарь", "китайско-русский словарь", "русско-китайский словарь", "HSK словарь", "Новый HSK", "пиньинь", "китайские иероглифы"],
   });
   // Search result pages are noindex to avoid generating low-value indexed
   // pages for every random query. The dictionary landing without a query

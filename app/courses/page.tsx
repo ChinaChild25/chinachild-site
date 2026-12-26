@@ -3,16 +3,20 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
+import FAQSection from "@/components/sections/FAQSection";
+import PricingSection from "@/components/sections/PricingSection";
+import ReviewsSection from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { courseMediaBySlug, type CourseMedia } from "@/lib/course-media";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createCoursesItemListSchema } from "@/lib/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Курсы китайского языка — все программы ChinaChild",
+    title: "Курсы китайского языка: программы, цены, пробный урок",
     description:
-      "Курсы китайского языка для детей от 7 лет, подростков, взрослых и бизнеса, подготовка к HSK 1–6. Налоговый вычет: до 19 500 ₽ за себя или до 14 300 ₽ за ребёнка.",
+      "Курсы китайского языка для детей от 7 лет, взрослых и бизнеса, подготовка к HSK 1–6. Цены от 9 990 ₽, мини-группы до 5 человек, лицензия, бесплатный пробный урок.",
     path: "/courses",
     keywords: [
       "курсы китайского языка",
@@ -76,6 +80,66 @@ const coursesCardMediaOverride: Record<string, CourseMedia> = {
     height: 3000,
   },
 };
+
+const learningSteps = [
+  {
+    tone: "card-violet-soft",
+    title: "1. Пробный урок",
+    body: "Бесплатное занятие с преподавателем: определяем уровень, обсуждаем цель и показываем платформу. Продолжать или нет — решаете после него.",
+  },
+  {
+    tone: "card-cream-soft",
+    title: "2. Формат и расписание",
+    body: "Выбираете самостоятельный курс, мини-группу до 5 человек или индивидуальные занятия. Согласуем время и подписываем договор.",
+  },
+  {
+    tone: "card-lime-soft",
+    title: "3. Занятия онлайн",
+    body: "Уроки идут в личном кабинете, в браузере. Запись занятия, домашнее задание и материалы остаются там же.",
+  },
+  {
+    tone: "card-sky-soft",
+    title: "4. Практика и проверка",
+    body: "Между уроками — словарный тренажёр, разбор тонов по записи голоса и пробные тесты в формате HSK.",
+  },
+];
+
+const coursesFaqs = [
+  {
+    question: "Сколько стоят курсы китайского языка?",
+    answer: `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, первые 3 урока бесплатно. Мини-группа до 5 человек — ${COURSE_PACKAGES.group.priceLabel} за 8 занятий. Индивидуальный модуль — от ${COURSE_PACKAGES.individual.priceLabel} за месяц и ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут.`,
+  },
+  {
+    question: "Можно ли начать учить китайский с нуля?",
+    answer:
+      "Да, подготовка не нужна. Начинаем с пиньиня и четырёх тонов, затем переходим к первым фразам и иероглифам уровня HSK 1.",
+  },
+  {
+    question: "За какой срок можно выучить китайский?",
+    answer:
+      "Базовый курс HSK 1–2 рассчитан на 6 месяцев: за это время вы научитесь поддерживать простой разговор на бытовые темы. Дальше срок зависит от цели и того, сколько часов в неделю вы занимаетесь.",
+  },
+  {
+    question: "Что выбрать: группу или индивидуальные занятия?",
+    answer:
+      "В мини-группе до 5 человек дешевле и есть с кем практиковать диалоги. Индивидуальные занятия подходят, если нужен гибкий график, быстрый темп или подготовка к экзамену к определённой дате.",
+  },
+  {
+    question: "Кто преподаёт на курсах?",
+    answer:
+      "Русскоязычные преподаватели, которые ставят произношение и объясняют грамматику по-русски, и носитель путунхуа Чжао Ли — для живой речи и аудирования.",
+  },
+  {
+    question: "С какого возраста принимают детей?",
+    answer:
+      "С 7 лет. Программа и длительность активностей подстраиваются под возраст и школьную нагрузку.",
+  },
+  {
+    question: "Можно ли вернуть часть денег за обучение?",
+    answer:
+      "Школа работает по образовательной лицензии, поэтому при наличии права доступен социальный налоговый вычет: до 19 500 ₽ за своё обучение или до 14 300 ₽ за обучение каждого ребёнка.",
+  },
+];
 
 export default function CoursesIndexPage() {
   return (
@@ -168,6 +232,36 @@ export default function CoursesIndexPage() {
           </div>
         </div>
       </section>
+
+      <PricingSection />
+
+      <section className="page-shell-wide section-space">
+        <div className="section-head-center mx-auto max-w-3xl">
+          <h2 className="section-title">Как проходит обучение китайскому</h2>
+          <p className="section-description">
+            От бесплатного урока до регулярных занятий — четыре шага
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {learningSteps.map((step) => (
+            <article key={step.title} className={`card-block h-full ${step.tone}`}>
+              <h3 className="text-[1.125rem] font-medium leading-[1.25] text-[#1b1b1b]">
+                {step.title}
+              </h3>
+              <p className="mt-3 text-sm leading-[1.6] text-[#4b4b4b]">{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <ReviewsSection />
+
+      <FAQSection
+        id="courses-faq"
+        title="Вопросы о курсах китайского"
+        items={coursesFaqs}
+        schemaId="courses-faq-schema"
+      />
     </main>
   );
 }

@@ -143,7 +143,7 @@ export default async function LearnBeginnersHub() {
         about: { "@id": `${SITE_URL}/#organization` },
         hasPart: [
           {
-            "@type": "Course",
+            "@type": "WebPage",
             name: "Онлайн-курсы китайского с нуля",
             url: absoluteUrl("/courses/online-chinese"),
           },

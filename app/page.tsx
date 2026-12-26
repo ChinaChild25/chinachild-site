@@ -20,7 +20,7 @@ import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "ChinaChild — онлайн-школа китайского языка HSK 1–6",
+    title: "Онлайн-школа китайского языка — курсы с нуля | ChinaChild",
     description:
       "Онлайн-школа китайского для детей от 7 лет, подростков, студентов и взрослых: программа HSK 1–2, разговорный уровень за 6 месяцев, мини-группы и налоговый вычет.",
     path: "/",

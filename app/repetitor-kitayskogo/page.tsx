@@ -13,7 +13,7 @@ import { createPageGraph } from "@/lib/schema";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Репетитор по китайскому языку онлайн — индивидуально с нуля | ChinaChild",
+  title: "Репетитор китайского языка онлайн: занятия с нуля | ChinaChild",
   description:
     "Репетитор китайского онлайн: индивидуально с нуля до HSK 6, преподаватели ЮФУ и ДГТУ, носители путунхуа. Лицензия Москвы и документы для социального налогового вычета.",
   path: "/repetitor-kitayskogo",

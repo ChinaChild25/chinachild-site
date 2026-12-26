@@ -19,6 +19,12 @@ import { platformLinks } from "@/lib/content/platform-links";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
 import { wordHanziDisplayClass } from "@/lib/content/word-hanzi-size";
+import {
+  capitalize,
+  mainMeaning,
+  wordSearchDescription,
+  wordSearchTitle,
+} from "@/lib/content/word-search-text";
 import { createBreadcrumbNode } from "@/lib/schema";
 
 // Fully static (no runtime ISR writes): every public word is rendered during the
@@ -48,13 +54,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: { canonical: absoluteUrl("/dictionary") },
     };
   }
-  const meaning = word.primarySense ?? word.baseTranslationRu ?? "значение, пиньинь и примеры";
-  const pinyin = word.primaryPinyin ? ` (${word.primaryPinyin})` : "";
+  const searchSource = { ...word, exampleCount: word.examples.length };
+  const meaning = mainMeaning(word.baseTranslationRu);
   return buildMetadata({
-    title: `${word.simplified}${pinyin} — ${meaning} | Китайский словарь ChinaChild`,
-    description: `${word.simplified}${pinyin}: ${meaning}. Пиньинь, перевод, примеры, аудио и HSK-уровни в словаре ChinaChild.`,
+    title: wordSearchTitle(searchSource),
+    description: wordSearchDescription(searchSource),
     path: `/dictionary/word/${word.slug}`,
-    keywords: [word.simplified, word.primaryPinyin ?? "", "китайский словарь", "перевод"].filter(Boolean),
+    keywords: [
+      word.simplified,
+      word.primaryPinyin ?? "",
+      meaning ? `${meaning} на китайском` : "",
+      meaning ? `${meaning} по-китайски` : "",
+      "китайский словарь",
+      "перевод",
+    ].filter(Boolean),
   });
 }
 
@@ -71,6 +84,7 @@ export default async function WordDetailPage({ params }: Props) {
 
   const url = absoluteUrl(`/dictionary/word/${word.slug}`);
   const firstHsk = word.hskBadges[0];
+  const translated = mainMeaning(word.baseTranslationRu);
   const alternateNames = [word.traditional, word.primaryPinyin].filter(Boolean);
 
   const graph = {
@@ -140,6 +154,9 @@ export default async function WordDetailPage({ params }: Props) {
             <h1 className={`${wordHanziDisplayClass} leading-none! tracking-tight! text-[#1b1b1b]`}>
               {word.simplified}
             </h1>
+            {word.baseTranslationRu ? (
+              <p className="mt-4 text-lg leading-[1.4] text-[#262626]">{word.baseTranslationRu}</p>
+            ) : null}
             {word.traditional && word.traditional !== word.simplified ? (
               <p className="mt-3 text-sm text-[#9a9a9a]">
                 Традиционное написание: <span className="text-[#4b4b4b]">{word.traditional}</span>
@@ -173,6 +190,12 @@ export default async function WordDetailPage({ params }: Props) {
           {word.senses.length > 0 ? (
             <section className="card-block h-full bg-white">
               <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Значения</h2>
+              {translated ? (
+                <p className="mt-4 text-base leading-7 text-[#262626]">
+                  «{capitalize(translated)}» на китайском — {word.simplified}
+                  {word.primaryPinyin ? ` (${word.primaryPinyin})` : ""}.
+                </p>
+              ) : null}
               <ol className="mt-4 space-y-3 text-base leading-7 text-[#262626]">
                 {word.senses.map((sense, index) => (
                   <li key={index} className="flex gap-3">

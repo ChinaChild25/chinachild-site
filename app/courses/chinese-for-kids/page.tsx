@@ -10,7 +10,7 @@ import { LICENSE_DETAILS } from "@/lib/site-config";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Китайский для детей от 7 лет онлайн — ChinaChild",
+    title: "Китайский язык для детей от 7 лет онлайн — ChinaChild",
     description:
       "Курс китайского для детей от 7 лет и подростков: программа по возрасту, индивидуальный модуль от 17 990 ₽ за месяц и мини-группы. Налоговый вычет для родителя.",
     path: "/courses/chinese-for-kids",

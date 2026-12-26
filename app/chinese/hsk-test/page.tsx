@@ -187,7 +187,7 @@ export default function HskTestLandingPage() {
       </section>
 
       {/* Block 6 — FAQ (Praktikum «Отвечаем на вопросы») */}
-      <section id="faq">
+      <section>
         <FAQSection
           title="Частые вопросы про HSK и тест уровня"
           description="Если не нашли ответа — напишите, и куратор подскажет, какой уровень подойдёт именно вам."

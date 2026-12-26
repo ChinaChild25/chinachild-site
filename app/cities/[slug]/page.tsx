@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import LeadModal from "@/components/forms/LeadModal";
 import PageHero from "@/components/layout/PageHero";
+import FAQSection from "@/components/sections/FAQSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { buttonStyles } from "@/components/ui/button";
-import { cities, getCityBySlug, getCitySlugs } from "@/lib/cities";
+import { cities, getCityBySlug, getCitySlugs, type CityData } from "@/lib/cities";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createCityServiceSchema } from "@/lib/schema";
 import {
@@ -16,12 +18,35 @@ import {
   LICENSE_REGION,
   LICENSE_REGION_INSTRUMENTAL,
 } from "@/lib/site-config";
+import type { FaqItem } from "@/lib/site-data";
 
 type CityPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export const revalidate = false;
+
+function buildCityFaqs(city: CityData): FaqItem[] {
+  const { group, individual, introduction } = COURSE_PACKAGES;
+  return [
+    {
+      question: `Сколько стоят курсы китайского языка ${city.inCity}?`,
+      answer: `Занятия идут онлайн, поэтому цена не зависит от города: мини-группа до 5 человек — от ${group.priceLabel}, индивидуально — от ${individual.priceLabel} за ${individual.lessonCount} занятий, самостоятельный курс с нуля из ${introduction.lessonCount} уроков — ${introduction.priceLabel}. Пробный урок бесплатный.`,
+    },
+    {
+      question: `Нужно ли куда-то ездить ${city.inCity}?`,
+      answer: `Нет, уроки проходят онлайн с живым преподавателем. Заниматься можно из дома в любой точке ${city.ofCity}, а также в пригородах: ${city.suburbs}.`,
+    },
+    {
+      question: `В какое время проходят занятия, если я живу ${city.inCity}?`,
+      answer: `Расписание подбираем под ваш часовой пояс — ${city.timezone}. Можно заниматься утром до работы, вечером или в выходные.`,
+    },
+    {
+      question: `Где сдать экзамен HSK ${city.inCity}?`,
+      answer: `${city.hskCenter}. Даты и регистрация — на chinesetest.cn, обычно за 4–5 недель до экзамена. ChinaChild готовит к HSK, но сам экзамен не принимает.`,
+    },
+  ];
+}
 
 export function generateStaticParams() {
   return getCitySlugs().map((slug) => ({ slug }));
@@ -75,7 +100,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         description={
           city.licensedRegion
             ? `ChinaChild — онлайн-школа китайского языка с образовательной лицензией ${LICENSE_REGION.toLowerCase()}. Мини-группы до 5 человек, индивидуальные занятия, программа HSK 1–2. При наличии права доступен социальный налоговый вычет.`
-            : `ChinaChild — онлайн-школа китайского языка с лицензированной программой HSK 1–2. Курс доступен из любой точки ${city.ofCity} и пригородов: ${city.suburbs}. Расписание подбираем под ваш часовой пояс.`
+            : `ChinaChild — онлайн-школа китайского языка с лицензированной программой HSK 1–2. Заниматься можно из любой точки ${city.ofCity}, а также в пригородах: ${city.suburbs}. Расписание подбираем под ваш часовой пояс.`
         }
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
@@ -127,8 +152,8 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           </h2>
           <div className="mt-6 grid gap-3 text-base leading-[1.55] text-[#4b4b4b]">
             <p>
-              ChinaChild работает онлайн, поэтому курс доступен из любой точки {city.ofCity}{" "}
-              и пригородов — {city.suburbs}. Это удобно тем, кто живёт далеко от центра города:
+              ChinaChild работает онлайн, поэтому курс доступен из любой точки {city.ofCity},
+              а также в пригородах: {city.suburbs}. Это удобно тем, кто живёт далеко от центра города:
               не нужно тратить часы на дорогу до офлайн-школы.
             </p>
             {city.hook ? <p>{city.hook}</p> : null}
@@ -139,7 +164,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             </p>
             <p>
               Для подготовки к официальному экзамену HSK школа не является экзаменационным
-              центром, но помогает выбрать ближайшую дату — в {city.name} это{" "}
+              центром, но помогает выбрать ближайшую дату — {city.inCity} это{" "}
               {city.hskCenter}. Регистрация на экзамен идёт через chinesetest.cn —
               обычно за 4–5 недель до даты.
             </p>
@@ -199,6 +224,12 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           </div>
         </div>
       </section>
+
+      <FAQSection
+        title={`Вопросы о курсах китайского ${city.inCity}`}
+        items={buildCityFaqs(city)}
+        schemaId={`city-${city.slug}-faq`}
+      />
 
       {/* Cross-link to other cities for topical authority */}
       <section className="page-shell-wide section-space">

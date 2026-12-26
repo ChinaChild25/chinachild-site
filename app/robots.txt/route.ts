@@ -1,4 +1,4 @@
-import { absoluteUrl, SITE_URL } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-config";
 
 export const dynamic = "force-static";
 
@@ -61,7 +61,6 @@ export async function GET() {
     "fbclid",
     "gad_source",
   ].join("&");
-  const host = new URL(SITE_URL).host;
 
   const lines = [
     ...robotGroup("*"),
@@ -73,8 +72,6 @@ export async function GET() {
     ...robotGroup("Google-InspectionTool"),
     "",
     ...robotGroup("Bingbot"),
-    "",
-    `Host: ${host}`,
     "",
     `Sitemap: ${absoluteUrl("/sitemap.xml")}`,
     "",

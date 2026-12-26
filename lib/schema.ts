@@ -350,7 +350,7 @@ export function createCourseNode(course: Course): JsonLd {
     "@type": "Offer",
     url: absoluteUrl(course.href),
     priceCurrency: "RUB",
-    category: course.format,
+    category: "Paid",
     availability: "https://schema.org/InStock",
     validFrom: now.toISOString().slice(0, 10),
     priceValidUntil: validUntil.toISOString().slice(0, 10),
@@ -372,13 +372,12 @@ export function createCourseNode(course: Course): JsonLd {
       "@type": "Audience",
       audienceType: course.audience,
     },
-    // Курсы без публичной цены (корпоратив, «по запросу») не получают Offer:
-    // Offer без price Google помечает как неполный, а price:"0" читается как
-    // «бесплатно». Поэтому Offer добавляется ниже только при наличии priceValue.
+    // У курса без публичной цены (корпоратив, «по запросу») Offer сообщает только,
+    // что курс платный: price:"0" читался бы как «бесплатно».
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: "online",
-      courseWorkload: course.duration,
+      courseMode: "Online",
+      ...(course.timeRequiredIso ? { courseWorkload: course.timeRequiredIso } : {}),
       inLanguage: "ru-RU",
       startDate: startDate.toISOString().slice(0, 10),
       endDate: endDate.toISOString().slice(0, 10),
@@ -388,12 +387,11 @@ export function createCourseNode(course: Course): JsonLd {
         "@type": "VirtualLocation",
         url: absoluteUrl(course.href),
       },
-      ...(course.timeRequiredIso ? { timeRequired: course.timeRequiredIso } : {}),
       ...(course.instructorSlug
         ? { instructor: { "@id": ID.teacher(course.instructorSlug) } }
         : {}),
     },
-    ...(course.priceValue ? { offers: offer } : {}),
+    offers: offer,
   };
 
   if (course.teaches && course.teaches.length > 0) {
@@ -407,9 +405,6 @@ export function createCourseNode(course: Course): JsonLd {
   }
   if (course.timeRequiredIso) {
     node.timeRequired = course.timeRequiredIso;
-  }
-  if (course.instructorSlug) {
-    node.instructor = { "@id": ID.teacher(course.instructorSlug) };
   }
 
   return node;
@@ -494,14 +489,7 @@ export function createCoursesItemListNode(): JsonLd {
     itemListElement: courses.map((course, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "Course",
-        "@id": ID.course(course.slug),
-        name: course.title,
-        description: course.description,
-        url: absoluteUrl(course.href),
-        provider: { "@id": ID.organization },
-      },
+      item: createCourseNode(course),
     })),
   };
 }
@@ -872,7 +860,7 @@ export function createIndividualModuleSchema(
     timeRequired: `PT${INDIVIDUAL_MODULE_TERMS.guidedHours}H`,
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: "online",
+      courseMode: "Online",
       courseWorkload: `PT${INDIVIDUAL_MODULE_TERMS.guidedHours}H`,
       inLanguage: "ru-RU",
     },
@@ -882,7 +870,7 @@ export function createIndividualModuleSchema(
       url,
       price: String(INDIVIDUAL_MODULE_TERMS.priceRub),
       priceCurrency: "RUB",
-      category: "Индивидуальные онлайн-занятия с преподавателем",
+      category: "Paid",
       availability: "https://schema.org/InStock",
     },
   };
