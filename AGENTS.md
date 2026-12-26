@@ -99,6 +99,17 @@ The detailed flows and validation matrix are in
 8. Stop if the requested scope materially expands or needs a product/SEO/UI
    decision that was not authorized.
 
+## Releases
+
+- Every Vercel build costs money. The site is built only by the scheduled
+  article (Monday and Thursday); `ignoreCommand` in `vercel.json` skips every
+  other push. Finished changes wait in `main` and go live with the next article.
+- Push to `main` only finished changes that pass lint, tests and a local
+  `npm run build`: a broken change also blocks the article.
+- An urgent release needs the owner's direct command: add `[deploy]` to the
+  subject of the last commit in the push. No CLI deploys or redeploys.
+- Do not change the article commit subject without changing `ignoreCommand`.
+
 ## Standard validation
 
 - `npm run typecheck` — TypeScript.
