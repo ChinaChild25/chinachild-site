@@ -37,7 +37,7 @@ export async function checkRateLimit(ipHash: string, maximumAttempts = MAX_ATTEM
 
   const { data: existing } = await supabase
     .from("lead_rate_limit")
-    .select("ip_hash, attempts, first_attempt_at, last_attempt_at")
+    .select("ip_hash, attempts, first_attempt_at")
     .eq("ip_hash", ipHash)
     .single();
 
@@ -51,7 +51,8 @@ export async function checkRateLimit(ipHash: string, maximumAttempts = MAX_ATTEM
     return { allowed: true, attempts: 1 };
   }
 
-  if (existing.last_attempt_at < oneHourAgo) {
+  // The hour runs from the first attempt: a refused retry must not start it again.
+  if (existing.first_attempt_at < oneHourAgo) {
     await supabase
       .from("lead_rate_limit")
       .update({

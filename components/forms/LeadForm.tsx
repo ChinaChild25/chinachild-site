@@ -120,6 +120,11 @@ export default function LeadForm({
   }, []);
 
 
+  function resetCaptcha() {
+    setCaptchaToken("");
+    setCaptchaResetKey((k) => k + 1);
+  }
+
   function trackFormStart() {
     if (!offerContext || formStartTracked.current) return;
     formStartTracked.current = true;
@@ -209,6 +214,8 @@ export default function LeadForm({
         messengers?: unknown;
       };
       if (!res.ok || !isPersistedLeadResponse(data)) {
+        // A captcha answer works once; field errors are returned before it is checked.
+        if (!data.field || data.field === "smart-token") resetCaptcha();
         releaseLeadSubmission(submissionGate);
         setStatus("error");
         setError({
@@ -227,9 +234,9 @@ export default function LeadForm({
       });
       form.reset();
       setFormStartedAt(Date.now());
-      setCaptchaToken("");
-      setCaptchaResetKey((k) => k + 1);
+      resetCaptcha();
     } catch (err) {
+      resetCaptcha();
       releaseLeadSubmission(submissionGate);
       setStatus("error");
       setError({

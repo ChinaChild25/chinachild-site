@@ -64,6 +64,8 @@ export interface SentenceOrderQuestion extends BaseQuestion {
   tiles: string[];
   /** Indexes of `tiles` in the correct order. */
   correctOrder: number[];
+  /** Other orders that make an equally correct sentence. */
+  alsoCorrect?: number[][];
 }
 
 export interface ReadingQuestion extends BaseQuestion {

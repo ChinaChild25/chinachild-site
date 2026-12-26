@@ -1262,7 +1262,11 @@ const HSK_3: HskTestQuestion[] = [
     skill: "grammar",
     translation: "Хотя сегодня устал, я всё ещё хочу позаниматься.",
     tiles: ["虽然", "今天", "很累", "我", "但是", "想学习", "还"],
-    correctOrder: [0, 1, 3, 2, 4, 3, 6],
+    correctOrder: [0, 1, 2, 4, 3, 6, 5],
+    alsoCorrect: [
+      [0, 1, 3, 2, 4, 6, 5],
+      [0, 3, 1, 2, 4, 6, 5],
+    ],
   },
   {
     id: "hsk3_q14",

@@ -29,8 +29,11 @@ export function isAnswerCorrect(
     case "sentence_order": {
       if (!Array.isArray(answer)) return { correct: false };
       if (answer.length !== question.correctOrder.length) return { correct: false };
-      const match = answer.every(
-        (val, i) => typeof val === "number" && val === question.correctOrder[i],
+      // Tiles are compared by their text: two identical tiles are interchangeable.
+      const match = [question.correctOrder, ...(question.alsoCorrect ?? [])].some((order) =>
+        answer.every(
+          (val, i) => typeof val === "number" && question.tiles[val] === question.tiles[order[i]],
+        ),
       );
       return { correct: match };
     }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
-import { BLOG_HUBS, getHubBySlug } from "@/lib/blog-hubs";
+import { BLOG_HUBS, getHubBySlug, isPostInHub } from "@/lib/blog-hubs";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site-config";
 
@@ -44,7 +44,7 @@ export default async function BlogCategoryPage({
   if (!hub) notFound();
 
   const allPosts = await getAllPosts();
-  const posts = allPosts.filter((p) => p.category === hub.category);
+  const posts = allPosts.filter((p) => isPostInHub(hub, p));
 
   // ItemList schema — Yandex и Google любят, когда категории
   // декларируют структуру списка статей.

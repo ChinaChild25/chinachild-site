@@ -47,12 +47,12 @@ const TERMS: Term[] = [
   { match: /Ростов[а-я-]+/i, href: "/cities/rostov-on-don" },
   { match: /Владивосток[а-я]*/i, href: "/cities/vladivostok" },
   // HSK level pages — specific levels go to dedicated landings
-  { match: /\bHSK\s*1\b/i, href: "/hsk/hsk-1" },
-  { match: /\bHSK\s*2\b/i, href: "/hsk/hsk-2" },
-  { match: /\bHSK\s*3\b/i, href: "/hsk/hsk-3" },
-  { match: /\bHSK\s*4\b/i, href: "/hsk/hsk-4" },
-  { match: /\bHSK\s*5\b/i, href: "/hsk/hsk-5" },
-  { match: /\bHSK\s*6\b/i, href: "/hsk/hsk-6" },
+  { match: /\bHSK\s*1\b(?!\.\d)/i, href: "/hsk/hsk-1" },
+  { match: /\bHSK\s*2\b(?!\.\d)/i, href: "/hsk/hsk-2" },
+  { match: /\bHSK\s*3\b(?!\.\d)/i, href: "/hsk/hsk-3" },
+  { match: /\bHSK\s*4\b(?!\.\d)/i, href: "/hsk/hsk-4" },
+  { match: /\bHSK\s*5\b(?!\.\d)/i, href: "/hsk/hsk-5" },
+  { match: /\bHSK\s*6\b(?!\.\d)/i, href: "/hsk/hsk-6" },
   // Glossary anchors — informational lane
   { match: /\bпиньинь\b/i, href: "/glossary/pinyin" },
   { match: /\bпутунхуа\b/i, href: "/glossary/putonghua" },

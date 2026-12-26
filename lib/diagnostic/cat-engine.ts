@@ -281,12 +281,13 @@ export function predictMonthsToNextLevel(params: {
 }
 
 function estimatedFloor(hsk: HskLevel): number {
-  if (hsk === 0) return -1.5;
-  if (hsk === 1) return -0.5;
-  if (hsk === 2) return 0.5;
-  if (hsk === 3) return 1.5;
-  if (hsk === 4) return 2.3;
-  return 2.5;
+  // The lower bounds of `estimatedHsk`; ability itself never goes below -3.
+  if (hsk === 0) return -3;
+  if (hsk === 1) return -1.5;
+  if (hsk === 2) return -0.5;
+  if (hsk === 3) return 0.5;
+  if (hsk === 4) return 1.5;
+  return 2.3;
 }
 
 // ---------------------------------------------------------------------------

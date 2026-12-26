@@ -70,7 +70,7 @@ export default function ShareResultButtons({
   const copyLink = async () => {
     HskTestGoals.shared(level, "copy");
     try {
-      await navigator.clipboard?.writeText(utmCopyLink);
+      await navigator.clipboard.writeText(utmCopyLink);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {

@@ -83,9 +83,9 @@ export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization") ?? "";
   const isCron = cronSecret ? authHeader === `Bearer ${cronSecret}` : false;
 
-  if (indexnowSecret && !isCron) {
+  if ((indexnowSecret || cronSecret) && !isCron) {
     const provided = new URL(request.url).searchParams.get("secret");
-    if (provided !== indexnowSecret) {
+    if (!indexnowSecret || provided !== indexnowSecret) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
   }
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
   }
 
   const payload = body as { urls?: string[]; secret?: string };
-  if (secret && payload.secret !== secret) {
+  if (!secret || payload.secret !== secret) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   if (!payload.urls || !Array.isArray(payload.urls) || payload.urls.length === 0) {

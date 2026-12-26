@@ -183,7 +183,7 @@ async function readAttachments(files: File[]): Promise<{
   const attachments: CareerAttachment[] = [];
   for (const file of files) {
     const extension = file.name.split(".").pop()?.toLowerCase() || "";
-    const allowed = FILE_TYPES[extension];
+    const allowed = Object.hasOwn(FILE_TYPES, extension) ? FILE_TYPES[extension] : undefined;
     if (!allowed) {
       return { ok: false, error: "Поддерживаются PDF, DOC, DOCX, PNG и JPG" };
     }

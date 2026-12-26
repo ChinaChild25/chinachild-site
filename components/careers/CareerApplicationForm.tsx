@@ -144,6 +144,13 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
     }
   }
 
+  /** A captcha answer works once: after a refused or lost request the next attempt needs a new one. */
+  function resetCaptcha() {
+    captchaTokenRef.current = "";
+    setCaptchaVisible(false);
+    setCaptchaResetKey((value) => value + 1);
+  }
+
   function handleCaptchaSuccess(token: string) {
     captchaTokenRef.current = token;
     setCaptchaVisible(false);
@@ -233,17 +240,17 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
         field?: string;
       };
       if (!response.ok || result.ok !== true || result.accepted !== true || result.sent !== true) {
+        resetCaptcha();
         setStatus("error");
         setError({ field: result.field, message: result.error || "Не удалось отправить отклик. Попробуйте ещё раз." });
         return;
       }
       form.reset();
       startedAt.current = Date.now();
-      captchaTokenRef.current = "";
-      setCaptchaVisible(false);
-      setCaptchaResetKey((value) => value + 1);
+      resetCaptcha();
       setStatus("success");
     } catch {
+      resetCaptcha();
       setStatus("error");
       setError({ message: "Сетевая ошибка. Проверьте соединение и попробуйте ещё раз." });
     } finally {
@@ -292,7 +299,7 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor={phoneId}>Телефон для связи</label>
-            <input id={phoneId} name="phone" type="tel" required maxLength={18} autoComplete="tel" placeholder="+7 999 000 00 00" className={styles.input} value={phone} onChange={(event) => setPhone(formatPhoneInput(event.target.value))} aria-invalid={(Boolean(phone) && !validPhone) || error?.field === "phone" || undefined} />
+            <input id={phoneId} name="phone" type="tel" required maxLength={18} autoComplete="tel" placeholder="+7 999 000 00 00" className={styles.input} value={phone} onChange={(event) => setPhone(event.target.value)} onBlur={(event) => setPhone(formatPhoneInput(event.target.value))} aria-invalid={(Boolean(phone) && !validPhone) || error?.field === "phone" || undefined} />
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor={emailId}>Почта для связи</label>
@@ -305,7 +312,7 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
           <div className={styles.resumeRow}>
             <div className={styles.resumeTabs} role="tablist" aria-label="Способ добавления резюме">
               <button type="button" role="tab" aria-selected={resumeMode === "file"} className={resumeMode === "file" ? styles.resumeTabActive : styles.resumeTab} onClick={() => setResumeMode("file")}>Файл</button>
-              <button type="button" role="tab" aria-selected={resumeMode === "link"} className={resumeMode === "link" ? styles.resumeTabActive : styles.resumeTab} onClick={() => setResumeMode("link")}>Ссылка</button>
+              <button type="button" role="tab" aria-selected={resumeMode === "link"} className={resumeMode === "link" ? styles.resumeTabActive : styles.resumeTab} onClick={() => { setResumeMode("link"); setResumeFileName(""); }}>Ссылка</button>
             </div>
 
             {resumeMode === "file" ? (
@@ -372,6 +379,7 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
           visible={captchaVisible}
           hideShield
           onSuccess={handleCaptchaSuccess}
+          onChallengeHidden={() => setCaptchaVisible(false)}
           onTokenExpired={() => { captchaTokenRef.current = ""; }}
           theme={theme}
           language="ru"

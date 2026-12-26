@@ -1,5 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
-import { BLOG_HUBS } from "@/lib/blog-hubs";
+import { BLOG_HUBS, isPostInHub } from "@/lib/blog-hubs";
 import { renderSitemap, type UrlEntry } from "@/lib/sitemap-helpers";
 import { absoluteUrl } from "@/lib/site-config";
 
@@ -25,7 +25,7 @@ export async function GET() {
     // SEO-текстом и листингом spoke-статей.
     ...BLOG_HUBS.map((hub): UrlEntry => ({
       loc: absoluteUrl(`/blog/category/${hub.slug}`),
-      lastmod: latestPostModified(posts.filter((post) => post.category === hub.category)),
+      lastmod: latestPostModified(posts.filter((post) => isPostInHub(hub, post))),
       changefreq: "weekly",
       priority: 0.7,
     })),

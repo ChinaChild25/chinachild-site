@@ -8,6 +8,8 @@ export type BlogHub = {
   slug: string;
   /** Точное совпадение с `category` в frontmatter mdx. */
   category: string;
+  /** Другие значения `category`, статьи которых тоже входят в раздел. */
+  alsoCategories?: string[];
   /** SEO title <70 символов. */
   title: string;
   /** SEO description 130-160. */
@@ -26,6 +28,7 @@ export const BLOG_HUBS: BlogHub[] = [
   {
     slug: "hsk",
     category: "Подготовка",
+    alsoCategories: ["HSK", "Экзамены"],
     title: "Подготовка к HSK — статьи и материалы | Блог ChinaChild",
     description:
       "Подготовка к HSK 1–6: разбор уровней, методика, лайфхаки на экзамен, статьи преподавателей ChinaChild. Реальный опыт сдачи и подготовки.",
@@ -152,6 +155,10 @@ export const BLOG_HUBS: BlogHub[] = [
 
 const HUB_BY_SLUG = new Map(BLOG_HUBS.map((h) => [h.slug, h]));
 const HUB_BY_CATEGORY = new Map(BLOG_HUBS.map((h) => [h.category, h]));
+
+export function isPostInHub(hub: BlogHub, post: { category: string }): boolean {
+  return post.category === hub.category || (hub.alsoCategories?.includes(post.category) ?? false);
+}
 
 export function getHubBySlug(slug: string): BlogHub | undefined {
   return HUB_BY_SLUG.get(slug);
