@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Scene } from "@/components/studio/Devices";
 import { Steps } from "@/components/studio/Blocks";
 import { SupplierChat, TradeWords } from "@/components/studio/BusinessParts";
 import CourseStudio from "@/components/studio/CourseStudio";
@@ -302,12 +303,10 @@ export default function BusinessChinesePage() {
 
       <section className={s.hr}>
         <div className={s.image}>
-          <Image
-            src="/studio/platform-skills.webp"
+          <Scene
+            name="table"
             alt="Навыки сотрудника в личном кабинете: говорение, фразы, лексика, аудирование"
-            width={1500}
-            height={656}
-            sizes="(max-width: 760px) 90vw, 840px"
+            sizes="(max-width: 760px) 100vw, 900px"
           />
         </div>
         <div>
@@ -327,7 +326,7 @@ export default function BusinessChinesePage() {
         title="Как запустить корпоративный курс"
         lead="От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы протестировать уровень сотрудников и собрать группы."
         items={steps}
-        shots={["hours", "skills", "lesson", "summary"]}
+        shots={["hours", "test", "lesson", "violet"]}
         tone="violet"
       />
 

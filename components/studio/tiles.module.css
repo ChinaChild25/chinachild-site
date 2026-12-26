@@ -1,4 +1,4 @@
-/* Мозаика курсов. Отступ и скругление одни, листы стоят на одной линии. */
+/* Мозаика курсов. Отступ и скругление одни, картинки стоят на одной линии. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -80,21 +80,16 @@
 .sheet {
   display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  height: clamp(176px, 14.6vw, 216px);
-  padding: 20px;
-  border-radius: 20px 20px 0 0;
-  background: #fff;
-  color: #1f1f1f;
+  align-items: flex-end;
+  gap: 20px;
+  height: clamp(180px, 15vw, 226px);
+  padding-bottom: clamp(22px, 2vw, 30px);
   font-size: 17px;
   line-height: 1.4;
-  transition: transform 0.5s var(--s-out);
 }
 
 .sheet b {
-  font: 700 clamp(26px, 2.2vw, 32px) / 1.2 "Studio Kai", "Kaiti SC", serif;
+  font: 700 clamp(28px, 2.5vw, 38px) / 1.2 "Studio Kai", "Kaiti SC", serif;
   letter-spacing: 0;
 }
 
@@ -104,24 +99,15 @@
   white-space: nowrap;
 }
 
-/* Клетка прописей 米字格. */
 .sheet .word {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  aspect-ratio: 1;
-  border-radius: 12px;
-  background:
-    linear-gradient(#fff, #fff) 50% 0 / 2px 100% no-repeat,
-    linear-gradient(#fff, #fff) 0 50% / 100% 2px no-repeat,
-    var(--mark);
-  font-size: clamp(96px, 8.4vw, 124px);
+  margin: 0 0 -0.1em -0.06em;
+  color: var(--mark);
+  font-size: clamp(160px, 14vw, 212px);
   line-height: 1;
 }
 
-/* Шесть уровней экзамена. */
+/* Шесть уровней экзамена растут от нижнего края плитки. */
 .tiles li[data-look="hsk"] .sheet {
-  align-items: flex-end;
   gap: 6px;
   padding-bottom: 0;
 }
@@ -130,7 +116,7 @@
   flex: 1;
   height: calc(28% + var(--level) * 12%);
   padding-top: 8px;
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   background: var(--mark);
   color: #fff;
   font-style: normal;
@@ -141,19 +127,21 @@
 .tiles li[data-look="business"] .sheet {
   flex-direction: column;
   align-items: stretch;
+  justify-content: flex-end;
   gap: 10px;
+  color: #1f1f1f;
 }
 
 .tiles li[data-look="business"] .sheet b {
   align-self: flex-start;
-  padding: 8px 18px 10px;
-  border-radius: 20px 20px 20px 4px;
+  padding: 10px 20px 12px;
+  border-radius: 22px 22px 22px 4px;
   background: #eef4d9;
 }
 
 .tiles li[data-look="business"] .sheet b + b {
   align-self: flex-end;
-  border-radius: 20px 20px 4px;
+  border-radius: 22px 22px 4px;
   background: var(--mark);
 }
 
@@ -202,6 +190,10 @@
   }
 
   .sheet {
-    height: 160px;
+    height: 170px;
+  }
+
+  .sheet .word {
+    font-size: 148px;
   }
 }

@@ -188,7 +188,7 @@ export default async function LearnBeginnersHub() {
         title="Что ждёт новичка в первые 3 месяца"
         items={MONTHS.map((month) => ({ title: month.weeks, body: month.body }))}
         marks={["听", "说", "写", "考"]}
-        shots={["lesson", "summary", "trainer", "skills"]}
+        shots={["lesson", "cards", "tablet", "test"]}
         tone="orange"
       />
 

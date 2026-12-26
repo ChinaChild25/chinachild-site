@@ -1,5 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 import Avatar from "@/components/ui/Avatar";
 import {
   INDIVIDUAL_MODULE_CONTINUATION_COPY,
@@ -8,10 +7,10 @@ import {
 } from "@/lib/course-modules";
 import { YANDEX_BUSINESS_REVIEWS_URL } from "@/lib/site-config";
 import { getReviewYandexUrl, REVIEW_SOURCE_LABELS, type Review } from "@/lib/site-data";
+import { Laptop, Phone, Scene, Tablet, type PhoneName, type SceneName, type ScreenName } from "./Devices";
 import { glue } from "./glue";
 import { Icon } from "./Studio";
 import type { IconName } from "./icons";
-import type { StudioPhoto } from "./photos";
 import { toneStyle, type ToneName } from "./tones";
 import { YANDEX_RATING, YANDEX_REVIEW_COUNT } from "./YandexPlace";
 import s from "./blocks.module.css";
@@ -207,19 +206,30 @@ function Rating({ review }: { review: Review }) {
   );
 }
 
-// Кадры платформы для шагов. fill — видео занимает всё окно, остальное лежит на белом листе.
+// Что стоит в плитке шага: компьютер с кабинетом или телефон с приложением.
+type Shot = { laptop?: ScreenName; phone?: PhoneName; tablet?: true; scene?: SceneName };
+
+/** Устройства чередуются: одно и то же дважды на странице не ставим. */
 const SHOTS = {
-  lesson: { src: "/studio/platform-lesson.webp", alt: "Видеоурок в личном кабинете ChinaChild", width: 1700, height: 967, fill: true },
-  schedule: { src: "/studio/platform-schedule.webp", alt: "Расписание ближайших уроков в личном кабинете", width: 1500, height: 405, fill: false },
-  skills: { src: "/studio/platform-skills.webp", alt: "Оценка навыков ученика: говорение, лексика, грамматика", width: 1500, height: 656, fill: false },
-  summary: { src: "/studio/platform-summary.webp", alt: "Резюме урока в личном кабинете", width: 1500, height: 411, fill: false },
-  trainer: { src: "/studio/platform-trainer.webp", alt: "Тренажёр иероглифов в личном кабинете", width: 1500, height: 970, fill: false },
-} as const;
+  lesson: { laptop: "lesson" },
+  summary: { laptop: "review" },
+  duo: { laptop: "lesson", phone: "chat" },
+  practice: { laptop: "trainer", phone: "words" },
+  writing: { phone: "writing" },
+  call: { phone: "lesson" },
+  cards: { phone: "cards" },
+  tablet: { tablet: true },
+  window: { scene: "window" },
+  table: { scene: "table" },
+  violet: { scene: "violet" },
+  test: { scene: "test" },
+  pocket: { scene: "pocket" },
+} as const satisfies Record<string, Shot>;
 
 /** Сутки двадцатью четырьмя полосками: подсвечено время, когда школа отвечает. */
 function Hours() {
   return (
-    <div className={`${s.window} ${s.hours}`} aria-hidden="true">
+    <div className={s.hours} aria-hidden="true">
       <b>09:00–21:00</b>
       <span>по Москве, каждый день</span>
       <div>
@@ -231,9 +241,9 @@ function Hours() {
   );
 }
 
-const STEP_COLORS = ["soft", "pale", "strong"] as const;
+const STEP_COLORS = ["pale", "soft", "strong"] as const;
 
-/** Шаги карточками во всю ширину: следующая ложится на предыдущую. */
+/** Шаги лесенкой: первый стоит вровень с заголовком, дальше слева и справа по очереди. */
 export function Steps({
   id,
   title,
@@ -249,41 +259,35 @@ export function Steps({
   items: readonly { title: ReactNode; body: ReactNode; key?: string }[];
   /** Иероглифы вместо номеров. */
   marks?: readonly string[];
-  /** Кадр к каждому шагу; hours — часы, в которые отвечаем на заявку. */
-  shots: readonly (keyof typeof SHOTS | "hours")[];
+  /** Экран к каждому шагу; hours — часы, в которые отвечаем на заявку; можно передать своё. */
+  shots: readonly (keyof typeof SHOTS | "hours" | ReactElement)[];
   tone: ToneName;
 }) {
   return (
-    <section id={id} style={toneStyle(tone)}>
+    <section id={id} className={s.steps} style={toneStyle(tone)}>
       <div className="cs-head">
         <h2>{title}</h2>
         {lead ? <p>{glue(lead)}</p> : null}
       </div>
-      <ol className={s.steps}>
+      <ol role="list">
         {items.map((item, index) => {
-          const name = shots[index];
-          const { fill, ...shot } = SHOTS[name === "hours" ? "schedule" : name];
+          const shot = shots[index];
           return (
-            <li
-              key={item.key ?? index}
-              className="cs-on"
-              data-color={STEP_COLORS[index % STEP_COLORS.length]}
-              style={{ "--n": index } as CSSProperties}
-            >
+            <li key={item.key ?? index} style={{ "--n": index + 1 } as CSSProperties}>
+              <div
+                className={`cs-on ${s.shot}`}
+                data-color={STEP_COLORS[index % STEP_COLORS.length]}
+                data-free={shot === "duo" || shot === "practice" || shot === "tablet" || undefined}
+              >
+                {shot === "hours" ? <Hours /> : typeof shot === "string" ? <Device {...SHOTS[shot]} /> : shot}
+              </div>
+              <b lang={marks ? "zh" : undefined} aria-hidden="true">
+                {marks ? marks[index] : index + 1}
+              </b>
               <div>
-                <b lang={marks ? "zh" : undefined} aria-hidden="true">
-                  {marks ? marks[index] : index + 1}
-                </b>
                 <h3>{item.title}</h3>
                 <p>{glue(item.body)}</p>
               </div>
-              {name === "hours" ? (
-                <Hours />
-              ) : (
-                <div className={fill ? `${s.window} ${s.fill}` : s.window}>
-                  <Image {...shot} alt={shot.alt} sizes="(max-width: 760px) 150vw, 960px" />
-                </div>
-              )}
             </li>
           );
         })}
@@ -292,35 +296,38 @@ export function Steps({
   );
 }
 
-/** Короткая статья: слева слово в клетке прописей или снимок, справа текст. */
+function Device({ laptop, phone, tablet, scene }: Shot) {
+  if (scene) return <Scene name={scene} sizes="(max-width: 760px) 100vw, 860px" />;
+  if (tablet) return <Tablet sizes="(max-width: 760px) 70vw, 480px" />;
+  return (
+    <>
+      {laptop ? <Laptop screen={laptop} sizes="(max-width: 760px) 90vw, 620px" /> : null}
+      {phone ? <Phone screen={phone} sizes="(max-width: 760px) 60vw, 300px" /> : null}
+    </>
+  );
+}
+
+/** Короткая статья на цветной полосе без краёв: слева листок прописей со словом, справа текст. */
 export function Essay({
   title,
   sign,
   tone,
-  photo,
   children,
 }: {
   title: string;
   /** Иероглиф, чтение и перевод. */
   sign: readonly [hanzi: string, pinyin: string, ru: string];
   tone: ToneName;
-  /** Снимок вместо слова. */
-  photo?: StudioPhoto;
   children: ReactNode;
 }) {
   return (
-    <section className={`cs-block cs-on ${s.essay}`} style={toneStyle(tone)}>
+    <section className={s.essay} style={toneStyle(tone)}>
       <div className={s.essayPic}>
-        {photo ? (
-          <Image {...photo} alt={photo.alt} sizes="(max-width: 760px) 100vw, 740px" />
-        ) : (
-          <>
-            <b lang="zh">{sign[0]}</b>
-            <span>
-              {sign[1]}, {sign[2]}
-            </span>
-          </>
-        )}
+        <b lang="zh">{sign[0]}</b>
+        <span>
+          <strong>{sign[1]}</strong>
+          {sign[2]}
+        </span>
       </div>
       <div className={s.essayText}>
         <h2>{title}</h2>

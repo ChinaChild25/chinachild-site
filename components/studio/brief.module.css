@@ -116,28 +116,16 @@
   rotate: -5deg;
 }
 
-/* Экран телефона выровнен по рамке: исходный снимок стоит в перспективе. */
-.phone > div {
-  width: min(66%, 250px);
-  aspect-ratio: 0.88;
-  margin: auto auto calc(clamp(22px, 2vw, 30px) * -1);
-  overflow: hidden;
-  border: solid #1f1f1f;
-  border-width: 9px 9px 0;
-  border-radius: 44px 44px 0 0;
-  background: #fff;
-}
-
-.phone > div img {
-  width: 106%;
-  max-width: none;
-  margin: -3% 0 0 -4%;
+.tiles .phone img {
+  width: 216px;
+  margin-bottom: -128px;
+  rotate: 5deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .license img,
-    .phone > div {
+    .phone img {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 10% cover 46%;
@@ -233,10 +221,6 @@
   .license img {
     width: 230px;
     margin-bottom: -96px !important;
-  }
-
-  .phone > div {
-    width: 210px;
   }
 
   .brief dl {

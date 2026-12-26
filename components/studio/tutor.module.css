@@ -133,35 +133,26 @@
 
 /* Два формата рядом: кружки показывают, сколько людей на уроке. */
 :global(.cs) .versus {
+  --mark: var(--s-violet);
+  --mark2: var(--s-lilac);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.versus > div {
-  --mark: var(--s-forest);
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  gap: 0;
-  padding: var(--s-in);
-  border-radius: var(--s-r);
-  background: var(--s-lime);
-  color: #1f1f1f;
+  gap: clamp(32px, 6vw, 96px);
 }
 
 .versus > div + div {
-  --mark: var(--s-blue);
-  background: var(--s-sky);
+  --mark: var(--s-orange);
+  --mark2: var(--s-pink);
 }
 
 .versus svg {
-  width: clamp(180px, 17vw, 250px);
-  margin-bottom: clamp(36px, 5vw, 84px);
+  width: clamp(230px, 27vw, 400px);
+  margin-bottom: clamp(28px, 3vw, 44px);
   fill: var(--mark);
 }
 
 .versus svg circle:first-child {
-  fill: #fff;
+  fill: var(--mark2);
 }
 
 :global(.cs) .versus h3 {
@@ -195,7 +186,7 @@
 @media (max-width: 760px) {
   :global(.cs) .versus {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 48px;
   }
 
   :global(.cs) .hero {

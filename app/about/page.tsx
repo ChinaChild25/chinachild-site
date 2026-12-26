@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import { Scene } from "@/components/studio/Devices";
 import { OneCabinet } from "@/components/studio/AboutParts";
 import { Points, Quotes } from "@/components/studio/Blocks";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
@@ -81,15 +82,7 @@ const work = [
 const reasons = [
   {
     picture: (
-      <div>
-        <Image
-          src="/studio/app-lesson.webp"
-          alt="Видеоурок с преподавателем на экране телефона"
-          width={505}
-          height={1007}
-          sizes="300px"
-        />
-      </div>
+      <Scene name="pocket" sizes="(max-width: 760px) 100vw, 480px" />
     ),
     title: "Учим из дома, с работы и из дороги",
     body: "Уроки идут прямо в браузере: ничего ставить и обновлять не нужно, ссылка на занятие живёт в личном кабинете. Платформа работает на компьютере, планшете и телефоне, поэтому пропустить урок из-за командировки или переезда практически невозможно.",
@@ -128,52 +121,32 @@ const screens: Screen[] = [
   {
     title: "Один кабинет вместо пяти ссылок",
     text: "Урок, расписание, чат с куратором, домашка, записи и тренажёр. Не нужно искать ссылку на Zoom и переписку в трёх мессенджерах.",
-    image: {
-      src: "/studio/platform-lesson.webp",
-      alt: "Видеоурок китайского языка в личном кабинете ChinaChild",
-      width: 1700,
-      height: 967,
-    },
+    screen: "lesson",
+    alt: "Видеоурок китайского языка в личном кабинете ChinaChild",
   },
   {
     title: "Видеозаписи и конспекты",
     text: "Каждый урок автоматически попадает в кабинет. Пропустили занятие — посмотрели запись; забыли правило — открыли конспект к нужной теме.",
-    image: {
-      src: "/studio/platform-summary.webp",
-      alt: "Записи уроков китайского языка в личном кабинете",
-      width: 1500,
-      height: 411,
-    },
+    screen: "review",
+    alt: "Записи уроков китайского языка в личном кабинете",
   },
   {
     title: "Тренажёр между уроками",
     text: "30 минут в день закрывают главный провал онлайн-обучения. Тоны через микрофон, иероглифы по порядку черт и короткий диалог с помощником на базе ChatGPT.",
-    image: {
-      src: "/studio/platform-write.webp",
-      alt: "AI-тренажёр иероглифов и тонов в кабинете ChinaChild",
-      width: 1300,
-      height: 910,
-    },
+    screen: "trainer",
+    alt: "AI-тренажёр иероглифов и тонов в кабинете ChinaChild",
   },
   {
     title: "Расписание и напоминания",
     text: "Синхронизируется с Google Calendar и iCal, а уведомления приходят за час до урока. Школьники и взрослые с плотным графиком перестают пропускать.",
-    image: {
-      src: "/studio/platform-schedule.webp",
-      alt: "Расписание занятий в личном кабинете школы китайского",
-      width: 1500,
-      height: 405,
-    },
+    screen: "schedule",
+    alt: "Расписание занятий в личном кабинете школы китайского",
   },
   {
     title: "Прогресс",
     text: "Личный план обучения по HSK 1–6: видно сданные темы и сколько осталось до сертификата.",
-    image: {
-      src: "/studio/platform-skills.webp",
-      alt: "Трекинг прогресса по HSK в личном кабинете ChinaChild",
-      width: 1500,
-      height: 656,
-    },
+    screen: "progress",
+    alt: "Трекинг прогресса по HSK в личном кабинете ChinaChild",
   },
 ];
 

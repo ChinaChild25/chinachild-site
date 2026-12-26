@@ -125,90 +125,97 @@
   margin-top: 4px;
 }
 
-:global(.cs) .ages {
-  padding: clamp(18px, 3.04vw, 46px);
-  min-height: 610px;
-  transition: background-color .45s;
-  background: var(--s-orange);
-  display: flex;
-  flex-direction: column;
+/* Ростомер: столбики стоят на одной линии и растут вместе с ребёнком. */
+.ages {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(36px, 4vw, 64px) 12px;
 }
 
-:global(.cs) .ages[data-a="1"] {
+.agesHead {
+  grid-column: 1 / 3;
+  max-width: 760px;
+}
+
+.agesHead p {
+  max-width: 600px;
+  margin-top: 18px;
+  color: var(--s-sub);
+}
+
+.age {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  align-self: end;
+  min-height: clamp(520px, 43vw, 620px);
+  padding: clamp(22px, 2.2vw, 34px);
+  padding-right: clamp(40px, 4vw, 62px);
+  border-radius: var(--s-r);
+  background: var(--s-orange);
+}
+
+.age:nth-child(3) {
+  min-height: clamp(620px, 52vw, 750px);
   background: var(--s-sky);
 }
 
-:global(.cs) .ages[data-a="2"] {
+.age:nth-child(4) {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  min-height: clamp(740px, 64vw, 920px);
   background: var(--s-forest);
   color: #fff;
 }
 
-:global(.cs) .ages[data-a="0"],
-:global(.cs) .ages[data-a="1"] {
-  color: #1f1f1f;
+/* Деления ростомера вдоль правого края. */
+.age::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--s-r) + 6px);
+  right: 0;
+  bottom: calc(var(--s-r) + 6px);
+  width: clamp(12px, 1.2vw, 18px);
+  background: repeating-linear-gradient(currentcolor 0 2px, transparent 2px 20px);
+  opacity: 0.45;
 }
 
-:global(.cs) .agesHead {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 40px;
-}
-
-:global(.cs) .agesHead p {
-  max-width: 520px;
-}
-
-:global(.cs) .ages .panel img {
-  width: 100%;
-  margin-bottom: calc(clamp(18px, 3.04vw, 46px) * -1 - 20px);
-  border-radius: 18px;
-}
-
-:global(.cs) .ages .tabs {
-  display: flex;
-  gap: clamp(14px, 2.58vw, 43px);
-  margin-top: 26px;
-}
-
-:global(.cs) .ages .tabs button {
-  font-size: clamp(34px, 6.36vw, 98px);
-  letter-spacing: -.065em;
-  line-height: 1;
-  opacity: .68;
-  transition: opacity .25s;
+.age > b {
+  font-size: clamp(56px, 6.4vw, 98px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
   white-space: nowrap;
-  padding-bottom: .12em;
-  box-shadow: inset 0 -3px transparent;
 }
 
-:global(.cs) .ages .tabs [aria-selected=true] {
-  opacity: 1;
-  box-shadow: inset 0 -4px;
+.age > b small {
+  font-size: 0.26em;
+  letter-spacing: -0.02em;
 }
 
-:global(.cs) .ages .panel {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 40px;
+.age h3 {
+  margin-top: clamp(22px, 2vw, 32px);
+}
+
+.age > p {
+  margin: 10px 0 28px;
+}
+
+.age > div {
   margin-top: auto;
-  align-items: end;
 }
 
-:global(.cs) .ages .panel[hidden] {
-  display: none;
-}
-
-:global(.cs) .ages .panel p {
-  margin-top: 16px;
-  max-width: 460px;
-}
-
-:global(.cs) .ages .panel h3 {
-  font-size: clamp(25px, 2.22vw, 31px);
+/* Ноутбук шире столбика и выглядывает влево. */
+.age:nth-child(3) > div {
+  width: 108%;
+  margin-left: -4%;
 }
 
 :global(.cs) .game {
   display: grid;
+  margin-top: auto;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
@@ -241,219 +248,364 @@
   background: #ffd9cf;
 }
 
-:global(.cs) .exams {
-  font-size: clamp(68px, 8.88vw, 141px);
-  line-height: .86;
-  letter-spacing: -.07em;
+.exams {
+  margin-top: auto;
   color: var(--s-lime);
-  text-align: right;
+  font-size: clamp(76px, 9.4vw, 150px);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
 }
 
 :global(.cs) .exams span {
   display: block;
 }
 
-/* Кабинет ребёнка: два окна лежат на круге и вылезают за него. */
-/* Доводы сверху, под ними отчёт с урока поднимается из-за нижнего края. */
-:global(.cs) .parents {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: clamp(32px, 4vw, 64px);
-  padding: var(--s-in) var(--s-in) 0;
+/* Экран кабинета в центре, вокруг него записки с тем, что получает родитель. */
+.parents h2 {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  max-width: 1300px;
+  margin: clamp(36px, 4vw, 60px) auto 0;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% 0 10%;
+  border-radius: 999px;
   background: var(--s-lilac);
 }
 
-:global(.cs) .parents ul {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px clamp(20px, 2.6vw, 40px);
+.scene > div {
+  width: 63%;
+  margin-inline: auto;
+}
+
+.scene ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-:global(.cs) .parents li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  --i1: var(--s-violet);
+.scene li {
+  --i1: #1f1f1f;
   --i2: #fff;
+  position: absolute;
+  width: clamp(210px, 20vw, 280px);
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  background: var(--s-lime);
+  box-shadow: 0 18px 40px rgb(31 31 31 / 0.14);
+  font-size: 17px;
+  line-height: 1.35;
 }
 
-:global(.cs) .parents li :global(.cs-ic) {
+.scene li :global(.cs-ic) {
+  display: block;
+  margin-bottom: 14px;
   font-size: 40px;
 }
 
-.report {
-  grid-column: 1 / -1;
-  overflow: hidden;
-  padding: clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px) 0;
-  border-radius: 20px 20px 0 0;
-  background: #fff;
+.scene li:nth-child(1) {
+  top: 4%;
+  left: 2%;
+  rotate: -5deg;
 }
 
-.report img {
-  width: 100%;
-  height: auto;
+.scene li:nth-child(2) {
+  top: 22%;
+  right: 1%;
+  background: var(--s-pink);
+  rotate: 4deg;
+}
+
+.scene li:nth-child(3) {
+  --i2: var(--s-orange);
+  bottom: 8%;
+  left: 4%;
+  background: #fff;
+  rotate: 4deg;
+}
+
+.scene li:nth-child(4) {
+  right: 4%;
+  bottom: 1%;
+  background: var(--s-sky);
+  rotate: -4deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .report {
-      animation: report linear both;
+    .scene li {
+      animation: note linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      animation-range: entry 0% cover 34%;
+    }
+
+    .scene li:nth-child(even) {
+      --from: -24%;
     }
   }
 }
 
-@keyframes report {
+/* Записки разлетаются от экрана к краям. */
+@keyframes note {
   from {
-    transform: translateY(24%);
+    transform: translateX(var(--from, 24%));
   }
 }
 
-:global(.cs) .classes {
-  background: var(--s-forest);
-  color: #fff;
-  padding: var(--s-in) clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px);
+/* Классы: заголовок стоит слева, пока справа проходят строки. */
+.classes {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: clamp(36px, 6vw, 100px);
+  align-items: start;
 }
 
-:global(.cs) .classes h2 {
-  max-width: 800px;
-  padding: 0 clamp(10px, 2.6vw, 40px);
+.classes h2 span {
+  color: var(--s-note);
 }
 
-:global(.cs) .classes h2 span {
-  color: #a9bf9f;
-}
-
-:global(.cs) .classes table {
-  width: 100%;
-  margin-top: 50px;
-  border-spacing: 0 8px;
-  border-collapse: separate;
-}
-
-:global(.cs) .classes td,
-:global(.cs) .classes th {
-  padding: 26px clamp(14px, 2.6vw, 40px);
-  vertical-align: middle;
-}
-
-:global(.cs) .classes thead th {
-  padding-block: 0 6px;
-  color: #a9bf9f;
+.classes > div p {
+  max-width: 440px;
+  margin-top: 22px;
+  color: var(--s-note);
   font-size: 16px;
-  font-weight: 400;
+}
+
+@media (min-width: 1001px) and (min-height: 620px) {
+  .classes > div {
+    position: sticky;
+    top: 116px;
+  }
+}
+
+.classes table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.classes td,
+.classes th {
+  padding: clamp(24px, 2.6vw, 38px) clamp(16px, 2vw, 30px) clamp(24px, 2.6vw, 38px) 0;
+  border-bottom: 1px solid var(--s-line);
+  vertical-align: top;
   text-align: left;
 }
 
-:global(.cs) .classes tbody th {
-  font-weight: 400;
-  text-align: left;
-  font-size: clamp(20px, 1.63vw, 24px);
-  letter-spacing: -.03em;
-  width: 26%;
+.classes tbody tr:first-child > * {
+  padding-top: 0;
 }
 
-:global(.cs) .classes tbody td:last-child {
-  font-size: 18px;
-  text-align: right;
+.classes tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.classes tbody th {
+  font-size: clamp(24px, 2.2vw, 33px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
-:global(.cs) .classes thead th:last-child {
-  text-align: right;
-}
-
-:global(.cs) .classes tbody tr {
-  background: linear-gradient(90deg, var(--c) var(--w), rgba(255, 255, 255, .08) 0);
-  clip-path: inset(0 round 20px);
-}
-
-:global(.cs) .classes tbody tr > *:first-child {
-  color: var(--s-forest);
-}
-
-:global(.cs) .classes tbody tr.wide > td:nth-child(2) {
-  color: var(--s-forest);
-}
-
-:global(.cs) .classes tbody tr.full > * {
-  color: var(--s-forest);
-}
-
-:global(.cs) .classes .footnote {
-  padding: 22px clamp(10px, 2.6vw, 40px) 18px;
-  color: #a9bf9f;
+.classes td:last-child {
+  width: 226px;
+  padding-right: 0;
+  color: var(--s-sub);
   font-size: 16px;
-  max-width: 860px;
+  white-space: nowrap;
 }
 
-/* Два формата: крупно, сколько человек на уроке, внизу цена. */
-:global(.cs) .formats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+/* Четыре уровня HSK: заполнено столько, до скольких дойдёт ребёнок. */
+.classes td span {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
-:global(.cs) .formats > div {
+.classes td i {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: var(--s-in);
-  border-radius: var(--s-r);
-  background: var(--s-pink);
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--c) var(--fill), var(--s-soft) 0);
   color: #1f1f1f;
+  font-size: 20px;
+  font-style: normal;
 }
 
-:global(.cs) .formats > .group {
-  background: var(--s-violet);
-  color: #fff;
+:global(html[data-theme="dark"]) .classes td i[style*=" 0%"],
+:global(html[data-theme="dark"]) .classes td i[style*=":0%"] {
+  color: var(--s-note);
 }
 
-:global(.cs) .formatsNote {
+/* Форматы: ученики стоят на одной черте, под ней цена. */
+.formats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 12px;
-  margin-top: 28px;
+  grid-template-columns: 1fr 1.7fr;
+  margin-top: clamp(36px, 4vw, 60px);
+}
+
+.formats > div {
+  --p1: var(--s-orange);
+  --p2: var(--s-pink);
+}
+
+.formats > div + div {
+  --p1: var(--s-violet);
+  --p2: var(--s-lilac);
+  padding-left: clamp(24px, 4vw, 64px);
+}
+
+.formats svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(170px, 23vw, 350px);
+  overflow: visible;
+  fill: var(--p2);
+}
+
+.formats svg [data-speaks="true"] {
+  fill: var(--p1);
+}
+
+.formats svg text {
+  fill: #fff;
+  font-size: 23px;
+}
+
+.formats > div:first-child svg text {
+  fill: #1f1f1f;
+}
+
+.formats h3 {
+  position: relative;
+  padding-top: 26px;
+}
+
+/* Черта под ногами: одна на оба формата. */
+.formats h3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--s-fg);
+}
+
+.formats > div + div h3::before {
+  left: calc(clamp(24px, 4vw, 64px) * -1);
+}
+
+.formats b {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(36px, 4vw, 62px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.formats p {
+  max-width: 480px;
+  margin-top: 16px;
   color: var(--s-sub);
 }
 
-:global(.cs) .formats b.size {
-  margin: clamp(28px, 3vw, 48px) 0 clamp(36px, 5vw, 84px);
-  font-size: clamp(130px, 14vw, 210px);
-  line-height: .86;
-  letter-spacing: -.07em;
-  white-space: nowrap;
+.formatsNote {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  margin-top: 40px;
+  color: var(--s-note);
+  font-size: 16px;
 }
 
-:global(.cs) .formats .size small {
-  font-size: .3em;
-  letter-spacing: -.04em;
+.formatsNote p {
+  max-width: 560px;
+  padding-right: 24px;
 }
 
-:global(.cs) .formats .sum p {
-  max-width: 460px;
-  margin-top: 12px;
-}
-
-:global(.cs) .formats b {
-  font-weight: 400;
-  font-size: clamp(34px, 3.4vw, 50px);
-  letter-spacing: -.05em;
-  line-height: 1;
-}
-
-@media (hover: hover) {
-  :global(.cs) .ages .tabs button:hover {
-    opacity: .85;
-  }
+.formatsNote p + p {
+  padding: 0 0 0 clamp(24px, 4vw, 64px);
 }
 
 @media (max-width: 1100px) {
-  :global(.cs) .parents {
+  .ages {
+    grid-template-rows: none;
     grid-template-columns: 1fr;
+  }
+
+  .agesHead {
+    grid-column: 1;
+  }
+
+  /* В одну колонку ростомер ложится набок: столбики растут вправо. */
+  .age,
+  .age:nth-child(3),
+  .age:nth-child(4) {
+    display: grid;
+    grid-row: auto;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    width: 84%;
+    min-height: 0;
+  }
+
+  .age:nth-child(3) {
+    width: 92%;
+  }
+
+  .age:nth-child(4) {
+    width: 100%;
+  }
+
+  .age > div,
+  .age:nth-child(3) > div {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+
+  .classes {
+    grid-template-columns: 1fr;
+  }
+
+  .scene > div {
+    width: 86%;
+  }
+
+  .scene::before {
+    inset: 8% 0 34%;
+  }
+
+  .scene ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    margin-top: -2%;
+    padding-inline: 5%;
+  }
+
+  .scene li,
+  .scene li:nth-child(n) {
+    position: static;
+    width: auto;
   }
 }
 
@@ -483,93 +635,99 @@
     font-size: 15px;
   }
 
-  :global(.cs) .ages {
-    min-height: 740px;
+  .ages {
+    gap: 28px 10px;
   }
 
-  :global(.cs) .ages .tabs {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 8px;
+  .age,
+  .age:nth-child(3),
+  .age:nth-child(4) {
+    display: flex;
+    width: 88%;
+    padding: 24px 40px 28px 22px;
   }
 
-  :global(.cs) .ages .tabs button {
-    font-size: 11.2vw;
-    min-height: 48px;
+  .age:nth-child(3) {
+    width: 94%;
   }
 
-  :global(.cs) .ages .panel {
+  .age:nth-child(4) {
+    width: 100%;
+  }
+
+  .age > b {
+    font-size: 19vw;
+  }
+
+  .exams {
+    font-size: 23vw;
+  }
+
+  .scene > div {
+    width: 100%;
+  }
+
+  .scene::before {
+    inset: 0 5% auto;
+    height: 82vw;
+    border-radius: 50%;
+  }
+
+  .scene ul {
     grid-template-columns: 1fr;
-    gap: 24px;
-    align-items: end;
-    flex: 1;
-    align-content: space-between;
-    padding-top: 26px;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 0;
   }
 
-  :global(.cs) .exams {
-    text-align: left;
-    font-size: 25vw;
+  .scene li:nth-child(n) {
+    width: 82%;
   }
 
-  :global(.cs) .parents ul {
+  .scene li:nth-child(even) {
+    justify-self: end;
+  }
+
+  .classes table,
+  .classes tbody,
+  .classes tr,
+  .classes td,
+  .classes tbody th {
+    display: block;
+    width: auto;
+  }
+
+  .classes tr {
+    padding-block: 26px;
+    border-bottom: 1px solid var(--s-line);
+  }
+
+  .classes tr:last-child {
+    border-bottom: 0;
+  }
+
+  .classes td,
+  .classes tbody th {
+    padding: 0 0 14px !important;
+    border: 0;
+  }
+
+  .formats,
+  .formatsNote {
     grid-template-columns: 1fr;
+    gap: 56px;
   }
 
-  :global(.cs) .parents ul {
-    gap: 18px;
+  .formats > div + div,
+  .formatsNote p + p {
+    padding-left: 0;
   }
 
-  .report {
-    margin-right: calc(var(--s-in) * -1);
-    border-radius: 20px 0 0;
+  .formats > div + div h3::before {
+    left: 0;
   }
 
-  .report img {
-    width: 190%;
-    max-width: none;
-  }
-
-  :global(.cs) .classes thead {
-    display: none;
-  }
-
-  :global(.cs) .classes table,
-  :global(.cs) .classes tbody {
-    display: grid;
-    gap: 8px;
-  }
-
-  :global(.cs) .classes tr {
-    display: grid;
-    padding: 18px;
-    border-radius: 18px;
-    gap: 6px;
-    background: linear-gradient(90deg, var(--c) var(--w), rgba(255, 255, 255, .08) 0);
-  }
-
-  :global(.cs) .classes tbody tr {
-    background: none;
-    clip-path: none;
-    border-radius: 0;
-    border-top: 1px solid rgba(255, 255, 255, .22);
-  }
-
-  :global(.cs) .classes tbody tr > * {
-    padding: 0 !important;
-    width: auto !important;
-    text-align: left !important;
-    color: #fff !important;
-    white-space: normal;
-  }
-
-  :global(.cs) .classes tbody td:last-child {
-    color: var(--c) !important;
-  }
-
-  :global(.cs) .formats,
-  :global(.cs) .formatsNote,
-  :global(.cs) .agesHead {
-    grid-template-columns: 1fr;
+  .formatsNote {
+    gap: 14px;
   }
 }

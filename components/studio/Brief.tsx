@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { LICENSE_DETAILS } from "@/lib/site-config";
+import { Phone } from "./Devices";
 import { glue } from "./glue";
 import { Icon } from "./Studio";
 import type { IconName } from "./icons";
@@ -74,15 +75,7 @@ export default function Brief({
             Уроки в браузере без Zoom, записи и тренажёры. Для&nbsp;iPhone и Android бесплатно ученикам
             от&nbsp;13&nbsp;лет с оплаченным курсом
           </p>
-          <div>
-            <Image
-              src="/studio/app-cards.webp"
-              alt="Карточка слова «кофе» в приложении ChinaChild"
-              width={505}
-              height={1007}
-              sizes="(max-width: 760px) 50vw, 250px"
-            />
-          </div>
+          <Phone screen="cards" sizes="230px" />
         </div>
       </div>
       <dl>

@@ -292,14 +292,9 @@
 }
 
 :global(.cs) .hr .image {
-  background: var(--s-sky);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border-radius: var(--s-r);
-  padding: clamp(17px, 2.58vw, 41px);
-}
-
-:global(.cs) .hr img {
-  border-radius: 18px;
-  width: 100%;
 }
 
 :global(.cs) .hr h2 {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Steps } from "@/components/studio/Blocks";
 import CourseStudio from "@/components/studio/CourseStudio";
@@ -13,8 +14,7 @@ import { buildMetadata } from "@/lib/metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Курсы китайского языка онлайн — школа ChinaChild",
-    description:
-      `Курсы китайского языка онлайн: группа до 5 человек за ${COURSE_PACKAGES.group.priceLabel}, индивидуально или самостоятельно. Есть преподаватель из Китая, лицензия и бесплатный урок.`,
+    description: `Курсы китайского языка онлайн: группа до 5 человек за ${COURSE_PACKAGES.group.priceLabel}, индивидуально или самостоятельно. Есть преподаватель из Китая, лицензия и бесплатный урок.`,
     path: "/courses/online-chinese",
     keywords: [
       "курсы китайского языка онлайн",
@@ -31,42 +31,26 @@ const screens: Screen[] = [
   {
     title: "Занятия в браузере",
     text: "Уроки идут прямо в личном кабинете, ничего не нужно устанавливать. Видео, чат и расписание в одном окне.",
-    image: {
-      src: "/studio/platform-lesson.webp",
-      alt: "Видеоурок в личном кабинете ChinaChild",
-      width: 1700,
-      height: 967,
-    },
+    screen: "lesson",
+    alt: "Видеоурок в личном кабинете ChinaChild",
   },
   {
     title: "Записи всех уроков",
     text: "Пропустили занятие — посмотрели запись позже. К сложной теме можно вернуться в любой момент, материалы остаются в кабинете.",
-    image: {
-      src: "/studio/platform-summary.webp",
-      alt: "Разбор прошедшего урока в кабинете",
-      width: 1500,
-      height: 411,
-    },
+    screen: "review",
+    alt: "Разбор прошедшего урока в кабинете",
   },
   {
     title: "AI-тренажёр и словарь",
     text: "Между уроками — разбор тонов по записи вашего голоса и интервальные повторения лексики. Тренируетесь тогда, когда удобно.",
-    image: {
-      src: "/studio/platform-trainer.webp",
-      alt: "Тренажёр слов в личном кабинете",
-      width: 1500,
-      height: 970,
-    },
+    screen: "trainer",
+    alt: "Тренажёр слов в личном кабинете",
   },
   {
     title: "Расписание под ваш город",
     text: "Учиться можно с телефона, планшета или ноутбука из любого города и часового пояса. О занятии напомним заранее.",
-    image: {
-      src: "/studio/platform-schedule.webp",
-      alt: "Расписание занятий в кабинете",
-      width: 1500,
-      height: 405,
-    },
+    screen: "schedule",
+    alt: "Расписание занятий в кабинете",
   },
 ];
 
@@ -119,13 +103,25 @@ const steps = [
 export default function OnlineChinesePage() {
   return (
     <CourseStudio
-      breadcrumb={{ name: "Курсы китайского языка онлайн", path: "/courses/online-chinese" }}
+      breadcrumb={{
+        name: "Курсы китайского языка онлайн",
+        path: "/courses/online-chinese",
+      }}
       facts={{
         formats: "Мини-группа до 5 человек, индивидуально или самостоятельно",
         prices: [
-          [`Индивидуально, ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`, `от ${COURSE_PACKAGES.individual.priceLabel}`],
-          [`Мини-группа до 5 человек, ${COURSE_PACKAGES.group.lessonCount} занятий`, COURSE_PACKAGES.group.priceLabel],
-          [`Самостоятельно, ${COURSE_PACKAGES.introduction.lessonCount} урока`, COURSE_PACKAGES.introduction.priceLabel],
+          [
+            `Индивидуально, ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут`,
+            `от ${COURSE_PACKAGES.individual.priceLabel}`,
+          ],
+          [
+            `Мини-группа до 5 человек, ${COURSE_PACKAGES.group.lessonCount} занятий`,
+            COURSE_PACKAGES.group.priceLabel,
+          ],
+          [
+            `Самостоятельно, ${COURSE_PACKAGES.introduction.lessonCount} урока`,
+            COURSE_PACKAGES.introduction.priceLabel,
+          ],
         ],
       }}
       faqTitle="Вопросы об онлайн-курсах"
@@ -137,8 +133,7 @@ export default function OnlineChinesePage() {
         },
         {
           question: "Что можно попробовать бесплатно?",
-          answer:
-            `Первые 3 урока самостоятельного курса «${COURSE_PACKAGES.introduction.title}» открыты без оплаты и без привязки карты. Также бесплатны пробный урок с преподавателем, тест на уровень HSK, словарь и грамматический справочник на сайте.`,
+          answer: `Первые 3 урока самостоятельного курса «${COURSE_PACKAGES.introduction.title}» открыты без оплаты и без привязки карты. Также бесплатны пробный урок с преподавателем, тест на уровень HSK, словарь и грамматический справочник на сайте.`,
         },
         {
           question: "Чем онлайн-курс отличается от офлайна?",
@@ -162,8 +157,7 @@ export default function OnlineChinesePage() {
         },
         {
           question: "Сколько стоят онлайн-курсы?",
-          answer:
-            `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа до 5 человек — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц и 8 занятий по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль. Подписки, рассрочки, автоматического списания и обязательной покупки следующих модулей нет.`,
+          answer: `Самостоятельный курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, мини-группа до 5 человек — 15 990 ₽. Индивидуальный модуль — от 17 990 ₽ за один месяц и 8 занятий по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль. Подписки, рассрочки, автоматического списания и обязательной покупки следующих модулей нет.`,
         },
         {
           question: "Можно ли учиться с телефона?",
@@ -207,8 +201,7 @@ export default function OnlineChinesePage() {
           "Разговорные сценарии бытового общения",
         ],
         prerequisites: "Не требуется. Курс рассчитан на старт с нуля.",
-        credentialAwarded:
-          "Документ о прохождении программы ДПО. Подготовка к сертификату HSK 2.",
+        credentialAwarded: "Документ о прохождении программы ДПО. Подготовка к сертификату HSK 2.",
         timeRequiredIso: "PT80H",
         instructorSlug: "anastasia-ponomareva",
       }}
@@ -223,7 +216,10 @@ export default function OnlineChinesePage() {
         { title: "Взрослым с нуля", href: "/courses/chinese-for-adults" },
         { title: "Детям от 7 лет", href: "/courses/chinese-for-kids" },
         { title: "Подготовка к HSK 1–6", href: "/courses/hsk-preparation" },
-        { title: "Бизнес-китайский для команд", href: "/courses/business-chinese" },
+        {
+          title: "Бизнес-китайский для команд",
+          href: "/courses/business-chinese",
+        },
         { title: "Репетитор китайского 1 на 1", href: "/repetitor-kitayskogo" },
         { title: "Бесплатный тест на уровень HSK", href: "/chinese/hsk-test" },
       ]}
@@ -232,20 +228,27 @@ export default function OnlineChinesePage() {
         <div className={s.heroText}>
           <h1>Курсы китайского языка онлайн</h1>
           <p className="cs-lead">
-            По лицензированной программе HSK 1–2, для детей от 7 лет, подростков, студентов и взрослых.
-            Мини-группы до 5 человек, индивидуально или самостоятельно, из любого города.
+            По лицензированной программе HSK 1–2, для детей от 7 лет, подростков, студентов и
+            взрослых. Мини-группы до 5 человек, индивидуально или самостоятельно, из любого города.
           </p>
           <TrialButton source="online-chinese-hero" course="online-chinese" />
         </div>
-        <FirstWords />
+        <Image
+          src="/studio/urok-doma.webp"
+          alt="Ученик дома занимается китайским на ноутбуке: на экране тренажёр иероглифов ChinaChild"
+          width={1800}
+          height={1350}
+          sizes="(max-width: 760px) 100vw, 860px"
+          priority
+        />
       </section>
 
       <section>
         <div className="cs-head">
           <h2>Почему онлайн-формат работает для китайского</h2>
           <p>
-            Не нужно ехать в офис и искать школу рядом с домом. Занятия идут вживую с преподавателем, а
-            платформа держит ритм между уроками.
+            Не нужно ехать в офис и искать школу рядом с домом. Занятия идут вживую с
+            преподавателем, а платформа держит ритм между уроками.
           </p>
         </div>
         <Screens items={screens} color="#cfe3ff" />
@@ -291,8 +294,8 @@ export default function OnlineChinesePage() {
             </svg>
             <h3>Самостоятельно</h3>
             <p>
-              Если готовы учиться в своём ритме: {COURSE_PACKAGES.introduction.lessonCount} урока, первые
-              3 бесплатно.
+              Если готовы учиться в своём ритме: {COURSE_PACKAGES.introduction.lessonCount} урока,
+              первые 3 бесплатно.
             </p>
           </li>
           <li>
@@ -322,8 +325,9 @@ export default function OnlineChinesePage() {
             </svg>
             <h3>Налоговый вычет 13%</h3>
             <p>
-              При наличии права можно вернуть до 19&nbsp;500&nbsp;₽ за своё обучение или до 14&nbsp;300&nbsp;₽ за обучение
-              ребёнка. Фактическая сумма зависит от расходов, уплаченного НДФЛ и законных лимитов.
+              При наличии права можно вернуть до 19&nbsp;500&nbsp;₽ за своё обучение или до
+              14&nbsp;300&nbsp;₽ за обучение ребёнка. Фактическая сумма зависит от расходов,
+              уплаченного НДФЛ и законных лимитов.
             </p>
           </li>
         </ul>
@@ -388,34 +392,38 @@ export default function OnlineChinesePage() {
         title="Как устроено обучение на платформе"
         lead="От пробного урока до регулярных занятий — четыре шага."
         items={steps}
-        shots={["skills", "schedule", "lesson", "trainer"]}
+        shots={["violet", "window", "call", "tablet"]}
         tone="lime"
       />
 
       <section className={s.statement}>
-        <h2>Эффективно ли учить китайский онлайн</h2>
-        <p className="cs-lead">
-          Для языка с тонами, иероглификой и упором на говорение онлайн-формат работает не хуже
-          офлайна, а в некоторых вещах даже лучше: произношение удобно отрабатывать через микрофон с
-          AI-разбором, а пропущенное занятие легко догнать по записи.
-        </p>
-        <details className="cs-more">
-          <summary>Подробнее</summary>
-          <p>
-            Личный кабинет&nbsp;— это не «видеозвонок раз в неделю», а учебная среда: живые уроки в
-            браузере, расписание с напоминаниями, записи занятий, словарный тренажёр с интервальными
-            повторениями и трек прогресса по HSK. Преподаватель подстраивается под ваше время.
+        <div>
+          <h2>Эффективно ли учить китайский онлайн</h2>
+          <p className="cs-lead">
+            Для языка с тонами, иероглификой и упором на говорение онлайн-формат работает не хуже
+            офлайна, а в некоторых вещах даже лучше: произношение удобно отрабатывать через микрофон
+            с AI-разбором, а пропущенное занятие легко догнать по записи.
           </p>
-          <p>
-            Что выбрать&nbsp;— зависит от цели. Самостоятельный формат подходит дисциплинированным,
-            мини-группа даёт практику и поддержку дешевле, индивидуальные занятия&nbsp;— максимальный темп
-            под дедлайн. Если не уверены в уровне, начните с{" "}
-            <Link href="/chinese/hsk-test" className="cs-link">
-              бесплатного теста на уровень HSK
-            </Link>{" "}
-            и пробного занятия: преподаватель подскажет формат под вашу цель и темп.
-          </p>
-        </details>
+          <details className="cs-more">
+            <summary>Подробнее</summary>
+            <p>
+              Личный кабинет&nbsp;— это не «видеозвонок раз в неделю», а учебная среда: живые уроки
+              в браузере, расписание с напоминаниями, записи занятий, словарный тренажёр с
+              интервальными повторениями и трек прогресса по HSK. Преподаватель подстраивается под
+              ваше время.
+            </p>
+            <p>
+              Что выбрать&nbsp;— зависит от цели. Самостоятельный формат подходит
+              дисциплинированным, мини-группа даёт практику и поддержку дешевле, индивидуальные
+              занятия&nbsp;— максимальный темп под дедлайн. Если не уверены в уровне, начните с{" "}
+              <Link href="/chinese/hsk-test" className="cs-link">
+                бесплатного теста на уровень HSK
+              </Link>{" "}
+              и пробного занятия: преподаватель подскажет формат под вашу цель и темп.
+            </p>
+          </details>
+        </div>
+        <FirstWords />
       </section>
     </CourseStudio>
   );

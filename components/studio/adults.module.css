@@ -64,7 +64,7 @@
 
 /* Фразы на листах ступенями: с каждым уровнем говорите больше. */
 :global(.cs) .gives {
-  padding: var(--s-in) var(--s-in) 0;
+  padding: var(--s-in);
   background: var(--s-orange);
 }
 
@@ -78,42 +78,34 @@
   margin-top: 14px;
 }
 
+/* От «здравствуйте» до разговора в кафе: фразы становятся длиннее. */
 :global(.cs) .phrases {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  align-items: end;
-  margin-top: clamp(28px, 3vw, 48px);
+  gap: clamp(26px, 2.8vw, 44px);
+  margin-top: clamp(44px, 5.4vw, 88px);
 }
 
 .phrases li {
-  min-height: calc(190px + var(--step, 0) * 40px);
-  padding: clamp(20px, 1.9vw, 28px);
-  border-radius: 20px 20px 0 0;
-  background: #fff;
-  font-size: 16px;
-}
-
-.phrases li:nth-child(2) {
-  --step: 1;
-}
-
-.phrases li:nth-child(3) {
-  --step: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px clamp(28px, 4.4vw, 72px);
+  align-items: center;
 }
 
 :global(.cs) .phrases b {
-  display: block;
-  font-size: clamp(22px, 1.72vw, 25px);
-  line-height: 1.25;
+  grid-row: span 2;
+  font-size: clamp(26px, 3.1vw, 46px);
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 :global(.cs) .phrases i {
-  display: block;
-  margin: 10px 0 4px;
+  align-self: end;
   font-style: normal;
-  color: var(--s-note);
+}
+
+.phrases span {
+  align-self: start;
 }
 
 :global(html[data-theme="dark"] .cs) .fears {
@@ -445,18 +437,12 @@
 }
 
 @media (max-width: 760px) {
-  .givesText,
-  :global(.cs) .phrases {
+  .givesText {
     grid-template-columns: 1fr;
   }
 
   .phrases li {
-    min-height: 0;
-    border-radius: 20px;
-  }
-
-  :global(.cs) .gives {
-    padding-bottom: var(--s-in);
+    grid-template-columns: 1fr;
   }
 
   :global(.cs) .hero {

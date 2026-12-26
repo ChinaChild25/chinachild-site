@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Essay } from "@/components/studio/Blocks";
+import { Essay, Steps } from "@/components/studio/Blocks";
 import { GoalChips, ToneDemo, TrialForm } from "@/components/studio/FreeTrialParts";
 import GlassHanzi from "@/components/studio/GlassHanzi";
 import { Icon, StudioFaq, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
@@ -84,6 +84,25 @@ const trialFaqs: FaqItem[] = [
   },
 ];
 
+const trialSteps = [
+  {
+    title: "Диагностика цели",
+    body: "Преподаватель уточняет, зачем вам китайский. От цели зависит темп и набор материалов.",
+  },
+  {
+    title: "Проверка уровня",
+    body: "Уже учили китайский? Смотрим произношение, пиньинь, тоны, чтение и базовую грамматику. Начинаете с нуля? Объясняем маршрут HSK 1–2.",
+  },
+  {
+    title: "Мини-урок",
+    body: "Живой фрагмент занятия: как преподаватель объясняет, как исправляет ошибки и как работает платформа ChinaChild.",
+  },
+  {
+    title: "План на 4 недели",
+    body: "Сколько занятий в неделю, какой формат выбрать и когда реалистично выйти на следующий уровень.",
+  },
+];
+
 export default function FreeTrialPage() {
   return (
     <StudioPage
@@ -118,6 +137,45 @@ export default function FreeTrialPage() {
         <GlassHanzi text="你好" label="Иероглифы 你好, здравствуйте" className={s.glass} />
       </section>
 
+      <Steps
+        title={
+          <>
+            Четыре шага <span>за один пробный урок</span>
+          </>
+        }
+        items={trialSteps}
+        shots={[
+          <GoalChips
+            key="goals"
+            options={goals.map((goal) => ({
+              value: goal.value,
+              label: (
+                <>
+                  <Icon name={goal.icon} />
+                  {goal.value}
+                </>
+              ),
+            }))}
+          />,
+          <div key="levels" className={s.levels} aria-hidden="true">
+            {["HSK 1", "2", "3", "4", "5", "6"].map((level) => (
+              <i key={level}>{level}</i>
+            ))}
+          </div>,
+          "duo",
+          <div key="plan" className={s.plan}>
+            <h3>С чего обычно начинает новичок</h3>
+            <ul>
+              <li>Пиньинь</li>
+              <li>Тоны</li>
+              <li>Первые 50 слов</li>
+              <li>Базовые конструкции HSK 1</li>
+            </ul>
+          </div>,
+        ]}
+        tone="violet"
+      />
+
       <section className={`cs-block ${s.tones}`}>
         <div className={s.tonesIntro}>
           <h2>Попробуйте прямо сейчас</h2>
@@ -128,116 +186,26 @@ export default function FreeTrialPage() {
         <ToneDemo />
       </section>
 
-      <section>
-        <div className="cs-head cs-center">
-          <h2>
-            Четыре шага <span>за один пробный урок</span>
-          </h2>
-        </div>
-        <div className={s.steps}>
-          <article className={`cs-on ${s.stepGoal}`}>
-            <div className={s.text}>
-              <b>1</b>
-              <h3>Диагностика цели</h3>
-              <p>
-                Преподаватель уточняет, зачем вам китайский. От цели зависит темп и набор
-                материалов.
-              </p>
-            </div>
-            <div className={`${s.visual} ${s.goalsBox}`}>
-              <GoalChips
-                options={goals.map((goal) => ({
-                  value: goal.value,
-                  label: (
-                    <>
-                      <Icon name={goal.icon} />
-                      {goal.value}
-                    </>
-                  ),
-                }))}
-              />
-            </div>
-          </article>
-          <article className={`cs-on ${s.stepLevel}`}>
-            <div className={s.text}>
-              <b>2</b>
-              <h3>Проверка уровня</h3>
-              <p>
-                Уже учили китайский? Смотрим произношение, пиньинь, тоны, чтение и базовую
-                грамматику. Начинаете с нуля? Объясняем маршрут HSK 1–2.
-              </p>
-            </div>
-            <div className={s.visual}>
-              <div className={s.levels} aria-hidden="true">
-                {["HSK 1", "2", "3", "4", "5", "6"].map((level) => (
-                  <i key={level}>{level}</i>
-                ))}
-              </div>
-            </div>
-          </article>
-          <article className={s.stepLesson}>
-            <div className={s.text}>
-              <b>3</b>
-              <h3>Мини-урок</h3>
-              <p>
-                Живой фрагмент занятия: как преподаватель объясняет, как исправляет ошибки и как
-                работает платформа ChinaChild.
-              </p>
-            </div>
-            <div className={s.visual}>
-              <Image
-                src="/studio/platform-lesson.webp"
-                alt="Видеоурок на платформе ChinaChild"
-                width={1700}
-                height={967}
-                sizes="(max-width: 760px) 110vw, 900px"
-              />
-            </div>
-          </article>
-          <article className={`cs-on ${s.stepPlan}`}>
-            <div className={s.text}>
-              <b>4</b>
-              <h3>План на 4 недели</h3>
-              <p>
-                Сколько занятий в неделю, какой формат выбрать и когда реалистично выйти на
-                следующий уровень.
-              </p>
-            </div>
-            <div className={s.visual}>
-              <div className={s.plan}>
-                <h3>С чего обычно начинает новичок</h3>
-                <ul>
-                  <li>Пиньинь</li>
-                  <li>Тоны</li>
-                  <li>Первые 50 слов</li>
-                  <li>Базовые конструкции HSK 1</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <Essay title="Чем заканчивается пробный урок" sign={["路", "lù", "путь"]} tone="blue">
-          <p className="cs-lead">
-            Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать, сколько
-            времени закладывать в неделю, какие слабые места закрыть первыми и как отслеживать
-            прогресс.
-          </p>
-          <p>
-            Если цель&nbsp;— экзамен, преподаватель покажет ближайшую ступень HSK и объяснит, какие
-            задания надо тренировать: аудирование, чтение, письмо или устную часть. Если цель
-            рабочая, сразу обсудим лексику под переговоры, переписку и созвоны.
-          </p>
-          <div className="cs-actions">
-            <Link href="/courses" className="cs-btn">
-              Посмотреть курсы
-            </Link>
-            <Link href="/chinese/hsk-test" className="cs-link">
-              Пройти тест HSK
-            </Link>
-          </div>
-        </Essay>
+        <p className="cs-lead">
+          Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать, сколько
+          времени закладывать в неделю, какие слабые места закрыть первыми и как отслеживать
+          прогресс.
+        </p>
+        <p>
+          Если цель&nbsp;— экзамен, преподаватель покажет ближайшую ступень HSK и объяснит, какие
+          задания надо тренировать: аудирование, чтение, письмо или устную часть. Если цель рабочая,
+          сразу обсудим лексику под переговоры, переписку и созвоны.
+        </p>
+        <div className="cs-actions">
+          <Link href="/courses" className="cs-btn">
+            Посмотреть курсы
+          </Link>
+          <Link href="/chinese/hsk-test" className="cs-link">
+            Пройти тест HSK
+          </Link>
+        </div>
+      </Essay>
 
       <section className={`cs-block cs-on ${s.zero}`}>
         <div className="cs-photo">
@@ -259,6 +227,13 @@ export default function FreeTrialPage() {
         <b aria-hidden="true">0 ₽</b>
       </section>
 
+      <section>
+        <div className="cs-head cs-center">
+          <h2>Урок проведёт преподаватель или методист школы</h2>
+        </div>
+        <Team people={teachers} />
+      </section>
+
       <section id="form" className={`cs-block cs-soft ${s.form}`} data-floating-cta-suppress="true">
         <TrialForm
           intro={
@@ -270,8 +245,8 @@ export default function FreeTrialPage() {
           note={
             <div className={s.note}>
               <p>
-                Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На
-                ночные заявки&nbsp;— с начала следующего рабочего периода.
+                Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На ночные
+                заявки&nbsp;— с начала следующего рабочего периода.
               </p>
               <p>
                 <a href={`tel:${CONTACT_PHONE_TEL}`} className="cs-link">
@@ -292,14 +267,11 @@ export default function FreeTrialPage() {
         />
       </section>
 
-      <section>
-        <div className="cs-head cs-center">
-          <h2>Урок проведёт преподаватель или методист школы</h2>
-        </div>
-        <Team people={teachers} />
-      </section>
-
-      <StudioFaq title="Вопросы о пробном уроке" items={trialFaqs} schemaId="free-trial-faq-schema" />
+      <StudioFaq
+        title="Вопросы о пробном уроке"
+        items={trialFaqs}
+        schemaId="free-trial-faq-schema"
+      />
     </StudioPage>
   );
 }

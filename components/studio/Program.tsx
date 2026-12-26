@@ -50,7 +50,7 @@ export default function Program({ title, tone }: { title: string; tone: ToneName
         ),
         body: `${stage.result} ${stage.topics}`,
       }))}
-      shots={["trainer", "lesson", "summary", "skills"]}
+      shots={["writing", "test", "call", "tablet"]}
       tone={tone}
     />
   );

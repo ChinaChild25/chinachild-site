@@ -14,115 +14,122 @@
 }
 
 :global(.cs) .hero .screens {
-  background: var(--s-lilac);
+  height: clamp(230px, 47vw, 680px);
   margin-top: clamp(33px, 3.04vw, 46px);
-  padding: clamp(17px, 3.8vw, 61px) clamp(17px, 6.84vw, 114px) 0;
-  height: clamp(230px, 46vw, 640px);
+  background: var(--s-lilac);
 }
 
-:global(.cs) .hero .screens img {
+/* Ноутбук в центре, телефоны стоят перед ним по бокам. */
+.screens .a {
   position: absolute;
-  border-radius: 18px;
-  box-shadow: 0 24px 60px -18px rgba(50, 30, 120, .34);
+  bottom: 2%;
+  left: 21%;
+  width: 58%;
 }
 
-:global(.cs) .hero .screens .a {
-  width: 66%;
-  left: 17%;
-  top: 9%;
+.screens .b,
+.screens .c {
+  position: absolute;
+  bottom: -7%;
+  width: 17.5%;
 }
 
-:global(.cs) .hero .screens .b {
-  width: 25%;
-  left: 4%;
-  bottom: 9%;
+.screens .b {
+  left: 8%;
+  rotate: -7deg;
 }
 
-:global(.cs) .hero .screens .c {
-  width: 41%;
-  right: 3.5%;
-  bottom: 13%;
+.screens .c {
+  right: 8%;
+  rotate: 7deg;
 }
 
-:global(.cs) .strokes {
-  background: #efeaff;
-  color: #1f1f1f;
+/* 学 дописывается от раздела к разделу; ноутбук встаёт то справа, то слева. */
+:global(.cs) .story {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 0 clamp(18px, 3.04vw, 46px);
-  gap: clamp(22px, 3.8vw, 61px);
+  gap: clamp(56px, 7vw, 112px);
 }
 
-:global(.cs) .strokes .sheet {
-  position: sticky;
-  top: 90px;
-  height: calc(100vh - 110px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-self: start;
+.story article {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(32px, 5.6vw, 92px);
+  align-items: center;
 }
 
-:global(.cs) .strokes .sheet :global(.cs-hanzi) {
-  width: min(100%, 560px, calc(100vh - 190px));
-  margin: auto;
+.story article:nth-child(even) {
+  grid-template-columns: 7fr 5fr;
 }
 
-:global(.cs) .strokes :global(.cs-hanzi) {
+.story article:nth-child(even) > :first-child {
+  order: 2;
+}
+
+.story article > div:first-child > * + * {
+  margin-top: 18px;
+}
+
+.story :global(.cs-hanzi) {
+  width: clamp(104px, 9.4vw, 148px);
+  padding: 6px;
+  border-radius: 22px;
+  background: #efeaff;
   color: var(--s-violet);
-  background: linear-gradient(#cdbeff 0 0) 50%/2px 100% no-repeat, linear-gradient(#cdbeff 0 0) 50%/100% 2px no-repeat, #fff;
-  border-radius: var(--s-r);
-  padding: 5%;
 }
 
-:global(.cs) .strokes :global(.cs-hanzi) :global(.cs-stroke) {
-  stroke-dasharray: 1.05;
-  stroke-dashoffset: 1.05;
-  transition: stroke-dashoffset .55s cubic-bezier(.45, 0, .3, 1);
+:global(.cs) .story h2 span {
+  color: var(--s-note);
 }
 
-:global(.cs) .strokes article {
-  min-height: 86vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-  padding: 60px 0;
+.story p {
+  max-width: 480px;
 }
 
-:global(.cs) .strokes article:last-child {
-  min-height: 62vh;
+.story ul {
+  max-width: 480px;
+  padding-left: 20px;
 }
 
-:global(.cs) .strokes .strokeNote {
-  color: #6d6785;
-}
-
-:global(.cs) .strokes article h2 span {
-  color: #6b6a67;
-}
-
-:global(.cs) .strokes article h2 {
-  font-size: clamp(27px, 2.66vw, 38px);
-}
-
-:global(.cs) .strokes article p {
-  max-width: 520px;
-}
-
-:global(.cs) .strokes article > img {
-  border-radius: 16px;
-  margin-top: 10px;
-  width: 100%;
-}
-
-:global(.cs) .strokes :global(.cs-more) li {
+.story li {
   margin: 10px 0;
 }
 
-:global(.cs) .strokes :global(.cs-more) ul {
-  padding-left: 20px;
-  max-width: 520px;
+.story [data-scene] {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--s-r);
+}
+
+/* Планшет и телефон стоят внахлёст. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 0.56fr;
+  align-items: end;
+  padding: 3% 4%;
+}
+
+.pair img {
+  width: 100%;
+  rotate: -5deg;
+}
+
+.pair img + img {
+  margin: 0 0 -5% -16%;
+  rotate: 7deg;
+}
+
+.story figure {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+}
+
+.story figure :global(.cs-hanzi) {
+  width: clamp(240px, 27vw, 420px);
+  padding: 18px;
+  border-radius: var(--s-r);
 }
 
 :global(.cs) .ai {
@@ -374,63 +381,34 @@
 
 @media (max-width: 760px) {
   :global(.cs) .hero .screens {
-    height: 360px;
+    height: 104vw;
   }
 
-  :global(.cs) .hero .screens img {
-    border-radius: 12px;
+  .screens .a {
+    bottom: auto;
+    top: 5%;
+    left: 3%;
+    width: 94%;
   }
 
-  :global(.cs) .hero .screens .a {
-    width: 92%;
-    left: 4%;
-    top: 4%;
+  .screens .b,
+  .screens .c {
+    bottom: -34%;
+    width: 40%;
   }
 
-  :global(.cs) .hero .screens .b {
-    width: 44%;
-    left: 4%;
-    bottom: 5%;
-  }
-
-  :global(.cs) .hero .screens .c {
-    right: 4%;
-    bottom: 9%;
-    aspect-ratio: 1.9;
-    object-fit: cover;
-    object-position: 0 100%;
-    width: 58%;
-  }
-
-  :global(.cs) .strokes {
+  .story article,
+  .story article:nth-child(even) {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 26px;
   }
 
-  :global(.cs) .strokes .sheet {
-    top: 70px;
-    height: auto;
-    z-index: 3;
-    background: #efeaff;
-    margin: 0 -20px;
-    padding: 6px 0 0;
-    border-radius: 0 0 24px 24px;
+  .story article:nth-child(even) > :first-child {
+    order: 0;
   }
 
-  :global(.cs) .strokes .sheet :global(.cs-hanzi) {
-    width: 170px;
-    border-radius: 18px;
-  }
-
-  :global(.cs) .strokes article:last-child {
-    min-height: 0;
-    padding-bottom: 60px;
-  }
-
-  :global(.cs) .strokes article {
-    min-height: 70vh;
-    padding: 34px 0;
-    justify-content: flex-start;
+  .story figure {
+    justify-content: start;
   }
 
   :global(.cs) .ai {
@@ -493,12 +471,6 @@
 
   :global(.cs) .spiral p {
     font-size: 16px;
-  }
-
-  :global(.cs) .strokes article > .wide {
-    aspect-ratio: 1.75;
-    object-fit: cover;
-    object-position: 0 100%;
   }
 
   :global(.cs) .practice li :global(.cs-ic) {

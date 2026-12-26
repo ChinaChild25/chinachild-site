@@ -4,13 +4,13 @@ import Link from "next/link";
 import { glue } from "./glue";
 import s from "./tiles.module.css";
 
-/* У каждого курса свой цвет и свой белый лист: чему на нём учат. */
+/* У каждого курса свой цвет и своя картинка прямо на нём: чему здесь учат. */
 const LOOKS: Record<string, { bg: string; fg: string; mark: string; sheet?: ReactNode }> = {
   online: { bg: "#5b45ea", fg: "#ffffff", mark: "#cdbeff" },
   kids: {
     bg: "#d3f56b",
     fg: "#1f1f1f",
-    mark: "#e6f7ae",
+    mark: "#2b3d28",
     sheet: (
       <>
         <b lang="zh" className={s.word}>
@@ -67,7 +67,7 @@ export type CourseTile = {
   href?: string;
 };
 
-/** Мозаика курсов: сверху текст, снизу лист одной высоты у всех плиток. */
+/** Мозаика курсов: сверху текст, снизу картинка одной высоты у всех плиток. */
 export default function CourseTiles({
   items,
   heading: Heading = "h3",

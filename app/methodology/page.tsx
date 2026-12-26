@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
-import { MistakeBlock, StrokeStory } from "@/components/studio/MethodologyParts";
-import { Hanzi, Icon, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
+import { Laptop, Phone, Scene, Tablet } from "@/components/studio/Devices";
+import { MistakeBlock } from "@/components/studio/MethodologyParts";
+import {
+  Hanzi,
+  Icon,
+  StudioFinal,
+  StudioPage,
+  Team,
+  TrialButton,
+} from "@/components/studio/Studio";
 import s from "@/components/studio/methodology.module.css";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
@@ -33,7 +41,10 @@ const aiSignals = [
 ];
 
 const practice = [
-  { icon: "bowl-chop-stick", text: "Диалог в паре: заказать лапшу, уточнить цену, попросить без острого" },
+  {
+    icon: "bowl-chop-stick",
+    text: "Диалог в паре: заказать лапшу, уточнить цену, попросить без острого",
+  },
   { icon: "map-location-star-pin", text: "Роль с носителем: такси, ресепшен, знакомство" },
   { icon: "help-chat-1", text: "Спонтанный вопрос преподавателя без подготовки по учебнику" },
   { icon: "circle-clock", text: "Рассказать о семье, работе и планах за 60 секунд" },
@@ -101,132 +112,105 @@ export default function MethodologyPage() {
         </p>
         <TrialButton source="methodology-hero" course="hsk-preparation" />
         <div className={`cs-block ${s.screens}`}>
-          <Image
-            className={s.a}
-            src="/studio/platform-lesson.webp"
-            alt="Видеоурок в личном кабинете ChinaChild"
-            width={1700}
-            height={967}
-            sizes="(max-width: 760px) 90vw, 960px"
-            priority
-          />
-          <Image
-            className={s.b}
-            src="/studio/platform-write.webp"
-            alt="Тренажёр письма: порядок черт иероглифа 很"
-            width={1300}
-            height={910}
-            sizes="(max-width: 760px) 44vw, 370px"
-          />
-          <Image
-            className={s.c}
-            src="/studio/platform-summary.webp"
-            alt="Резюме прошедшего урока"
-            width={1500}
-            height={411}
-            sizes="(max-width: 760px) 110vw, 600px"
-          />
+          <Laptop className={s.a} screen="lesson" sizes="(max-width: 760px) 96vw, 860px" priority />
+          <Phone className={s.b} screen="writing" sizes="(max-width: 760px) 34vw, 260px" />
+          <Phone className={s.c} screen="progress" sizes="(max-width: 760px) 34vw, 260px" />
         </div>
       </section>
 
-      <StrokeStory hanzi={<Hanzi name="xue" brush label="Иероглиф 学, учиться" />}>
-        <article data-n="3">
-          <h2>
-            Один логин <span>вместо пяти ссылок</span>
-          </h2>
-          <p>
-            Занятие, расписание, сообщения, домашка, записи и тренажёр живут в одном личном кабинете.
-            Меньше трения&nbsp;— больше регулярности.
-          </p>
-          <details className="cs-more">
-            <summary>Что внутри кабинета</summary>
-            <ul>
-              <li>
-                Звонок открывается в браузере: не нужно ставить Zoom, искать ссылку в мессенджере и
-                терять урок из-за обновления приложения
-              </li>
-              <li>
-                Вопрос по домашке, фото иероглифа, голосовое с тонами и перенос занятия остаются в
-                одном учебном чате с куратором и преподавателем
-              </li>
-              <li>
-                Расписание синхронизируется с Google Calendar и напоминает о занятии заранее, это
-                снижает пропуски, особенно у школьников
-              </li>
-            </ul>
-          </details>
-          <Image
-            className={s.wide}
-            src="/studio/platform-schedule.webp"
-            alt="Расписание занятий в кабинете"
-            width={1500}
-            height={405}
-            sizes="(max-width: 760px) 90vw, 620px"
-          />
+      <section className={s.story}>
+        <article>
+          <div>
+            <Hanzi name="xue" written={3} />
+            <h2>
+              Один логин <span>вместо пяти ссылок</span>
+            </h2>
+            <p>
+              Занятие, расписание, сообщения, домашка, записи и тренажёр живут в одном личном
+              кабинете. Меньше трения&nbsp;— больше регулярности.
+            </p>
+            <details className="cs-more">
+              <summary>Что внутри кабинета</summary>
+              <ul>
+                <li>
+                  Звонок открывается в браузере: не нужно ставить Zoom, искать ссылку в мессенджере
+                  и терять урок из-за обновления приложения
+                </li>
+                <li>
+                  Вопрос по домашке, фото иероглифа, голосовое с тонами и перенос занятия остаются в
+                  одном учебном чате с куратором и преподавателем
+                </li>
+                <li>
+                  Расписание синхронизируется с Google Calendar и напоминает о занятии заранее, это
+                  снижает пропуски, особенно у школьников
+                </li>
+              </ul>
+            </details>
+          </div>
+          <Laptop screen="schedule" sizes="(max-width: 760px) 96vw, 860px" />
         </article>
-        <article data-n="5">
-          <h2>
-            Каждый урок <span>можно пересмотреть</span>
-          </h2>
-          <p>
-            После занятия HD-запись попадает в кабинет: объяснение грамматики, своя ошибка в тоне или
-            диалог с носителем перед экзаменом.
-          </p>
-          <Image
-            className={s.wide}
-            src="/studio/platform-summary.webp"
-            alt="Разбор прошедшего урока в кабинете"
-            width={1500}
-            height={411}
-            sizes="(max-width: 760px) 90vw, 620px"
-          />
+        <article>
+          <div>
+            <Hanzi name="xue" written={5} />
+            <h2>
+              Каждый урок <span>можно пересмотреть</span>
+            </h2>
+            <p>
+              После занятия HD-запись попадает в кабинет: объяснение грамматики, своя ошибка в тоне
+              или диалог с носителем перед экзаменом.
+            </p>
+          </div>
+          <Scene name="lap" sizes="(max-width: 760px) 96vw, 860px" />
         </article>
-        <article data-n="7">
-          <h2>
-            30 минут в день <span>между уроками</span>
-          </h2>
-          <p>
-            Большинство учеников тормозит не на уроке, а между уроками: два дня ничего не делал,
-            забыл слова, пришёл снова начинать с нуля. Поэтому тренажёр встроен в платформу.
-          </p>
-          <details className="cs-more">
-            <summary>Что в тренажёре</summary>
-            <ul>
-              <li>
-                Тоны через микрофон: видно, где тон пошёл вверх, провалился или стал русским
-                ударением
-              </li>
-              <li>
-                Иероглифы от руки: проверяется не только форма, но и порядок черт&nbsp;— неправильная
-                моторика потом мешает скорости письма
-              </li>
-              <li>
-                AI-собеседник: ресторан, дорога, знакомство, покупка билета. Говорите вслух, получаете
-                ответ и видите, что повторить завтра
-              </li>
-            </ul>
-          </details>
-          <Image
-            src="/studio/platform-write.webp"
-            alt="Тренажёр письма: порядок черт иероглифа 很"
-            width={1300}
-            height={910}
-            sizes="(max-width: 760px) 90vw, 620px"
-          />
+        <article>
+          <div>
+            <Hanzi name="xue" written={7} />
+            <h2>
+              30 минут в день <span>между уроками</span>
+            </h2>
+            <p>
+              Большинство учеников тормозит не на уроке, а между уроками: два дня ничего не делал,
+              забыл слова, пришёл снова начинать с нуля. Поэтому тренажёр встроен в платформу.
+            </p>
+            <details className="cs-more">
+              <summary>Что в тренажёре</summary>
+              <ul>
+                <li>
+                  Тоны через микрофон: видно, где тон пошёл вверх, провалился или стал русским
+                  ударением
+                </li>
+                <li>
+                  Иероглифы от руки: проверяется не только форма, но и порядок черт&nbsp;—
+                  неправильная моторика потом мешает скорости письма
+                </li>
+                <li>
+                  AI-собеседник: ресторан, дорога, знакомство, покупка билета. Говорите вслух,
+                  получаете ответ и видите, что повторить завтра
+                </li>
+              </ul>
+            </details>
+          </div>
+          <div className={s.pair}>
+            <Tablet sizes="(max-width: 760px) 60vw, 480px" />
+            <Phone screen="words" sizes="(max-width: 760px) 40vw, 280px" />
+          </div>
         </article>
-        <article data-n="8">
-          <h2>
-            Последняя черта: <span>живая речь</span>
-          </h2>
-          <p>
-            На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
-            исправление и снова произносить.
-          </p>
-          <p className={s.strokeNote}>
-            <b lang="zh">学</b> xué, учиться
-          </p>
+        <article>
+          <div>
+            <h2>
+              Последняя черта: <span>живая речь</span>
+            </h2>
+            <p>
+              На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
+              исправление и снова произносить.
+            </p>
+          </div>
+          <figure>
+            <Hanzi name="xue" label="Иероглиф 学, учиться" />
+            <figcaption>xué, учиться</figcaption>
+          </figure>
         </article>
-      </StrokeStory>
+      </section>
 
       <MistakeBlock>
         <h2>
@@ -235,9 +219,7 @@ export default function MethodologyPage() {
         <div className={s.phrase} lang="zh">
           请问，<mark>去</mark>火车站怎么走？
         </div>
-        <p className={s.ru}>
-          Qǐngwèn, qù huǒchēzhàn zěnme zǒu? Подскажите, как пройти на вокзал?
-        </p>
+        <p className={s.ru}>Qǐngwèn, qù huǒchēzhàn zěnme zǒu? Подскажите, как пройти на вокзал?</p>
         <div className={s.mistake}>
           <div>
             <small>Прозвучало</small>русское «чу»
@@ -258,8 +240,9 @@ export default function MethodologyPage() {
             ))}
           </ul>
           <p>
-            Каждый урок записывается и транскрибируется, на основе разбора меняется домашнее задание.
-            А куратор видит подсказку: начать следующий урок с короткой фонетической разминки.
+            Каждый урок записывается и транскрибируется, на основе разбора меняется домашнее
+            задание. А куратор видит подсказку: начать следующий урок с короткой фонетической
+            разминки.
           </p>
         </details>
       </MistakeBlock>
@@ -297,8 +280,8 @@ export default function MethodologyPage() {
           <div>
             <h2>В мини-группе до 5 человек говорит каждый</h2>
             <p className="cs-lead">
-              Это методическое решение, а не формат «подешевле»: 70% урока&nbsp;— практика. В группе на
-              30–50 человек ученик слушает вебинар, здесь у каждого есть время говорить.
+              Это методическое решение, а не формат «подешевле»: 70% урока&nbsp;— практика. В группе
+              на 30–50 человек ученик слушает вебинар, здесь у каждого есть время говорить.
             </p>
           </div>
           <ul>

@@ -1,0 +1,33 @@
+.laptop {
+  position: relative;
+  aspect-ratio: 1500 / 1241;
+}
+
+.laptop img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* Дисплей внутри корпуса. */
+.laptop > div {
+  position: absolute;
+  top: 3.05%;
+  left: 9.6%;
+  width: 82.2%;
+  height: 64.5%;
+}
+
+.phone {
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 22px 34px rgb(31 31 31 / 0.2));
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

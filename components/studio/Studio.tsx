@@ -209,21 +209,21 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
-/** Плоский иероглиф из настоящих черт. brush — черты пишутся кистью по порядку. */
+/** Плоский иероглиф из настоящих черт. written — сколько черт уже написано, остальные бледные. */
 export function Hanzi({
   name,
-  brush,
+  written = Infinity,
   label,
   className,
   style,
 }: {
   name: StrokeName;
-  brush?: boolean;
+  written?: number;
   label?: string;
   className?: string;
   style?: CSSProperties;
 }) {
-  const { s: outlines, m: medians } = STROKES[name];
+  const { s: outlines } = STROKES[name];
   return (
     <div
       className={className ? `cs-hanzi ${className}` : "cs-hanzi"}
@@ -232,39 +232,16 @@ export function Hanzi({
     >
       <svg viewBox="0 0 1024 1024" aria-hidden="true">
         <g transform="translate(0 900) scale(1 -1)">
-          {brush ? (
-            <>
-              {outlines.map((d) => (
-                <path key={d} d={d} fill="currentColor" opacity=".12" />
-              ))}
-              <defs>
-                {outlines.map((d, index) => (
-                  <clipPath key={d} id={`cs-${name}-${index}`}>
-                    <path d={d} />
-                  </clipPath>
-                ))}
-              </defs>
-              {medians.map((line, index) => (
-                <path
-                  key={outlines[index]}
-                  className="cs-stroke"
-                  data-n={index + 1}
-                  clipPath={`url(#cs-${name}-${index})`}
-                  d={`M${line.map((point) => point.join(" ")).join("L")}`}
-                  pathLength={1}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={150}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              ))}
-            </>
-          ) : (
-            outlines.map((d, index) => (
-              <path key={d} className="cs-stroke" data-n={index + 1} d={d} fill="currentColor" />
-            ))
-          )}
+          {outlines.map((d, index) => (
+            <path
+              key={d}
+              className="cs-stroke"
+              data-n={index + 1}
+              d={d}
+              fill="currentColor"
+              opacity={index < written ? undefined : 0.12}
+            />
+          ))}
         </g>
       </svg>
     </div>

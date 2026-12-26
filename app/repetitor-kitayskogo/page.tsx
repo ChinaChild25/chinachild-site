@@ -258,7 +258,7 @@ export default function RepetitorPage() {
         title="Четыре шага до первого урока"
         lead="От заявки до первого занятия обычно проходит 2–3 рабочих дня: ровно столько, чтобы согласовать время и подобрать репетитора под цель."
         items={steps}
-        shots={["hours", "lesson", "schedule", "skills"]}
+        shots={["hours", "duo", "pocket", "table"]}
         tone="orange"
       />
 

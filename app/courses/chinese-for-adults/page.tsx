@@ -209,32 +209,6 @@ export default function ChineseForAdultsPage() {
         lead="Живые занятия плюс 20–30 минут тренажёра в день. Этот ритм реально совместить с работой, а HSK 1–2 проходится примерно за полгода."
       />
 
-      <section className={`cs-block cs-on ${s.gives}`}>
-        <div className={s.givesText}>
-          <h2>Что даёт курс китайского для взрослых с нуля</h2>
-          <div>
-            <p className="cs-lead">
-              Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
-              не нужно&nbsp;— мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
-            </p>
-            <p>
-              Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
-              диалоги и чтение коротких текстов с опорой на пиньинь.
-            </p>
-          </div>
-        </div>
-        <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
-        <ol className={s.phrases}>
-          {milestones.map((item) => (
-            <li key={item.hanzi}>
-              <b lang="zh">{item.hanzi}</b>
-              <i>{item.pinyin}</i>
-              {item.ru}
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className={s.who}>
         <div className={s.image}>
           <Image
@@ -261,6 +235,32 @@ export default function ChineseForAdultsPage() {
         </div>
       </section>
 
+      <section className={`cs-block cs-on ${s.gives}`}>
+        <div className={s.givesText}>
+          <h2>Что даёт курс китайского для взрослых с нуля</h2>
+          <div>
+            <p className="cs-lead">
+              Лицензированная программа HSK 1–2 ведёт вас от первого тона до простого разговора. Базы
+              не нужно&nbsp;— мы начинаем с пиньиня и объясняем китайский через привычную русскую логику.
+            </p>
+            <p>
+              Фонетика, тоны, базовые иероглифы, грамматика и говорение: вы выходите на бытовые
+              диалоги и чтение коротких текстов с опорой на пиньинь.
+            </p>
+          </div>
+        </div>
+        <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
+        <ol className={s.phrases}>
+          {milestones.map((item) => (
+            <li key={item.hanzi}>
+              <b lang="zh">{item.hanzi}</b>
+              <i>{item.pinyin}</i>
+              <span>{item.ru}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className={s.promise}>
         <h2>
           Ищете «китайский за 30 дней»? <span>Это не к нам</span>
@@ -280,7 +280,7 @@ export default function ChineseForAdultsPage() {
         title="Как устроены занятия"
         lead="От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без установки Zoom; записи уроков и тренажёры хранятся в личном кабинете."
         items={steps}
-        shots={["hours", "lesson", "schedule", "trainer"]}
+        shots={["hours", "test", "window", "practice"]}
         tone="violet"
       />
 

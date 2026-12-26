@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Image from "next/image";
 import { glue } from "./glue";
 import { say } from "./voice";
+import { Laptop, LaptopScreen, type ScreenName } from "./Devices";
 import s from "./online.module.css";
 
 const WORDS = [
@@ -70,7 +70,8 @@ export function FirstWords() {
 export type Screen = {
   title: string;
   text: ReactNode;
-  image: { src: string; alt: string; width: number; height: number };
+  screen: ScreenName;
+  alt: string;
 };
 
 /** Возможности платформы: выбранный пункт показывает свой экран кабинета. */
@@ -91,16 +92,18 @@ export function Screens({ items, color }: { items: readonly Screen[]; color: str
         ))}
       </ul>
       <div className={s.stage} style={{ background: color }}>
-        {items.map((item, index) => (
-          <Image
-            key={item.title}
-            {...item.image}
-            alt={item.image.alt}
-            data-active={index === active}
-            aria-hidden={index !== active}
-            sizes="(max-width: 760px) 92vw, 820px"
-          />
-        ))}
+        <Laptop sizes="(max-width: 760px) 92vw, 780px">
+          {items.map((item, index) => (
+            <LaptopScreen
+              key={item.title}
+              screen={item.screen}
+              alt={item.alt}
+              data-active={index === active}
+              aria-hidden={index !== active}
+              sizes="(max-width: 760px) 80vw, 680px"
+            />
+          ))}
+        </Laptop>
       </div>
     </div>
   );
