@@ -151,23 +151,25 @@ export function HskTestProvider({ children }: { children: ReactNode }) {
 
   // Hydrate once.
   useEffect(() => {
+    // A first visit is dispatched too: the pages wait for the render with `hydrated`.
+    let restore: HskTestState = { ...initialState };
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as HskTestState;
         // We don't restore in-progress test (questions may differ between
         // visits). Only the last result + name persists.
-        const restore: HskTestState = {
+        restore = {
           ...initialState,
           name: parsed.name ?? "",
           result: parsed.result ?? null,
         };
-        dispatch({ type: "hydrate", value: restore });
       }
     } catch {
       // localStorage may throw in private mode — ignore.
     }
     hydratedRef.current = true;
+    dispatch({ type: "hydrate", value: restore });
   }, []);
 
   // Persist on each change after hydration.

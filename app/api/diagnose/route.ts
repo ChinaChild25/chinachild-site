@@ -1,6 +1,7 @@
+import { aiRequestAllowed } from "@/lib/diagnostic/ai-limit";
 import { hasOpenAIKey, streamChat } from "@/lib/diagnostic/openai-server";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 interface DiagnosePayload {
@@ -117,7 +118,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "invalid payload" }, { status: 400 });
   }
 
-  if (!hasOpenAIKey()) {
+  if (!hasOpenAIKey() || !(await aiRequestAllowed(req))) {
     return fallbackResponse(payload);
   }
 

@@ -266,6 +266,8 @@ async function main() {
       }
     } catch (err) {
       console.error(`✗ ${path.basename(file)}: ${err.message ?? err}`);
+      // Without audio the build of the site fails later, so the article must stay in the queue.
+      process.exitCode = 1;
     }
   }
   if (CHECK_ONLY && totalGenerated > 0) {

@@ -50,6 +50,8 @@ test("contact responses distinguish persisted leads from spam decoys and legacy 
 
 test("form-age and honeypot checks use the form availability timestamp", () => {
   const now = 2_000;
+  // A visitor's clock that runs ahead must not cost the school an application.
+  assert.equal(isSpamPayload({ form_started_at: String(now + 300_000) }, now), false);
   assert.equal(
     isSpamPayload({ form_started_at: String(now - 1_000) }, now),
     false,

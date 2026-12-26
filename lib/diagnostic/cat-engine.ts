@@ -134,8 +134,8 @@ export function updateAbility(
   const diff = question.difficulty;
   const delta = diff - state.ability;
 
-  // Базовый сдвиг
-  const expected = 1 / (1 + Math.exp(-delta * 1.2));
+  // Базовый сдвиг. Чем вопрос сложнее текущей θ, тем меньше ожидаемый успех.
+  const expected = 1 / (1 + Math.exp(delta * 1.2));
   const observed = score; // 0..1
   const step = (observed - expected) * 0.55 * Math.max(state.standardError, 0.5);
 

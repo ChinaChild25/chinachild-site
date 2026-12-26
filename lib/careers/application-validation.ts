@@ -1,4 +1,5 @@
-const CANDIDATE_NAME_REGEX = /^(?=.{2,60}$)[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+/** From two letters; a Chinese surname or name is often one character. */
+const CANDIDATE_NAME_REGEX = /^(?=.{2,60}$|\p{Script=Han}$)[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
 
 export {
   isValidEmail,

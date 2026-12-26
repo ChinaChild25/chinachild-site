@@ -284,11 +284,11 @@ export default function CareerApplicationForm({ careerSlug }: { careerSlug: stri
         <div className={styles.profileFields}>
           <div className={styles.field}>
             <label className={styles.label} htmlFor={firstNameId}>Имя</label>
-            <input id={firstNameId} name="first_name" type="text" required minLength={2} maxLength={60} autoComplete="given-name" className={styles.input} value={firstName} onChange={(event) => setFirstName(event.target.value)} aria-invalid={(Boolean(firstName) && !validFirstName) || error?.field === "first_name" || undefined} />
+            <input id={firstNameId} name="first_name" type="text" required maxLength={60} autoComplete="given-name" className={styles.input} value={firstName} onChange={(event) => setFirstName(event.target.value)} aria-invalid={(Boolean(firstName) && !validFirstName) || error?.field === "first_name" || undefined} />
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor={lastNameId}>Фамилия</label>
-            <input id={lastNameId} name="last_name" type="text" required minLength={2} maxLength={60} autoComplete="family-name" className={styles.input} value={lastName} onChange={(event) => setLastName(event.target.value)} aria-invalid={(Boolean(lastName) && !validLastName) || error?.field === "last_name" || undefined} />
+            <input id={lastNameId} name="last_name" type="text" required maxLength={60} autoComplete="family-name" className={styles.input} value={lastName} onChange={(event) => setLastName(event.target.value)} aria-invalid={(Boolean(lastName) && !validLastName) || error?.field === "last_name" || undefined} />
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor={phoneId}>Телефон для связи</label>

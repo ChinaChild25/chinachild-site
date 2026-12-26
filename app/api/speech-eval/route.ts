@@ -1,6 +1,7 @@
+import { aiRequestAllowed } from "@/lib/diagnostic/ai-limit";
 import { completeJson, hasOpenAIKey } from "@/lib/diagnostic/openai-server";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 interface SpeechPayload {
@@ -62,7 +63,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "invalid payload" }, { status: 400 });
   }
 
-  if (!hasOpenAIKey()) {
+  if (!hasOpenAIKey() || !(await aiRequestAllowed(req))) {
     return Response.json({ ok: true, eval: localFallback(payload) });
   }
 
@@ -83,6 +84,8 @@ export async function POST(req: Request) {
         },
       ],
     });
+    // An answer without a number would break the whole estimate of the level.
+    if (!Number.isFinite(result.score)) throw new Error("score is not a number");
     return Response.json({ ok: true, eval: result });
   } catch (err) {
     console.error("[speech-eval] OpenAI failure", err);

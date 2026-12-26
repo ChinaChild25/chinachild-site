@@ -132,6 +132,13 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
   const [verdict, setVerdict] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const [supported, setSupported] = useState(true);
+  // «Пропустить» работает и во время оценки: поздняя оценка не должна ответить на вопрос второй раз.
+  const answeredRef = useRef<string | null>(null);
+  const answerOnce = (correct: boolean, score: number) => {
+    if (answeredRef.current === question.id) return;
+    answeredRef.current = question.id;
+    onAnswer(correct, score);
+  };
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -194,10 +201,10 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
       const correct = evalRes.score >= 0.6;
       // короткая пауза для драматургии
       await new Promise((r) => setTimeout(r, 600));
-      onAnswer(correct, evalRes.score);
+      answerOnce(correct, evalRes.score);
     } catch {
       // на ошибку — отдаём ответ как неверный, но без скоринга
-      onAnswer(false, 0.2);
+      answerOnce(false, 0.2);
     } finally {
       setEvaluating(false);
     }
@@ -248,7 +255,7 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
         disabled={!transcript || evaluating}
         primaryLabel="Оценить"
         onSubmit={submit}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => answerOnce(false, 0)}
       />
     </div>
   );

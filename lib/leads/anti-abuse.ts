@@ -20,8 +20,10 @@ export function isSpamPayload(
   }
 
   if (typeof body.form_started_at === "string") {
-    const startedAt = Number(body.form_started_at);
-    if (Number.isFinite(startedAt) && now - startedAt < 800) return true;
+    // The start comes from the visitor's clock. If that clock runs ahead, the age is negative and
+    // says nothing about speed: such an application must not be lost.
+    const age = now - Number(body.form_started_at);
+    if (age >= 0 && age < 800) return true;
   }
 
   return false;

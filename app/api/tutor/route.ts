@@ -1,6 +1,7 @@
+import { aiRequestAllowed } from "@/lib/diagnostic/ai-limit";
 import { hasOpenAIKey, streamChat, type ChatMessage } from "@/lib/diagnostic/openai-server";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 interface TutorPayload {
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "invalid payload" }, { status: 400 });
   }
 
-  if (!hasOpenAIKey()) return fallback();
+  if (!hasOpenAIKey() || !(await aiRequestAllowed(req))) return fallback();
 
   const safeHistory = payload.history.slice(-12); // last 6 turns
   const messages: ChatMessage[] = [

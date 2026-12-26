@@ -34,7 +34,8 @@ export default function AnalyticsEvents() {
       } else if (href.startsWith("mailto:")) {
         trackEvent("email_click", { href, path: window.location.pathname });
       } else if (/wa\.me|whatsapp\.com/i.test(href)) {
-        trackEvent("whatsapp_click", { href, path: window.location.pathname });
+        // The text of the link holds the personal code of the application: only the address is counted.
+        trackEvent("whatsapp_click", { href: href.split("?")[0], path: window.location.pathname });
       }
     };
 

@@ -17,6 +17,8 @@ const ROOT = process.cwd();
 test("career contact validation rejects malformed submissions", () => {
   assert.equal(isValidCandidateName("Анна-Мария"), true);
   assert.equal(isValidCandidateName("12345"), false);
+  assert.equal(isValidCandidateName("王"), true);
+  assert.equal(isValidCandidateName("А"), false);
   assert.equal(normalizePhone("+7 (999) 123-45-67"), "+79991234567");
   assert.equal(normalizePhone("8 495 123-45-67"), "+74951234567");
   assert.equal(normalizePhone("+36 70 789 3622"), "+36707893622");
