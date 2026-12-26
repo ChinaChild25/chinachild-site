@@ -116,7 +116,11 @@ export default function RelatedLinks({ items = defaultItems }: { items?: LinkIte
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="section-title">Перейти к разделу</h2>
         <p className="section-description">
-          Выберите направление — программы, расписание и цены ChinaChild собраны по разделам.
+          Все{" "}
+          <Link href="/courses" className="underline! underline-offset-4">
+            курсы китайского языка
+          </Link>
+          , расписание и цены ChinaChild собраны по разделам.
         </p>
       </div>
       <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

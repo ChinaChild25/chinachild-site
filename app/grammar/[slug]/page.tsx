@@ -158,6 +158,17 @@ export default async function GrammarArticlePage({ params }: Props) {
             <p className="mt-3 text-base leading-7 text-white/85">
               В личном кабинете доступны интерактивные упражнения, аудио и карточки SRS — закрепите тему за неделю.
             </p>
+            <p className="mt-3 text-base leading-7 text-white/85">
+              С преподавателем правило быстрее переходит в речь: посмотрите{" "}
+              <Link href="/courses" prefetch={false} className="text-white underline! underline-offset-4">
+                курсы китайского языка
+              </Link>{" "}
+              или{" "}
+              <Link href="/repetitor-kitayskogo" prefetch={false} className="text-white underline! underline-offset-4">
+                занятия с репетитором
+              </Link>
+              .
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={platformLinks.grammarArticle(article.slug)}

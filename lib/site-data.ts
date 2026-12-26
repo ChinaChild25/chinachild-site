@@ -840,7 +840,7 @@ export const faqs: FaqItem[] = [
 ];
 
 export const footerLinks = [
-  { title: "Все курсы", href: "/courses" },
+  { title: "Курсы китайского языка", href: "/courses" },
   { title: "Репетитор китайского", href: "/repetitor-kitayskogo" },
   { title: "Китайский с нуля", href: "/learn/beginners" },
   { title: "Экзамен HSK", href: "/learn/hsk" },
@@ -850,7 +850,7 @@ export const footerLinks = [
   { title: "Взрослым с нуля", href: "/courses/chinese-for-adults" },
   { title: "Бизнес-китайский", href: "/courses/business-chinese" },
   { title: "Обучение сотрудников", href: "/corporate" },
-  { title: "Онлайн-курсы", href: "/courses/online-chinese" },
+  { title: "Китайский онлайн", href: "/courses/online-chinese" },
   { title: "Цены", href: "/price" },
   { title: "Бесплатный пробный", href: "/free-trial" },
   { title: "Города", href: "/cities" },
