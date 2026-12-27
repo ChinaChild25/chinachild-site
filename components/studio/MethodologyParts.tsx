@@ -1,42 +1,76 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { say } from "./voice";
+import { ChoiceChips } from "./chips";
 import s from "./methodology.module.css";
 
-/** Линия голоса: третий тон проваливается и поднимается, первый держится ровно. */
-const ATTEMPTS = [
-  { who: "Вы сказали", hanzi: "马", pinyin: "mǎ", means: "лошадь", line: "M16 62C84 70 112 150 184 150S318 112 384 22" },
-  { who: "Преподаватель поправил", hanzi: "妈", pinyin: "mā", means: "мама", line: "M16 40H384" },
-  { who: "Вы повторили", hanzi: "妈", pinyin: "mā", means: "мама", line: "M16 58C70 34 120 40 180 40H384" },
+const SAID = [
+  { value: "said", label: "Как сказал ученик" },
+  { value: "fixed", label: "Как поправил преподаватель" },
 ] as const;
 
-export function VoiceLines() {
+/**
+ * Фраза собрана из фигур. Русский порядок слов рассыпается, после правки 见面
+ * перелетает в конец, половинки сходятся, а между словами встаёт 跟.
+ */
+export function Phrase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"said" | "fixed">("said");
+
+  useEffect(() => {
+    if (!ref.current) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        timer = window.setTimeout(() => setState("fixed"), 1300);
+      },
+      { threshold: 0.75 },
+    );
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  const fixed = state === "fixed";
   return (
-    <ol className={s.voices}>
-      {ATTEMPTS.map(({ who, hanzi, pinyin, means, line }) => (
-        <li key={who}>
-          <button
-            type="button"
-            onClick={(event) => say(hanzi, event.currentTarget)}
-            aria-label={`${who}: ${pinyin}, ${means}. Послушать`}
-          >
-            <svg viewBox="0 0 400 172" aria-hidden="true">
-              <path d={line} pathLength={1} />
-            </svg>
-            <span className={s.said}>
-              <b lang="zh">{hanzi}</b>
-              <span>
-                {who}
-                <em>
-                  {pinyin}, {means}
-                </em>
-              </span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+    <div className={s.scene} data-state={state}>
+      <div className={s.stage} ref={ref}>
+        <div className={s.words} role="img" aria-label={fixed ? "我跟朋友见面" : "我见面朋友"}>
+          <div className={`${s.word} ${s.me}`}>
+            <b lang="zh">我</b>
+            <small>wǒ, я</small>
+          </div>
+          <div className={`${s.word} ${s.friend}`}>
+            <b lang="zh">朋</b>
+            <b lang="zh">友</b>
+            <small>péngyou, друг</small>
+          </div>
+          <div className={`${s.word} ${s.meet}`}>
+            <div>
+              <b lang="zh">见</b>
+              <b lang="zh">面</b>
+            </div>
+            <small>jiànmiàn, встречаться</small>
+          </div>
+          <div className={`${s.word} ${s.with}`}>
+            <b lang="zh">跟</b>
+            <small>gēn, с</small>
+          </div>
+        </div>
+      </div>
+      <div className={s.under}>
+        <ChoiceChips options={SAID} value={state} onChange={setState} label="Фраза до и после правки" />
+        <p aria-live="polite">
+          {fixed
+            ? "По-китайски сначала «с другом», а встреча в конце. Теперь повторите вслух сами."
+            : "Слова верные, а порядок русский: «я встречаюсь с другом»."}
+        </p>
+      </div>
+    </div>
   );
 }
 

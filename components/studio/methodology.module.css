@@ -94,114 +94,200 @@
   max-width: 560px;
 }
 
-.voices {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3.4vw, 56px);
-  margin-top: clamp(32px, 4vw, 60px);
+/* Фраза из фигур. Единица длины 1em равна одному знаку, вся строка — 5,66em. */
+.stage {
+  margin-top: clamp(40px, 5vw, 76px);
+  container-type: inline-size;
 }
 
-.voices li {
-  --line: var(--s-orange);
+.words {
+  --go: 1.05s cubic-bezier(0.6, 0, 0.12, 1);
+  position: relative;
+  height: calc(1em + 56px);
+  font-size: 17.66cqw;
 }
 
-.voices li:nth-child(2) {
-  --line: var(--s-violet);
-}
-
-.voices li:nth-child(3) {
-  --line: #a9d62c;
-}
-
-:global(html[data-theme="dark"]) .voices li:nth-child(2) {
-  --line: var(--s-lilac);
-}
-
-.voices button {
-  display: block;
-  width: 100%;
-}
-
-.voices svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
-.voices path {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 26;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  transition: stroke-width var(--s-t) var(--s-out);
-}
-
-.hint {
-  margin-top: 28px;
-  color: var(--s-note);
-  font-size: 16px;
-}
-
-.said {
+.word {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 18px;
+  translate: calc(var(--x) * 1em) calc(var(--y, 0) * (1em + 56px));
+  transition: translate var(--go);
+}
+
+.word b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  /* Знак занимает 58% своей фигуры. */
+  width: 1.724em;
+  height: 1.724em;
+  border-radius: 50%;
+  color: #1f1f1f;
+  font-size: 0.58em;
+  font-weight: 700;
+}
+
+.word small {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  width: 100%;
   color: var(--s-note);
   font-size: 17px;
   line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.said b {
-  flex: none;
-  color: var(--s-fg);
-  font-size: clamp(76px, 7.6vw, 112px);
-  line-height: 1;
+.me {
+  --x: 0;
 }
 
-.said em {
-  display: block;
-  margin-top: 4px;
-  color: var(--s-fg);
-  font-size: clamp(22px, 2vw, 30px);
-  font-style: normal;
-  letter-spacing: -0.03em;
+.me b {
+  background: var(--s-sky);
 }
 
-@media (hover: hover) {
-  .voices button:hover path {
-    stroke-width: 32;
+/* Друзья: два круга заходят друг на друга. */
+.friend {
+  --x: 3.24;
+}
+
+.friend b {
+  background: var(--s-pink);
+}
+
+.friend b + b {
+  margin-left: -0.276em;
+  background: var(--s-lilac);
+  mix-blend-mode: multiply;
+}
+
+/* Встреча: две половинки врозь, после правки смыкаются. */
+.meet {
+  --x: 1.06;
+}
+
+.meet > div {
+  display: flex;
+}
+
+.meet b {
+  background: var(--s-orange);
+  transition: translate var(--go), rotate var(--go), background-color 0.5s 0.55s, color 0.5s 0.55s;
+}
+
+.meet b:first-child {
+  border-radius: 0.862em 0 0 0.862em;
+  rotate: -9deg;
+}
+
+.meet b:last-child {
+  border-radius: 0 0.862em 0.862em 0;
+  rotate: 11deg;
+  translate: 0.2em 0.09em;
+}
+
+.with {
+  --x: 1.06;
+  padding-block: 0.18em;
+}
+
+.with b {
+  width: 1.684em;
+  height: 1.684em;
+  background: var(--s-lime);
+  font-size: 0.38em;
+}
+
+.with small {
+  top: calc(100% + 14px);
+}
+
+.with b,
+.with small {
+  opacity: 0;
+  transition: opacity 0.2s, translate 0.35s var(--s-out), scale 0.35s var(--s-out);
+}
+
+.with b {
+  scale: 0.6;
+  translate: 0 -1.8em;
+}
+
+.scene[data-state="fixed"] .friend {
+  --x: 1.76;
+}
+
+.scene[data-state="fixed"] .meet {
+  --x: 3.66;
+}
+
+.scene[data-state="fixed"] .meet b {
+  background: var(--s-violet);
+  color: #fff;
+  rotate: 0deg;
+  translate: 0 0;
+}
+
+/* Нахлёст в пиксель убирает шов между сомкнутыми половинками. */
+.meet b:last-child {
+  margin-left: -1px;
+}
+
+.scene[data-state="fixed"] .with :is(b, small) {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition: opacity 0.25s 0.6s, translate 0.75s 0.6s cubic-bezier(0.34, 1.45, 0.5, 1),
+    scale 0.75s 0.6s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+/* 见面 перелетает через соседей по дуге. */
+.scene[data-state="fixed"] .meet > div {
+  animation: hop 1.05s ease-in-out;
+}
+
+/* Подпись гаснет в полёте, чтобы не наехать на соседнюю. */
+.scene[data-state="fixed"] .meet small {
+  animation: fade 1.05s;
+}
+
+@keyframes fade {
+  15%,
+  75% {
+    opacity: 0;
   }
 }
 
-/* Линия прочерчивается по ходу прокрутки, а при нажатии ещё раз вместе с голосом. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .voices path {
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: cover 14% cover 34%;
-    }
-
-    .voices li:nth-child(2) path {
-      animation-range: cover 22% cover 42%;
-    }
-
-    .voices li:nth-child(3) path {
-      animation-range: cover 30% cover 50%;
-    }
-  }
-
-  .voices li button[data-playing] path {
-    animation: draw 0.75s cubic-bezier(0.4, 0, 0.3, 1) both;
-    animation-timeline: auto;
+@keyframes hop {
+  50% {
+    transform: translateY(-0.2em) rotate(4deg);
   }
 }
 
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.under button:not([aria-pressed="true"]) {
+  background: var(--s-soft);
+}
+
+.under p {
+  color: var(--s-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .word :is(div, b, small) {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -459,18 +545,32 @@
     min-height: 0;
   }
 
-  .voices {
-    grid-template-columns: 1fr;
-    gap: 34px;
+  /* На телефоне фраза идёт в две строки. */
+  .words {
+    height: calc(2em + 112px);
+    font-size: 27.8cqw;
   }
 
-  .voices svg {
-    width: 78%;
+  .word small {
+    font-size: 16px;
   }
 
-  /* Ровной линии не нужно место под провал. */
-  .voices li:nth-child(n + 2) svg {
-    margin-bottom: -20%;
+  .friend {
+    --x: 0;
+    --y: 1;
+  }
+
+  .scene[data-state="fixed"] .friend {
+    --y: 0;
+  }
+
+  .scene[data-state="fixed"] .meet {
+    --x: 1.6;
+    --y: 1;
+  }
+
+  .under p {
+    min-height: 3lh;
   }
 
   .hero > div {

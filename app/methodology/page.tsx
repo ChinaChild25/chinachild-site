@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { Laptop, Phone, Scene, Tablet } from "@/components/studio/Devices";
-import { MistakeBlock, VoiceLines } from "@/components/studio/MethodologyParts";
+import { MistakeBlock, Phrase } from "@/components/studio/MethodologyParts";
 import {
   Icon,
   StudioFinal,
@@ -200,8 +200,7 @@ export default function MethodologyPage() {
             исправление и снова произносить.
           </p>
         </div>
-        <VoiceLines />
-        <p className={s.hint}>Нажмите на линию и послушайте, как тон меняет слово</p>
+        <Phrase />
       </section>
 
       <MistakeBlock>

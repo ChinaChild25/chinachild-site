@@ -1,80 +1,60 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Laptop } from "./Devices";
+import { Phone } from "./Devices";
 import { glue } from "./glue";
 import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
 import s from "./related.module.css";
 
-const sign = (hanzi: string) => (
-  <b className={s.sign} lang="zh" aria-hidden="true">
-    {hanzi}
-  </b>
-);
+type Picture = { kind: "photo" | "person" | "phone" | "sign" | "digit"; node: ReactNode };
 
-const portrait = (file: string) => (
-  <Image className={s.person} src={`/studio/${file}.webp`} alt="" width={900} height={900} sizes="260px" />
-);
+const SIZES = "(max-width: 760px) 46vw, 260px";
 
-/** Пять человек в группе и один ученик с преподавателем. */
-const people = (
-  <span className={s.people} aria-hidden="true">
-    <i />
-    <i />
-    <i />
-    <i />
-    <i />
-    <i />
-  </span>
-);
+const sign = (hanzi: string): Picture => ({ kind: "sign", node: <b lang="zh">{hanzi}</b> });
+const digit = (text: string): Picture => ({ kind: "digit", node: <b>{text}</b> });
 
-const steps = (
-  <span className={s.steps} aria-hidden="true">
-    <i />
-    <i />
-    <i />
-    <i />
-    <i />
-    <i />
-  </span>
-);
+/** Снимок кадрируется по фигуре, `at` держит в кадре главное. */
+const photo = (file: string, at = "50% 50%"): Picture => ({
+  kind: "photo",
+  node: (
+    <Image src={`/studio/${file}.webp`} alt="" width={900} height={900} sizes="420px" style={{ objectPosition: at }} />
+  ),
+});
 
-/** Картинка раздела. Знаки курсов те же, что в каталоге. */
-const PICTURES: Readonly<Record<string, ReactNode>> = {
-  "/courses/chinese-for-adults": sign("说"),
-  "/courses/chinese-for-kids": sign("玩"),
-  "/courses/hsk-preparation": sign("考"),
-  "/courses/business-chinese": sign("商"),
-  "/courses/online-chinese": <Laptop className={s.device} screen="lesson" alt="" sizes="260px" />,
+/** Вырезанный портрет: голова выходит за верх круга. */
+const portrait = (file: string): Picture => ({
+  kind: "person",
+  node: <Image src={`/studio/${file}.webp`} alt="" width={900} height={900} sizes={SIZES} />,
+});
+
+const PICTURES: Readonly<Record<string, Picture>> = {
+  "/courses/chinese-for-adults": photo("photo-vzroslym", "60% 30%"),
+  "/courses/chinese-for-kids": photo("photo-detyam", "50% 30%"),
+  "/courses/hsk-preparation": photo("photo-podgotovka-hsk", "62% 30%"),
+  "/courses/business-chinese": photo("photo-biznes-kitajskij", "50% 30%"),
+  "/courses/online-chinese": photo("urok-doma", "30% 40%"),
   "/repetitor-kitayskogo": portrait("t-karlova"),
   "/team": portrait("t-zhao"),
-  "/compare/mini-group-vs-individual": people,
-  "/chinese/hsk-test": steps,
+  "/compare/mini-group-vs-individual": photo("mockups/tablet-two-people-card", "50% 60%"),
+  "/chinese/hsk-test": { kind: "phone", node: <Phone screen="progress" alt="" sizes="200px" /> },
+  "/blog/how-to-learn-chinese-from-scratch": photo("mockups/phone-on-books-writing", "44% 50%"),
   "/learn/hsk": sign("级"),
   "/corporate": sign("团"),
   "/methodology": sign("法"),
   "/about": sign("证"),
-  "/price": (
-    <b className={s.digit} aria-hidden="true">
-      ₽
-    </b>
-  ),
+  "/price": digit("₽"),
 };
 
-function picture({ href, title }: { href: string; title: string }): ReactNode {
+function picture({ href, title }: { href: string; title: string }): Picture {
   const level = href.match(/^\/hsk\/hsk-(\d)$/)?.[1];
-  if (level) {
-    return (
-      <b className={s.digit} aria-hidden="true">
-        {level}
-      </b>
-    );
-  }
-  return PICTURES[href] ?? sign(articleSign(title));
+  return level ? digit(level) : (PICTURES[href] ?? sign(articleSign(title)));
 }
 
-/** Соседние разделы плитками: у каждой свой цвет и своя картинка, нажимается вся плитка. */
+/** «HSK 1» и «1 на 1» не рвутся на две строки. */
+const keep = (title: string) => title.replace(/HSK (?=\d)/g, "HSK\u00a0").replace("1 на 1", "1\u00a0на\u00a01");
+
+/** Соседние разделы рядом фигур: арка, круг, скошенный угол, купол. Нажимается фигура вместе с подписью. */
 export function RelatedTiles({
   title,
   links,
@@ -85,13 +65,18 @@ export function RelatedTiles({
   return (
     <section className={s.related}>
       <h2>{title}</h2>
-      <ul data-count={links.length}>
-        {links.map((link) => (
-          <li key={link.href} className="cs-on">
-            <Link href={link.href}>{glue(link.title)}</Link>
-            {picture(link)}
-          </li>
-        ))}
+      <ul>
+        {links.map((link) => {
+          const { kind, node } = picture(link);
+          return (
+            <li key={link.href}>
+              <span className={s.shape} data-kind={kind} aria-hidden="true">
+                {node}
+              </span>
+              <Link href={link.href}>{glue(keep(link.title))}</Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

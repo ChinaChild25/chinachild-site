@@ -1,29 +1,17 @@
-/* --- Соседние разделы плитками --- */
+/* --- Соседние разделы рядом фигур --- */
 .related ul {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: clamp(24px, 2.6vw, 38px);
+  display: flex;
+  gap: clamp(12px, 1.5vw, 24px);
+  align-items: flex-end;
+  margin-top: clamp(40px, 4.4vw, 66px);
 }
 
 .related li {
   --bg: var(--s-lilac);
   --mark: var(--s-violet);
   position: relative;
-  grid-column: span 3;
-  height: clamp(230px, 19.5vw, 290px);
-  overflow: hidden;
-  border-radius: var(--s-r);
-  background: var(--bg);
-  isolation: isolate;
-}
-
-.related ul[data-count="7"] li:nth-child(n + 5) {
-  grid-column: span 4;
-}
-
-.related ul[data-count="6"] li {
-  grid-column: span 2;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .related li:nth-child(7n + 2) {
@@ -32,23 +20,23 @@
 }
 
 .related li:nth-child(7n + 3) {
-  --bg: var(--s-lime);
-  --mark: var(--s-forest);
+  --bg: var(--s-violet);
+  --mark: #fff;
 }
 
 .related li:nth-child(7n + 4) {
-  --bg: #efeaff;
-  --mark: var(--s-violet);
-}
-
-.related li:nth-child(7n + 5) {
   --bg: var(--s-pink);
   --mark: #d23c14;
 }
 
-.related li:nth-child(7n + 6) {
-  --bg: #eef4d9;
+.related li:nth-child(7n + 5) {
+  --bg: var(--s-lime);
   --mark: var(--s-forest);
+}
+
+.related li:nth-child(7n + 6) {
+  --bg: var(--s-sky);
+  --mark: var(--s-blue);
 }
 
 .related li:nth-child(7n) {
@@ -56,121 +44,168 @@
   --mark: #1f1f1f;
 }
 
+/* Фигуры разной высоты стоят на одной линии. */
+.shape {
+  --r: 28px;
+  --form: 50% 50% var(--r) var(--r) / 38.5% 38.5% var(--r) var(--r);
+  --tall: 1.3;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1 / var(--tall);
+  border-radius: var(--form);
+  background: var(--bg);
+  color: var(--mark);
+}
+
+.related li:nth-child(7n + 2) .shape {
+  --form: var(--r) 46% var(--r) var(--r);
+  --tall: 1.08;
+}
+
+.related li:nth-child(7n + 3) .shape {
+  --form: var(--r);
+  --tall: 1.4;
+}
+
+.related li:nth-child(7n + 4) .shape {
+  --form: 46% var(--r) 46% var(--r);
+  --tall: 1;
+}
+
+.related li:nth-child(7n + 5) .shape {
+  --form: 50% 50% var(--r) var(--r) / 34% 34% var(--r) var(--r);
+  --tall: 1.36;
+}
+
+.related li:nth-child(7n + 6) .shape {
+  --form: var(--r);
+  --tall: 1.12;
+}
+
+.related li:nth-child(7n) .shape {
+  --form: 50%;
+  --tall: 1;
+}
+
+.shape img {
+  transition: scale 0.7s var(--s-out), translate 0.7s var(--s-out);
+}
+
+.shape[data-kind="photo"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shape[data-kind="phone"] img {
+  align-self: start;
+  width: 66%;
+  height: auto;
+  margin-top: 22%;
+}
+
+.shape b {
+  font-weight: 500;
+  line-height: 1;
+  transition: scale 0.7s var(--s-out);
+}
+
+.shape[data-kind="sign"] b {
+  font-size: clamp(76px, 7.6vw, 116px);
+  font-weight: 700;
+}
+
+.shape[data-kind="digit"] b {
+  font-size: clamp(80px, 8vw, 122px);
+  letter-spacing: -0.06em;
+}
+
+/* Человек всегда в круге: круг лежит сзади, голова выходит за его верх. */
+.related li .shape[data-kind="person"] {
+  --tall: 1;
+  overflow: visible;
+  border-radius: 50%;
+  background: var(--s-lilac);
+}
+
+.shape[data-kind="person"] img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 116%;
+  border-radius: 0 0 50% 50% / 0 0 43% 43%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transform-origin: 50% 100%;
+}
+
 .related a {
+  display: block;
+  min-height: 2.5em;
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.related a::after {
+  content: "";
   position: absolute;
   z-index: 1;
   inset: 0;
-  padding: 22px 24px;
-  color: #1f1f1f;
-  font-size: clamp(19px, 1.5vw, 22px);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
 }
 
-/* Картинка стоит в правом нижнем углу и отзывается на наведение. */
-.related li > :not(a) {
-  position: absolute;
-  right: 20px;
-  bottom: 18px;
-  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
-  transform-origin: 100% 100%;
-}
-
-.sign {
-  color: var(--mark);
-  font: 700 clamp(104px, 9.6vw, 142px) / 1 "Studio Kai", "Kaiti SC", serif;
-}
-
-.digit {
-  color: var(--mark);
-  font-size: clamp(120px, 11vw, 164px);
-  font-weight: 500;
-  line-height: 0.74;
-  letter-spacing: -0.07em;
-}
-
-.related li > img.person {
-  right: -14px;
-  bottom: 0;
-  width: auto;
-  height: 74%;
-}
-
-.related li > .device {
-  right: -8px;
-  bottom: -6px;
-  width: 70%;
-}
-
-.people {
-  display: grid;
-  grid-template-columns: repeat(3, 34px);
-  gap: 8px;
-}
-
-.people i {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--mark);
-}
-
-.people i:first-child {
-  grid-row: span 2;
-  grid-column: span 2;
-  opacity: 0.35;
-}
-
-.steps {
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  height: 46%;
-}
-
-.steps i {
-  width: 22px;
-  border-radius: 7px;
-  background: var(--mark);
-}
-
-.steps i:nth-child(1) {
-  height: 24%;
-}
-
-.steps i:nth-child(2) {
-  height: 38%;
-}
-
-.steps i:nth-child(3) {
-  height: 53%;
-}
-
-.steps i:nth-child(4) {
-  height: 68%;
-}
-
-.steps i:nth-child(5) {
-  height: 84%;
-}
-
-.steps i:nth-child(6) {
-  height: 100%;
-}
-
+/* Под курсором картинка подаётся навстречу. */
 @media (hover: hover) {
-  .related li:hover > :not(a) {
-    transform: scale(1.09) rotate(-3deg);
-  }
-
-  .related li:hover a {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.18em;
+  .related li:hover .shape :is(img, b) {
+    scale: 1.06;
   }
 }
 
-.related li:active {
-  transform: scale(0.985);
+@media (min-width: 961px) and (max-width: 1240px) {
+  .related a {
+    min-height: 3.75em;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .related ul {
+    flex-wrap: wrap;
+    row-gap: 28px;
+  }
+
+  .related li {
+    flex: 0 0 calc((100% - 3 * clamp(12px, 1.5vw, 24px)) / 4);
+  }
+}
+
+@media (max-width: 760px) {
+  .related li {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+
+  .related a {
+    min-height: 2.5em;
+    margin-top: 14px;
+  }
+
+  /* Седьмой остаётся один в строке: круг растягивается в капсулу. */
+  .related li:nth-child(7) {
+    flex-basis: 100%;
+  }
+
+  .related li:nth-child(7) .shape {
+    --form: 999px;
+    --tall: 0.42;
+  }
+
+  .related li:nth-child(7) a {
+    min-height: 0;
+  }
 }
 
 /* --- Слова глоссария --- */
@@ -241,77 +276,12 @@
 }
 
 @media (max-width: 1100px) {
-  .related ul[data-count] li:nth-child(n) {
-    grid-column: span 4;
-  }
-
-  .related ul[data-count="7"] li:nth-child(1) {
-    grid-column: 1 / -1;
-  }
-
   .terms {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .related ul {
-    gap: 8px;
-  }
-
-  .related ul[data-count] li:nth-child(n) {
-    grid-column: span 6;
-    height: 200px;
-    border-radius: 22px;
-  }
-
-  .related ul[data-count="7"] li:nth-child(7) {
-    grid-column: 1 / -1;
-    height: 150px;
-  }
-
-  .related a {
-    padding: 16px;
-    font-size: 17px;
-  }
-
-  .related li > :not(a) {
-    right: 12px;
-    bottom: 12px;
-  }
-
-  .sign {
-    font-size: 84px;
-  }
-
-  .digit {
-    font-size: 100px;
-  }
-
-  .related li > img.person {
-    height: 62%;
-  }
-
-  .related li > .device {
-    right: -4px;
-    bottom: -4px;
-    width: 84%;
-  }
-
-  .people {
-    grid-template-columns: repeat(3, 24px);
-    gap: 6px;
-  }
-
-  .steps {
-    gap: 5px;
-  }
-
-  .steps i {
-    width: 16px;
-    border-radius: 5px;
-  }
-
   .terms ul {
     gap: 8px;
   }
