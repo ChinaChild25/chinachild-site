@@ -191,6 +191,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
   const time = describeCityTime(city);
   const [background, hanzi, text] = look.colors;
   const [width, height] = look.landmark.size;
+  const tall = height > width;
   const people = slug === "saint-petersburg" ? [...team].reverse() : team;
 
   return (
@@ -205,7 +206,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
 
       <section>
         <div
-          className={`cs-block ${s.hero}`}
+          className={["cs-block", s.hero, look.compact && s.compact, look.over && s.over, tall && s.tall].filter(Boolean).join(" ")}
           style={
             {
               "--bg": background,
@@ -213,6 +214,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
               "--fg": text,
               "--n": look.name.length,
               ...(look.big ? { "--max": look.big } : null),
+              ...(look.over ? { "--over": look.over } : null),
               "--place": look.landmark.place,
             } as CSSProperties
           }
@@ -233,7 +235,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
               alt={city.imageAlt}
               width={width}
               height={height}
-              sizes={`(max-width: 900px) 92vw, ${look.landmark.place.replace("%", "vw")}`}
+              sizes={`(max-width: 900px) ${tall ? "160px" : "92vw"}, ${look.landmark.place.replace("%", "vw")}`}
               priority
             />
           </div>

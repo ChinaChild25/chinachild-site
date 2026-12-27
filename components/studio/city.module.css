@@ -6,7 +6,8 @@
   min-height: min(680px, calc(100svh - 110px));
   padding: var(--s-in);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--place);
+  /* Слева всегда хватает места на кнопку и подпись рядом: на узком экране уступает здание. */
+  grid-template-columns: minmax(620px, 1fr) minmax(0, var(--place));
   column-gap: clamp(20px, 2.6vw, 44px);
 }
 
@@ -37,6 +38,7 @@
 
 :global(.cs) .hero .action p {
   flex: 1;
+  max-width: 20em;
 }
 
 :global(.cs) .hero .landmark {
@@ -205,17 +207,37 @@
   color: var(--s-sub);
 }
 
-@media (hover: hover) {
-  :global(.cs) .name button:hover {
-    transform: translateY(-8px);
+@media (min-width: 901px) {
+  :global(.cs) .compact {
+    min-height: 0;
+  }
+
+  :global(.cs) .compact .intro {
+    gap: clamp(34px, 3.2vw, 56px);
+  }
+
+  /* Строка проходит над зданием: до кнопки чуть больше места, чтобы пиньинь его не касался. */
+  :global(.cs) .over {
+    --z: min(calc(96cqw * var(--over) / var(--n)), 250px);
+  }
+
+  :global(.cs) .over .intro {
+    position: relative;
+    z-index: 1;
+  }
+
+  :global(.cs) .over .name {
+    width: calc(100% * var(--over));
+  }
+
+  :global(.cs) .over .action {
+    margin-top: min(2.2vw, 42px);
   }
 }
 
-@container (max-width: 520px) {
-  :global(.cs) .hero .action {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+@media (hover: hover) {
+  :global(.cs) .name button:hover {
+    transform: translateY(-8px);
   }
 }
 
@@ -242,17 +264,59 @@
     white-space: normal;
   }
 
-  :global(.cs) .hero .action {
-    align-items: stretch;
-    gap: 18px;
-  }
-
   :global(.cs) .hero .landmark img {
     position: static;
     display: block;
     height: auto;
     max-height: 430px;
     object-position: center bottom;
+  }
+
+  @container (max-width: 620px) {
+    :global(.cs) .hero .action {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    :global(.cs) .tall .action {
+      align-items: flex-start;
+    }
+
+    /* Кнопка в одну строку может зайти на уровень шпиля, там башня узкая. */
+    :global(.cs) .tall .action > :first-child {
+      width: max-content;
+      max-width: none;
+      padding-inline: 16px;
+      white-space: nowrap;
+    }
+  }
+
+  /* Башня стоит справа от кнопки, а не под ней: так шапка помещается на экран телефона. */
+  :global(.cs) .tall {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 26px 14px;
+  }
+
+  :global(.cs) .tall .intro {
+    container-type: normal;
+    display: contents;
+  }
+
+  :global(.cs) .tall h1,
+  :global(.cs) .tall .name {
+    grid-column: 1 / -1;
+  }
+
+  :global(.cs) .tall .action {
+    align-self: center;
+  }
+
+  :global(.cs) .hero.tall .landmark img {
+    width: auto;
+    height: min(220px, 56vw);
   }
 }
 

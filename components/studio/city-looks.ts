@@ -9,6 +9,10 @@ type CityLook = {
   colors: readonly [background: string, hanzi: string, text: string];
   /** 3D-модель здания: размер файла и ширина места под неё в шапке. */
   landmark: { size: readonly [width: number, height: number]; place: string };
+  /** Мелкие иероглифы длинного названия не заполняют высокую плиту: высоту задаёт содержимое. */
+  compact?: true;
+  /** Во сколько раз строка иероглифов длиннее своей колонки: она проходит над низким зданием. */
+  over?: number;
   /** Наибольший размер иероглифа, если название короткое. */
   big?: string;
   /** Цвет плиты со знаком 家. */
@@ -54,7 +58,8 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     name: [["叶", "yè"], ["卡", "kǎ"], ["捷", "jié"], ["琳", "lín"], ["堡", "bǎo"]],
     note: "Так пишут «Екатеринбург» по-китайски: Е-ка-цзе-линь-бао. 堡 значит «крепость». На картинке Екатеринбургский цирк.",
     colors: ["#ffb9ae", "#ff6338", INK],
-    landmark: { size: [1300, 860], place: "46%" },
+    landmark: { size: [1300, 860], place: "43%" },
+    compact: true,
     home: "blue",
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
@@ -64,7 +69,8 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     name: [["新", "xīn"], ["西", "xī"], ["伯", "bó"], ["利", "lì"], ["亚", "yà"]],
     note: "Так пишут «Новосибирск» по-китайски: Синь-си-бо-ли-я, «новая Сибирь». На картинке оперный театр.",
     colors: ["#d3f56b", "#2b3d28", INK],
-    landmark: { size: [1400, 795], place: "51%" },
+    landmark: { size: [1400, 795], place: "48%" },
+    compact: true,
     home: "orange",
     pattern: ["ren", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
@@ -73,7 +79,9 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     name: [["克", "kè"], ["拉", "lā"], ["斯", "sī"], ["诺", "nuò"], ["达", "dá"], ["尔", "ěr"]],
     note: "Так пишут «Краснодар» по-китайски: Кэ-ла-сы-но-да-эр. На картинке стадион «Краснодар».",
     colors: ["#ff6338", "#ffffff", INK],
-    landmark: { size: [1500, 397], place: "52%" },
+    landmark: { size: [1500, 397], place: "42%" },
+    compact: true,
+    over: 1.4,
     home: "blue",
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
@@ -82,7 +90,8 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     name: [["顿", "dùn"], ["河", "hé"], ["畔", "pàn"], ["罗", "luó"], ["斯", "sī"], ["托", "tuō"], ["夫", "fū"]],
     note: "Так пишут «Ростов-на-Дону» по-китайски: Дунь-хэ-пань Ло-сы-то-фу, «Ростов на берегу Дона». На картинке театр Горького.",
     colors: ["#1f5bff", "#ffffff", "#ffffff"],
-    landmark: { size: [1500, 676], place: "51%" },
+    landmark: { size: [1500, 676], place: "48%" },
+    compact: true,
     home: "orange",
     pattern: ["mi", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
@@ -91,7 +100,8 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     name: [["符", "fú"], ["拉", "lā"], ["迪", "dí"], ["沃", "wò"], ["斯", "sī"], ["托", "tuō"], ["克", "kè"]],
     note: "Так пишут «Владивосток» по-китайски: Фу-ла-ди-во-сы-то-кэ. На картинке Токаревский маяк.",
     colors: ["#cfe3ff", "#1f5bff", INK],
-    landmark: { size: [403, 1442], place: "15%" },
+    landmark: { size: [403, 1442], place: "13%" },
+    compact: true,
     home: "lime",
     pattern: ["shan", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
