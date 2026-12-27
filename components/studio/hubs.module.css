@@ -393,7 +393,7 @@
 /* Ползунок: широкая дорожка с делением на каждого человека. */
 .team input {
   --thumb: 56px;
-  --edge: calc(var(--thumb) + (100% - var(--thumb)) * var(--done));
+  --edge: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--done));
   display: block;
   width: 100%;
   height: var(--thumb);
