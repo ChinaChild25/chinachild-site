@@ -23,7 +23,7 @@ export default function Footer() {
   const siteHost = new URL(SITE_URL).host;
 
   return (
-    <footer className="site-footer rounded-t-[60px] bg-[#1E1E1E] py-16 text-[#ededed]">
+    <footer className="site-footer rounded-t-[30px] md:rounded-t-[60px] bg-[#1E1E1E] py-16 text-[#ededed]">
       <div className="page-shell-wide grid gap-12 pb-12 sm:pb-16 md:grid-cols-[1.2fr_0.8fr]">
         <div className="max-w-xl">
           <ChinaChildWordmark className="h-6 w-auto text-white" />
