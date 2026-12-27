@@ -254,6 +254,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         }
         sign={["家", "jiā", "дом"]}
         tone={look.home}
+        night={look.night}
       >
         <p className="cs-lead">{glue(city.about[0])}</p>
         {city.about.slice(1).map((paragraph) => (

@@ -129,16 +129,19 @@ export function Essay({
   title,
   sign,
   tone,
+  night,
   children,
 }: {
   title: ReactNode;
   /** Иероглиф, чтение и перевод. */
   sign: readonly [hanzi: string, pinyin: string, ru: string];
   tone: ToneName;
+  /** Свой цвет полосы в тёмной теме. */
+  night?: string;
   children: ReactNode;
 }) {
   return (
-    <section className={s.essay} style={toneStyle(tone)}>
+    <section className={s.essay} style={{ ...toneStyle(tone), ...(night ? { "--night": night } : null) } as CSSProperties}>
       <div className={s.essayPic}>
         <b lang="zh">{sign[0]}</b>
         <span>

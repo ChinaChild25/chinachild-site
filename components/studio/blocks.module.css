@@ -178,7 +178,7 @@
 }
 
 :global(html[data-theme="dark"]) .essay::before {
-  background: linear-gradient(transparent, var(--t-strong) 24%, var(--t-strong) 76%, transparent);
+  background: linear-gradient(transparent, var(--night, var(--t-strong)) 24%, var(--night, var(--t-strong)) 76%, transparent);
   opacity: 0.42;
 }
 
