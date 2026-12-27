@@ -189,7 +189,7 @@ export default function CoursesPrototypes() {
         <div className={v.spread}>
           <div className={`cs-block cs-on ${v.spreadLeft}`}>
             <Intro />
-            <Image src={mockup("foldable-half-dashboard")} alt="" width={2000} height={1500} sizes="(max-width: 900px) 120vw, 900px" />
+            <Image src={mockup("cut-foldable-open-dashboard")} alt="" width={1700} height={1255} sizes="(max-width: 900px) 120vw, 900px" />
           </div>
           <ul>
             {COURSES.map((course) => (

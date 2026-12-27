@@ -297,14 +297,12 @@
   transition: opacity 0.25s, translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 
-/* Рука выходит из левого края снимка, поэтому снимок стоит вплотную к левому краю плиты. */
-.stagePlate img:last-child {
-  left: 0;
-  translate: 0 60px;
-}
-
-.stagePlate img:last-child[data-on="true"] {
-  translate: 0 0;
+/* Прибор без рук виден целиком и стоит посередине плиты. */
+.stagePlate img[data-whole="true"] {
+  bottom: 9%;
+  max-width: 88%;
+  height: 82%;
+  object-position: 50% 50%;
 }
 
 .stagePlate [data-on="true"] {
@@ -541,25 +539,22 @@
 .spreadLeft {
   position: sticky;
   top: 84px;
+  display: flex;
+  flex-direction: column;
   height: min(780px, calc(100svh - 104px));
   min-height: 640px;
-  padding: var(--s-in);
-  background: #d9d9d9;
+  padding: var(--s-in) var(--s-in) 0;
+  background: var(--s-pink);
 }
 
-.spreadLeft > :not(img) {
-  position: relative;
-  z-index: 1;
-}
-
+/* Телефон стоит под кнопкой, запястья уходят за нижний край плиты. */
 .spreadLeft > img {
-  position: absolute;
-  bottom: -46px;
-  left: 50%;
-  width: 92%;
-  height: auto;
-  translate: -50% 0;
-  mask: linear-gradient(transparent 6%, #000 20%);
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin-top: 28px;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 .spread ul {
@@ -775,7 +770,13 @@
     top: 0;
     width: 100%;
     height: auto;
-    padding: 26px 22px 84vw;
+    min-height: 0;
+    padding: 26px 22px 0;
+  }
+
+  .spreadLeft > img {
+    flex: none;
+    height: auto;
   }
 
   .spread ul {

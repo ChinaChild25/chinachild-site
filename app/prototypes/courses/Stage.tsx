@@ -7,11 +7,11 @@ import { COURSES } from "@/components/studio/course-list";
 import v from "./variants.module.css";
 
 const STAGE = [
-  { file: "cut-phone-hand-lesson", width: 1700, height: 2039, background: "#cdbeff", short: "Онлайн" },
-  { file: "cut-tablet-hands-dashboard", width: 1700, height: 1338, background: "#d3f56b", short: "Детям" },
-  { file: "cut-phone-woman-writing", width: 1700, height: 1537, background: "#cfe3ff", short: "Взрослым" },
-  { file: "cut-foldable-open-vocabulary", width: 1700, height: 1255, background: "#ffb9ae", short: "К экзамену HSK" },
-  { file: "cut-phone-hand-tilted-chat", width: 1700, height: 1525, background: "#eef4d9", short: "Команде" },
+  { file: "mockups/cut-phone-hand-lesson", width: 1700, height: 2039, background: "#cdbeff", short: "Онлайн" },
+  { file: "tablet", width: 1000, height: 1309, background: "#d3f56b", short: "Детям" },
+  { file: "mockups/cut-phone-woman-writing", width: 1700, height: 1537, background: "#cfe3ff", short: "Взрослым" },
+  { file: "mockups/cut-foldable-open-vocabulary", width: 1700, height: 1255, background: "#ffb9ae", short: "К экзамену HSK" },
+  { file: "mockups/front-laptop-phone", width: 1825, height: 1337, background: "#eef4d9", short: "Команде" },
 ] as const;
 
 /** Пять курсов на одном экране: выбор меняет предмет, цвет и описание. */
@@ -31,7 +31,8 @@ export default function Stage() {
           <Image
             key={item.file}
             data-on={index === active}
-            src={`/studio/mockups/${item.file}.webp`}
+            data-whole={!item.file.includes("/cut-")}
+            src={`/studio/${item.file}.webp`}
             alt=""
             width={item.width}
             height={item.height}
