@@ -71,7 +71,7 @@ export default async function GrammarSectionPage({ params }: Props) {
           {articles.length === 0 ? (
             <p>В этом разделе пока нет опубликованных статей.</p>
           ) : (
-            <Rules rules={articles.map(toRule)} />
+            <Rules rules={articles.map(toRule)} signs="blue" />
           )}
         </section>
       </div>

@@ -3,9 +3,8 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import { Aside, Rules, toRule } from "@/components/studio/Library";
+import { BigSigns, Rules, toRule } from "@/components/studio/Library";
 import { StudioFaq } from "@/components/studio/Studio";
-import { glue } from "@/components/studio/glue";
 import GrammarFilterBar from "@/components/content/GrammarFilterBar";
 import GrammarLoadMore from "@/components/content/GrammarLoadMore";
 import { getPublicGrammarHomeData } from "@/lib/content/grammar";
@@ -18,11 +17,13 @@ export const revalidate = false;
 
 const grammarBasics = [
   {
+    hanzi: "看",
     title: "Слова не меняют форму",
     text: "В китайском нет падежей, рода и спряжений. 我看书 — «я читаю книгу», 他看书 — «он читает книгу»: глагол 看 остаётся прежним.",
     links: [{ label: "Предложения с 是", slug: "shi-sentences" }],
   },
   {
+    hanzi: "序",
     title: "Порядок слов решает всё",
     text: "Сначала кто, потом когда и где, затем действие и предмет: 我今天在家学习中文 — «я сегодня дома учу китайский».",
     links: [
@@ -32,6 +33,7 @@ const grammarBasics = [
     ],
   },
   {
+    hanzi: "了",
     title: "Время показывают слова и частицы",
     text: "О времени говорят слова вроде 昨天 «вчера» и 明天 «завтра». Частица 了 отмечает завершение или перемену, 过 — опыт, 着 — длящееся состояние.",
     links: [
@@ -41,6 +43,7 @@ const grammarBasics = [
     ],
   },
   {
+    hanzi: "不",
     title: "Два отрицания: 不 и 没",
     text: "我不喝 — «я не пью» или «не буду пить», 我没喝 — «я не пил». С глаголом 有 «иметь» всегда ставят 没.",
     links: [
@@ -49,6 +52,7 @@ const grammarBasics = [
     ],
   },
   {
+    hanzi: "吗",
     title: "Вопрос без перестановки слов",
     text: "Добавьте 吗 в конец фразы: 你是学生吗？ — «ты студент?». Вопросительное слово стоит там, где будет ответ: 你去哪儿？ — «ты куда идёшь?».",
     links: [
@@ -57,6 +61,7 @@ const grammarBasics = [
     ],
   },
   {
+    hanzi: "个",
     title: "Счётные слова",
     text: "Между числом и предметом нужно счётное слово: 三个人 — «три человека», 一本书 — «одна книга». Самое частое из них — 个.",
     links: [
@@ -235,7 +240,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
             </p>
           ) : (
             <div className="mt-12">
-              <Rules rules={articles.map(toRule)} />
+              <Rules rules={articles.map(toRule)} signs="orange" />
               {remaining > 0 ? (
                 <GrammarLoadMore nextLimit={limit + 21} remaining={remaining} />
               ) : null}
@@ -243,35 +248,23 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
           )}
         </section>
 
-        <Aside
+        <BigSigns
           title="Как устроена грамматика китайского языка"
           text="Шесть особенностей, которые объясняют большинство правил начального уровня."
+          tone="violet"
+          items={grammarBasics.map((basic) => ({
+            ...basic,
+            links: basic.links.map((link) => ({ label: link.label, href: `/grammar/${link.slug}` })),
+          }))}
         >
-          <ul>
-            {grammarBasics.map((basic) => (
-              <li key={basic.title}>
-                <h3>{basic.title}</h3>
-                <div>
-                  <p>{glue(basic.text)}</p>
-                  <div className="cs-actions">
-                    {basic.links.map((link) => (
-                      <Link key={link.slug} href={`/grammar/${link.slug}`} className="cs-link">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8">
+          <p className="mt-12">
             Подробный разбор с таблицами&nbsp;— в статье{" "}
             <Link href="/blog/grammatika-kitayskogo-s-nulya" className="cs-link">
               грамматика китайского с нуля
             </Link>
             .
           </p>
-        </Aside>
+        </BigSigns>
 
         <StudioFaq title="Вопросы о китайской грамматике" items={grammarFaqs} schemaId="grammar-faq-schema" />
       </div>

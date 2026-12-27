@@ -67,7 +67,7 @@ export default async function GrammarTagPage({ params }: Props) {
           {articles.length === 0 ? (
             <p>По этому тегу пока нет опубликованных статей.</p>
           ) : (
-            <Rules rules={articles.map(toRule)} />
+            <Rules rules={articles.map(toRule)} signs="lime" />
           )}
         </section>
       </div>

@@ -4,6 +4,7 @@ import { formatPostDate, type BlogPost } from "@/lib/blog";
 import { formatHskBadge, formatWordCountRu, hskVersionSlug } from "@/lib/content/labels";
 import type { GrammarArticleCard, HskDeckSummary, HskVersionSummary } from "@/lib/content/types";
 import { glue } from "./glue";
+import { ruleSign } from "./rule-signs";
 import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
 import "./studio.css";
@@ -158,15 +159,26 @@ export function toRule(article: GrammarArticleCard): Rule {
 export function Rules({
   rules,
   numbered = false,
+  signs,
 }: {
   rules: readonly Rule[];
   /** Темы идут по порядку изучения. */
   numbered?: boolean;
+  /** Над каждым правилом крупно слово, о котором оно рассказывает. */
+  signs?: ToneName;
 }) {
   return (
-    <ul className={numbered ? `${s.rules} ${s.numbered}` : s.rules}>
+    <ul
+      className={`${s.rules} ${numbered ? s.numbered : ""} ${signs ? s.signed : ""}`}
+      style={signs ? toneStyle(signs) : undefined}
+    >
       {rules.map((rule) => (
         <li key={rule.key}>
+          {signs ? (
+            <b lang="zh" aria-hidden="true">
+              {ruleSign(rule.title)}
+            </b>
+          ) : null}
           <h3>{rule.slug ? <Link href={`/grammar/${rule.slug}`}>{rule.title}</Link> : rule.title}</h3>
           {rule.summary ? <p>{glue(rule.summary)}</p> : null}
           <small className={s.labels}>
@@ -205,23 +217,47 @@ export function Scales({ versions }: { versions: readonly HskVersionSummary[] })
   );
 }
 
-/** Раздел справочной страницы: заголовок слева, список справа. */
-export function Aside({
+/** Шесть мыслей о предмете: у каждой крупный знак слева. */
+export function BigSigns({
   title,
   text,
+  tone,
+  items,
   children,
 }: {
   title: string;
-  text?: string;
-  children: ReactNode;
+  text: string;
+  tone: ToneName;
+  items: readonly { hanzi: string; title: string; text: string; links: readonly { href: string; label: string }[] }[];
+  children?: ReactNode;
 }) {
   return (
-    <section className={s.aside}>
-      <div>
+    <section style={toneStyle(tone)}>
+      <div className="cs-head">
         <h2>{title}</h2>
-        {text ? <p>{glue(text)}</p> : null}
+        <p>{glue(text)}</p>
       </div>
-      <div>{children}</div>
+      <ul className={s.bigSigns}>
+        {items.map((item) => (
+          <li key={item.title}>
+            <b lang="zh" aria-hidden="true">
+              {item.hanzi}
+            </b>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{glue(item.text)}</p>
+              <div className="cs-actions">
+                {item.links.map((link) => (
+                  <Link key={link.href} href={link.href} className="cs-link">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {children}
     </section>
   );
 }
