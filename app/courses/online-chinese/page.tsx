@@ -261,7 +261,7 @@ export default function OnlineChinesePage() {
             alt="Тренировка письма слова 咖啡 «кофе» в личном кабинете ChinaChild"
             width={1300}
             height={679}
-            sizes="(max-width: 760px) 70vw, 500px"
+            sizes="(max-width: 760px) 80vw, 720px"
           />
           <Image
             src="/studio/cabinet-part-schedule.webp"

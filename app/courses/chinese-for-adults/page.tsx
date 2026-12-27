@@ -172,23 +172,24 @@ export default function ChineseForAdultsPage() {
         { title: "Сколько времени учить китайский", href: "/blog/how-long-to-learn-chinese" },
       ]}
     >
-      <section className={`cs-block ${s.hero}`}>
-        <div>
-          <h1>Китайский язык для взрослых онлайн с нуля</h1>
-          <div className={s.action}>
-            <TrialButton source="chinese-for-adults-hero" course="chinese-for-adults" offerContext={offerContext} light />
-            <p className="cs-lead">
-              С первых тонов до простого разговора по лицензированной программе HSK 1–2. Для тех,
-              кто никогда не открывал учебник китайского.
-            </p>
-          </div>
+      <section className={`cs-block cs-on ${s.hero}`}>
+        <div className={`cs-photo ${s.heroPhoto}`}>
+          <Image
+            src="/studio/vzroslym-boroda.webp"
+            alt=""
+            width={2800}
+            height={1680}
+            sizes="(max-width: 760px) 150vw, (max-width: 1540px) 92vw, 1400px"
+            priority
+          />
         </div>
-        <div>
+        <h1>Китайский язык для взрослых онлайн с нуля</h1>
+        <div className={s.heroPhrase}>
           <PhraseWords words={phrase} />
-          <div className={s.phraseNote}>
-            <span>Эту фразу вы скажете на HSK 1–2. Порядок слов почти как в русском.</span>
-            <span>Нажмите на слово и послушайте</span>
-          </div>
+          <p>Нажмите на слово и послушайте</p>
+        </div>
+        <div className={s.heroAction}>
+          <TrialButton source="chinese-for-adults-hero" course="chinese-for-adults" offerContext={offerContext} />
         </div>
       </section>
 
@@ -216,10 +217,10 @@ export default function ChineseForAdultsPage() {
       <section className={s.who}>
         <div className={s.image}>
           <Image
-            src="/studio/photo-vzroslym.webp"
+            src="/studio/vzroslym-selfi.webp"
             alt="Женщина в очках и жёлтом свитере улыбается в телефон"
-            width={1800}
-            height={1013}
+            width={2400}
+            height={1440}
             sizes="(max-width: 1000px) 130vw, 1100px"
           />
         </div>

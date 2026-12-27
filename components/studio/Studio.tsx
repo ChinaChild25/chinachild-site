@@ -133,10 +133,10 @@ function Contacts() {
 }
 
 const TEAM = {
-  "anastasia-ponomareva": ["Анастасия Пономарёва", "t-ponomareva", "#cfe3ff"],
-  "zhao-li": ["Чжао Ли", "t-zhao", "#ff6338"],
-  "milena-karlova": ["Милена-Мария Карлова", "t-karlova", "#d3f56b"],
-  "anastasia-erina": ["Анастасия Ерина", "t-erina", "#cdbeff"],
+  "anastasia-ponomareva": ["Анастасия Пономарёва", "teacher-ponomareva", "#cfe3ff"],
+  "zhao-li": ["Чжао Ли", "teacher-zhao", "#ff6338"],
+  "milena-karlova": ["Милена-Мария Карлова", "teacher-karlova", "#d3f56b"],
+  "anastasia-erina": ["Анастасия Ерина", "teacher-erina", "#cdbeff"],
 } as const;
 
 /** Преподаватели ровным рядом: портреты одной высоты, имена на одной линии. */

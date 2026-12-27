@@ -344,12 +344,12 @@ export default function ChineseForKidsPage() {
       <SideSteps items={steps} tone="orange">
         <h2>Как устроены занятия для школьника</h2>
         <Image
-          className={s.schoolgirl}
-          src="/studio/photo-detyam.webp"
-          alt="Девочка с рюкзаком идёт по площадке"
-          width={1300}
-          height={1353}
-          sizes="(max-width: 760px) 92vw, 620px"
+          className={s.pupil}
+          src="/studio/detyam-podrostok.webp"
+          alt="Подросток с рюкзаком у школьной спортплощадки"
+          width={2400}
+          height={1440}
+          sizes="(max-width: 760px) 670px, 900px"
         />
       </SideSteps>
 
