@@ -218,16 +218,14 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           }
         >
           <div className={s.intro}>
-            <div>
-              <h1>
-                Курсы китайского языка <span>{city.inCity}</span> онлайн
-              </h1>
-              <div className={s.action}>
-                <TrialButton source={`city-${city.slug}-hero`} light={text !== "#1f1f1f"} />
-                <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
-              </div>
-            </div>
+            <h1>
+              Курсы китайского языка <span>{city.inCity}</span> онлайн
+            </h1>
             <CityName syllables={look.name} />
+            <div className={s.action}>
+              <TrialButton source={`city-${city.slug}-hero`} light={text !== "#1f1f1f"} />
+              <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
+            </div>
           </div>
           <div className={s.landmark}>
             <Image

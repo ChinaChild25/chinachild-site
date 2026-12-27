@@ -32,7 +32,6 @@
   display: flex;
   gap: 28px;
   align-items: center;
-  margin-top: 28px;
   max-width: 600px;
 }
 
@@ -57,7 +56,6 @@
 :global(.cs) .name {
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max, 250px) * 1.18)));
-  margin-bottom: -14px;
 }
 
 :global(.cs) .name button {
@@ -247,7 +245,6 @@
   :global(.cs) .hero .action {
     align-items: stretch;
     gap: 18px;
-    margin-top: 16px;
   }
 
   :global(.cs) .hero .landmark img {
