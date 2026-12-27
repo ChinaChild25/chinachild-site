@@ -13,8 +13,6 @@ type CityLook = {
   big?: string;
   /** Цвет плиты со знаком 家. */
   home: ToneName;
-  /** Кусок открытки /cities/*.webp для карусели: x, y, ширина, высота. */
-  crop: readonly [x: number, y: number, width: number, height: number];
   pattern: readonly [name: PatternName, base: string, mark: string];
   form: string;
   prices?: "pink" | "lime" | "sky";
@@ -31,7 +29,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     photo: { width: "min(19.5%, 280px)", right: "8%", bottom: "0px", mobile: "35%" },
     big: "270px",
     home: "orange",
-    crop: [330, 0, 415, 610],
     pattern: ["ton", "#5b45ea", "#cdbeff"],
     form: "#efeaff",
   },
@@ -41,7 +38,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#cdbeff", "#5b45ea", INK],
     photo: { width: "min(41%, 580px)", right: "0px", bottom: "calc(var(--z) * 0.72)", mobile: "88%" },
     home: "blue",
-    crop: [258, 232, 480, 400],
     pattern: ["mi", "#5b45ea", "#cdbeff"],
     form: "#efeaff",
   },
@@ -52,7 +48,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     photo: { width: "min(34%, 480px)", right: "0px", bottom: "-88px", mobile: "52%" },
     big: "310px",
     home: "violet",
-    crop: [345, 55, 400, 570],
     pattern: ["shan", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
   },
@@ -62,7 +57,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#ffb9ae", "#ff6338", INK],
     photo: { width: "min(43%, 610px)", right: "0px", bottom: "calc(var(--z) * 0.8)", mobile: "92%" },
     home: "blue",
-    crop: [278, 305, 460, 330],
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
     prices: "lime",
@@ -73,7 +67,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#d3f56b", "#2b3d28", INK],
     photo: { width: "min(43%, 610px)", right: "0px", bottom: "calc(var(--z) * 0.84)", mobile: "96%", multiply: true },
     home: "orange",
-    crop: [225, 262, 510, 373],
     pattern: ["ren", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
   },
@@ -83,7 +76,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#ff6338", "#ffffff", INK],
     photo: { width: "min(41%, 580px)", right: "6%", bottom: "calc(var(--z) * 0.6)", mobile: "76%" },
     home: "blue",
-    crop: [195, 290, 540, 350],
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
   },
@@ -93,7 +85,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#1f5bff", "#ffffff", "#ffffff"],
     photo: { width: "min(24%, 340px)", right: "5%", bottom: "calc(var(--z) * 0.55)", mobile: "52%" },
     home: "orange",
-    crop: [262, 5, 480, 620],
     pattern: ["mi", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
   },
@@ -103,7 +94,6 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
     colors: ["#cfe3ff", "#1f5bff", INK],
     photo: { width: "min(25%, 350px)", right: "0px", bottom: "calc(var(--z) * 0.5)", mobile: "50%", multiply: true },
     home: "lime",
-    crop: [370, 75, 375, 550],
     pattern: ["shan", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
   },

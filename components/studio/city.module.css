@@ -113,24 +113,14 @@
   max-width: 560px;
 }
 
-:global(.cs) .cities .image {
-  display: block;
-  margin-bottom: 14px;
-  position: relative;
-  height: clamp(280px, 27vw, 400px);
-  overflow: hidden;
-  border-radius: var(--s-r);
+/* Открытки городов: четыре в ряд и край пятой, под курсором есть место подняться. */
+:global(.cs) .cities {
+  margin-block: -14px;
+  padding-block: 14px;
 }
 
-:global(.cs) .cities img {
-  position: absolute;
-  height: auto;
-  max-width: none;
-}
-
-:global(.cs) .cities a {
-  font-size: 18px;
-  letter-spacing: -.02em;
+.cities li {
+  width: clamp(270px, 23.4%, 330px);
 }
 
 :global(.cs) .hskNote {
