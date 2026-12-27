@@ -314,7 +314,7 @@ export function Essay({
   tone,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   /** Иероглиф, чтение и перевод. */
   sign: readonly [hanzi: string, pinyin: string, ru: string];
   tone: ToneName;

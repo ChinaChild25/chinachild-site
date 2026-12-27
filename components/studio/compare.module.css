@@ -1,25 +1,33 @@
 :global(.cs) .hero {
-  min-height: min(660px, calc(100svh - 128px));
-  background: #ffd9cf;
-  transition: background-color .6s;
   display: grid;
-  grid-template-columns: 1.02fr 1fr;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(28px, 4vw, 64px);
+  min-height: min(640px, calc(100svh - 128px));
+  background: var(--s-lime);
 }
 
-:global(.cs) .hero :global(.cs-hanzi) {
-  color: var(--s-orange);
-  transition: color .5s;
-  align-self: center;
-  width: min(100%, 720px);
-  justify-self: center;
+.hour {
+  --dots: 10;
+  --dot: rgb(43 61 40 / 0.16);
+  --dot-on: var(--s-forest);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-in);
+  padding-left: 0;
 }
 
-:global(.cs) .hero[data-format="1"] {
-  background: var(--s-sky);
+:global(.cs) .hour p {
+  max-width: 460px;
+  min-height: 2.9em;
+  margin-top: 24px;
 }
 
-:global(.cs) .hero[data-format="1"] :global(.cs-hanzi) {
-  color: var(--s-blue);
+.hour b {
+  margin-top: auto;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 :global(.cs) .hero .heroText {
@@ -77,45 +85,6 @@
 
 :global(.cs) .switch [aria-pressed=true] {
   color: #fff;
-}
-
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke) {
-  transition: transform .9s var(--s-out), opacity .35s;
-}
-
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(-n+2) {
-  transform: translate(-3%, -20%) scale(1.3);
-}
-
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(n+3) {
-  opacity: 0;
-}
-
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(3),
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(4) {
-  transform: translate(-40%, -20%);
-}
-
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(5),
-:global(.cs) .hero :global(.cs-hanzi) :global(.cs-stroke):nth-of-type(6) {
-  transform: translate(40%, -20%);
-}
-
-:global(.cs) .hero[data-format="1"] :global(.cs-hanzi) :global(.cs-stroke) {
-  transform: none;
-  opacity: 1;
-}
-
-:global(.cs) .hero .caption {
-  position: absolute;
-  right: clamp(20px, 3vw, 44px);
-  bottom: clamp(18px, 2.4vw, 34px);
-  text-align: right;
-  font-size: 17px;
-}
-
-:global(.cs) .hero .caption b {
-  font: 700 1.15em "Studio Kai", "Kaiti SC", serif;
 }
 
 :global(.cs) .quiz {
@@ -247,39 +216,53 @@
   color: var(--s-note);
 }
 
-:global(.cs) .who {
+/* Кому какой формат: крупно, сколько человек на уроке. */
+.who {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px 12px;
-  align-items: start;
+  gap: 12px;
 }
 
-:global(.cs) .who .image {
-  overflow: hidden;
-  border-radius: var(--s-r);
-  aspect-ratio: 1.4;
+.who > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: clamp(460px, 42vw, 620px);
+  padding: var(--s-in);
+  background: var(--s-pink);
 }
 
-:global(.cs) .who .image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.who > div:first-child {
+  --s-fg: #fff;
+  background: var(--s-forest);
+  color: #fff;
 }
 
-:global(.cs) .who h2 {
-  margin-top: 24px;
-  font-size: clamp(25px, 2.22vw, 33px);
+.who > div > b {
+  margin: auto 0;
+  padding-block: 28px;
+  font-size: clamp(64px, 7.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
 }
 
-:global(.cs) .who > div > a {
-  display: inline-block;
-  margin-top: 18px;
+.who > div:first-child > b {
+  color: var(--s-lime);
 }
 
-:global(.cs) .who p {
-  margin-top: 14px;
-  max-width: 520px;
-  color: var(--s-sub);
+.who i {
+  font-size: 2.6em;
+  font-style: normal;
+}
+
+.who p {
+  max-width: 560px;
+}
+
+.who a {
+  margin-top: 20px;
 }
 
 :global(.cs) .quiz .answer :global(.cs-btn) {
@@ -306,14 +289,12 @@
     min-height: 52px;
   }
 
-  :global(.cs) .hero :global(.cs-hanzi) {
-    width: 96%;
-    margin: 6px auto 40px;
+  .hour {
+    padding: 8px 20px 26px;
   }
 
-  :global(.cs) .hero .caption {
-    font-size: 16px;
-    bottom: 16px;
+  .hour b {
+    margin-top: 18px;
   }
 
   :global(.cs) .quiz {
@@ -370,8 +351,12 @@
     border-radius: 14px;
   }
 
-  :global(.cs) .who {
+  .who {
     grid-template-columns: 1fr;
+  }
+
+  .who > div {
+    min-height: 480px;
   }
 }
 

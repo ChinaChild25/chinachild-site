@@ -490,6 +490,10 @@
   margin-bottom: clamp(18px, 1.8vw, 28px);
 }
 
+:global(.cs) .essayText h2 span {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
 .essayText p + p {
   margin-top: 14px;
 }

@@ -1,92 +1,80 @@
-:global(.cs) .hero {
-  text-align: center;
-  padding-top: clamp(26px, 3.04vw, 43px);
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  min-height: min(620px, calc(100svh - 128px));
+  background: var(--s-sky);
 }
 
-:global(.cs) .hero h1 {
-  max-width: 1120px;
-  margin: auto;
+.hero > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--s-in);
 }
 
-:global(.cs) .hero :global(.cs-lead) {
-  max-width: 640px;
-  margin: 24px auto 28px;
+:global(.cs) .hero > div > :last-child {
+  margin-top: auto;
 }
 
-:global(.cs) .hero .screens {
-  height: clamp(230px, 47vw, 680px);
-  margin-top: clamp(33px, 3.04vw, 46px);
+/* Три плитки: на каждой свой прибор стоит на нижнем крае. */
+:global(.cs) .story {
+  gap: 40px 12px;
+}
+
+.story article > div:first-child {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: clamp(300px, 27vw, 400px);
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: var(--s-lime);
+}
+
+.story article:nth-child(2) > div:first-child {
   background: var(--s-lilac);
 }
 
-/* Ноутбук в центре, телефоны стоят перед ним по бокам. */
-.screens .a {
-  position: absolute;
-  bottom: 2%;
-  left: 21%;
-  width: 58%;
+.story article:nth-child(3) > div:first-child {
+  background: var(--s-pink);
 }
 
-.screens .b,
-.screens .c {
-  position: absolute;
-  bottom: -7%;
-  width: 17.5%;
+.story article > div:first-child > * {
+  width: 88%;
+  margin-bottom: 5%;
 }
 
-.screens .b {
-  left: 8%;
-  rotate: -7deg;
+.story article:nth-child(n + 2) > div:first-child > * {
+  align-self: start;
+  width: 62%;
+  margin: 28px 0 0;
 }
 
-.screens .c {
-  right: 8%;
-  rotate: 7deg;
+.story article:nth-child(3) > div:first-child > * {
+  width: 74%;
 }
 
-/* 学 дописывается от раздела к разделу; ноутбук встаёт то справа, то слева. */
-:global(.cs) .story {
-  display: grid;
-  gap: clamp(56px, 7vw, 112px);
-}
-
-.story article {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: clamp(32px, 5.6vw, 92px);
-  align-items: center;
-}
-
-.story article:nth-child(even) {
-  grid-template-columns: 7fr 5fr;
-}
-
-.story article:nth-child(even) > :first-child {
-  order: 2;
-}
-
-.story article > div:first-child > * + * {
-  margin-top: 18px;
-}
-
-.story :global(.cs-hanzi) {
-  width: clamp(104px, 9.4vw, 148px);
-  padding: 6px;
-  border-radius: 22px;
-  background: #efeaff;
-  color: var(--s-violet);
+:global(.cs) .story h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.14;
 }
 
 :global(.cs) .story h2 span {
-  color: var(--s-note);
+  display: block;
 }
 
-.story p {
-  max-width: 480px;
+:global(.cs) .story p {
+  max-width: 420px;
+}
+
+.story details {
+  max-width: 420px;
+  margin-top: 18px;
 }
 
 .story ul {
-  max-width: 480px;
   padding-left: 20px;
 }
 
@@ -94,42 +82,41 @@
   margin: 10px 0;
 }
 
-.story [data-scene] {
-  height: auto;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--s-r);
-}
-
-/* Планшет и телефон стоят внахлёст. */
-.pair {
+/* 学 дописан: четыре состояния одного знака. */
+.speech {
   display: grid;
-  grid-template-columns: 1fr 0.56fr;
-  align-items: end;
-  padding: 3% 4%;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 36px clamp(28px, 5vw, 80px);
+  align-items: center;
+  margin-top: clamp(44px, 5vw, 76px);
+  padding: var(--s-in);
+  background: var(--s-violet);
+  color: #fff;
 }
 
-.pair img {
-  width: 100%;
-  rotate: -5deg;
+:global(.cs) .speech h2 span {
+  color: #cdbeff;
 }
 
-.pair img + img {
-  margin: 0 0 -5% -16%;
-  rotate: 7deg;
+.speech :global(.cs-lead) {
+  max-width: 520px;
+  margin-top: 20px;
 }
 
-.story figure {
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 24px;
+.speech figure {
+  display: grid;
+  gap: 14px;
+  justify-items: end;
   margin: 0;
+  color: #cdbeff;
 }
 
-.story figure :global(.cs-hanzi) {
-  width: clamp(240px, 27vw, 420px);
-  padding: 18px;
-  border-radius: var(--s-r);
+.speech figure > div {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.6fr 2.1fr;
+  align-items: end;
+  width: 100%;
+  color: var(--s-lime);
 }
 
 :global(.cs) .ai {
@@ -380,35 +367,27 @@
 }
 
 @media (max-width: 760px) {
-  :global(.cs) .hero .screens {
-    height: 104vw;
-  }
-
-  .screens .a {
-    bottom: auto;
-    top: 5%;
-    left: 3%;
-    width: 94%;
-  }
-
-  .screens .b,
-  .screens .c {
-    bottom: -34%;
-    width: 40%;
-  }
-
-  .story article,
-  .story article:nth-child(even) {
+  .hero,
+  .speech {
     grid-template-columns: 1fr;
-    gap: 26px;
+    min-height: 0;
   }
 
-  .story article:nth-child(even) > :first-child {
-    order: 0;
+  .hero > div {
+    gap: 16px;
+    padding: 24px 20px;
   }
 
-  .story figure {
-    justify-content: start;
+  .hero > img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .story article > div:first-child {
+    height: 78vw;
+  }
+
+  .speech {
+    padding: 26px 20px 24px;
   }
 
   :global(.cs) .ai {

@@ -144,9 +144,9 @@
 
 .device > * {
   position: absolute;
-  top: 0;
+  top: max(0px, calc(100% - min(54vw, 790px)));
   left: 50%;
-  width: clamp(280px, 27vw, 390px);
+  width: clamp(280px, 30vw, 440px);
   translate: -50% 0;
 }
 
@@ -389,6 +389,7 @@
   }
 
   .device > * {
+    top: 0;
     width: 250px;
   }
 

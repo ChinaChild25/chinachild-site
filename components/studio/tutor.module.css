@@ -104,20 +104,20 @@
 
 :global(.cs) .dots {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(var(--dots, 12), 1fr);
   gap: clamp(6px, 0.9vw, 14px);
 }
 
 :global(.cs) .dots i {
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--dot, rgba(255, 255, 255, 0.18));
   transition: background-color 0.25s;
   transition-delay: calc(var(--i) * 6ms);
 }
 
 :global(.cs) .dots [data-mine="true"] {
-  background: var(--s-lime);
+  background: var(--dot-on, var(--s-lime));
 }
 
 :global(.cs) .hour p {

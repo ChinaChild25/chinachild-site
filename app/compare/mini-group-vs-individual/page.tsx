@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   FormatHero,
@@ -8,7 +7,7 @@ import {
   FormatTable,
   type CompareRow,
 } from "@/components/studio/CompareParts";
-import { Hanzi, StudioFinal, StudioPage } from "@/components/studio/Studio";
+import { StudioFinal, StudioPage } from "@/components/studio/Studio";
 import s from "@/components/studio/compare.module.css";
 import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
@@ -74,7 +73,7 @@ export default function CompareFormatsPage() {
       ]}
     >
       <FormatProvider>
-        <FormatHero prices={prices} hanzi={<Hanzi name="zhong" />}>
+        <FormatHero prices={prices}>
           <h1>Мини-группа или индивидуально&nbsp;— что выбрать</h1>
           <p className="cs-lead">
             Оба формата работают, но дают разный результат. Переключите и сравните темп, цену,
@@ -86,17 +85,11 @@ export default function CompareFormatsPage() {
       </FormatProvider>
 
       <section className={s.who}>
-        <div>
-          <div className={s.image}>
-            <Image
-              src="/careers/online-chinese-school-team.webp"
-              alt="Люди за общим столом, на экране видеоурок"
-              width={1200}
-              height={800}
-              sizes="(max-width: 760px) 92vw, 720px"
-            />
-          </div>
+        <div className="cs-block">
           <h2>Кому подходит мини-группа</h2>
+          <b aria-hidden="true">
+            до <i>5</i>
+          </b>
           <p>
             Детям от 7 лет, подросткам, студентам и взрослым, которые хотят учиться размеренно,
             экономно и в живой атмосфере. Группа задаёт ритм, поддерживает мотивацию, даёт реальные
@@ -106,17 +99,11 @@ export default function CompareFormatsPage() {
             Курс с нуля в группе
           </Link>
         </div>
-        <div>
-          <div className={s.image}>
-            <Image
-              src="/careers/story-methodology.webp"
-              alt="Занятие с конспектом за ноутбуком"
-              width={1200}
-              height={800}
-              sizes="(max-width: 760px) 120vw, 920px"
-            />
-          </div>
+        <div className="cs-block cs-on">
           <h2>Кому подходит индивидуально</h2>
+          <b aria-hidden="true">
+            <i>1</i> на 1
+          </b>
           <p>
             Тем, кому нужен максимальный темп, гибкое расписание или специализированная цель —
             например, поступление в Китай, корпоративные переговоры, конкретный экзамен HSK с

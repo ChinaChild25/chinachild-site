@@ -77,12 +77,15 @@ export function PlateSteps({
   lead,
   items,
   tone,
+  plain,
   children,
 }: {
   title: ReactNode;
-  lead?: string;
+  lead?: ReactNode;
   items: readonly Step[];
   tone: ToneName;
+  /** Перечень, а не шаги: без цифр. */
+  plain?: boolean;
   /** Телефон или другой прибор: стоит на нижнем крае плиты. */
   children: ReactNode;
 }) {
@@ -91,7 +94,7 @@ export function PlateSteps({
       <div>
         <h2>{title}</h2>
         {lead ? <p className="cs-lead">{glue(lead)}</p> : null}
-        <ol className="cs-list cs-steps">
+        <ol className={plain ? "cs-list" : "cs-list cs-steps"}>
           {items.map((item, index) => (
             <li key={item.key ?? index}>
               <h3>{item.title}</h3>

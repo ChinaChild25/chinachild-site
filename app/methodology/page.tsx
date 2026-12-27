@@ -104,24 +104,24 @@ export default function MethodologyPage() {
     >
       <JsonLd data={methodologyHowTo} id="methodology-how-to" />
 
-      <section className={s.hero}>
-        <h1>Китайский учат не в Zoom, а в системе</h1>
-        <p className="cs-lead">
-          Своя платформа, AI-анализ уроков, тренажёр между занятиями, русскоязычный методист и
-          носитель путунхуа. Каждый день у ученика есть понятный следующий шаг.
-        </p>
-        <TrialButton source="methodology-hero" course="hsk-preparation" />
-        <div className={`cs-block ${s.screens}`}>
-          <Laptop className={s.a} screen="lesson" sizes="(max-width: 760px) 96vw, 860px" priority />
-          <Phone className={s.b} screen="writing" sizes="(max-width: 760px) 34vw, 260px" />
-          <Phone className={s.c} screen="progress" sizes="(max-width: 760px) 34vw, 260px" />
+      <section className={`cs-block cs-on ${s.hero}`}>
+        <div>
+          <h1>Китайский учат не в Zoom, а в системе</h1>
+          <p className="cs-lead">
+            Своя платформа, AI-анализ уроков, тренажёр между занятиями, русскоязычный методист и
+            носитель путунхуа. Каждый день у ученика есть понятный следующий шаг.
+          </p>
+          <TrialButton source="methodology-hero" course="hsk-preparation" />
         </div>
+        <Scene name="lap" sizes="(max-width: 760px) 100vw, 800px" priority />
       </section>
 
-      <section className={s.story}>
-        <article>
-          <div>
-            <Hanzi name="xue" written={3} />
+      <section>
+        <div className={`cs-trio ${s.story}`}>
+          <article>
+            <div>
+              <Laptop screen="schedule" sizes="(max-width: 760px) 92vw, 460px" />
+            </div>
             <h2>
               Один логин <span>вместо пяти ссылок</span>
             </h2>
@@ -146,12 +146,11 @@ export default function MethodologyPage() {
                 </li>
               </ul>
             </details>
-          </div>
-          <Laptop screen="schedule" sizes="(max-width: 760px) 96vw, 860px" />
-        </article>
-        <article>
-          <div>
-            <Hanzi name="xue" written={5} />
+          </article>
+          <article>
+            <div>
+              <Phone screen="lesson" sizes="(max-width: 760px) 60vw, 270px" />
+            </div>
             <h2>
               Каждый урок <span>можно пересмотреть</span>
             </h2>
@@ -159,12 +158,11 @@ export default function MethodologyPage() {
               После занятия HD-запись попадает в кабинет: объяснение грамматики, своя ошибка в тоне
               или диалог с носителем перед экзаменом.
             </p>
-          </div>
-          <Scene name="lap" sizes="(max-width: 760px) 96vw, 860px" />
-        </article>
-        <article>
-          <div>
-            <Hanzi name="xue" written={7} />
+          </article>
+          <article>
+            <div>
+              <Tablet sizes="(max-width: 760px) 70vw, 340px" />
+            </div>
             <h2>
               30 минут в день <span>между уроками</span>
             </h2>
@@ -189,27 +187,28 @@ export default function MethodologyPage() {
                 </li>
               </ul>
             </details>
-          </div>
-          <div className={s.pair}>
-            <Tablet sizes="(max-width: 760px) 60vw, 480px" />
-            <Phone screen="words" sizes="(max-width: 760px) 40vw, 280px" />
-          </div>
-        </article>
-        <article>
+          </article>
+        </div>
+        <div className={`cs-block ${s.speech}`}>
           <div>
             <h2>
               Последняя черта: <span>живая речь</span>
             </h2>
-            <p>
+            <p className="cs-lead">
               На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
               исправление и снова произносить.
             </p>
           </div>
           <figure>
-            <Hanzi name="xue" label="Иероглиф 学, учиться" />
+            <div>
+              <Hanzi name="xue" written={3} />
+              <Hanzi name="xue" written={5} />
+              <Hanzi name="xue" written={7} />
+              <Hanzi name="xue" label="Иероглиф 学, учиться" />
+            </div>
             <figcaption>xué, учиться</figcaption>
           </figure>
-        </article>
+        </div>
       </section>
 
       <MistakeBlock>

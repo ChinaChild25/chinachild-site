@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { TrialButton } from "./TrialButton";
+import { MinuteDots } from "./TutorParts";
 import s from "./compare.module.css";
 
 /** 0 — индивидуально, 1 — мини-группа. */
@@ -25,11 +26,9 @@ const NAMES = ["Индивидуально", "Мини-группа"] as const;
 
 export function FormatHero({
   prices,
-  hanzi,
   children,
 }: {
   prices: readonly [string, string];
-  hanzi: ReactNode;
   children: ReactNode;
 }) {
   const { format, setFormat } = useFormat();
@@ -51,12 +50,10 @@ export function FormatHero({
         </div>
         <TrialButton source="compare-formats-hero" />
       </div>
-      {hanzi}
-      <p className={s.caption} aria-live="polite">
-        <b lang="zh">{format ? "众" : "人"}</b>
-        {format ? " zhòng, люди вместе. " : " rén, один человек. "}
-        {prices[format]}
-      </p>
+      <div className={s.hour}>
+        <MinuteDots single={format === 0} />
+        <b aria-live="polite">{prices[format]}</b>
+      </div>
     </section>
   );
 }

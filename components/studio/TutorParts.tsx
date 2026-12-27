@@ -91,10 +91,28 @@ export function TutorHero({ children, action }: { children: ReactNode; action: R
 
 const MINUTES = Array.from({ length: 60 }, (_, index) => index);
 
+/** 60 минут урока кружками: сколько из них преподаватель занят одним учеником. */
+export function MinuteDots({ single }: { single: boolean }) {
+  const mine = single ? 60 : 12;
+  return (
+    <>
+      <div className={s.dots} aria-hidden="true">
+        {MINUTES.map((minute) => (
+          <i key={minute} data-mine={minute < mine} style={{ "--i": minute } as CSSProperties} />
+        ))}
+      </div>
+      <p aria-live="polite">
+        {single
+          ? "Все 60 минут преподаватель занят только вами"
+          : "Около 12 минут из 60, если делить время поровну. Остальное — диалоги с группой"}
+      </p>
+    </>
+  );
+}
+
 /** Час урока точками: сколько минут достаётся одному ученику. */
 export function LessonMinutes({ children }: { children: ReactNode }) {
   const [format, setFormat] = useState<"single" | "group">("single");
-  const mine = format === "single" ? 60 : 12;
   return (
     <section className={`cs-block ${s.minutes}`}>
       <div>
@@ -110,16 +128,7 @@ export function LessonMinutes({ children }: { children: ReactNode }) {
         />
       </div>
       <div className={s.hour}>
-        <div className={s.dots} aria-hidden="true">
-          {MINUTES.map((minute) => (
-            <i key={minute} data-mine={minute < mine} style={{ "--i": minute } as CSSProperties} />
-          ))}
-        </div>
-        <p aria-live="polite">
-          {format === "single"
-            ? "Все 60 минут преподаватель занят только вами"
-            : "Около 12 минут из 60, если делить время поровну. Остальное — диалоги с группой"}
-        </p>
+        <MinuteDots single={format === "single"} />
       </div>
     </section>
   );

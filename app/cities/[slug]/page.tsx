@@ -3,8 +3,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { Quotes } from "@/components/studio/Blocks";
+import { Essay } from "@/components/studio/Blocks";
 import { CityClock, CityName } from "@/components/studio/CityParts";
 import CityTiles from "@/components/studio/CityTiles";
 import Prices from "@/components/studio/Prices";
@@ -31,7 +32,7 @@ import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createCityServiceSchema } from "@/lib/schema";
 import { LICENSE_REGION_INSTRUMENTAL } from "@/lib/site-config";
-import { reviews, type FaqItem } from "@/lib/site-data";
+import type { FaqItem } from "@/lib/site-data";
 
 type CityPageProps = {
   params: Promise<{ slug: string }>;
@@ -210,6 +211,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
               "--hz": hanzi,
               "--fg": text,
               "--n": look.name.length,
+              ...(look.big ? { "--max": look.big, "--gap": "40px" } : null),
               "--width": photo.width,
               "--right": photo.right,
               "--bottom": photo.bottom,
@@ -225,7 +227,9 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
           </div>
           <Image
-            className={photo.multiply ? `${s.landmark} ${s.multiply}` : s.landmark}
+            className={s.landmark}
+            data-multiply={photo.multiply}
+            data-stands={look.big ? true : undefined}
             src={`/studio/city-${city.slug}.webp`}
             alt={city.imageAlt}
             width={1000}
@@ -241,39 +245,33 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
       </section>
 
-      <section className={`cs-block cs-on ${s.about}`}>
-        <div className={s.portrait}>
-          <Image
-            src="/studio/teacher-cut.webp"
-            alt="Преподаватель ведёт онлайн-урок"
-            width={1400}
-            height={934}
-            sizes="(max-width: 760px) 140vw, 1000px"
-          />
-        </div>
-        <div className={s.aboutText}>
-          <h2>
+      <Essay
+        title={
+          <>
             Обучение китайскому языку {city.inCity} <span>без дороги через город</span>
-          </h2>
-          <p className="cs-lead">{glue(city.about[0])}</p>
-          {city.about.slice(1).map((paragraph) => (
-            <p key={paragraph}>{glue(paragraph)}</p>
-          ))}
-          <details className="cs-more">
-            <summary>Лицензия и документ об обучении</summary>
-            <p>
-              {city.licensedRegion
-                ? `Образовательная лицензия выдана ${LICENSE_REGION_INSTRUMENTAL}. Документ о прохождении программы дополнительного профессионального образования можно использовать для возврата налогового вычета 13%.`
-                : `Программа HSK 1–2 лицензирована ${LICENSE_REGION_INSTRUMENTAL}. По итогам курса получаете документ о прохождении программы дополнительного профессионального образования.`}{" "}
-              Номер, дата и скан — на странице{" "}
-              <Link href="/license" className="cs-link">
-                образовательной лицензии
-              </Link>
-              .
-            </p>
-          </details>
-        </div>
-      </section>
+          </>
+        }
+        sign={["家", "jiā", "дом"]}
+        tone={look.home}
+      >
+        <p className="cs-lead">{glue(city.about[0])}</p>
+        {city.about.slice(1).map((paragraph) => (
+          <p key={paragraph}>{glue(paragraph)}</p>
+        ))}
+        <details className="cs-more">
+          <summary>Лицензия и документ об обучении</summary>
+          <p>
+            {city.licensedRegion
+              ? `Образовательная лицензия выдана ${LICENSE_REGION_INSTRUMENTAL}. Документ о прохождении программы дополнительного профессионального образования можно использовать для возврата налогового вычета 13%.`
+              : `Программа HSK 1–2 лицензирована ${LICENSE_REGION_INSTRUMENTAL}. По итогам курса получаете документ о прохождении программы дополнительного профессионального образования.`}{" "}
+            Номер, дата и скан — на странице{" "}
+            <Link href="/license" className="cs-link">
+              образовательной лицензии
+            </Link>
+            .
+          </p>
+        </details>
+      </Essay>
 
       <section className={`cs-block ${s.time}`}>
         <div>
@@ -321,7 +319,10 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         palette={look.prices}
       />
 
-      <Program title="Чему вы научитесь на курсе китайского" tone={look.prices === "lime" ? "orange" : "lime"} />
+      <Program
+        title="Чему вы научитесь на курсе китайского"
+        route={{ background: look.prices === "lime" ? "var(--s-lilac)" : "var(--s-lime)" }}
+      />
 
       <section id="prepodavateli">
         <div className="cs-head">
@@ -339,7 +340,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
       </section>
 
-      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} tone="violet" />
+      <ReviewsSection note={REVIEWS_FACTS} />
 
       <section className={`cs-block ${s.hsk}`}>
         <Pattern of={["ren", "#1f5bff", "#cfe3ff"]} className={s.pattern} />

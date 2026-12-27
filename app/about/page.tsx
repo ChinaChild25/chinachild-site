@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { Scene } from "@/components/studio/Devices";
+import { Phone, Scene } from "@/components/studio/Devices";
 import { OneCabinet } from "@/components/studio/AboutParts";
-import { Points, Quotes } from "@/components/studio/Blocks";
+import { Points } from "@/components/studio/Blocks";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
-import { Screens, type Screen } from "@/components/studio/OnlineParts";
+import { PlateSteps } from "@/components/studio/Flow";
 import {
   StudioFaq,
   StudioFinal,
@@ -28,7 +29,6 @@ import {
   LICENSE_REGION_INSTRUMENTAL,
   SITE_URL,
 } from "@/lib/site-config";
-import { reviews } from "@/lib/site-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -117,36 +117,26 @@ const reasons = [
   },
 ];
 
-const screens: Screen[] = [
+const cabinet = [
   {
     title: "Один кабинет вместо пяти ссылок",
-    text: "Урок, расписание, чат с куратором, домашка, записи и тренажёр. Не нужно искать ссылку на Zoom и переписку в трёх мессенджерах.",
-    screen: "lesson",
-    alt: "Видеоурок китайского языка в личном кабинете ChinaChild",
+    body: "Урок, расписание, чат с куратором, домашка, записи и тренажёр. Не нужно искать ссылку на Zoom и переписку в трёх мессенджерах.",
   },
   {
     title: "Видеозаписи и конспекты",
-    text: "Каждый урок автоматически попадает в кабинет. Пропустили занятие — посмотрели запись; забыли правило — открыли конспект к нужной теме.",
-    screen: "review",
-    alt: "Записи уроков китайского языка в личном кабинете",
+    body: "Каждый урок автоматически попадает в кабинет. Пропустили занятие — посмотрели запись; забыли правило — открыли конспект к нужной теме.",
   },
   {
     title: "Тренажёр между уроками",
-    text: "30 минут в день закрывают главный провал онлайн-обучения. Тоны через микрофон, иероглифы по порядку черт и короткий диалог с помощником на базе ChatGPT.",
-    screen: "trainer",
-    alt: "AI-тренажёр иероглифов и тонов в кабинете ChinaChild",
+    body: "30 минут в день закрывают главный провал онлайн-обучения. Тоны через микрофон, иероглифы по порядку черт и короткий диалог с помощником на базе ChatGPT.",
   },
   {
     title: "Расписание и напоминания",
-    text: "Синхронизируется с Google Calendar и iCal, а уведомления приходят за час до урока. Школьники и взрослые с плотным графиком перестают пропускать.",
-    screen: "schedule",
-    alt: "Расписание занятий в личном кабинете школы китайского",
+    body: "Синхронизируется с Google Calendar и iCal, а уведомления приходят за час до урока. Школьники и взрослые с плотным графиком перестают пропускать.",
   },
   {
     title: "Прогресс",
-    text: "Личный план обучения по HSK 1–6: видно сданные темы и сколько осталось до сертификата.",
-    screen: "progress",
-    alt: "Трекинг прогресса по HSK в личном кабинете ChinaChild",
+    body: "Личный план обучения по HSK 1–6: видно сданные темы и сколько осталось до сертификата.",
   },
 ];
 
@@ -390,18 +380,22 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section>
-        <div className="cs-head">
-          <h2>Урок, чат, домашка и записи&nbsp;— в одном кабинете</h2>
-          <p>
+      <PlateSteps
+        title={<>Урок, чат, домашка и записи&nbsp;— в одном кабинете</>}
+        lead={
+          <>
             Меньше трения — больше регулярности. А регулярность в китайском важнее, чем талант.{" "}
             <Link href="/methodology" className="cs-link">
               Подробнее о методике и платформе
             </Link>
-          </p>
-        </div>
-        <Screens items={screens} color="#ffb9ae" />
-      </section>
+          </>
+        }
+        items={cabinet}
+        tone="orange"
+        plain
+      >
+        <Phone screen="progress" sizes="(max-width: 760px) 250px, 390px" />
+      </PlateSteps>
 
       <section>
         <div className={`cs-block ${s.way}`}>
@@ -559,7 +553,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Quotes title="Отзывы учеников" items={reviews.slice(0, 2)} tone="violet" />
+      <ReviewsSection note={REVIEWS_FACTS} />
 
       <YandexPlace />
 

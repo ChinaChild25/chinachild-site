@@ -1,5 +1,5 @@
 :global(.cs) .hero {
-  --z: min(calc(80vw / var(--n)), 226px);
+  --z: min(calc(80vw / var(--n)), var(--max, 226px));
   background: var(--bg);
   color: var(--fg);
   min-height: min(640px, calc(100svh - 128px));
@@ -39,15 +39,19 @@
   mask: linear-gradient(#000 74%, transparent 97%);
 }
 
-:global(.cs) .hero .multiply {
+:global(.cs) .hero .landmark[data-stands] {
+  mask: none;
+}
+
+:global(.cs) .hero .landmark[data-multiply="true"] {
   mix-blend-mode: multiply;
 }
 
 :global(.cs) .name {
   display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, 270px));
+  grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max, 226px) * 1.18)));
   margin: auto calc(var(--s-in)*-.55) -14px;
-  padding-top: 120px;
+  padding-top: var(--gap, 120px);
 }
 
 :global(.cs) .name button {
@@ -87,47 +91,6 @@
   gap: 24px;
   padding: 18px 8px 0;
   color: var(--s-note);
-}
-
-:global(.cs) .about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #efeaff;
-}
-
-.portrait {
-  position: relative;
-  min-height: clamp(440px, 40vw, 600px);
-  overflow: hidden;
-  background: var(--s-lilac);
-}
-
-.portrait img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: auto;
-  max-width: none;
-  height: min(92%, 52vw);
-  transform: translateX(-47%);
-}
-
-.aboutText {
-  align-self: center;
-  padding: clamp(28px, 4vw, 64px);
-}
-
-:global(.cs) .about h2 span {
-  color: #6b6a67;
-}
-
-:global(.cs) .about :global(.cs-lead) {
-  margin-top: 28px;
-  max-width: 560px;
-}
-
-:global(.cs) .about p + p {
-  margin-top: 16px;
 }
 
 :global(.cs) .hsk {
@@ -276,6 +239,9 @@
     width: var(--mobile);
   }
 
+  :global(.cs) .hero .landmark[data-stands] {
+    mask: linear-gradient(#000 74%, transparent 97%);
+  }
 
   :global(.cs) .name {
     margin-inline: -14px;
@@ -292,18 +258,6 @@
     flex-direction: column;
     gap: 8px;
     font-size: 16px;
-  }
-
-  :global(.cs) .about {
-    grid-template-columns: 1fr;
-  }
-
-  .portrait {
-    min-height: 340px;
-  }
-
-  .portrait img {
-    height: 92%;
   }
 
   :global(.cs) .hsk {
