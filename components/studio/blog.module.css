@@ -127,7 +127,8 @@
 }
 
 :global(.cs) .shelf h3,
-:global(.cs) .signs h2 {
+:global(.cs) .signs h2,
+:global(.cs) .signs h3 {
   font-size: clamp(20px, 1.6vw, 24px);
   line-height: 1.2;
 }
@@ -135,6 +136,7 @@
 .shelf h3,
 .shelf li p,
 .signs h2,
+.signs h3,
 .signs p {
   word-break: keep-all;
 }

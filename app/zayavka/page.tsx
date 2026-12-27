@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Часы, когда отвечаем на заявки, МСК. */
+const OPEN = { from: 9, to: 21 };
+
 export default function ZayavkaPage() {
   return (
     <main>
@@ -45,16 +48,30 @@ export default function ZayavkaPage() {
 
       <div className="cs">
         <section className={s.request}>
-          <div>
+          <div className={`cs-block ${s.call}`}>
             <h1>{glue("Оставьте заявку — обычно отвечаем в течение 1–2 часов")}</h1>
             <p className="cs-lead">
               Расскажите, что вас интересует&nbsp;— мы подберём формат обучения, расскажем о ценах,
               расписании и программе. Бесплатная консультация без обязательств.
             </p>
-            <p className={s.contacts}>
-              <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </p>
+            <div className={s.phone}>
+              <p className={s.contacts}>
+                <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </p>
+              {/* 喂 — так в Китае отвечают на звонок. */}
+              <div className={s.hello} aria-hidden="true">
+                <b lang="zh">喂</b>
+                <span>wéi, алло</span>
+              </div>
+            </div>
+            <div className={s.day} aria-hidden="true">
+              {Array.from({ length: 24 }, (_, hour) => (
+                <i key={hour} data-open={hour >= OPEN.from && hour < OPEN.to} />
+              ))}
+              <span style={{ gridColumn: OPEN.from + 1 }}>09:00</span>
+              <span style={{ gridColumn: OPEN.to + 1 }}>21:00</span>
+            </div>
             <p className={s.hours}>
               Заявки обрабатываем ежедневно с 09:00 до 21:00 МСК. На заявки, поступившие ночью,
               отвечаем с начала следующего рабочего периода.

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { SignedArticles } from "@/components/studio/Blog";
+import { glue } from "@/components/studio/glue";
+import "@/components/studio/studio.css";
+import s from "@/components/studio/search.module.css";
 import { getAllPosts } from "@/lib/blog";
 import { getAllGlossaryTerms } from "@/lib/glossary";
 import { buildMetadata } from "@/lib/metadata";
@@ -68,32 +72,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         ]}
       />
 
-      <section className="page-shell-wide pt-6 pb-16 sm:pt-10">
-        <div className="card-block card-block-lg card-cream-soft">
-          <div className="max-w-3xl">
-            <span className="eyebrow eyebrow-on-light">Поиск</span>
-            <h1 className="mt-6 text-[2.25rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#262626] sm:text-[3rem]">
-              {hasQuery ? `Результаты по запросу «${q.trim()}»` : "Поиск по сайту"}
-            </h1>
-            {hasQuery ? (
-              <p className="mt-4 text-base leading-[1.55] text-[#4b4b4b]">
-                Найдено {total} {total === 1 ? "результат" : total >= 2 && total <= 4 ? "результата" : "результатов"} в
-                блоге и глоссарии.
-              </p>
-            ) : (
-              <p className="mt-4 text-base leading-[1.55] text-[#4b4b4b]">
-                Введите запрос в адресной строке: <code className="rounded bg-[rgba(0,0,0,0.06)] px-1.5 py-0.5 text-sm">?q=ваш запрос</code>
-                . Поиск идёт по статьям блога и терминам глоссария.
-              </p>
-            )}
-
-            <form
-              action="/search"
-              method="get"
-              className="mt-8 flex flex-col gap-3 sm:flex-row"
-              role="search"
-            >
-              <label htmlFor="search-q" className="sr-only">
+      <div className="cs">
+        <section className={`cs-block cs-on ${s.head}`}>
+          <div>
+            <h1>{hasQuery ? `Результаты по запросу «${q.trim()}»` : "Поиск по сайту"}</h1>
+            <p>
+              {hasQuery
+                ? `Найдено ${total} ${total === 1 ? "результат" : total >= 2 && total <= 4 ? "результата" : "результатов"} в блоге и глоссарии.`
+                : "Поиск идёт по статьям блога и терминам глоссария."}
+            </p>
+            <form action="/search" method="get" role="search">
+              <label htmlFor="search-q" className="cs-vh">
                 Поиск
               </label>
               <input
@@ -102,95 +91,62 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 type="search"
                 defaultValue={q}
                 placeholder="HSK, пиньинь, китайский с нуля…"
-                className="h-12 w-full rounded-[8px] bg-[#f5f5f6] px-4 text-base text-[#262626] outline-none transition focus:bg-[#ebeaed]"
                 autoComplete="off"
               />
-              <button
-                type="submit"
-                className="h-12 rounded-[8px] bg-[#262626] px-6 text-base font-medium text-white transition hover:bg-[#2c2c2c]"
-              >
+              <button type="submit" className="cs-btn">
                 Найти
               </button>
             </form>
           </div>
-        </div>
-      </section>
-
-      {hasQuery ? (
-        <section className="page-shell-wide pb-16">
-          {total === 0 ? (
-            <div className="card-block card-cream-soft text-center">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#262626]">
-                Ничего не нашли
-              </h2>
-              <p className="mt-3 text-sm leading-[1.55] text-[#4b4b4b]">
-                Попробуйте другой запрос или загляните в{" "}
-                <Link href="/blog" className="underline underline-offset-4">блог</Link> и{" "}
-                <Link href="/glossary" className="underline underline-offset-4">глоссарий</Link>.
-              </p>
-            </div>
-          ) : (
-            <div className="grid gap-10">
-              {matchedPosts.length > 0 ? (
-                <div>
-                  <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#262626]">
-                    Статьи блога
-                    <span className="ml-2 text-sm font-normal text-[#6b6b6b]">
-                      ({matchedPosts.length})
-                    </span>
-                  </h2>
-                  <ul className="mt-6 grid gap-3">
-                    {matchedPosts.map((p) => (
-                      <li key={p.slug}>
-                        <Link
-                          href={`/blog/${p.slug}`}
-                          className="card-block card-cream-soft block transition hover:-translate-y-0.5"
-                        >
-                          <span className="tag-pill self-start">{p.category}</span>
-                          <h3 className="mt-4 text-[1.125rem] font-medium tracking-[-0.005em] text-[#262626]">
-                            {p.title}
-                          </h3>
-                          <p className="mt-2 text-sm leading-[1.55] text-[#4b4b4b]">
-                            {p.excerpt}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {matchedTerms.length > 0 ? (
-                <div>
-                  <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#262626]">
-                    Термины глоссария
-                    <span className="ml-2 text-sm font-normal text-[#6b6b6b]">
-                      ({matchedTerms.length})
-                    </span>
-                  </h2>
-                  <ul className="mt-6 grid gap-3 md:grid-cols-2">
-                    {matchedTerms.map((t) => (
-                      <li key={t.slug}>
-                        <Link
-                          href={`/glossary/${t.slug}`}
-                          className="card-block card-violet-soft block transition hover:-translate-y-0.5"
-                        >
-                          <h3 className="text-[1.125rem] font-medium tracking-[-0.005em] text-[#262626]">
-                            {t.term}
-                          </h3>
-                          <p className="mt-2 text-sm leading-[1.55] text-[#4b4b4b]">
-                            {t.shortDefinition}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          )}
+          <b lang="zh" aria-hidden="true">
+            找
+          </b>
         </section>
-      ) : null}
+
+        {hasQuery && total === 0 ? (
+          <section>
+            <h2>Ничего не нашли</h2>
+            <p className="cs-lead">
+              Попробуйте другой запрос или загляните в{" "}
+              <Link href="/blog" className="cs-link">
+                блог
+              </Link>{" "}
+              и{" "}
+              <Link href="/glossary" className="cs-link">
+                глоссарий
+              </Link>
+              .
+            </p>
+          </section>
+        ) : null}
+
+        {matchedPosts.length > 0 ? (
+          <section>
+            <div className="cs-head">
+              <h2>Статьи блога: {matchedPosts.length}</h2>
+            </div>
+            <SignedArticles posts={matchedPosts} as="h3" />
+          </section>
+        ) : null}
+
+        {matchedTerms.length > 0 ? (
+          <section>
+            <div className="cs-head">
+              <h2>Термины глоссария: {matchedTerms.length}</h2>
+            </div>
+            <ul className={s.terms}>
+              {matchedTerms.map((term) => (
+                <li key={term.slug}>
+                  <h3>
+                    <Link href={`/glossary/${term.slug}`}>{term.term}</Link>
+                  </h3>
+                  <p>{glue(term.shortDefinition)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </div>
     </main>
   );
 }

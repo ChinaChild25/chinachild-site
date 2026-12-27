@@ -59,6 +59,8 @@ const pages = [
   "app/results/page.tsx",
   "app/dictionary/page.tsx",
   "app/grammar/page.tsx",
+  "app/search/page.tsx",
+  "app/zayavka/page.tsx",
   "app/blog/category/[slug]/page.tsx",
 ];
 const text = [...SOURCES.flatMap((source) => [...files(source)]), ...pages]

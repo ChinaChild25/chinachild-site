@@ -124,7 +124,29 @@ function Meta({ post }: { post: BlogPost }) {
 
 const SIGN_TONES: readonly ToneName[] = ["orange", "violet", "blue", "lime"];
 
-/** Статьи одной рубрики: свежие веером, остальные с крупным знаком у каждой. */
+/** Статьи списком, у каждой свой крупный знак. */
+export function SignedArticles({ posts, as: Title }: { posts: readonly BlogPost[]; as: "h2" | "h3" }) {
+  return (
+    <ul className={s.signs}>
+      {posts.map((post, index) => (
+        <li key={post.slug} style={toneStyle(SIGN_TONES[Math.floor(index / 2) % SIGN_TONES.length])}>
+          <b lang="zh" aria-hidden="true">
+            {articleSign(post.title)}
+          </b>
+          <div>
+            <Title>
+              <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
+            </Title>
+            <p>{glue(post.excerpt)}</p>
+            <Meta post={post} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Статьи одной рубрики: свежие веером, остальные списком. */
 export function RubricArticles({ label, posts }: { label: string; posts: readonly BlogPost[] }) {
   // Из двух-трёх статей веер не складывается.
   const fan = posts.length >= 4 ? posts.slice(0, FAN) : [];
@@ -138,22 +160,7 @@ export function RubricArticles({ label, posts }: { label: string; posts: readonl
       ) : null}
       {rest.length > 0 ? (
         <section>
-          <ul className={s.signs}>
-            {rest.map((post, index) => (
-              <li key={post.slug} style={toneStyle(SIGN_TONES[Math.floor(index / 2) % SIGN_TONES.length])}>
-                <b lang="zh" aria-hidden="true">
-                  {articleSign(post.title)}
-                </b>
-                <div>
-                  <h2>
-                    <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
-                  </h2>
-                  <p>{glue(post.excerpt)}</p>
-                  <Meta post={post} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SignedArticles posts={rest} as="h2" />
         </section>
       ) : null}
     </>
