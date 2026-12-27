@@ -110,7 +110,7 @@
 .reasons {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  background: var(--s-soft);
+  background: #f3f2ee;
 }
 
 .reasons > div:last-child {

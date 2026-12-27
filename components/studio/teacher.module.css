@@ -45,7 +45,7 @@
 .story li b {
   display: block;
   margin-bottom: 6px;
-  color: var(--t-pale);
+  color: var(--t-on);
   font-size: clamp(30px, 3vw, 44px);
   font-weight: 400;
   line-height: 1;
