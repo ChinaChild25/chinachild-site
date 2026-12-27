@@ -20,34 +20,36 @@ type ScreenName = (typeof SCREENS)[number]["value"];
 export function AppHero({ children }: { children: ReactNode }) {
   const [screen, setScreen] = useState<ScreenName>("writing");
   return (
-    <section className={`cs-block ${s.hero}`}>
-      <div className={s.heroText}>{children}</div>
-      <div className={s.scene}>
-        <Image
-          src="/studio/app-girl.webp"
-          alt="Ученица показывает приложение ChinaChild на телефоне"
-          width={1480}
-          height={1314}
-          sizes="(max-width: 760px) 100vw, 900px"
-          priority
-        />
-        {SCREENS.map((item) => (
+    <section>
+      <div className={`cs-on ${s.hero}`}>
+        <div className={s.heroText}>
+          {children}
+          <ChoiceChips label="Экран приложения" options={SCREENS} value={screen} onChange={setScreen} />
+        </div>
+        <div className={s.scene}>
           <Image
-            key={item.value}
-            className={s.screen}
-            src={`/studio/app-${item.value}.webp`}
-            alt={`Экран приложения ChinaChild: ${item.alt}`}
-            width={505}
-            height={1007}
-            sizes="(max-width: 760px) 40vw, 310px"
-            priority={item.value === "writing"}
-            data-active={item.value === screen}
-            aria-hidden={item.value !== screen}
+            src="/studio/app-girl.webp"
+            alt="Ученица показывает приложение ChinaChild на телефоне"
+            width={1480}
+            height={1314}
+            sizes="(max-width: 760px) 100vw, 820px"
+            priority
           />
-        ))}
-      </div>
-      <div className={s.screens}>
-        <ChoiceChips label="Экран приложения" options={SCREENS} value={screen} onChange={setScreen} />
+          {SCREENS.map((item) => (
+            <Image
+              key={item.value}
+              className={s.screen}
+              src={`/studio/app-${item.value}.webp`}
+              alt={`Экран приложения ChinaChild: ${item.alt}`}
+              width={505}
+              height={1007}
+              sizes="(max-width: 760px) 40vw, 280px"
+              priority={item.value === "writing"}
+              data-active={item.value === screen}
+              aria-hidden={item.value !== screen}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
