@@ -9,7 +9,7 @@ const DEFAULT_NOTE =
 
 /** For course and city pages: only what the licence and price pages confirm. */
 export const REVIEWS_FACTS =
-  "Лицензированная программа, группы до 5 человек и личный кабинет с записями уроков.";
+  "Лицензированная программа, группы до 5 человек и личный кабинет с отчётами об уроках.";
 
 export default function ReviewsSection({ note = DEFAULT_NOTE }: { note?: string }) {
   return (

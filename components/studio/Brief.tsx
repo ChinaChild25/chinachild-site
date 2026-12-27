@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { LICENSE_DETAILS } from "@/lib/site-config";
 import { Phone } from "./Devices";
+import LicenseFolder, { type FolderAngle } from "./LicenseFolder";
 import { glue } from "./glue";
 import { Icon } from "./Studio";
 import type { IconName } from "./icons";
@@ -21,6 +21,7 @@ export default function Brief({
   action,
   items,
   tone,
+  folder,
 }: {
   id: string;
   title: string;
@@ -30,6 +31,8 @@ export default function Brief({
   action: ReactNode;
   items: readonly { icon: IconName; term: string; value: string }[];
   tone: ToneName;
+  /** Ракурс папки с лицензией: на соседних курсах разный. */
+  folder: FolderAngle;
 }) {
   return (
     <section aria-labelledby={id} className={s.brief} style={toneStyle(tone)}>
@@ -59,20 +62,14 @@ export default function Brief({
           <p>
             № {LICENSE_DETAILS.registrationNumber}. Документы для&nbsp;налогового вычета выдаём
           </p>
-          <Image
-            src="/license/license-scan.webp"
-            alt="Выписка из реестра лицензий"
-            width={800}
-            height={1132}
-            sizes="(max-width: 760px) 70vw, 340px"
-          />
+          <LicenseFolder angle={folder} sizes="(max-width: 760px) 560px, 760px" />
         </div>
         <div className={s.phone}>
           <h3>
             <Link href="/app">Платформа и приложение</Link>
           </h3>
           <p>
-            Уроки в браузере без Zoom, записи и тренажёры. Для&nbsp;iPhone и Android бесплатно ученикам
+            Уроки в браузере без Zoom, отчёты и тренажёры. Для&nbsp;iPhone и Android бесплатно ученикам
             от&nbsp;13&nbsp;лет с оплаченным курсом
           </p>
           <Phone screen="cards" sizes="230px" />

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { Scene } from "@/components/studio/Devices";
+import LicenseFolder from "@/components/studio/LicenseFolder";
 import { OneCabinet } from "@/components/studio/AboutParts";
 import { Points } from "@/components/studio/Blocks";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
-import { PlateSteps } from "@/components/studio/Flow";
+import Cabinet, { type CabinetItem } from "@/components/studio/Cabinet";
 import {
   StudioFaq,
   StudioFinal,
@@ -24,7 +24,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
-  LICENSE_DETAILS,
   LICENSE_PROGRAM,
   LICENSE_REGION_INSTRUMENTAL,
   SITE_URL,
@@ -70,7 +69,7 @@ const work = [
   {
     icon: "camera-video",
     title: "Ведём уроки на своей платформе",
-    body: "Видеозвонок, чат, домашка, записи занятий и тренажёр в одной вкладке браузера.",
+    body: "Видеозвонок, чат, домашка, отчёты об уроках и тренажёр в одной вкладке браузера.",
   },
   {
     icon: "user-multiple-accounts",
@@ -89,10 +88,7 @@ const reasons = [
   },
   {
     picture: (
-      <p>
-        <b>HSK 1–2</b>
-        Лицензия № {LICENSE_DETAILS.registrationNumber}
-      </p>
+      <LicenseFolder angle="close" sizes="(max-width: 760px) 100vw, 480px" />
     ),
     title: "Программа HSK\u00a01\u2060–\u20602 в реестре Москвы",
     body: "Школа работает по лицензии Департамента образования и науки Москвы. Программа дополнительного профессионального образования соответствует HSK 1–2. При наличии права на вычет можно вернуть до 19 500 ₽ за своё обучение или до 14 300 ₽ за обучение ребёнка.",
@@ -117,24 +113,29 @@ const reasons = [
   },
 ];
 
-const cabinet = [
+const cabinet: CabinetItem[] = [
   {
+    screen: "chat",
     title: "Один кабинет вместо пяти ссылок",
-    body: "Урок, расписание, чат с куратором, домашка, записи и тренажёр. Не нужно искать ссылку на Zoom и переписку в трёх мессенджерах.",
+    body: "Урок, расписание, чат с куратором, домашка, отчёты и тренажёр. Не нужно искать ссылку на Zoom и переписку в трёх мессенджерах.",
   },
   {
-    title: "Видеозаписи и конспекты",
-    body: "Каждый урок автоматически попадает в кабинет. Пропустили занятие — посмотрели запись; забыли правило — открыли конспект к нужной теме.",
+    screen: "lesson",
+    title: "Урок и отчёт после него",
+    body: "В отчёте видно, что получилось, что улучшить и какие слова повторить. Групповые занятия записываем: пропустили — посмотрели запись.",
   },
   {
+    screen: "writing",
     title: "Тренажёр между уроками",
     body: "30 минут в день закрывают главный провал онлайн-обучения. Тоны через микрофон, иероглифы по порядку черт и короткий диалог с помощником на базе ChatGPT.",
   },
   {
+    screen: "schedule",
     title: "Расписание и напоминания",
     body: "Синхронизируется с Google Calendar и iCal, а уведомления приходят за час до урока. Школьники и взрослые с плотным графиком перестают пропускать.",
   },
   {
+    screen: "progress",
     title: "Прогресс",
     body: "Личный план обучения по HSK 1–6: видно сданные темы и сколько осталось до сертификата.",
   },
@@ -172,7 +173,7 @@ const comparison = [
     massCourse: false,
   },
   {
-    feature: "Видеозаписи всех уроков в кабинете",
+    feature: "Записи групповых уроков в кабинете",
     chinachild: true,
     selfStudy: "частично",
     tutor: false,
@@ -240,7 +241,7 @@ const faqs = [
   {
     question: "Как устроено обучение в школе?",
     answer:
-      "Уроки идут прямо в браузере. У ученика есть личный кабинет с расписанием, чатом, домашкой, записями уроков и тренажёром. Между занятиями — 30 минут в день в тренажёре: тоны, иероглифы и короткие диалоги с умным помощником.",
+      "Уроки идут прямо в браузере. У ученика есть личный кабинет с расписанием, чатом, домашкой, отчётами об уроках и тренажёром. Между занятиями — 30 минут в день в тренажёре: тоны, иероглифы и короткие диалоги с умным помощником.",
   },
   {
     question: "Сколько времени занимает курс?",
@@ -380,8 +381,8 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <PlateSteps
-        title={<>Урок, чат, домашка и записи&nbsp;— в одном кабинете</>}
+      <Cabinet
+        title={<>Урок, чат, домашка и отчёты&nbsp;— в одном кабинете</>}
         lead={
           <>
             Меньше трения — больше регулярности. А регулярность в китайском важнее, чем талант.{" "}
@@ -391,18 +392,7 @@ export default function AboutPage() {
           </>
         }
         items={cabinet}
-        tone="violet"
-        plain
-        device="neon"
-      >
-        <Image
-          src="/studio/mockups/phone-3d-hand-progress.webp"
-          alt="Успеваемость ученика в приложении ChinaChild: грамматика и уровень речи"
-          width={2000}
-          height={1500}
-          sizes="(max-width: 760px) 160vw, 1340px"
-        />
-      </PlateSteps>
+      />
 
       <section>
         <div className={`cs-block ${s.way}`}>
@@ -540,22 +530,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className={s.papers}>
-            <Image
-              src="/license/license-scan.webp"
-              alt="Образовательная лицензия ChinaChild — основная страница"
-              title="Образовательная лицензия ChinaChild"
-              width={800}
-              height={1132}
-              sizes="(max-width: 760px) 60vw, 420px"
-            />
-            <Image
-              src="/license/license-app-1.webp"
-              alt="Приложение к образовательной лицензии ChinaChild с печатью"
-              title="Приложение к лицензии ChinaChild"
-              width={800}
-              height={1132}
-              sizes="(max-width: 760px) 60vw, 420px"
-            />
+            <LicenseFolder angle="lit" sizes="(max-width: 760px) 110vw, 800px" />
           </div>
         </div>
       </section>

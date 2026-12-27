@@ -1,0 +1,186 @@
+/* Фон плиты продолжает фон снимка, поэтому снимок стоит без рамки. */
+.cabinet {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) 1fr;
+  grid-template-rows: auto 1fr;
+  gap: clamp(20px, 2.2vw, 34px) 0;
+  min-height: clamp(560px, 45vw, 660px);
+  padding: var(--s-in);
+  background: linear-gradient(97deg, #6060ed 0%, #6a68f0 38%, #a98bf8 70%, #d2a6fc 100%);
+  color: #fff;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+}
+
+.head p {
+  max-width: 520px;
+  margin-top: 14px;
+}
+
+.items {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  align-self: end;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.14);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.items li[data-on="true"] {
+  background: #fff;
+  color: #1f1f1f;
+}
+
+:global(.cs) .items h3 {
+  font-size: clamp(18px, 1.5vw, 21px);
+  letter-spacing: -0.025em;
+}
+
+.items button {
+  width: 100%;
+  padding: 14px 22px;
+  border-radius: 20px;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .items li:not([data-on="true"]):hover {
+    background: rgb(255 255 255 / 0.28);
+  }
+}
+
+/* Текст виден только у выбранного пункта. */
+.items li > div {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.4s var(--s-out), visibility 0.4s;
+}
+
+.items li[data-on="true"] > div {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.items li p {
+  overflow: hidden;
+  max-width: 560px;
+  padding: 0 22px;
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.items li p::after {
+  content: "";
+  display: block;
+  height: 18px;
+}
+
+.phone {
+  position: absolute;
+  top: -9%;
+  left: 77%;
+  height: 138%;
+  aspect-ratio: 4 / 3;
+  /* Середина телефона на снимке: 46 % ширины. Она и стоит на 77 % плиты. */
+  translate: -46% 0;
+  mask: linear-gradient(90deg, transparent, #000 24%);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* Экран лежит ровно поверх экрана на снимке. */
+.phone img + img {
+  position: absolute;
+  top: 12.667%;
+  left: 33.7%;
+  width: 24.4%;
+  height: 59.733%;
+  visibility: hidden;
+}
+
+.phone img[data-state] {
+  visibility: visible;
+}
+
+.phone img[data-state="on"] {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone img[data-state="on"] {
+    animation: screen 0.55s cubic-bezier(0.3, 1, 0.4, 1) backwards;
+  }
+}
+
+/* Новый экран поднимается снизу поверх прежнего. */
+@keyframes screen {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .cabinet {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: 26px 12px 12px;
+    background: linear-gradient(100deg, #6060ed 0%, #6a68f0 40%, #b793fa 100%);
+  }
+
+  .head {
+    padding-inline: 10px;
+  }
+
+  .phone {
+    position: relative;
+    top: 0;
+    left: 0;
+    translate: none;
+    align-self: center;
+    flex: none;
+    width: 640px;
+    height: 480px;
+    margin: -28px 0 -96px 30px;
+    mask: linear-gradient(transparent, #000 13%, #000 70%, transparent 84%);
+  }
+
+  .items {
+    align-self: stretch;
+  }
+
+  .items li {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .items button {
+    padding: 14px 18px;
+  }
+
+  .items li p {
+    padding: 0 18px;
+  }
+}

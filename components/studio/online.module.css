@@ -190,14 +190,14 @@
 }
 
 .pieces img {
+  padding: clamp(8px, 1vw, 14px);
   border-radius: 24px;
+  background: #fff;
 }
 
 .pieces img:first-child {
   width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  object-position: 50% 78%;
+  height: auto;
 }
 
 .pieces img:last-child {
@@ -314,9 +314,6 @@
 
   .pieces img:last-child {
     width: 100%;
-    aspect-ratio: 2.2;
-    object-fit: cover;
-    object-position: 0 60%;
   }
 
   :global(.cs) .types {

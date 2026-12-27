@@ -314,6 +314,19 @@
   align-content: start;
 }
 
+/* Под кнопкой папка с лицензией, видна целиком. */
+.send {
+  display: flex;
+  flex-direction: column;
+}
+
+.send > img {
+  width: min(78%, 440px);
+  height: auto;
+  margin: auto -10px calc(14px - var(--s-in)) auto;
+  pointer-events: none;
+}
+
 :global(.cs) .form .note {
   margin-top: 26px;
   color: var(--s-note);

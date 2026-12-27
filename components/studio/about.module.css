@@ -251,17 +251,12 @@
 
 :global(.cs) .papers img {
   position: absolute;
-  top: clamp(32px, 4vw, 60px);
-  left: 0;
-  width: 62%;
+  top: 50%;
+  right: 0;
+  width: 104%;
+  max-width: none;
   height: auto;
-  border-radius: 10px;
-  box-shadow: 0 24px 60px rgba(31, 60, 110, 0.18);
-}
-
-:global(.cs) .papers img:last-child {
-  top: clamp(110px, 13vw, 200px);
-  left: 32%;
+  translate: 0 -50%;
 }
 
 /* Доводы: у каждого своя картинка, все одной высоты. */
@@ -292,25 +287,10 @@
   max-width: 420px;
 }
 
-:global(.cs) .whyPic p {
-  display: grid;
-  align-content: end;
-  justify-items: center;
-  gap: 18px;
+.whyPic img {
+  width: 100%;
   height: 100%;
-  margin: 0;
-  padding-bottom: 28px;
-  color: #1f1f1f;
-  font-size: 16px;
-  text-align: center;
-}
-
-.whyPic b {
-  font-size: clamp(56px, 7.4vw, 112px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
+  object-fit: cover;
 }
 
 .whyPic svg {
@@ -329,10 +309,6 @@
 }
 
 @media (max-width: 760px) {
-  .whyPic b {
-    font-size: 64px;
-  }
-
   :global(.cs) .hero {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -441,8 +417,8 @@
   }
 
   :global(.cs) .papers {
-    min-height: 420px;
-    margin-left: 20px;
+    min-height: 300px;
+    margin: 0 14px;
   }
 
 }

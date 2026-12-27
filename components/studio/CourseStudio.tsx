@@ -10,6 +10,7 @@ import { ModulePlan } from "./Blocks";
 import Brief from "./Brief";
 import { RelatedTiles } from "./Related";
 import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "./Studio";
+import type { FolderAngle } from "./LicenseFolder";
 import type { PatternName } from "./patterns";
 import type { ToneName } from "./tones";
 
@@ -30,7 +31,13 @@ type CourseStudioProps = {
   /** Шапка и собственные блоки страницы. */
   children: ReactNode;
   /** «Коротко о курсе»: то, что у страниц отличается. Остальные факты общие для школы. */
-  facts: { formats: string; prices: readonly (readonly [format: string, price: string])[]; priceText?: string };
+  facts: {
+    formats: string;
+    prices: readonly (readonly [format: string, price: string])[];
+    priceText?: string;
+    /** Ракурс папки с лицензией. */
+    folder: FolderAngle;
+  };
   faqTitle: string;
   faqs: FaqItem[];
   schemaCourse: Course;
@@ -115,6 +122,7 @@ export default function CourseStudio({
         }
         items={courseFacts}
         tone={tones.facts}
+        folder={facts.folder}
       />
 
       <StudioFaq title={faqTitle} items={faqs} schemaId={`course-${slug}-faq`} />

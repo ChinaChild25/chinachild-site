@@ -65,6 +65,7 @@ export default function HskPreparationPage() {
     <CourseStudio
       breadcrumb={{ name: "Подготовка к HSK", path: "/courses/hsk-preparation" }}
       facts={{
+        folder: "top",
         formats: "Мини-группа до 5 человек или индивидуально",
         prices: [
           [`Индивидуально, ${individual.lessonCount} занятий по ${individual.lessonMinutes} минут`, `от ${individual.priceLabel}`],

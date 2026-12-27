@@ -77,35 +77,30 @@ export function PlateSteps({
   lead,
   items,
   tone,
-  plain,
-  device = "phone",
   children,
 }: {
-  title: ReactNode;
+  title: string;
   lead?: ReactNode;
   items: readonly Step[];
   tone: ToneName;
-  /** phone — корпус по центру, hand — рука из правого угла, neon — снимок на всю правую половину. */
-  device?: "phone" | "hand" | "neon";
-  /** Перечень, а не шаги: без цифр. */
-  plain?: boolean;
-  /** Телефон или другой прибор: стоит на нижнем крае плиты. */
+  /** Рука с прибором: выходит из правого нижнего угла плиты. */
   children: ReactNode;
 }) {
   return (
-    <section
-      className={device === "neon" ? `cs-block ${s.plate}` : `cs-block cs-on ${s.plate}`}
-      data-device={device}
-      style={toneStyle(tone)}
-    >
+    <section className={`cs-block cs-on ${s.plate}`} style={toneStyle(tone)}>
       <div>
         <h2>{title}</h2>
         {lead ? <p className="cs-lead">{glue(lead)}</p> : null}
-        <ol className={plain ? "cs-list" : "cs-list cs-steps"}>
+        <ol className="cs-list cs-steps">
           {items.map((item, index) => (
             <li key={item.key ?? index}>
-              <h3>{item.title}</h3>
-              <p>{glue(item.body)}</p>
+              {/* Открыт один шаг за раз: видны все названия и один текст. */}
+              <details name={title} open={index === 0}>
+                <summary>
+                  <h3>{item.title}</h3>
+                </summary>
+                <p>{glue(item.body)}</p>
+              </details>
             </li>
           ))}
         </ol>

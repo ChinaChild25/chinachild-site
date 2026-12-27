@@ -8,6 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Essay } from "@/components/studio/Blocks";
 import { CityClock, CityName } from "@/components/studio/CityParts";
 import CityTiles from "@/components/studio/CityTiles";
+import LicenseFolder from "@/components/studio/LicenseFolder";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
 import {
@@ -270,6 +271,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             </Link>
             .
           </p>
+          <LicenseFolder angle="lit" sizes="(max-width: 760px) 90vw, 520px" className={s.folder} />
         </details>
       </Essay>
 
@@ -326,7 +328,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           <h2>Преподаватели школы</h2>
           <p>
             Русскоязычные преподаватели, которые учились в университетах Китая, и носитель путунхуа.
-            Урок, материалы и запись занятия&nbsp;— в одном личном кабинете.
+            Урок, материалы и отчёт о занятии&nbsp;— в одном личном кабинете.
           </p>
         </div>
         <Team people={people} />
