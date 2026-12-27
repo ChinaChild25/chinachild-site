@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PhraseWords, Week, type PhraseWord } from "@/components/studio/AdultsParts";
-import { Essay, Steps } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
+import { Essay } from "@/components/studio/Blocks";
+import { Phone } from "@/components/studio/Devices";
+import { Phrases } from "@/components/studio/ExamParts";
+import { PlateSteps } from "@/components/studio/Flow";
 import { Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/adults.module.css";
 import { INDIVIDUAL_COURSE_MODULES } from "@/lib/course-modules";
@@ -38,9 +41,9 @@ const phrase: PhraseWord[] = [
 ];
 
 const milestones = [
-  { hanzi: "你好，我叫……", pinyin: "Nǐ hǎo, wǒ jiào……", ru: "«Здравствуйте, меня зовут…» — знакомство с первых уроков." },
-  { hanzi: "我想买一张去北京的火车票。", pinyin: "Wǒ xiǎng mǎi yì zhāng qù Běijīng de huǒchē piào.", ru: "«Хочу купить билет на поезд до Пекина» — бытовые ситуации HSK 1–2." },
-  { hanzi: "这个菜很好吃，但是有点儿辣。", pinyin: "Zhège cài hěn hǎochī, dànshì yǒudiǎnr là.", ru: "«Очень вкусно, но немного остро» — поддержать диалог на HSK 2." },
+  { chinese: "你好，我叫……", pinyin: "Nǐ hǎo, wǒ jiào……", russian: "«Здравствуйте, меня зовут…» — знакомство с первых уроков." },
+  { chinese: "我想买一张去北京的火车票。", pinyin: "Wǒ xiǎng mǎi yì zhāng qù Běijīng de huǒchē piào.", russian: "«Хочу купить билет на поезд до Пекина» — бытовые ситуации HSK 1–2." },
+  { chinese: "这个菜很好吃，但是有点儿辣。", pinyin: "Zhège cài hěn hǎochī, dànshì yǒudiǎnr là.", russian: "«Очень вкусно, но немного остро» — поддержать диалог на HSK 2." },
 ];
 
 const fears = [
@@ -235,7 +238,7 @@ export default function ChineseForAdultsPage() {
         </div>
       </section>
 
-      <section className={`cs-block cs-on ${s.gives}`}>
+      <section className={`cs-block ${s.gives}`}>
         <div className={s.givesText}>
           <h2>Что даёт курс китайского для взрослых с нуля</h2>
           <div>
@@ -250,15 +253,7 @@ export default function ChineseForAdultsPage() {
           </div>
         </div>
         <h3 className="cs-vh">Что вы уже произносите на первых уровнях</h3>
-        <ol className={s.phrases}>
-          {milestones.map((item) => (
-            <li key={item.hanzi}>
-              <b lang="zh">{item.hanzi}</b>
-              <i>{item.pinyin}</i>
-              <span>{item.ru}</span>
-            </li>
-          ))}
-        </ol>
+        <Phrases items={milestones} />
       </section>
 
       <section className={s.promise}>
@@ -276,13 +271,14 @@ export default function ChineseForAdultsPage() {
         </p>
       </section>
 
-      <Steps
+      <PlateSteps
         title="Как устроены занятия"
         lead="От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без установки Zoom; записи уроков и тренажёры хранятся в личном кабинете."
         items={steps}
-        shots={["hours", "test", "window", "practice"]}
-        tone="violet"
-      />
+        tone="blue"
+      >
+        <Phone screen="schedule" sizes="(max-width: 760px) 260px, 390px" />
+      </PlateSteps>
 
       <section>
         <div className={`cs-head ${s.fearsHead}`}>
