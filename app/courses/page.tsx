@@ -33,6 +33,15 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+/** Фото афиш в порядке COURSES; at — какая часть снимка видна в узкой афише. */
+const POSTERS = [
+  { src: "/studio/mockups/laptop-on-lap-lesson.webp", at: "42% 50%" },
+  { src: "/studio/photo-detyam.webp", at: "46% 22%" },
+  { src: "/studio/photo-vzroslym.webp", at: "39% 50%" },
+  { src: "/studio/photo-podgotovka-hsk.webp", at: "51% 40%" },
+  { src: "/studio/photo-biznes-kitajskij.webp", at: "52% 44%" },
+] as const;
+
 const learningSteps = [
   {
     title: "Пробный урок",
@@ -140,46 +149,40 @@ export default function CoursesIndexPage() {
     >
       <JsonLd data={createCoursesItemListSchema()} id="courses-item-list-schema" />
 
-      <section>
-        <div className={`cs-block ${s.opening}`}>
-          <div>
-            <h1>Курсы китайского языка: все программы ChinaChild</h1>
-            <p className="cs-lead">
-              Подбираем формат под уровень, возраст и темп: мини-группа до 5 человек, индивидуальные
-              занятия или корпоративное обучение. Программа лицензирована департаментом города Москвы.
-            </p>
-            <div className="cs-actions">
-              <TrialButton source="courses-hero" light />
-              <Link href="/about" className="cs-link">
-                О школе
-              </Link>
-            </div>
-          </div>
-          <div>
-            <Image
-              src="/studio/lesson-teacher.webp"
-              alt="Преподаватель ведёт видеоурок ChinaChild"
-              width={834}
-              height={872}
-              sizes="(max-width: 760px) 100vw, 760px"
-              priority
-            />
-            <Image src="/studio/lesson-student.webp" alt="" width={400} height={364} sizes="220px" />
-          </div>
-        </div>
-        <ul className={s.shapes}>
-          {COURSES.map((course) => (
+      <section className={s.opening}>
+        <h1>Курсы китайского языка: все программы ChinaChild</h1>
+        <ul className={s.posters}>
+          {COURSES.map((course, index) => (
             <li key={course.href}>
-              <b lang="zh" aria-hidden="true">
-                {course.sign}
-              </b>
-              <h2>
-                <Link href={course.href}>{course.title}</Link>
-              </h2>
-              <p>{course.body}</p>
+              <Image
+                src={POSTERS[index].src}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 78vw, 560px"
+                style={{ objectPosition: POSTERS[index].at }}
+                priority={index === 0}
+              />
+              <div>
+                <h2>
+                  <Link href={course.href}>{course.title}</Link>
+                </h2>
+                <p>{course.body}</p>
+              </div>
             </li>
           ))}
         </ul>
+        <div className={s.openingNote}>
+          <p>
+            Подбираем формат под уровень, возраст и темп: мини-группа до 5 человек, индивидуальные
+            занятия или корпоративное обучение. Программа лицензирована департаментом города Москвы.
+          </p>
+          <div className="cs-actions">
+            <TrialButton source="courses-hero" />
+            <Link href="/about" className="cs-link">
+              О школе
+            </Link>
+          </div>
+        </div>
       </section>
 
       <Essay title="Какой курс китайского выбрать" sign={["选", "xuǎn", "выбирать"]} tone="blue">

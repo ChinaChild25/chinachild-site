@@ -2350,6 +2350,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
   --fl-focus: var(--ink);
   --fl-hover: rgba(255, 255, 255, 0.72);
   --fl-error: #c4271d;
+  --fl-tick: #ffffff;
 }
 
 .lead-field {
@@ -2488,10 +2489,6 @@ textarea.lead-input {
 }
 
 .lead-checkbox {
-  --check: #5b45ea;
-  --tick: #ffffff;
-  --check-box: #ffffff;
-  --check-line: rgba(30, 30, 30, 0.5);
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: 12px;
@@ -2502,7 +2499,7 @@ textarea.lead-input {
   cursor: pointer;
 }
 
-/* Галочка: квадрат мягко заливается, штрих прорисовывается. Длительности и кривая — как у чекбокса beUI. */
+/* Галочка: рамка и состояния как у поля ввода. Квадрат мягко заливается, штрих прорисовывается. */
 .lead-check {
   position: relative;
   width: 24px;
@@ -2521,26 +2518,38 @@ textarea.lead-input {
   width: 24px;
   height: 24px;
   margin: 0;
-  border: 1.5px solid var(--check-line);
+  border: 1.5px solid var(--fl-line);
   border-radius: 7px;
-  background: var(--check-box);
+  background: transparent;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
 
-.lead-checkbox-input[aria-invalid="true"] {
-  border-color: var(--check-bad, var(--fl-error, #c62d22));
-}
-
 @media (hover: hover) {
   .lead-checkbox:hover .lead-checkbox-input {
-    border-color: var(--check);
+    border-color: var(--fl-line-hover);
+    background: var(--fl-hover);
   }
 }
 
-.lead-checkbox-input:checked {
-  border-color: var(--check);
-  background: var(--check);
+.lead-checkbox .lead-checkbox-input[aria-invalid="true"] {
+  border: 2px solid var(--fl-error);
+}
+
+.lead-checkbox .lead-checkbox-input:focus-visible {
+  border: 2px solid var(--fl-focus);
+  outline: none;
+}
+
+.lead-checkbox .lead-checkbox-input:checked {
+  border-color: var(--fl-focus);
+  background: var(--fl-focus);
+}
+
+/* На залитом квадрате рамка фокуса не видна, поэтому линия снаружи. */
+.lead-checkbox .lead-checkbox-input:checked:focus-visible {
+  outline: 2px solid var(--fl-focus);
+  outline-offset: 2px;
 }
 
 .lead-check svg {
@@ -2549,7 +2558,7 @@ textarea.lead-input {
   width: 16px;
   height: 16px;
   fill: none;
-  stroke: var(--tick);
+  stroke: var(--fl-tick);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2693,6 +2702,7 @@ textarea.lead-input {
   --fl-focus: #ffffff;
   --fl-hover: rgba(255, 255, 255, 0.1);
   --fl-error: #ffffff;
+  --fl-tick: #1a1a1a;
 }
 
 .lead-dialog-card .lead-input[aria-invalid="true"] {
@@ -2709,11 +2719,6 @@ textarea.lead-input {
 }
 
 .lead-dialog-card .lead-checkbox {
-  --check: #ffffff;
-  --tick: #f5640a;
-  --check-box: rgba(255, 255, 255, 0.16);
-  --check-line: rgba(255, 255, 255, 0.8);
-  --check-bad: #ffffff;
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -4745,6 +4750,7 @@ html[data-theme="dark"] {
     --fl-line-hover: rgba(255, 255, 255, 0.6);
     --fl-hover: rgba(255, 255, 255, 0.06);
     --fl-error: #ff7a6e;
+    --fl-tick: #262626;
   }
 
   .lead-select:not(.lead-dialog-card .lead-select) {
@@ -4772,9 +4778,6 @@ html[data-theme="dark"] {
   /* Текст лейблов и чекбоксов — на dark был фактически чёрным
      (`rgba(30,30,30,0.78)`), не читался. Поднимаем до светлого. */
   .lead-checkbox:not(.lead-dialog-card .lead-checkbox, .cs-on .lead-checkbox) {
-    --check: #7c68ff;
-    --check-box: rgba(255, 255, 255, 0.06);
-    --check-line: rgba(255, 255, 255, 0.55);
     color: rgba(237, 237, 237, 0.85);
   }
 

@@ -233,15 +233,15 @@ const whyCards: readonly WhyCard[] = [
   },
   {
     key: "cabinet",
-    title: "Личный кабинет с записями уроков",
-    text: "Доступ к записям, материалам и прогрессу в удобном личном кабинете",
+    title: "Личный кабинет с отчётами об уроках",
+    text: "Доступ к отчётам, материалам и прогрессу в удобном личном кабинете",
     tone: styles.toneGray,
     className: styles.whyCabinet,
     images: [
       {
         file: "lichnyy-kabinet-chinachild-zapisi-urokov.webp",
         className: styles.whyCabinetImage,
-        alt: "Личный кабинет ChinaChild с записями уроков китайского языка",
+        alt: "Личный кабинет ChinaChild с отчётами об уроках китайского языка",
         sizes: "(min-width: 1180px) 26vw, (min-width: 900px) 30vw, 86vw",
       },
     ],
@@ -323,7 +323,7 @@ export function WhyRedesignDraftSection() {
           <h2 className="section-title">Почему ChinaChild</h2>
           <p className="section-description">
             Лицензия Москвы, мини-группы до 5 человек, преподаватели ведущих вузов и
-            личный кабинет с записями уроков.
+            личный кабинет с отчётами об уроках.
           </p>
         </div>
         <div data-redesign-grid="why" className={`mt-10 sm:mt-14 ${styles.whyGrid}`}>

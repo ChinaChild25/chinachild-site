@@ -10,7 +10,7 @@ export default function Image() {
   return renderSectionOg({
     badge: "Методика",
     title: "Платформа, AI и преподаватели",
-    subtitle: "Как устроены уроки, тренажеры, записи занятий и прогресс по HSK.",
+    subtitle: "Как устроены уроки, тренажеры, отчёты и прогресс по HSK.",
     footer: "chinachild.ru / methodology",
     background: "#e8f1f4",
     imagePath: "/og/methodology.png",
