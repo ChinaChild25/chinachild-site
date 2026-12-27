@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { Quotes } from "@/components/studio/Blocks";
 import { CityClock, CityName } from "@/components/studio/CityParts";
+import CityTiles from "@/components/studio/CityTiles";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
 import {
@@ -21,7 +22,6 @@ import { CITY_LOOKS } from "@/components/studio/city-looks";
 import { glue } from "@/components/studio/glue";
 import s from "@/components/studio/city.module.css";
 import {
-  cities,
   describeCityTime,
   getCityBySlug,
   getCitySlugs,
@@ -179,27 +179,6 @@ function CenterLinks({ centers }: { centers: CityData["hskCenters"] }) {
       </a>
     </span>
   ));
-}
-
-/** Открытка города без полей: в карусели видна только сама достопримечательность. */
-function CityPicture({ slug }: { slug: string }) {
-  const [x, y, width, height] = CITY_LOOKS[slug].crop;
-  return (
-    <span className={s.image} style={{ aspectRatio: `${width} / ${height}` }}>
-      <Image
-        src={`/cities/${slug}.webp`}
-        alt=""
-        width={748}
-        height={734}
-        sizes="(max-width: 760px) 150vw, 700px"
-        style={{
-          width: `${74800 / width}%`,
-          left: `${(-100 * x) / width}%`,
-          top: `${(-100 * y) / height}%`,
-        }}
-      />
-    </span>
-  );
 }
 
 export default async function CityLandingPage({ params }: CityPageProps) {
@@ -386,23 +365,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         schemaId={`city-${city.slug}-faq`}
       />
 
-      <section>
-        <div className="cs-head">
-          <h2>Курсы китайского в других городах</h2>
-        </div>
-        <ul className={`cs-snap ${s.cities}`}>
-          {cities
-            .filter((item) => item.slug !== city.slug)
-            .map((item) => (
-              <li key={item.slug}>
-                <Link href={`/cities/${item.slug}`}>
-                  <CityPicture slug={item.slug} />
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-        </ul>
-      </section>
+      <CityTiles title="Курсы китайского в других городах" except={city.slug} />
 
       <StudioFinal
         title="Первый урок бесплатно"

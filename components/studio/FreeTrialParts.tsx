@@ -21,13 +21,7 @@ export function ToneDemo() {
 
   return (
     <>
-      <div className={s.big}>
-        <b lang="zh">{current.hanzi}</b>
-        <div>
-          <Tone key={current.tone} tone={current.tone} play={touched} />
-        </div>
-      </div>
-      <div className={s.list}>
+      <div className={s.syllables} role="group" aria-label="Четыре тона одного слога">
         {TONES.map((item, index) => (
           <button
             key={item.hanzi}
@@ -39,15 +33,17 @@ export function ToneDemo() {
               say(item.hanzi);
             }}
           >
-            <Tone tone={item.tone} />
-            <span>
-              <i>{item.pinyin}</i>
-              <br />
-              <small>{item.name}</small>
-            </span>
-            <i>{item.ru}</i>
+            {item.pinyin}
           </button>
         ))}
+      </div>
+      <div className={s.tone} aria-live="polite">
+        <div>
+          <h3>{current.ru}</h3>
+          <p>{current.name} тон</p>
+        </div>
+        <b lang="zh">{current.hanzi}</b>
+        <Tone key={current.tone} tone={current.tone} play={touched} />
       </div>
     </>
   );

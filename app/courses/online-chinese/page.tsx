@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Steps } from "@/components/studio/Blocks";
 import CourseStudio from "@/components/studio/CourseStudio";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
-import { FirstWords, Screens, type Screen } from "@/components/studio/OnlineParts";
+import { NightSteps } from "@/components/studio/Flow";
+import { FirstWords } from "@/components/studio/OnlineParts";
 import Prices from "@/components/studio/Prices";
-import { Team, TrialButton } from "@/components/studio/Studio";
+import { Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/online.module.css";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
@@ -27,32 +27,28 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const screens: Screen[] = [
+const reasons = [
   {
+    icon: "video-subtitles",
     title: "Занятия в браузере",
     text: "Уроки идут прямо в личном кабинете, ничего не нужно устанавливать. Видео, чат и расписание в одном окне.",
-    screen: "lesson",
-    alt: "Видеоурок в личном кабинете ChinaChild",
   },
   {
+    icon: "recording-tape-1",
     title: "Записи всех уроков",
     text: "Пропустили занятие — посмотрели запись позже. К сложной теме можно вернуться в любой момент, материалы остаются в кабинете.",
-    screen: "review",
-    alt: "Разбор прошедшего урока в кабинете",
   },
   {
+    icon: "wave-signal-square",
     title: "AI-тренажёр и словарь",
     text: "Между уроками — разбор тонов по записи вашего голоса и интервальные повторения лексики. Тренируетесь тогда, когда удобно.",
-    screen: "trainer",
-    alt: "Тренажёр слов в личном кабинете",
   },
   {
+    icon: "circle-clock",
     title: "Расписание под ваш город",
     text: "Учиться можно с телефона, планшета или ноутбука из любого города и часового пояса. О занятии напомним заранее.",
-    screen: "schedule",
-    alt: "Расписание занятий в кабинете",
   },
-];
+] as const;
 
 const routes: CourseTile[] = [
   {
@@ -243,15 +239,41 @@ export default function OnlineChinesePage() {
         />
       </section>
 
-      <section>
-        <div className="cs-head">
+      <section className={`cs-block cs-on ${s.reasons}`}>
+        <div className={s.pieces}>
+          <Image
+            src="/studio/platform-write.webp"
+            alt="Тренировка письма иероглифа 很 в личном кабинете ChinaChild"
+            width={1300}
+            height={910}
+            sizes="(max-width: 760px) 70vw, 500px"
+          />
+          <Image
+            src="/studio/platform-schedule.webp"
+            alt="Предстоящие уроки в расписании личного кабинета"
+            width={1500}
+            height={405}
+            sizes="(max-width: 760px) 86vw, 720px"
+          />
+        </div>
+        <div>
           <h2>Почему онлайн-формат работает для китайского</h2>
           <p>
             Не нужно ехать в офис и искать школу рядом с домом. Занятия идут вживую с
             преподавателем, а платформа держит ритм между уроками.
           </p>
+          <ul>
+            {reasons.map((item) => (
+              <li key={item.title}>
+                <Icon name={item.icon} />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Screens items={screens} color="#cfe3ff" />
       </section>
 
       <section>
@@ -388,16 +410,15 @@ export default function OnlineChinesePage() {
         </div>
       </section>
 
-      <Steps
+      <NightSteps
         title="Как устроено обучение на платформе"
         lead="От пробного урока до регулярных занятий — четыре шага."
         items={steps}
-        shots={["violet", "window", "call", "tablet"]}
+        icons={["target-3", "fill-and-sign", "camera-video", "graph-bar-increase"]}
         tone="lime"
       />
 
-      <section className={s.statement}>
-        <div>
+      <FirstWords>
           <h2>Эффективно ли учить китайский онлайн</h2>
           <p className="cs-lead">
             Для языка с тонами, иероглификой и упором на говорение онлайн-формат работает не хуже
@@ -422,9 +443,7 @@ export default function OnlineChinesePage() {
               и пробного занятия: преподаватель подскажет формат под вашу цель и темп.
             </p>
           </details>
-        </div>
-        <FirstWords />
-      </section>
+      </FirstWords>
     </CourseStudio>
   );
 }

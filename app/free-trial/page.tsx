@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Essay, Steps } from "@/components/studio/Blocks";
+import { Essay } from "@/components/studio/Blocks";
+import { Laptop, Phone } from "@/components/studio/Devices";
 import { GoalChips, ToneDemo, TrialForm } from "@/components/studio/FreeTrialParts";
 import GlassHanzi from "@/components/studio/GlassHanzi";
 import { Icon, StudioFaq, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
@@ -88,18 +90,59 @@ const trialSteps = [
   {
     title: "Диагностика цели",
     body: "Преподаватель уточняет, зачем вам китайский. От цели зависит темп и набор материалов.",
+    color: "#cdbeff",
+    visual: (
+      <GoalChips
+        options={goals.map((goal) => ({
+          value: goal.value,
+          label: (
+            <>
+              <Icon name={goal.icon} />
+              {goal.value}
+            </>
+          ),
+        }))}
+      />
+    ),
   },
   {
     title: "Проверка уровня",
     body: "Уже учили китайский? Смотрим произношение, пиньинь, тоны, чтение и базовую грамматику. Начинаете с нуля? Объясняем маршрут HSK 1–2.",
+    color: "#cfe3ff",
+    visual: (
+      <div className={s.levels} aria-hidden="true">
+        {["HSK 1", "2", "3", "4", "5", "6"].map((level) => (
+          <i key={level}>{level}</i>
+        ))}
+      </div>
+    ),
   },
   {
     title: "Мини-урок",
     body: "Живой фрагмент занятия: как преподаватель объясняет, как исправляет ошибки и как работает платформа ChinaChild.",
+    color: "#ff6338",
+    visual: (
+      <div className={s.duo}>
+        <Laptop screen="lesson" sizes="(max-width: 760px) 86vw, 680px" />
+        <Phone screen="chat" sizes="(max-width: 760px) 110px, 190px" />
+      </div>
+    ),
   },
   {
     title: "План на 4 недели",
     body: "Сколько занятий в неделю, какой формат выбрать и когда реалистично выйти на следующий уровень.",
+    color: "#d3f56b",
+    visual: (
+      <div className={s.plan}>
+        <h4>С чего обычно начинает новичок</h4>
+        <ul>
+          <li>Пиньинь</li>
+          <li>Тоны</li>
+          <li>Первые 50 слов</li>
+          <li>Базовые конструкции HSK 1</li>
+        </ul>
+      </div>
+    ),
   },
 ];
 
@@ -137,44 +180,29 @@ export default function FreeTrialPage() {
         <GlassHanzi text="你好" label="Иероглифы 你好, здравствуйте" className={s.glass} />
       </section>
 
-      <Steps
-        title={
-          <>
+      <section>
+        <div className="cs-head cs-center">
+          <h2>
             Четыре шага <span>за один пробный урок</span>
-          </>
-        }
-        items={trialSteps}
-        shots={[
-          <GoalChips
-            key="goals"
-            options={goals.map((goal) => ({
-              value: goal.value,
-              label: (
-                <>
-                  <Icon name={goal.icon} />
-                  {goal.value}
-                </>
-              ),
-            }))}
-          />,
-          <div key="levels" className={s.levels} aria-hidden="true">
-            {["HSK 1", "2", "3", "4", "5", "6"].map((level) => (
-              <i key={level}>{level}</i>
-            ))}
-          </div>,
-          "duo",
-          <div key="plan" className={s.plan}>
-            <h3>С чего обычно начинает новичок</h3>
-            <ul>
-              <li>Пиньинь</li>
-              <li>Тоны</li>
-              <li>Первые 50 слов</li>
-              <li>Базовые конструкции HSK 1</li>
-            </ul>
-          </div>,
-        ]}
-        tone="violet"
-      />
+          </h2>
+        </div>
+        <ol className={s.stack}>
+          {trialSteps.map((step, index) => (
+            <li
+              key={step.title}
+              className="cs-on"
+              style={{ "--i": index, background: step.color } as CSSProperties}
+            >
+              <div>
+                <b aria-hidden="true">{index + 1}</b>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+              <div>{step.visual}</div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className={`cs-block ${s.tones}`}>
         <div className={s.tonesIntro}>

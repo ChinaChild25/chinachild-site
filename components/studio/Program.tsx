@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Steps } from "./Blocks";
-import type { ToneName } from "./tones";
+import { Ladder, Route } from "./Flow";
 import { getHskLevelBySlug } from "@/lib/hsk-levels";
 
 const hsk1 = getHskLevelBySlug("hsk-1");
@@ -35,23 +34,29 @@ const stages = [
   },
 ];
 
-/** Путь ученика по ступеням: общий для каталога и городов. */
-export default function Program({ title, tone }: { title: string; tone: ToneName }) {
-  return (
-    <Steps
-      id="programma"
-      title={title}
-      lead="Базовый курс HSK 1–2 рассчитан на 6 месяцев. Если база уже есть, начнёте со своего уровня: его определим на пробном уроке."
-      items={stages.map((stage) => ({
-        title: (
-          <Link href={stage.href} className="cs-link">
-            {stage.title}
-          </Link>
-        ),
-        body: `${stage.result} ${stage.topics}`,
-      }))}
-      shots={["writing", "test", "call", "tablet"]}
-      tone={tone}
-    />
+const items = stages.map((stage) => ({
+  title: (
+    <Link href={stage.href} className="cs-link">
+      {stage.title}
+    </Link>
+  ),
+  body: `${stage.result} ${stage.topics}`,
+}));
+
+const LEAD =
+  "Базовый курс HSK 1–2 рассчитан на 6 месяцев. Если база уже есть, начнёте со своего уровня: его определим на пробном уроке.";
+
+/** Путь ученика по ступеням: в каталоге лесенкой, в городах маршрутом на плите. */
+export default function Program({
+  title,
+  route,
+}: {
+  title: string;
+  route?: { background: string; dark?: boolean };
+}) {
+  return route ? (
+    <Route id="programma" title={title} lead={LEAD} items={items} {...route} />
+  ) : (
+    <Ladder id="programma" title={title} lead={LEAD} items={items} />
   );
 }

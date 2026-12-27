@@ -39,6 +39,7 @@
 
 /* --- Чёрный блок --- */
 .night {
+  --t-ink: var(--t-strong);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -66,8 +67,8 @@
 }
 
 .night li :global(.cs-ic) {
-  --i1: var(--t-strong);
-  --i2: var(--t-pale);
+  --i1: var(--t-pale);
+  --i2: var(--t-ink);
   display: block;
   margin-bottom: 22px;
   font-size: clamp(56px, 4.6vw, 68px);
