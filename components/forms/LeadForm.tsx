@@ -5,7 +5,7 @@ import { prepareLeadMeasurement, flushMeasurementWithdrawals } from "@/lib/analy
 import { getLeadPageContext } from "@/lib/attribution/browser";
 
 import { SmartCaptcha } from "@yandex/smart-captcha";
-import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type RefObject } from "react";
 import {
   Goals,
   trackEducationOfferEvent,
@@ -96,6 +96,18 @@ export type LeadFormProps = {
   /** Что выбрано рядом с короткой формой (цель занятий) — уходит в комментарий. */
   note?: string;
 };
+
+/** Галочка согласия: квадрат заливается, штрих прорисовывается. Движение живёт в стилях. */
+function LeadCheck(input: ComponentProps<"input">) {
+  return (
+    <span className="lead-check">
+      <input {...input} type="checkbox" className="lead-checkbox-input" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 13l4 4L19 7" pathLength="1" />
+      </svg>
+    </span>
+  );
+}
 
 export default function LeadForm({
   defaultCourse,
@@ -437,12 +449,7 @@ export default function LeadForm({
 
       {marketing ? (
         <label htmlFor={marketingId} className="lead-checkbox">
-          <input
-            id={marketingId}
-            name="consent_marketing"
-            type="checkbox"
-            className="lead-checkbox-input"
-          />
+          <LeadCheck id={marketingId} name="consent_marketing" />
           <span>
             <MarketingConsentLabelText />
           </span>
@@ -450,12 +457,10 @@ export default function LeadForm({
       ) : null}
 
       <label htmlFor={consentId} className="lead-checkbox">
-        <input
+        <LeadCheck
           id={consentId}
           name="consent_pd"
-          type="checkbox"
           required
-          className="lead-checkbox-input"
           aria-invalid={error?.field === "consent_pd" || undefined}
         />
         <span>

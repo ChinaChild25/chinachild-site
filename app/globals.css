@@ -2488,8 +2488,12 @@ textarea.lead-input {
 }
 
 .lead-checkbox {
+  --check: #5b45ea;
+  --tick: #ffffff;
+  --check-box: #ffffff;
+  --check-line: rgba(30, 30, 30, 0.5);
   display: grid;
-  grid-template-columns: 22px 1fr;
+  grid-template-columns: 24px 1fr;
   gap: 12px;
   align-items: start;
   font-size: 0.875rem;
@@ -2498,14 +2502,94 @@ textarea.lead-input {
   cursor: pointer;
 }
 
+/* Галочка: квадрат мягко заливается, штрих прорисовывается. Длительности и кривая — как у чекбокса beUI. */
+.lead-check {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  transition: scale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lead-checkbox:active .lead-check {
+  scale: 0.92;
+}
+
 .lead-checkbox-input {
-  width: 20px;
-  height: 20px;
+  appearance: none;
+  display: block;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  border-radius: 4px;
-  accent-color: var(--ink);
+  border: 1.5px solid var(--check-line);
+  border-radius: 7px;
+  background: var(--check-box);
   cursor: pointer;
-  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.lead-checkbox-input[aria-invalid="true"] {
+  border-color: var(--check-bad, var(--fl-error, #c62d22));
+}
+
+@media (hover: hover) {
+  .lead-checkbox:hover .lead-checkbox-input {
+    border-color: var(--check);
+  }
+}
+
+.lead-checkbox-input:checked {
+  border-color: var(--check);
+  background: var(--check);
+}
+
+.lead-check svg {
+  position: absolute;
+  inset: 4px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
+  transition: opacity 0.16s, scale 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lead-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s 0.16s;
+}
+
+.lead-checkbox-input:checked + svg {
+  opacity: 1;
+  scale: 1;
+}
+
+.lead-checkbox-input:checked + svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-check,
+  .lead-check * {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .lead-checkbox-input {
+    appearance: auto;
+  }
+
+  .lead-check svg {
+    display: none;
+  }
 }
 
 .lead-checkbox a {
@@ -2625,11 +2709,12 @@ textarea.lead-input {
 }
 
 .lead-dialog-card .lead-checkbox {
+  --check: #ffffff;
+  --tick: #f5640a;
+  --check-box: rgba(255, 255, 255, 0.16);
+  --check-line: rgba(255, 255, 255, 0.8);
+  --check-bad: #ffffff;
   color: rgba(255, 255, 255, 0.9);
-}
-
-.lead-dialog-card .lead-checkbox-input {
-  accent-color: #ffffff;
 }
 
 .lead-dialog-card .lead-error {
@@ -4687,11 +4772,10 @@ html[data-theme="dark"] {
   /* Текст лейблов и чекбоксов — на dark был фактически чёрным
      (`rgba(30,30,30,0.78)`), не читался. Поднимаем до светлого. */
   .lead-checkbox:not(.lead-dialog-card .lead-checkbox, .cs-on .lead-checkbox) {
+    --check: #7c68ff;
+    --check-box: rgba(255, 255, 255, 0.06);
+    --check-line: rgba(255, 255, 255, 0.55);
     color: rgba(237, 237, 237, 0.85);
-  }
-
-  .lead-checkbox-input:not(.lead-dialog-card .lead-checkbox-input, .cs-on .lead-checkbox-input) {
-    accent-color: #ededed;
   }
 
   /* Success-блок standalone-формы. */
