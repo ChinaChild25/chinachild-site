@@ -1,0 +1,788 @@
+.menu p {
+  max-width: 640px;
+  margin: 18px 0 26px;
+}
+
+:global(.cs) .menu h1 {
+  font-size: clamp(34px, 4vw, 58px);
+}
+
+.variant {
+  scroll-margin-top: 90px;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.label b {
+  flex: none;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.label p {
+  color: var(--s-note);
+}
+
+:global(.cs) .title {
+  font-size: clamp(34px, 3.9vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+
+.variant :global(.cs-lead) {
+  margin-top: 20px;
+}
+
+/* Плитка курса нажимается целиком. */
+.rows li,
+.glow li,
+.posters li,
+.mosaic article,
+.spread li {
+  position: relative;
+}
+
+.rows a::after,
+.glow a::after,
+.posters a::after,
+.mosaic h3 a::after,
+.spread li a::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+/* --- 1. Стол --- */
+.table {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  min-height: clamp(560px, 47vw, 700px);
+  background: #f5713a;
+}
+
+.table > img {
+  position: absolute;
+  top: 0;
+  left: -7%;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+  /* Второй слой убирает подставку у правого края снимка: иначе она просвечивает рядом с заголовком. */
+  mask:
+    linear-gradient(90deg, #000 82%, transparent 98%),
+    radial-gradient(15% 14% at 100% 34%, transparent 78%, #000);
+  mask-composite: intersect;
+}
+
+.table > div {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--s-in) var(--s-in) var(--s-in) 0;
+}
+
+.rows {
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 110px;
+  gap: 32px;
+  align-items: center;
+  min-height: 118px;
+  padding: 18px 0;
+  border-radius: var(--s-r);
+  transition: background-color 0.25s, padding 0.4s var(--s-out), color 0.25s;
+}
+
+.rows li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--s-line);
+}
+
+:global(.cs) .rows h3 {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.rows p {
+  font-size: 16px;
+}
+
+.rows b {
+  justify-self: end;
+  color: var(--s-orange);
+  font: 700 76px / 1 "Studio Kai", "Kaiti SC", serif;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.25s;
+}
+
+@media (hover: hover) {
+  .rows li:hover {
+    padding-inline: 28px;
+    background: #a8c8f2;
+    color: #1f1f1f;
+  }
+
+  .rows li:hover b {
+    color: #1f3fc4;
+    transform: scale(1.18) rotate(-4deg);
+  }
+}
+
+/* --- 2. Неон --- */
+.neon {
+  min-height: clamp(580px, 49vw, 740px);
+  background: linear-gradient(97deg, #6060ed 0%, #6a68f0 34%, #a98bf8 66%, #d2a6fc 100%);
+  color: #fff;
+}
+
+.neon > img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  mask: linear-gradient(90deg, transparent, #000 34%);
+}
+
+.neon > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(50%, 640px);
+  min-height: inherit;
+  padding: var(--s-in);
+}
+
+.glow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Одно свечение на все пять плиток, как будто полосу разрезали. */
+.glow li {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: 22px;
+  border-radius: var(--s-r);
+  background: linear-gradient(97deg, #1d1950, #33298f 38%, #5b3cc4 72%, #7d47c9) calc(var(--i) * 25%) 0 / 500% 100%;
+  color: #fff;
+  overflow: hidden;
+}
+
+.glow b {
+  margin-bottom: auto;
+  padding-bottom: 28px;
+  color: #cdbeff;
+  font: 700 clamp(90px, 8.6vw, 126px) / 1 "Studio Kai", "Kaiti SC", serif;
+  transition: color 0.3s, transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform-origin: 0 50%;
+}
+
+:global(.cs) .glow h3 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.15;
+}
+
+.glow p {
+  margin-top: 10px;
+  color: #ddd5ff;
+  font-size: 15px;
+  line-height: 1.42;
+}
+
+@media (hover: hover) {
+  .glow li:hover b {
+    color: var(--s-lime);
+    transform: scale(1.1);
+  }
+}
+
+/* --- 3. Один экран --- */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 0 clamp(28px, 4vw, 64px);
+}
+
+.stageIntro {
+  grid-area: 1 / 1;
+}
+
+.stageNames {
+  grid-area: 2 / 1;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  margin-top: 36px;
+}
+
+.stageNames button {
+  color: var(--s-mute);
+  font-size: clamp(30px, 3.1vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  transition: color 0.2s, translate 0.35s var(--s-out);
+}
+
+.stageNames button:hover {
+  color: var(--s-fg);
+}
+
+.stageNames [aria-pressed="true"] {
+  color: var(--s-fg);
+  translate: 18px 0;
+}
+
+.stageNames [aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--s-orange);
+}
+
+.stageNames button {
+  position: relative;
+}
+
+.stagePlate {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  min-height: clamp(560px, 48vw, 720px);
+  overflow: hidden;
+  border-radius: var(--s-r);
+  transition: background-color 0.45s;
+}
+
+.stagePlate img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  max-width: 100%;
+  height: 92%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  opacity: 0;
+  translate: -50% 60px;
+  transition: opacity 0.25s, translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+/* Рука выходит из левого края снимка, поэтому снимок стоит вплотную к левому краю плиты. */
+.stagePlate img:last-child {
+  left: 0;
+  translate: 0 60px;
+}
+
+.stagePlate img:last-child[data-on="true"] {
+  translate: 0 0;
+}
+
+.stagePlate [data-on="true"] {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.stageInfo {
+  grid-area: 3 / 2;
+  min-height: 118px;
+  padding-top: 20px;
+}
+
+.stageInfo p {
+  max-width: 620px;
+  margin-top: 10px;
+  color: var(--s-note);
+}
+
+/* --- 4. Афиши --- */
+.posterIntro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0 clamp(28px, 5vw, 80px);
+  align-items: end;
+}
+
+.posterIntro > h2 {
+  grid-row: span 2;
+}
+
+.variant .posterIntro :global(.cs-lead) {
+  margin-top: 0;
+}
+
+.posters {
+  display: flex;
+  gap: 10px;
+  height: clamp(500px, 43vw, 640px);
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.posters li {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: #2b2b2b;
+  color: #fff;
+  transition: flex-grow 0.6s var(--s-out);
+}
+
+.posters li:first-child {
+  flex-grow: 2.4;
+}
+
+.posters:hover li,
+.posters:focus-within li {
+  flex-grow: 1;
+}
+
+.posters li:hover,
+.posters li:focus-within {
+  flex-grow: 2.4;
+}
+
+.posters img {
+  object-fit: cover;
+}
+
+.posters li::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(12 14 22 / 0.86));
+  pointer-events: none;
+}
+
+.posters li > div {
+  position: absolute;
+  z-index: 1;
+  bottom: 22px;
+  left: 24px;
+  right: 16px;
+}
+
+:global(.cs) .posters h3 {
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.posters p {
+  width: min(400px, 27vw);
+  max-height: 0;
+  opacity: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.posters li:hover p,
+.posters li:focus-within p,
+.posters:not(:hover):not(:focus-within) li:first-child p {
+  max-height: 200px;
+  margin-top: 10px;
+  opacity: 1;
+  transition: opacity 0.35s 0.2s;
+}
+
+/* --- 5. Мозаика --- */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: clamp(420px, 34vw, 500px) 220px 220px;
+  gap: 12px;
+}
+
+.mosaic > * {
+  overflow: hidden;
+  padding: clamp(22px, 2vw, 30px);
+  border-radius: var(--s-r);
+}
+
+.mosaic > div {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--s-in);
+  background: var(--s-lime);
+}
+
+.mosaic > div > :last-child {
+  margin-top: auto;
+}
+
+.mosaic article:nth-of-type(1) {
+  grid-column: 8 / 13;
+  background: var(--s-sky);
+}
+
+.mosaic article:nth-of-type(2) {
+  grid-area: 2 / 1 / 3 / 5;
+  background: var(--s-pink);
+}
+
+.mosaic article:nth-of-type(3) {
+  grid-area: 2 / 5 / 4 / 10;
+  background: var(--s-lilac);
+}
+
+.mosaic article:nth-of-type(4) {
+  grid-area: 3 / 1 / 4 / 5;
+  background: #eef4d9;
+}
+
+.mosaic article:nth-of-type(5) {
+  grid-area: 2 / 10 / 4 / 13;
+  background: var(--s-orange);
+}
+
+:global(.cs) .mosaic h3 {
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.mosaic article p {
+  max-width: 400px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mosaic article:nth-of-type(2) p,
+.mosaic article:nth-of-type(4) p {
+  max-width: 62%;
+}
+
+.mosaic article:nth-of-type(3) p,
+.mosaic article:nth-of-type(3) h3 {
+  max-width: 40%;
+}
+
+.mosaic article > img {
+  position: absolute;
+  height: auto;
+  transition: transform 0.5s var(--s-out);
+}
+
+.mosaic article:nth-of-type(1) > img {
+  bottom: -2px;
+  left: 50%;
+  width: 78%;
+  translate: -50% 0;
+}
+
+.mosaic article:nth-of-type(3) > img {
+  right: -14px;
+  bottom: -2px;
+  width: 62%;
+}
+
+.mosaic b {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  font: 700 clamp(96px, 8.6vw, 128px) / 1 "Studio Kai", "Kaiti SC", serif;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.mosaic article:nth-of-type(5) b {
+  font-size: clamp(140px, 13vw, 190px);
+}
+
+@media (hover: hover) {
+  .mosaic article:hover b {
+    transform: scale(1.1) rotate(-4deg);
+  }
+
+  .mosaic article:hover > img {
+    transform: translateY(-10px);
+  }
+}
+
+/* --- 6. Разворот --- */
+.spread {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.spreadLeft {
+  position: sticky;
+  top: 84px;
+  height: min(780px, calc(100svh - 104px));
+  min-height: 640px;
+  padding: var(--s-in);
+  background: #d9d9d9;
+}
+
+.spreadLeft > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.spreadLeft > img {
+  position: absolute;
+  bottom: -46px;
+  left: 50%;
+  width: 92%;
+  height: auto;
+  translate: -50% 0;
+  mask: linear-gradient(transparent 6%, #000 20%);
+}
+
+.spread ul {
+  display: grid;
+  gap: 12px;
+}
+
+.spread li {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: var(--s-in);
+  border-radius: var(--s-r);
+  background: var(--s-lilac);
+}
+
+.spread li:nth-child(2) {
+  background: var(--s-lime);
+}
+
+.spread li:nth-child(3) {
+  background: var(--s-orange);
+}
+
+.spread li:nth-child(4) {
+  background: var(--s-sky);
+}
+
+.spread li:nth-child(5) {
+  background: var(--s-pink);
+}
+
+.spread b {
+  margin-bottom: auto;
+  font: 700 clamp(150px, 15vw, 216px) / 1 "Studio Kai", "Kaiti SC", serif;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform-origin: 0 50%;
+}
+
+:global(.cs) .spread li h3 {
+  margin-top: 20px;
+  font-size: clamp(26px, 2.4vw, 35px);
+  letter-spacing: -0.04em;
+}
+
+.spread li p {
+  max-width: 520px;
+  margin-top: 10px;
+}
+
+@media (hover: hover) {
+  .spread li:hover b {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 900px) {
+  .label {
+    display: block;
+  }
+
+  .table,
+  .stage,
+  .posterIntro,
+  .spread {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .table,
+  .neon {
+    min-height: 0;
+  }
+
+  .table > img {
+    position: static;
+    left: 0;
+    width: 100%;
+    height: 72vw;
+    mask: linear-gradient(#000 74%, transparent);
+  }
+
+  .table > div {
+    padding: 8px 22px 26px;
+  }
+
+  .rows li {
+    grid-template-columns: 1fr 64px;
+    gap: 6px 16px;
+    padding: 18px 0;
+  }
+
+  .rows p {
+    grid-row: 2;
+  }
+
+  .rows b {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    font-size: 58px;
+  }
+
+  .neon > div {
+    width: auto;
+    min-height: 0;
+    padding: 26px 22px 104vw;
+  }
+
+  .neon > img {
+    width: 170%;
+    max-width: none;
+    right: -46%;
+    height: 112vw;
+    mask: linear-gradient(transparent, #000 26%);
+  }
+
+  .glow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .glow li {
+    display: grid;
+    grid-template-columns: 1fr 72px;
+    min-height: 0;
+  }
+
+  .glow b {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    padding: 0;
+    font-size: 66px;
+  }
+
+  .stageNames {
+    margin: 28px 0 20px;
+  }
+
+  .stagePlate {
+    min-height: 100vw;
+  }
+
+  .posterIntro {
+    align-items: flex-start;
+  }
+
+  .variant .posterIntro :global(.cs-lead) {
+    margin-top: 18px;
+  }
+
+  .posters {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .posters li,
+  .posters li:first-child {
+    flex: none;
+    height: 300px;
+  }
+
+  .posters p {
+    width: auto;
+    max-height: none;
+    margin-top: 8px;
+    opacity: 1;
+  }
+
+  .mosaic {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 8px;
+  }
+
+  .mosaic > div,
+  .mosaic article:nth-of-type(n) {
+    grid-area: auto;
+    min-height: 220px;
+  }
+
+  .mosaic > div > :last-child {
+    margin-top: 24px;
+  }
+
+  .mosaic article:nth-of-type(5) p {
+    max-width: 62%;
+  }
+
+  .mosaic article:nth-of-type(5) b {
+    font-size: 104px;
+  }
+
+  .mosaic article:nth-of-type(1) {
+    min-height: 104vw;
+  }
+
+  .mosaic article:nth-of-type(3) {
+    min-height: 122vw;
+  }
+
+  .mosaic article:nth-of-type(3) h3,
+  .mosaic article:nth-of-type(3) p {
+    max-width: none;
+  }
+
+  .mosaic article:nth-of-type(3) > img {
+    width: 92%;
+  }
+
+  .spreadLeft {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: auto;
+    padding: 26px 22px 84vw;
+  }
+
+  .spread ul {
+    width: 100%;
+  }
+
+  .spread li {
+    min-height: 320px;
+  }
+}

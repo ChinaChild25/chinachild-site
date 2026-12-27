@@ -6,6 +6,7 @@ import { TEACHERS_FACTS } from "@/components/sections/TeachersSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { Essay, TrailSteps } from "@/components/studio/Blocks";
 import CityTiles from "@/components/studio/CityTiles";
+import { COURSES } from "@/components/studio/course-list";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
@@ -31,45 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
   });
 }
-
-/** sign — о чём курс, одним иероглифом. */
-const courses = [
-  {
-    title: "Курсы китайского языка онлайн",
-    body:
-      "Лицензированная программа HSK 1–2 для детей от 7 лет, подростков, студентов и взрослых. Мини-группы до 5 человек или индивидуально.",
-    href: "/courses/online-chinese",
-    sign: "网",
-  },
-  {
-    title: "Китайский язык для детей",
-    body:
-      "Индивидуальный модуль для детей от 7 лет и подростков: от 17 990 ₽ за месяц и 8 занятий по 60 минут. Продолжение — отдельным модулем по решению ученика.",
-    href: "/courses/chinese-for-kids",
-    sign: "玩",
-  },
-  {
-    title: "Китайский для взрослых",
-    body:
-      "Курс для взрослых без подготовки: разговорный уровень за 6 месяцев. Гибкий формат, налоговый вычет 13%.",
-    href: "/courses/chinese-for-adults",
-    sign: "说",
-  },
-  {
-    title: "Подготовка к HSK 1–6",
-    body:
-      "Все уровни международного экзамена. Базовый курс HSK 1–2 за 6 месяцев, далее на платформе до HSK 6.",
-    href: "/courses/hsk-preparation",
-    sign: "考",
-  },
-  {
-    title: "Бизнес-китайский для команд",
-    body:
-      "Корпоративное обучение по программе HSK 1–2. Отчётность для HR, закрывающие документы, ЭДО.",
-    href: "/courses/business-chinese",
-    sign: "商",
-  },
-];
 
 const learningSteps = [
   {
@@ -206,7 +168,7 @@ export default function CoursesIndexPage() {
           </div>
         </div>
         <ul className={s.shapes}>
-          {courses.map((course) => (
+          {COURSES.map((course) => (
             <li key={course.href}>
               <b lang="zh" aria-hidden="true">
                 {course.sign}
