@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { Phone, Scene } from "@/components/studio/Devices";
+import { Scene } from "@/components/studio/Devices";
 import { OneCabinet } from "@/components/studio/AboutParts";
 import { Points } from "@/components/studio/Blocks";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
@@ -391,10 +391,17 @@ export default function AboutPage() {
           </>
         }
         items={cabinet}
-        tone="orange"
+        tone="violet"
         plain
+        device="neon"
       >
-        <Phone screen="progress" sizes="(max-width: 760px) 250px, 390px" />
+        <Image
+          src="/studio/mockups/phone-3d-hand-progress.webp"
+          alt="Успеваемость ученика в приложении ChinaChild: грамматика и уровень речи"
+          width={2000}
+          height={1500}
+          sizes="(max-width: 760px) 160vw, 1340px"
+        />
       </PlateSteps>
 
       <section>

@@ -113,7 +113,7 @@ export default function MethodologyPage() {
           </p>
           <TrialButton source="methodology-hero" course="hsk-preparation" />
         </div>
-        <Scene name="lap" sizes="(max-width: 760px) 100vw, 800px" priority />
+        <Scene name="books" sizes="(max-width: 760px) 100vw, 800px" priority />
       </section>
 
       <section>

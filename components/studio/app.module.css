@@ -182,7 +182,7 @@
 
 :global(.cs) .access {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: clamp(26px, 3.8vw, 61px);
   padding: var(--s-in) var(--s-in) 0;
   background: var(--s-sky);
@@ -207,11 +207,11 @@
 
 :global(.cs) .phone img {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100%, 380px);
+  right: calc(-0.8 * var(--s-in));
+  bottom: 0;
+  width: clamp(440px, 48vw, 690px);
+  max-width: none;
   height: auto;
-  transform: translateX(-50%);
 }
 
 @media (max-width: 1000px) {
@@ -267,11 +267,11 @@
   }
 
   :global(.cs) .phone {
-    height: 380px;
-    overflow: clip;
+    height: 70vw;
   }
 
   :global(.cs) .phone img {
-    width: 260px;
+    right: -10px;
+    width: calc(100% + 20px);
   }
 }

@@ -78,19 +78,26 @@ export function PlateSteps({
   items,
   tone,
   plain,
+  device = "phone",
   children,
 }: {
   title: ReactNode;
   lead?: ReactNode;
   items: readonly Step[];
   tone: ToneName;
+  /** phone — корпус по центру, hand — рука из правого угла, neon — снимок на всю правую половину. */
+  device?: "phone" | "hand" | "neon";
   /** Перечень, а не шаги: без цифр. */
   plain?: boolean;
   /** Телефон или другой прибор: стоит на нижнем крае плиты. */
   children: ReactNode;
 }) {
   return (
-    <section className={`cs-block cs-on ${s.plate}`} style={toneStyle(tone)}>
+    <section
+      className={device === "neon" ? `cs-block ${s.plate}` : `cs-block cs-on ${s.plate}`}
+      data-device={device}
+      style={toneStyle(tone)}
+    >
       <div>
         <h2>{title}</h2>
         {lead ? <p className="cs-lead">{glue(lead)}</p> : null}

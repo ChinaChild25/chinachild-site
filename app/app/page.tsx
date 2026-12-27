@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import AppShowcase, { type AppShowcaseSlide } from "@/components/sections/AppShowcase";
 import JsonLd from "@/components/seo/JsonLd";
 import { AppHero, WordCard, WriteWater } from "@/components/studio/AppParts";
+import { Hands } from "@/components/studio/Devices";
 import { Icon, StudioFaq, StudioFinal, StudioPage } from "@/components/studio/Studio";
 import s from "@/components/studio/app.module.css";
 import StoreBadges from "@/components/ui/StoreBadges";
@@ -228,7 +228,7 @@ export default function AppPage() {
             </ol>
           </div>
           <div className={s.phone}>
-            <Image src="/app/phone-words.webp" alt="" width={600} height={1205} sizes="380px" />
+            <Hands name="words" alt="" sizes="(max-width: 760px) 100vw, 680px" />
           </div>
         </div>
       </section>

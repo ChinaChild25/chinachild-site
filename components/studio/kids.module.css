@@ -274,17 +274,23 @@
   margin: clamp(36px, 4vw, 60px) auto 0;
 }
 
-.scene::before {
+.scene > div::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 14% 0 10%;
-  border-radius: 999px;
+  inset: 14% 0 0;
+  border-radius: 999px 999px 60px 60px;
   background: var(--s-lilac);
 }
 
 .scene > div {
-  width: 63%;
+  position: relative;
+}
+
+.scene img {
+  display: block;
+  width: 74%;
+  height: auto;
   margin-inline: auto;
 }
 
@@ -336,7 +342,7 @@
 
 .scene li:nth-child(4) {
   right: 4%;
-  bottom: 1%;
+  bottom: 5%;
   background: var(--s-sky);
   rotate: -4deg;
 }
@@ -565,12 +571,8 @@
     margin: 0;
   }
 
-  .scene > div {
+  .scene img {
     width: 86%;
-  }
-
-  .scene::before {
-    inset: 8% 0 34%;
   }
 
   .scene ul {
@@ -642,14 +644,12 @@
     font-size: 23vw;
   }
 
-  .scene > div {
-    width: 100%;
+  .scene img {
+    width: 98%;
   }
 
-  .scene::before {
-    inset: 0 5% auto;
-    height: 82vw;
-    border-radius: 50%;
+  .scene > div::before {
+    border-radius: 999px 999px 24px 24px;
   }
 
   .scene ul {

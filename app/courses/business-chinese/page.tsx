@@ -304,8 +304,7 @@ export default function BusinessChinesePage() {
       <section className={s.hr}>
         <div className={s.image}>
           <Scene
-            name="table"
-            alt="Навыки сотрудника в личном кабинете: говорение, фразы, лексика, аудирование"
+            name="pair"
             sizes="(max-width: 760px) 100vw, 900px"
           />
         </div>

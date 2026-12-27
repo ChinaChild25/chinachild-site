@@ -150,6 +150,67 @@
   translate: -50% 0;
 }
 
+.plate[data-device="hand"] .device > * {
+  top: auto;
+  right: calc(-1 * clamp(24px, 3.4vw, 52px));
+  bottom: 0;
+  left: auto;
+  width: clamp(440px, 46vw, 660px);
+  max-width: none;
+  height: auto;
+  translate: none;
+}
+
+/* Неон: фон плиты продолжает фон снимка, поэтому снимок стоит без рамки. */
+.plate[data-device="neon"] {
+  background: linear-gradient(97deg, #6060ed 0%, #6a68f0 38%, #a98bf8 70%, #d2a6fc 100%);
+  color: #fff;
+}
+
+.plate[data-device="neon"] > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+
+.plate[data-device="neon"] :global(.cs-list) li {
+  border-color: rgb(255 255 255 / 0.26);
+}
+
+.plate[data-device="neon"] :global(.cs-list) li p {
+  color: #fff;
+}
+
+.plate[data-device="neon"] .device {
+  position: static;
+}
+
+.plate[data-device="neon"] .device > * {
+  top: 0;
+  right: 0;
+  left: auto;
+  width: 60%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% 50%;
+  translate: none;
+  mask: linear-gradient(90deg, transparent, #000 30%);
+}
+
+/* Узкая плита вытянута вверх: снимок держим у нижнего края, чтобы рука не заходила на список. */
+@media (max-width: 1180px) {
+  .plate[data-device="neon"] .device > * {
+    top: auto;
+    bottom: 0;
+    height: 74%;
+    object-position: 33% 50%;
+    mask:
+      linear-gradient(90deg, transparent, #000 30%),
+      linear-gradient(transparent, #000 18%);
+    mask-composite: intersect;
+  }
+}
+
 /* --- Лесенка полос --- */
 .ladder {
   display: grid;
@@ -422,6 +483,19 @@
   .device > * {
     top: 0;
     width: 250px;
+  }
+
+  .plate[data-device="hand"] .device > * {
+    width: 330px;
+  }
+
+  .plate[data-device="neon"] .device > * {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 440px;
+    object-position: 46% 50%;
+    mask: linear-gradient(transparent, #000 20%);
   }
 
   .ladder li {

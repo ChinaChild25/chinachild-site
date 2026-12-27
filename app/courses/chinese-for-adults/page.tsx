@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PhraseWords, Week, type PhraseWord } from "@/components/studio/AdultsParts";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
 import { Essay } from "@/components/studio/Blocks";
-import { Phone } from "@/components/studio/Devices";
+import { Hands } from "@/components/studio/Devices";
 import { Phrases } from "@/components/studio/ExamParts";
 import { PlateSteps } from "@/components/studio/Flow";
 import { Icon, Team, TrialButton } from "@/components/studio/Studio";
@@ -276,8 +276,9 @@ export default function ChineseForAdultsPage() {
         lead="От заявки до первого урока обычно проходит 2–3 рабочих дня. Всё онлайн — в браузере, без установки Zoom; записи уроков и тренажёры хранятся в личном кабинете."
         items={steps}
         tone="blue"
+        device="hand"
       >
-        <Phone screen="schedule" sizes="(max-width: 760px) 260px, 390px" />
+        <Hands name="lesson" sizes="(max-width: 760px) 330px, 660px" />
       </PlateSteps>
 
       <section>

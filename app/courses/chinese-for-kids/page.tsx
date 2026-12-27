@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Essay } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
-import { Laptop } from "@/components/studio/Devices";
+import { Hands, Laptop } from "@/components/studio/Devices";
 import { SideSteps } from "@/components/studio/Flow";
 import { MountainGame, Toy } from "@/components/studio/KidsParts";
 import { Hanzi, Icon, Team, TrialButton } from "@/components/studio/Studio";
@@ -293,11 +293,9 @@ export default function ChineseForKidsPage() {
       <section className={s.parents}>
         <h2>Родитель видит, что происходит на уроках</h2>
         <div className={s.scene}>
-          <Laptop
-            screen="progress"
-            alt="Успеваемость ребёнка в личном кабинете: говорение, лексика, грамматика, чтение"
-            sizes="(max-width: 760px) 92vw, 820px"
-          />
+          <div>
+            <Hands name="dashboard" sizes="(max-width: 760px) 100vw, 980px" />
+          </div>
           <ul>
             {parentPoints.map((point) => (
               <li key={point.text} className="cs-on">
