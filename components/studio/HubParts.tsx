@@ -74,6 +74,7 @@ export function TeamGroups() {
           min={1}
           max={20}
           value={people}
+          style={{ "--done": (people - 1) / 19 } as CSSProperties}
           onChange={(event) => setPeople(Number(event.target.value))}
         />
       </label>

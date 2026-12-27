@@ -39,16 +39,12 @@
 }
 
 :global(.cs) .chat button {
-  background: var(--lg);
-  color: var(--s-forest);
+  background: #46603f;
+  color: #fff;
   border-radius: 26px 26px 6px 26px;
   padding: 16px 24px;
   max-width: 100%;
   transition: background-color .2s, transform .2s var(--s-out);
-}
-
-:global(.cs) .chat button:nth-of-type(even) {
-  background: var(--mg);
 }
 
 :global(.cs) .chat button:active {
@@ -79,13 +75,46 @@
 }
 
 :global(.cs) .chat .on {
-  background: #fff !important;
+  background: var(--s-lime);
+  color: #1f1f1f;
+}
+
+@media (hover: hover) {
+  :global(.cs) .chat button:not(.on):hover {
+    background: #567249;
+  }
 }
 
 :global(.cs) .chat p {
   color: var(--mg);
   font-size: 16px;
   margin-top: 6px;
+}
+
+/* Рядом с шагами: сиреневая плита, разбор урока уходит за её край. */
+.launch {
+  height: 100%;
+  min-height: clamp(520px, 43vw, 620px);
+  padding: clamp(24px, 2.8vw, 42px);
+  background: var(--s-lilac);
+  color: #1f1f1f;
+}
+
+.launch p {
+  max-width: 420px;
+  margin-top: 16px;
+}
+
+.launch img {
+  position: absolute;
+  bottom: clamp(24px, 2.8vw, 42px);
+  left: clamp(24px, 2.8vw, 42px);
+  width: 940px;
+  max-width: none;
+  height: auto;
+  padding-bottom: 14px;
+  border-radius: 22px 0 0 22px;
+  background: #fff;
 }
 
 :global(.cs) .maybe {
@@ -422,6 +451,14 @@
 
   :global(.cs) .hero .heroText :global(.cs-btn) {
     margin-top: 4px;
+  }
+
+  .launch {
+    min-height: 470px;
+  }
+
+  .launch img {
+    width: 700px;
   }
 
   :global(.cs) .chat {

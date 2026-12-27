@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Scene } from "@/components/studio/Devices";
-import { Steps } from "@/components/studio/Blocks";
 import { SupplierChat, TradeWords } from "@/components/studio/BusinessParts";
 import CourseStudio from "@/components/studio/CourseStudio";
+import { SideSteps } from "@/components/studio/Flow";
 import { Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/business.module.css";
 import { buildMetadata } from "@/lib/metadata";
@@ -322,13 +322,22 @@ export default function BusinessChinesePage() {
         </div>
       </section>
 
-      <Steps
-        title="Как запустить корпоративный курс"
-        lead="От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы протестировать уровень сотрудников и собрать группы."
-        items={steps}
-        shots={["hours", "test", "lesson", "violet"]}
-        tone="violet"
-      />
+      <SideSteps items={steps} tone="violet">
+        <div className={`cs-block cs-on ${s.launch}`}>
+          <h2>Как запустить корпоративный курс</h2>
+          <p>
+            От заявки до первого занятия обычно 3–5 рабочих дней — ровно столько, чтобы
+            протестировать уровень сотрудников и собрать группы.
+          </p>
+          <Image
+            src="/studio/platform-summary.webp"
+            alt="Резюме урока в личном кабинете: что освоили и над чем работать"
+            width={1500}
+            height={411}
+            sizes="940px"
+          />
+        </div>
+      </SideSteps>
 
       <section className={`cs-block cs-on ${s.payments}`}>
         <div>

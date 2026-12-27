@@ -131,39 +131,35 @@
   margin-top: clamp(30px, 3.4vw, 52px);
 }
 
-/* Два формата рядом: кружки показывают, сколько людей на уроке. */
-:global(.cs) .versus {
+/* Два формата рядом, у каждого свой цвет и свои поводы. */
+.versus {
   --mark: var(--s-violet);
-  --mark2: var(--s-lilac);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 6vw, 96px);
+  gap: 12px;
+}
+
+.versus > div {
+  min-height: clamp(300px, 27vw, 400px);
+  padding: var(--s-in);
+  background: var(--s-lilac);
 }
 
 .versus > div + div {
-  --mark: var(--s-orange);
-  --mark2: var(--s-pink);
-}
-
-.versus svg {
-  width: clamp(230px, 27vw, 400px);
-  margin-bottom: clamp(28px, 3vw, 44px);
-  fill: var(--mark);
-}
-
-.versus svg circle:first-child {
-  fill: var(--mark2);
+  --mark: #1f1f1f;
+  background: var(--s-lime);
 }
 
 :global(.cs) .versus h3 {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(28px, 2.6vw, 38px);
+  letter-spacing: -0.04em;
 }
 
 .versus ul {
   display: grid;
   align-content: start;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 14px;
+  margin-top: clamp(24px, 2.6vw, 38px);
 }
 
 .versus li {
@@ -184,9 +180,12 @@
 }
 
 @media (max-width: 760px) {
-  :global(.cs) .versus {
+  .versus {
     grid-template-columns: 1fr;
-    gap: 48px;
+  }
+
+  .versus > div {
+    min-height: 0;
   }
 
   :global(.cs) .hero {

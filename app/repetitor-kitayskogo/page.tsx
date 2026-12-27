@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { Points, Quotes, Steps } from "@/components/studio/Blocks";
+import { Points } from "@/components/studio/Blocks";
 import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
+import { NightSteps } from "@/components/studio/Flow";
 import Prices from "@/components/studio/Prices";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
 import { LessonMinutes, TutorHero } from "@/components/studio/TutorParts";
@@ -10,7 +12,6 @@ import s from "@/components/studio/tutor.module.css";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { createPageGraph } from "@/lib/schema";
-import { reviews } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Репетитор китайского языка онлайн: занятия с нуля | ChinaChild",
@@ -212,11 +213,7 @@ export default function RepetitorPage() {
           </p>
         </div>
         <div className={s.versus}>
-          <div>
-            <svg viewBox="0 0 122 60" aria-hidden="true">
-              <circle cx="30" cy="30" r="30" />
-              <circle cx="90" cy="30" r="30" />
-            </svg>
+          <div className="cs-block cs-on">
             <h3>Репетитор подойдёт, если…</h3>
             <ul>
               <li>нужна конкретная цель к дате: HSK, поступление, поездка</li>
@@ -225,13 +222,7 @@ export default function RepetitorPage() {
               <li>есть стеснение говорить в группе</li>
             </ul>
           </div>
-          <div>
-            <svg viewBox="0 0 122 60" aria-hidden="true">
-              <circle cx="30" cy="30" r="30" />
-              {[0, 1, 2, 3, 4].map((seat) => (
-                <circle key={seat} cx={74 + (seat % 3) * 19} cy={seat < 3 ? 20 : 40} r="8.5" />
-              ))}
-            </svg>
+          <div className="cs-block cs-on">
             <h3>Группа лучше, если…</h3>
             <ul>
               <li>бюджет на курс ограничен</li>
@@ -254,11 +245,10 @@ export default function RepetitorPage() {
         </div>
       </section>
 
-      <Steps
+      <NightSteps
         title="Четыре шага до первого урока"
         lead="От заявки до первого занятия обычно проходит 2–3 рабочих дня: ровно столько, чтобы согласовать время и подобрать репетитора под цель."
         items={steps}
-        shots={["hours", "duo", "pocket", "table"]}
         tone="orange"
       />
 
@@ -304,7 +294,7 @@ export default function RepetitorPage() {
         </div>
       </section>
 
-      <Quotes title="Отзывы наших учеников" items={reviews.slice(0, 2)} tone="blue" />
+      <ReviewsSection note={REVIEWS_FACTS} />
 
       <StudioFaq title="Частые вопросы о репетиторе" items={faqs} />
 
