@@ -149,6 +149,7 @@
   min-height: clamp(460px, 40vw, 580px);
   border-radius: var(--s-r);
   overflow: hidden;
+  background: var(--bg);
 }
 
 .stack > li > div:first-child {
@@ -334,16 +335,38 @@
   mask: linear-gradient(90deg, transparent, #000 22%);
 }
 
-.goals {
-  padding-right: clamp(24px, 4vw, 56px);
+/* Первый шаг: выбранная цель меняет слово, начало урока и цвет карточки. */
+.stack > li:has([data-tone]) {
+  transition: background-color 0.45s;
+}
+
+.stack > li:has([data-tone="lime"]) {
+  background: var(--s-lime);
+}
+
+.stack > li:has([data-tone="pink"]) {
+  background: var(--s-pink);
+}
+
+.stack > li > div:last-child:has(.goal) {
+  align-content: stretch;
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0;
 }
 
 :global(.cs) .goals button {
-  min-height: clamp(60px, 5.4vw, 80px);
-  border-radius: 40px;
-  padding: 0 30px 0 20px;
-  gap: 12px;
-  font-size: clamp(18px, 1.5vw, 22px);
+  min-height: 56px;
+  border-radius: 28px;
+  padding: 0 22px 0 16px;
+  gap: 10px;
+  font-size: 18px;
   --i1: var(--s-violet);
   --i2: var(--s-lilac);
 }
@@ -354,9 +377,75 @@
 }
 
 :global(.cs) .goals :global(.cs-ic) {
-  font-size: 25px;
+  font-size: 23px;
 }
 
+.goalWord {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+}
+
+.goalWord p {
+  max-width: 270px;
+  font-size: 18px;
+}
+
+.goalWord span {
+  display: block;
+  margin-top: 10px;
+}
+
+.goalWord b {
+  font: 700 clamp(110px, 13.4vw, 200px) / 0.92 "Studio Kai", "Kaiti SC", serif;
+  white-space: nowrap;
+}
+
+/* Ответ школы на выбранную цель заявки. */
+:global(.cs) .form .reply {
+  width: fit-content;
+  max-width: 440px;
+  min-height: 56px;
+  margin-top: 18px;
+  color: var(--s-note);
+}
+
+:global(.cs) .form .reply[data-on="true"] {
+  padding: 15px 20px;
+  border-radius: 4px 22px 22px;
+  background: var(--s-lime);
+  color: #1f1f1f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goalWord b {
+    animation: goal-in 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+
+  .goalWord p {
+    animation: goal-in 0.4s var(--s-out) backwards;
+  }
+
+  .reply[data-on="true"] {
+    transform-origin: 0 0;
+    animation: reply-in 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+
+@keyframes goal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+}
+
+@keyframes reply-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
 
 :global(.cs) .form .reason {
   margin-top: 28px;
@@ -471,8 +560,42 @@
     min-height: 260px;
   }
 
+  .goal {
+    gap: 18px;
+    padding: 20px 20px 22px;
+  }
+
   .goals {
-    padding: 0 18px;
+    gap: 6px;
+  }
+
+  :global(.cs) .goals button {
+    min-height: 44px;
+    padding: 0 13px 0 10px;
+    gap: 7px;
+    font-size: 15px;
+  }
+
+  :global(.cs) .goals :global(.cs-ic) {
+    font-size: 20px;
+  }
+
+  .goalWord {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .goalWord p {
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .goalWord span {
+    margin-top: 4px;
+  }
+
+  .goalWord b {
+    font-size: 27vw;
   }
 
   .plan {

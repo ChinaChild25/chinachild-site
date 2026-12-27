@@ -191,7 +191,7 @@ export default function FreeTrialPage() {
             <li
               key={step.title}
               className="cs-on"
-              style={{ "--i": index, background: step.color } as CSSProperties}
+              style={{ "--i": index, "--bg": step.color } as CSSProperties}
             >
               <div>
                 <b aria-hidden="true">{index + 1}</b>

@@ -4,18 +4,33 @@ import { useState, type ReactNode } from "react";
 import { say } from "./voice";
 import s from "./online.module.css";
 
+const MA = { hanzi: "妈", pinyin: "mā", ru: "Мама" };
+const TEA = { hanzi: "茶", pinyin: "chá", ru: "Чай" };
+const COFFEE = { hanzi: "咖啡", pinyin: "kāfēi", ru: "Кофе" };
+const WATER = { hanzi: "水", pinyin: "shuǐ", ru: "Вода" };
+
+/** Первое слово сравнивается с тем же слогом в других тонах: каждый вариант звучит по-своему. */
 const WORDS = [
-  { hanzi: "妈", pinyin: "mā", answer: "Мама", options: ["Лошадь", "Мама", "Рис"] },
-  { hanzi: "茶", pinyin: "chá", answer: "Чай", options: ["Чай", "Суп", "Чашка"] },
-  { hanzi: "咖啡", pinyin: "kāfēi", answer: "Кофе", options: ["Кафе", "Сахар", "Кофе"] },
-] as const;
+  {
+    ...MA,
+    options: [
+      { hanzi: "马", pinyin: "mǎ", ru: "Лошадь" },
+      MA,
+      { hanzi: "麻", pinyin: "má", ru: "Конопля" },
+      { hanzi: "骂", pinyin: "mà", ru: "Ругать" },
+    ],
+  },
+  { ...TEA, options: [TEA, WATER, { hanzi: "火", pinyin: "huǒ", ru: "Огонь" }] },
+  { ...COFFEE, options: [WATER, TEA, COFFEE] },
+];
 
 /** Три слова, которые новичок узнаёт на слух: слово в круге, варианты под рассказом. */
 export function FirstWords({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const word = WORDS[step];
-  const right = picked === word.answer;
+  const choice = word.options.find((option) => option.hanzi === picked);
+  const right = picked === word.hanzi;
   const last = step === WORDS.length - 1;
 
   const next = () => {
@@ -28,7 +43,7 @@ export function FirstWords({ children }: { children: ReactNode }) {
   return (
     <section className={s.lesson}>
       <div>{children}</div>
-      <button type="button" className={s.word} onClick={() => say(word.hanzi)}>
+      <button type="button" className={s.word} data-answer={picked === null ? undefined : right} onClick={(event) => say(word.hanzi, event.currentTarget)}>
         <b lang="zh">{word.hanzi}</b>
         <span>{word.pinyin}, послушать</span>
       </button>
@@ -39,21 +54,25 @@ export function FirstWords({ children }: { children: ReactNode }) {
         <div className="cs-chips" role="group" aria-label="Что значит это слово">
           {word.options.map((option) => (
             <button
-              key={option}
+              key={option.hanzi}
               type="button"
-              aria-pressed={option === picked}
+              aria-pressed={option.hanzi === picked}
               onClick={() => {
-                setPicked(option);
-                say(word.hanzi);
+                setPicked(option.hanzi);
+                say(option.hanzi);
               }}
             >
-              {option}
+              {option.ru}
             </button>
           ))}
         </div>
         <p aria-live="polite">
           {picked === null ? "Подсказка: звучит почти по-русски" : null}
-          {picked !== null && !right ? "Не совсем. Послушайте ещё раз" : null}
+          {choice && !right ? (
+            <>
+              Это <span lang="zh">{choice.hanzi}</span> {choice.pinyin}. Нажмите на круг и сравните
+            </>
+          ) : null}
           {right ? (
             <>
               {last ? "Верно. Три китайских слова вы уже узнаёте. " : "Верно. "}

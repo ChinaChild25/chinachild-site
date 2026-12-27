@@ -319,7 +319,24 @@ html[data-theme="dark"] .cs .cs-on {
   color: var(--s-btn-fg);
 }
 
+/* Слово звучит: пока идёт запись, знак дышит. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs [data-playing] > b {
+    animation: cs-sound 0.45s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cs-sound {
+  to {
+    transform: scale(1.07);
+  }
+}
+
 @media (hover: hover) {
+  .cs-chips button:not([aria-pressed="true"]):hover {
+    filter: brightness(0.94);
+  }
+
   .cs .cs-btn:hover {
     background: var(--s-btn-hover);
   }

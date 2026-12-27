@@ -70,6 +70,36 @@
   background: #ffa99c;
 }
 
+.word[data-answer="true"] {
+  background: var(--s-lime);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word[data-answer="true"] {
+    animation: word-right 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .word[data-answer="false"] {
+    animation: word-wrong 0.4s ease-in-out;
+  }
+}
+
+@keyframes word-right {
+  from {
+    transform: scale(0.93);
+  }
+}
+
+@keyframes word-wrong {
+  25% {
+    transform: translateX(-10px);
+  }
+
+  65% {
+    transform: translateX(8px);
+  }
+}
+
 .word b {
   font: 700 clamp(140px, 17vw, 260px) / 1.05 "Studio Kai", "Kaiti SC", serif;
   white-space: nowrap;

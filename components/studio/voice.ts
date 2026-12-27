@@ -83,12 +83,23 @@ let current: HTMLAudioElement | null = null;
 
 export const hasVoice = (text: string): boolean => text in VOICE;
 
-/** Plays the recording of a word or phrase; any other clip on the page stops. */
-export function say(text: string): void {
+/** Plays the recording of a word or phrase; any other clip on the page stops.
+ *  The pressed element carries `data-playing` while the clip sounds. */
+export function say(text: string, source?: HTMLElement): void {
   const file = VOICE[text];
   if (!file) return;
   window.dispatchEvent(new CustomEvent(STOP_EVENT, { detail: { id: "studio" } }));
   current?.pause();
-  current = new Audio(`/audio/studio/${file}.mp3`);
-  void current.play().catch(() => undefined);
+  const clip = new Audio(`/audio/studio/${file}.mp3`);
+  current = clip;
+  if (source) {
+    const stop = () => source.removeAttribute("data-playing");
+    source.setAttribute("data-playing", "");
+    clip.addEventListener("ended", stop);
+    clip.addEventListener("pause", stop);
+    clip.addEventListener("error", stop);
+    void clip.play().catch(stop);
+    return;
+  }
+  void clip.play().catch(() => undefined);
 }

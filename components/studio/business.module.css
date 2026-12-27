@@ -190,10 +190,32 @@
   font-size: 16px;
 }
 
-:global(.cs) .words[data-l="zh"] i,
-:global(.cs) .words[data-l="ru"] b,
-:global(.cs) .words[data-l="ru"] small {
+:global(.cs) .words[data-l="zh"] [aria-expanded="false"] i,
+:global(.cs) .words[data-l="ru"] [aria-expanded="false"] b,
+:global(.cs) .words[data-l="ru"] [aria-expanded="false"] small {
   display: none;
+}
+
+/* Нажатое слово показывает обе стороны и выходит вперёд. */
+:global(.cs) .wordList button {
+  transition: background-color 0.2s, padding 0.3s var(--s-out);
+}
+
+:global(.cs) .wordList [aria-expanded="true"] {
+  padding-inline: 18px;
+  border-top-color: transparent;
+  border-radius: 20px;
+  background: var(--s-forest);
+  color: var(--s-lime);
+}
+
+:global(.cs) .wordList [aria-expanded="true"] i {
+  margin-right: auto;
+  color: #fff;
+}
+
+:global(.cs) .wordList [aria-expanded="true"] small {
+  color: #fff;
 }
 
 :global(.cs) .needs article {

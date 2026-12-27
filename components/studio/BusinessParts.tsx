@@ -38,6 +38,7 @@ export function SupplierChat({ messages }: { messages: Entry[] }) {
 
 export function TradeWords({ title, words }: { title: ReactNode; words: Entry[] }) {
   const [language, setLanguage] = useState<"ru" | "zh">("ru");
+  const [open, setOpen] = useState<string | null>(null);
   return (
     <section className={`cs-block cs-on ${s.words}`} data-l={language}>
       <div className={s.top}>
@@ -49,12 +50,23 @@ export function TradeWords({ title, words }: { title: ReactNode; words: Entry[] 
             { value: "zh", label: "По-китайски" },
           ]}
           value={language}
-          onChange={setLanguage}
+          onChange={(value) => {
+            setLanguage(value);
+            setOpen(null);
+          }}
         />
       </div>
       <div className={s.wordList}>
         {words.map((word) => (
-          <button key={word.hanzi} type="button" onClick={() => say(word.hanzi)}>
+          <button
+            key={word.hanzi}
+            type="button"
+            aria-expanded={word.hanzi === open}
+            onClick={() => {
+              setOpen(word.hanzi);
+              say(word.hanzi);
+            }}
+          >
             <i>{word.ru}</i>
             <b lang="zh">{word.hanzi}</b>
             <small>{word.pinyin}</small>

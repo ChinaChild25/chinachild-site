@@ -49,27 +49,78 @@ export function ToneDemo() {
   );
 }
 
-/** Метки цели на первом шаге: значки приходят готовыми с сервера. */
+const GOALS: Readonly<Record<string, { hanzi: string; word: string; text: string; tone: "lime" | "lilac" | "pink" }>> = {
+  HSK: {
+    hanzi: "考试",
+    word: "kǎoshì, экзамен",
+    text: "Покажем ближайшую ступень HSK и задания, которые надо тренировать.",
+    tone: "lime",
+  },
+  Работа: {
+    hanzi: "合同",
+    word: "hétong, договор",
+    text: "Сразу обсудим лексику под переговоры, переписку и созвоны.",
+    tone: "lilac",
+  },
+  Переезд: {
+    hanzi: "搬家",
+    word: "bānjiā, переезжать",
+    text: "Начнём с быта: рассказать о себе, объяснить маршрут.",
+    tone: "pink",
+  },
+  Путешествия: {
+    hanzi: "车票",
+    word: "chēpiào, билет",
+    text: "Начнём с фраз для поездки: купить билет, заказать еду.",
+    tone: "lime",
+  },
+  Школа: {
+    hanzi: "作业",
+    word: "zuòyè, домашнее задание",
+    text: "Посмотрим, что проходят в школе, и подберём занятия под эту программу.",
+    tone: "lilac",
+  },
+  "Разговорная практика": {
+    hanzi: "聊天",
+    word: "liáotiān, болтать",
+    text: "Для живой речи подберём носителя путунхуа.",
+    tone: "pink",
+  },
+};
+
+/** Цель на первом шаге меняет слово, начало урока и цвет карточки. Значки приходят готовыми с сервера. */
 export function GoalChips({ options }: { options: readonly { value: string; label: ReactNode }[] }) {
   const [value, setValue] = useState("Работа");
+  const goal = GOALS[value];
   return (
-    <ChoiceChips
-      label="Цель занятий"
-      className={s.goals}
-      options={options}
-      value={value}
-      onChange={setValue}
-    />
+    <div className={s.goal} data-tone={goal.tone}>
+      <ChoiceChips
+        label="Цель занятий"
+        className={s.goals}
+        options={options}
+        value={value}
+        onChange={setValue}
+      />
+      <div key={value} className={s.goalWord} aria-live="polite">
+        <p>
+          {goal.word}
+          <span>{goal.text}</span>
+        </p>
+        <b lang="zh">{goal.hanzi}</b>
+      </div>
+    </div>
   );
 }
 
-const REASONS = [
-  { value: "Начать с нуля", label: "Начать с нуля" },
-  { value: "Подготовиться к HSK", label: "Подготовиться к HSK" },
-  { value: "Для работы", label: "Для работы" },
-  { value: "Для ребёнка от 7 лет", label: "Для ребёнка от 7 лет" },
-  { value: "Пока просто спросить", label: "Пока просто спросить" },
-] as const;
+const REPLIES: Readonly<Record<string, string>> = {
+  "Начать с нуля": "Хорошо. На уроке покажем пиньинь, четыре тона и первые фразы.",
+  "Подготовиться к HSK": "Хорошо. Покажем ближайшую ступень HSK и задания, которые надо тренировать.",
+  "Для работы": "Хорошо. Обсудим лексику под переговоры, переписку и созвоны.",
+  "Для ребёнка от 7 лет": "Хорошо. Расскажем, как занимаемся с детьми: индивидуально и в мини-группе.",
+  "Пока просто спросить": "Спрашивайте, это бесплатно и ни к чему не обязывает.",
+};
+
+const REASONS = Object.keys(REPLIES).map((value) => ({ value, label: value }));
 
 export function TrialForm({ intro, note }: { intro: ReactNode; note: ReactNode }) {
   const [reason, setReason] = useState<string | null>(null);
@@ -78,6 +129,9 @@ export function TrialForm({ intro, note }: { intro: ReactNode; note: ReactNode }
       <div>
         {intro}
         <ChoiceChips label="Зачем вам китайский" options={REASONS} value={reason} onChange={setReason} />
+        <p key={reason} className={s.reply} data-on={reason !== null} aria-live="polite">
+          {reason ? REPLIES[reason] : "Выберите цель, и мы передадим её преподавателю"}
+        </p>
         {note}
       </div>
       <LeadForm short marketing source="free-trial-page" note={reason ? `Цель: ${reason}` : ""} />

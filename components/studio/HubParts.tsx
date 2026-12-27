@@ -18,7 +18,7 @@ export function TwelveWeeks({ children }: { children: ReactNode }) {
   return (
     <section className={`cs-block cs-on ${s.weeks}`}>
       <div className={s.weeksText}>{children}</div>
-      <button type="button" className={s.sign} onClick={() => say(stage.sign)}>
+      <button type="button" className={s.sign} onClick={(event) => say(stage.sign, event.currentTarget)}>
         <b lang="zh">{stage.sign}</b>
         <span>{stage.pinyin}</span>
       </button>
