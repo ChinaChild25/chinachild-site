@@ -104,14 +104,6 @@
   margin-top: 28px;
 }
 
-:global(.cs) .goal :global(.cs-chips) button {
-  background: #fff;
-}
-
-:global(.cs) .goal :global(.cs-chips) [aria-pressed=true] {
-  background: var(--s-btn);
-}
-
 .scale {
   display: grid;
   grid-column: 1 / -1;

@@ -2681,6 +2681,28 @@ textarea.lead-input {
   margin: 0;
 }
 
+.lead-messenger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px 12px;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: #262626;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.lead-messenger:hover {
+  background: #ecebe7;
+}
+
 .lead-success-actions {
   display: flex;
   flex-wrap: wrap;
@@ -4489,8 +4511,8 @@ html[data-theme="dark"] {
   }
   .dictionary-info-toggle:hover,
   .dictionary-info-toggle[data-open="true"] {
-    background: #ededed;
-    color: #1e1e1e !important;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ededed;
   }
 
   /* Тултипы (role="tooltip") — общий dark-фон уже подхватывается
@@ -4755,7 +4777,7 @@ html[data-theme="dark"] {
     --fl-tick: #262626;
   }
 
-  .lead-select:not(.lead-dialog-card .lead-select) {
+  .lead-select:not(.lead-dialog-card .lead-select, .cs-on .lead-select) {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23ededed'><path d='M5 7l5 6 5-6z'/></svg>");
     /* Подстраховка — явно задаём, чтобы chevron был один и в правильной
        позиции, даже если кто-то выше переопределит `background:` shorthand. */
@@ -4764,7 +4786,7 @@ html[data-theme="dark"] {
     background-size: 20px 20px;
   }
 
-  .lead-select:not(.lead-dialog-card .lead-select) option {
+  .lead-select:not(.lead-dialog-card .lead-select, .cs-on .lead-select) option {
     background: #2a2a2a;
     color: var(--ink);
   }
@@ -4784,13 +4806,21 @@ html[data-theme="dark"] {
   }
 
   /* Success-блок standalone-формы. */
-  .lead-success:not(.lead-dialog-card .lead-success) {
+  .lead-success:not(.lead-dialog-card .lead-success, .cs-on .lead-success) {
     background: rgba(255, 255, 255, 0.06);
     color: var(--ink);
   }
 
   .lead-success-text:not(.lead-dialog-card .lead-success-text) {
     color: var(--muted);
+  }
+
+  .lead-messenger:not(.cs-on .lead-messenger) {
+    background: #2a2a2a;
+    color: #ededed;
+  }
+  .lead-messenger:not(.cs-on .lead-messenger):hover {
+    background: #3a3a3a;
   }
 }
 

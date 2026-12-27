@@ -262,11 +262,6 @@
   margin-top: 28px;
 }
 
-.actions a:not(:first-child) {
-  background: rgb(255 255 255 / 0.16);
-  color: #fff;
-}
-
 @media (max-width: 1000px) {
   .top,
   .cols,

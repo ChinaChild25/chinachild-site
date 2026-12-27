@@ -109,8 +109,11 @@
   align-self: end;
 }
 
+.guess :global(.cs-chips) {
+  --s-chip: var(--s-pink);
+}
+
 .guess :global(.cs-chips) button:not([aria-pressed="true"]) {
-  background: var(--s-pink);
   color: #1f1f1f;
 }
 

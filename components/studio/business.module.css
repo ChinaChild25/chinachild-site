@@ -146,14 +146,6 @@
   flex-wrap: wrap;
 }
 
-:global(.cs) .words :global(.cs-chips) button {
-  background: #fff;
-}
-
-:global(.cs) .words :global(.cs-chips) [aria-pressed=true] {
-  background: var(--s-btn);
-}
-
 :global(.cs) .wordList {
   columns: 2;
   column-gap: clamp(26px, 3.8vw, 61px);

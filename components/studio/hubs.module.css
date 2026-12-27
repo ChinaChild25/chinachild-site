@@ -559,10 +559,9 @@
     background: #fff;
   }
 
-  :global(.cs) .ladder a:hover {
+  :global(.cs) .ladder ol a:hover {
     background: #fff;
   }
-
 }
 
 @media (max-width: 1000px) {

@@ -332,7 +332,7 @@ export default async function WordDetailPage({ params }: Props) {
                 href={platformLinks.vocabularyWord(word.slug)}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-pill btn-white"
+                className="cs-btn cs-btn-w"
               >
                 Добавить в карточки на платформе
               </a>
@@ -340,14 +340,14 @@ export default async function WordDetailPage({ params }: Props) {
                 href={platformLinks.vocabularyTrain()}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-pill"
+                className="cs-btn cs-btn-g"
               >
                 Тренировать написание
               </a>
               {firstHsk ? (
                 <Link
                   href={`/dictionary/hsk/${hskVersionSlug(firstHsk.version)}/${firstHsk.level}`}
-                  className="btn-pill"
+                  className="cs-btn cs-btn-g"
                 >
                   Назад к уровню
                 </Link>

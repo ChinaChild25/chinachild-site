@@ -250,14 +250,13 @@
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  transition: background-color var(--s-t), color var(--s-t), transform var(--s-t) var(--s-out);
+  transition: filter var(--s-t), transform var(--s-t) var(--s-out);
 }
 
 .terms b {
   color: var(--t-strong);
   font: 700 30px / 1 "Studio Kai", "Kaiti SC", serif;
   white-space: nowrap;
-  transition: color var(--s-t);
 }
 
 .terms a:active {
@@ -266,12 +265,7 @@
 
 @media (hover: hover) {
   .terms a:hover {
-    background: var(--t-strong);
-    color: var(--t-on);
-  }
-
-  .terms a:hover b {
-    color: var(--t-pale);
+    filter: brightness(0.94);
   }
 }
 

@@ -80,16 +80,12 @@ export default function LeadMessengerStep({ links }: { links: ApplicationMesseng
             href={links[channel]}
             target="_blank"
             rel="noopener noreferrer"
-            // Utilities only: the unlayered .btn-pill/.btn-white would override Tailwind's sizes.
-            // White fill on the grey success card (dark fill in the dark theme) — no border.
-            className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-button)] bg-white px-3 py-[13px] text-[0.9rem] font-medium leading-none no-underline transition-colors hover:bg-[#f7f7f8] [html[data-theme=dark]_&]:bg-[#2a2a2a] [html[data-theme=dark]_&]:hover:bg-[#353535]"
+            className="lead-messenger"
             data-channel={channel}
             onClick={() => trackEvent(Goals.MESSENGER_HANDOFF_CLICK, { channel })}
           >
             <MessengerMark channel={channel} />
-            {/* Colour sits on the label: the site's unlayered `a { color: inherit }` beats
-                utilities on the anchor, and the orange lead modal makes inherited text white. */}
-            <span className="text-[#262626] [html[data-theme=dark]_&]:text-[#ededed]">{LABELS[channel]}</span>
+            {LABELS[channel]}
           </a>
         ))}
       </div>

@@ -125,14 +125,36 @@ html[data-theme="dark"] .cs .cs-on {
 .cs-on,
 html[data-theme="dark"] .cs .cs-on {
   --s-btn2: #ffffff;
-  --s-btn2-hover: rgb(255 255 255 / 0.72);
+  --s-btn2-hover: #ecebe7;
 }
 
 .cs-on {
   color-scheme: light;
   --ink: #262626;
+  --ink-700: #3a3a3a;
+  --ink-800: #3a3a3a;
+  --muted: #6d6d6d;
   --foreground: #262626;
   color: var(--s-fg);
+}
+
+/* Ответ после заявки: на цветной плашке кнопки одинаковы в обеих темах. */
+.cs-on .lead-success-actions .btn-ink {
+  background: var(--s-btn);
+  color: var(--s-btn-fg);
+}
+
+.cs-on .lead-success-actions .btn-ink:hover {
+  background: var(--s-btn-hover);
+}
+
+.cs-on .lead-success-actions .btn-white {
+  background: #fff;
+  color: var(--s-fg);
+}
+
+.cs-on .lead-success-actions .btn-white:hover {
+  background: #ecebe7;
 }
 
 .cs > section {
@@ -454,8 +476,10 @@ html[data-theme="dark"] .cs .cs-on {
 }
 
 @media (hover: hover) {
+  /* Тон меняется слегка: светлое темнеет, тёмное светлеет. */
+  .cs-chips a:hover,
   .cs-chips button:not([aria-pressed="true"]):hover {
-    filter: brightness(0.94);
+    background: color-mix(in srgb, var(--s-chip), currentColor 8%);
   }
 
   .cs .cs-btn:hover {
@@ -485,11 +509,6 @@ html[data-theme="dark"] .cs .cs-on {
 
   .cs-link:hover {
     text-underline-offset: 0.32em;
-  }
-
-  .cs-chips a:hover {
-    background: var(--s-btn);
-    color: var(--s-btn-fg);
   }
 }
 
