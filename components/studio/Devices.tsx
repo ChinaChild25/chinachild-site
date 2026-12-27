@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import s from "./devices.module.css";
 
@@ -27,45 +27,28 @@ const SCENES = {
   pair: ["mockups/tablet-two-people-card", 1563, 1563, "50% 62%", "Двое коллег разбирают карточку слова 喜欢 «нравиться» на планшете"],
 } as const;
 
-export type SceneName = keyof typeof SCENES;
-export type ScreenName = keyof typeof SCREENS;
-export type PhoneName = keyof typeof PHONES;
+type SceneName = keyof typeof SCENES;
+type ScreenName = keyof typeof SCREENS;
+type PhoneName = keyof typeof PHONES;
 
 type DeviceProps = { alt?: string; sizes: string; className?: string; style?: CSSProperties; priority?: boolean };
 
 /** Ноутбук с экраном кабинета: корпус один на весь сайт, меняется только экран. */
-export function Laptop({
-  screen,
-  alt,
-  sizes,
-  className,
-  style,
-  priority,
-  children,
-}: DeviceProps & { screen?: ScreenName; /** Свои экраны вместо одного готового. */ children?: ReactNode }) {
+export function Laptop({ screen, alt, sizes, className, style, priority }: DeviceProps & { screen: ScreenName }) {
   return (
     <div className={className ? `${s.laptop} ${className}` : s.laptop} style={style}>
       <Image src="/studio/laptop.webp" alt="" width={1500} height={1241} sizes={sizes} priority={priority} />
       <div>
-        {screen ? <LaptopScreen screen={screen} alt={alt} sizes={sizes} priority={priority} /> : children}
+        <Image
+          src={`/studio/cabinet-${screen}.webp`}
+          alt={alt ?? SCREENS[screen]}
+          width={1400}
+          height={909}
+          sizes={sizes}
+          priority={priority}
+        />
       </div>
     </div>
-  );
-}
-
-export function LaptopScreen({
-  screen,
-  alt,
-  ...image
-}: { screen: ScreenName; alt?: string; sizes: string; priority?: boolean; "data-active"?: boolean; "aria-hidden"?: boolean }) {
-  return (
-    <Image
-      {...image}
-      src={`/studio/cabinet-${screen}.webp`}
-      alt={alt ?? SCREENS[screen]}
-      width={1400}
-      height={909}
-    />
   );
 }
 

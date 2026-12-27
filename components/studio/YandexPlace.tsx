@@ -1,8 +1,8 @@
 import { YANDEX_BUSINESS_PROFILE_URL, YANDEX_BUSINESS_REVIEWS_URL } from "@/lib/site-config";
 import s from "./blocks.module.css";
 
-export const YANDEX_RATING = "4,8";
-export const YANDEX_REVIEW_COUNT = 9;
+const YANDEX_RATING = "4,8";
+const YANDEX_REVIEW_COUNT = 9;
 
 const YANDEX_SHORT_URL = "https://yandex.ru/maps/-/CPDQBLKT";
 
