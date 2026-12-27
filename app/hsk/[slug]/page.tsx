@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { Essay } from "@/components/studio/Blocks";
 import { Phrases } from "@/components/studio/ExamParts";
+import { BigPair, LinkLine } from "@/components/studio/Flow";
 import { StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/exam.module.css";
 import type { PatternName } from "@/components/studio/patterns";
@@ -172,6 +173,20 @@ const LOOKS: Record<HskLevel["level"], LevelLook> = {
     use: "violet",
   },
 };
+
+/** Плита уровня того же цвета, что и шапка его страницы. */
+function plateColors(level: HskLevel): [string, string, string] {
+  const [background, sign, text] = LOOKS[level.level].colors;
+  return [background, sign, text];
+}
+
+function LevelSign({ level }: { level: HskLevel }) {
+  return (
+    <>
+      HSK <i>{level.level}</i>
+    </>
+  );
+}
 
 export default async function HskLevelPage({ params }: HskPageProps) {
   const { slug } = await params;
@@ -366,38 +381,32 @@ export default async function HskLevelPage({ params }: HskPageProps) {
             какой следующий шаг даст заметный рост.
           </p>
         </div>
-        <div className={s.neighbours}>
-          <div>
-            <b lang="zh" aria-hidden="true" style={{ background: "#ffb9ae" }}>
-              {LOOKS[previousLevel?.level ?? level.level].numeral}
-            </b>
-            <h3>Что уже должно быть понятно</h3>
-            <p>
-              {level.diffFromPrev ??
-                "Это стартовый уровень: до него не требуется знание китайского, но важно сразу поставить произношение и тоны."}
-            </p>
-            {previousLevel ? (
-              <Link href={`/hsk/${previousLevel.slug}`} className="cs-link">
-                Открыть HSK {previousLevel.level}
-              </Link>
-            ) : null}
-          </div>
-          <div>
-            <b lang="zh" aria-hidden="true" style={{ background: "#ff6338" }}>
-              {LOOKS[nextLevel?.level ?? level.level].numeral}
-            </b>
-            <h3>Что добавит следующий уровень</h3>
-            <p>
-              {level.diffToNext ??
-                "Вы достигли максимума классической шкалы HSK 1-6: дальше развивают специализацию, перевод, академическое письмо и профессиональную лексику."}
-            </p>
-            {nextLevel ? (
-              <Link href={`/hsk/${nextLevel.slug}`} className="cs-link">
-                Открыть HSK {nextLevel.level}
-              </Link>
-            ) : null}
-          </div>
-        </div>
+        <BigPair
+          items={[
+            {
+              title: "Что уже должно быть понятно",
+              big: <LevelSign level={previousLevel ?? level} />,
+              body:
+                level.diffFromPrev ??
+                "Это стартовый уровень: до него не требуется знание китайского, но важно сразу поставить произношение и тоны.",
+              link: previousLevel
+                ? { href: `/hsk/${previousLevel.slug}`, title: `Открыть HSK ${previousLevel.level}` }
+                : undefined,
+              colors: plateColors(previousLevel ?? level),
+            },
+            {
+              title: "Что добавит следующий уровень",
+              big: <LevelSign level={nextLevel ?? level} />,
+              body:
+                level.diffToNext ??
+                "Вы достигли максимума классической шкалы HSK 1-6: дальше развивают специализацию, перевод, академическое письмо и профессиональную лексику.",
+              link: nextLevel
+                ? { href: `/hsk/${nextLevel.slug}`, title: `Открыть HSK ${nextLevel.level}` }
+                : undefined,
+              colors: plateColors(nextLevel ?? level),
+            },
+          ]}
+        />
       </section>
 
       <StudioFinal
@@ -423,21 +432,16 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         />
       </section>
 
-      <section className="cs-related">
-        <h2>Другие уровни HSK</h2>
-        <ul>
-          {hskLevels
+      <LinkLine
+        title="Другие уровни HSK"
+        links={[
+          ...hskLevels
             .filter((item) => item.slug !== level.slug)
-            .map((item) => (
-              <li key={item.slug}>
-                <Link href={`/hsk/${item.slug}`}>HSK {item.level}</Link>
-              </li>
-            ))}
-          <li>
-            <Link href="/learn/hsk">Экзамен HSK</Link>
-          </li>
-        </ul>
-      </section>
+            .map((item) => ({ title: `HSK ${item.level}`, href: `/hsk/${item.slug}` })),
+          { title: "Экзамен HSK", href: "/learn/hsk" },
+        ]}
+        tone={look.use}
+      />
     </StudioPage>
   );
 }

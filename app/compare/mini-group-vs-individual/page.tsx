@@ -7,8 +7,8 @@ import {
   FormatTable,
   type CompareRow,
 } from "@/components/studio/CompareParts";
+import { BigPair } from "@/components/studio/Flow";
 import { StudioFinal, StudioPage } from "@/components/studio/Studio";
-import s from "@/components/studio/compare.module.css";
 import { COURSE_PACKAGES, lessonPriceLabel } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -84,35 +84,34 @@ export default function CompareFormatsPage() {
         <FormatTable title="Семь отличий в одной таблице" rows={rows} />
       </FormatProvider>
 
-      <section className={s.who}>
-        <div className="cs-block">
-          <h2>Кому подходит мини-группа</h2>
-          <b aria-hidden="true">
-            до <i>5</i>
-          </b>
-          <p>
-            Детям от 7 лет, подросткам, студентам и взрослым, которые хотят учиться размеренно,
-            экономно и в живой атмосфере. Группа задаёт ритм, поддерживает мотивацию, даёт реальные
-            диалоги и снижает страх ошибки.
-          </p>
-          <Link href="/courses/online-chinese" className="cs-link">
-            Курс с нуля в группе
-          </Link>
-        </div>
-        <div className="cs-block cs-on">
-          <h2>Кому подходит индивидуально</h2>
-          <b aria-hidden="true">
-            <i>1</i> на 1
-          </b>
-          <p>
-            Тем, кому нужен максимальный темп, гибкое расписание или специализированная цель —
-            например, поступление в Китай, корпоративные переговоры, конкретный экзамен HSK с
-            дедлайном.
-          </p>
-          <Link href="/courses/chinese-for-kids" className="cs-link">
-            Школьникам индивидуально
-          </Link>
-        </div>
+      <section>
+        <BigPair
+          as="h2"
+          items={[
+            {
+              title: "Кому подходит мини-группа",
+              big: (
+                <>
+                  до <i>5</i>
+                </>
+              ),
+              body: "Детям от 7 лет, подросткам, студентам и взрослым, которые хотят учиться размеренно, экономно и в живой атмосфере. Группа задаёт ритм, поддерживает мотивацию, даёт реальные диалоги и снижает страх ошибки.",
+              link: { href: "/courses/online-chinese", title: "Курс с нуля в группе" },
+              colors: ["#2b3d28", "#d3f56b", "#ffffff"],
+            },
+            {
+              title: "Кому подходит индивидуально",
+              big: (
+                <>
+                  <i>1</i> на 1
+                </>
+              ),
+              body: "Тем, кому нужен максимальный темп, гибкое расписание или специализированная цель — например, поступление в Китай, корпоративные переговоры, конкретный экзамен HSK с дедлайном.",
+              link: { href: "/courses/chinese-for-kids", title: "Школьникам индивидуально" },
+              colors: ["#ffb9ae", "#1f1f1f", "#1f1f1f"],
+            },
+          ]}
+        />
       </section>
 
       <StudioFinal

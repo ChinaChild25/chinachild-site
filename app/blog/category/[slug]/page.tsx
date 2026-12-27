@@ -95,6 +95,7 @@ export default async function BlogCategoryPage({
 
         {hub.relatedTerms && hub.relatedTerms.length > 0 ? (
           <Terms
+            tone="violet"
             title="Связанные термины"
             text="Чтобы лучше разобраться в теме, посмотрите словарные статьи нашего глоссария."
             terms={terms.filter((term) => hub.relatedTerms?.includes(term.slug))}

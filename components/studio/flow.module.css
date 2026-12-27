@@ -247,6 +247,98 @@
 }
 
 /* --- Ссылки строкой --- */
+/* --- Ступени с иероглифами --- */
+:global(.cs) .stairs h2 {
+  max-width: min(48%, 620px);
+}
+
+.stairs ol {
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  gap: 10px;
+  align-items: end;
+  margin-top: clamp(-96px, -6.4vw, -64px);
+}
+
+.stairs li {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(clamp(330px, 27vw, 400px) + var(--n) * clamp(44px, 4.4vw, 66px));
+  padding: clamp(20px, 2vw, 32px);
+  border-radius: var(--s-r);
+  background: var(--s-sky);
+  color: #1f1f1f;
+}
+
+.stairs li:nth-child(2) {
+  background: var(--s-lilac);
+}
+
+.stairs li:nth-child(3) {
+  background: var(--s-pink);
+}
+
+.stairs li:nth-child(4) {
+  background: var(--s-orange);
+}
+
+.stairs b {
+  margin: auto 0;
+  padding: 14px 0 18px;
+  font: 700 clamp(84px, 9vw, 138px) / 1 "Studio Kai", "Kaiti SC", serif;
+}
+
+.stairs p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* --- Две плиты с крупной цифрой --- */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pair > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: clamp(460px, 42vw, 620px);
+  padding: var(--s-in);
+}
+
+:global(.cs) .pair h2,
+:global(.cs) .pair h3 {
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.pair b {
+  margin: auto 0;
+  padding-block: 28px;
+  color: var(--big);
+  font-size: clamp(64px, 7.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.pair i {
+  font-size: 2.6em;
+  font-style: normal;
+}
+
+.pair p {
+  max-width: 560px;
+}
+
+.pair a {
+  margin-top: 20px;
+}
+
 .links {
   --t-ink: var(--t-strong);
 }
@@ -277,6 +369,10 @@
   content: ": ";
 }
 
+.links h2:has(+ p)::after {
+  content: none;
+}
+
 .links li:not(:last-child)::after {
   content: ", ";
   color: var(--t-ink);
@@ -303,6 +399,19 @@
 }
 
 @media (max-width: 1100px) {
+  :global(.cs) .stairs h2 {
+    max-width: none;
+  }
+
+  .stairs ol {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 28px;
+  }
+
+  .stairs li {
+    min-height: 340px;
+  }
+
   .night ol,
   .route ol {
     grid-template-columns: 1fr 1fr;
@@ -315,6 +424,34 @@
 }
 
 @media (max-width: 760px) {
+  .stairs ol {
+    grid-template-columns: 1fr;
+  }
+
+  .stairs li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 18px;
+    align-items: center;
+    min-height: 0;
+    padding: 22px 20px;
+  }
+
+  .stairs b {
+    grid-row: 1;
+    padding: 0;
+    font-size: 72px;
+  }
+
+  .stairs p {
+    grid-column: 1 / -1;
+  }
+
+  .pair > div {
+    min-height: 460px;
+  }
+
+  .pair,
   .side,
   .plate {
     grid-template-columns: 1fr;

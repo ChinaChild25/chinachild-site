@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Deck from "./Deck";
+import { LinkLine } from "./Flow";
 import { glue } from "./glue";
 import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
@@ -76,25 +77,19 @@ export function Terms({
   title,
   text,
   terms,
+  tone,
 }: {
   title: string;
   text?: string;
   terms: readonly { slug: string; term: string }[];
+  tone: ToneName;
 }) {
-  if (terms.length === 0) return null;
   return (
-    <section className="cs-related">
-      <div>
-        <h2>{title}</h2>
-        {text ? <p className={s.termsText}>{glue(text)}</p> : null}
-      </div>
-      <ul>
-        {terms.map((term) => (
-          <li key={term.slug}>
-            <Link href={`/glossary/${term.slug}`}>{term.term}</Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <LinkLine
+      title={title}
+      text={text}
+      links={terms.map((term) => ({ title: term.term, href: `/glossary/${term.slug}` }))}
+      tone={tone}
+    />
   );
 }

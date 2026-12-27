@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
-import { Steps } from "@/components/studio/Blocks";
+import { HanziStairs } from "@/components/studio/Flow";
 import { TwelveWeeks } from "@/components/studio/HubParts";
 import { Articles, Terms } from "@/components/studio/Reading";
 import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
@@ -58,18 +58,22 @@ const ROADMAP = [
 const MONTHS = [
   {
     weeks: "Недели 1–2",
+    hanzi: "听",
     body: "Звуки и тоны. Не иероглифы, не грамматика — только то, как звучит китайский слог. Без этого фундамента дальнейшая лексика превратится в кашу из похожих звуков.",
   },
   {
     weeks: "Недели 3–6",
+    hanzi: "说",
     body: "Первые 50–80 слов, простые конструкции, отрицание, вопросы. Тут уже можно строить короткие диалоги: «у меня есть книга», «она идёт в школу», «мы пьём чай».",
   },
   {
     weeks: "Недели 7–10",
+    hanzi: "写",
     body: "Иероглифы и аудирование. Подключаются первые 100 иероглифов через радикалы, и тренируется привычка к темпу китайской речи.",
   },
   {
     weeks: "Недели 11–12",
+    hanzi: "考",
     body: "Пробный HSK 1. К этому моменту уже понятно, стоит ли идти на регистрацию или нужен ещё месяц повторений.",
   },
 ];
@@ -184,12 +188,9 @@ export default async function LearnBeginnersHub() {
         </div>
       </TwelveWeeks>
 
-      <Steps
+      <HanziStairs
         title="Что ждёт новичка в первые 3 месяца"
-        items={MONTHS.map((month) => ({ title: month.weeks, body: month.body }))}
-        marks={["听", "说", "写", "考"]}
-        shots={["lesson", "cards", "tablet", "test"]}
-        tone="orange"
+        items={MONTHS.map((month) => ({ title: month.weeks, body: month.body, hanzi: month.hanzi }))}
       />
 
       <section>
@@ -230,6 +231,7 @@ export default async function LearnBeginnersHub() {
         title="Базовые термины"
         text="Если встретили незнакомое слово — оно почти наверняка в глоссарии. Здесь самые частотные термины для уровня HSK 1–2."
         terms={beginnersTerms}
+        tone="blue"
       />
     </StudioPage>
   );

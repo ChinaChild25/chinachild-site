@@ -206,3 +206,64 @@ export function LinkLine({
     </section>
   );
 }
+
+/** Крупные ступени: каждая карточка выше прошлой, на каждой один иероглиф. */
+export function HanziStairs({
+  title,
+  items,
+}: {
+  title: string;
+  items: readonly (Step & { hanzi: string })[];
+}) {
+  return (
+    <section className={s.stairs}>
+      <h2>{title}</h2>
+      <ol style={{ "--count": items.length } as CSSProperties}>
+        {items.map((item, index) => (
+          <li key={item.hanzi} className="cs-on" style={{ "--n": index } as CSSProperties}>
+            <h3>{item.title}</h3>
+            <b lang="zh" aria-hidden="true">
+              {item.hanzi}
+            </b>
+            <p>{glue(item.body)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+type Plate = {
+  title: string;
+  /** Крупная надпись; то, что внутри <i>, крупнее остального. */
+  big: ReactNode;
+  body: string;
+  link?: { href: string; title: string };
+  colors: readonly [background: string, big: string, text: string];
+};
+
+/** Две плиты с очень крупной цифрой: форматы, соседние уровни. */
+export function BigPair({
+  as: Heading = "h3",
+  items,
+}: {
+  as?: "h2" | "h3";
+  items: readonly [Plate, Plate];
+}) {
+  return (
+    <div className={s.pair}>
+      {items.map(({ title, big, body, link, colors: [background, accent, color] }) => (
+        <div key={title} className="cs-block" style={{ background, color, "--big": accent } as CSSProperties}>
+          <Heading>{title}</Heading>
+          <b aria-hidden="true">{big}</b>
+          <p>{glue(body)}</p>
+          {link ? (
+            <Link href={link.href} className="cs-link">
+              {link.title}
+            </Link>
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}

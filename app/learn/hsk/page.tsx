@@ -137,7 +137,7 @@ export default async function LearnHskHub() {
         course="hsk-preparation"
       />
 
-      <Terms title="Термины" terms={hskTerms} />
+      <Terms title="Термины" terms={hskTerms} tone="violet" />
     </StudioPage>
   );
 }
