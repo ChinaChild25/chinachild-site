@@ -7,9 +7,9 @@ type CityLook = {
   note: string;
   /** Фон, цвет иероглифов, цвет текста. */
   colors: readonly [background: string, hanzi: string, text: string];
-  /** Положение снимка города в шапке: ширина, отступ справа и снизу. */
-  photo: { width: string; right: string; bottom: string; mobile: string; multiply?: boolean };
-  /** Короткое название: знаки крупнее, здание стоит на нижнем крае плиты. */
+  /** 3D-модель здания: размер файла и ширина места под неё в шапке. */
+  landmark: { size: readonly [width: number, height: number]; place: string };
+  /** Наибольший размер иероглифа, если название короткое. */
   big?: string;
   /** Цвет плиты со знаком 家. */
   home: ToneName;
@@ -24,38 +24,37 @@ const INK = "#1f1f1f";
 export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
   moscow: {
     name: [["莫", "mò"], ["斯", "sī"], ["科", "kē"]],
-    note: "Так пишут «Москва» по-китайски: Мо-сы-кэ. На фото гостиница «Украина».",
+    note: "Так пишут «Москва» по-китайски: Мо-сы-кэ. На картинке Спасская башня.",
     colors: ["#5b45ea", "#cdbeff", "#ffffff"],
-    photo: { width: "min(19.5%, 280px)", right: "8%", bottom: "0px", mobile: "35%" },
-    big: "270px",
+    landmark: { size: [700, 2112], place: "19%" },
     home: "orange",
     pattern: ["ton", "#5b45ea", "#cdbeff"],
     form: "#efeaff",
   },
   "saint-petersburg": {
     name: [["圣", "shèng"], ["彼", "bǐ"], ["得", "dé"], ["堡", "bǎo"]],
-    note: "Так пишут «Санкт-Петербург» по-китайски: Шэн-би-дэ-бао. 圣 значит «святой», 堡 — «крепость». На фото Исаакиевский собор.",
+    note: "Так пишут «Санкт-Петербург» по-китайски: Шэн-би-дэ-бао. 圣 значит «святой», 堡 — «крепость». На картинке Адмиралтейство.",
     colors: ["#cdbeff", "#5b45ea", INK],
-    photo: { width: "min(41%, 580px)", right: "0px", bottom: "calc(var(--z) * 0.72)", mobile: "88%" },
+    landmark: { size: [900, 1666], place: "30%" },
     home: "blue",
     pattern: ["mi", "#5b45ea", "#cdbeff"],
     form: "#efeaff",
   },
   kazan: {
     name: [["喀", "kā"], ["山", "shān"]],
-    note: "Так пишут «Казань» по-китайски: Ка-шань. 山 само по себе значит «гора». На фото мечеть Кул-Шариф.",
+    note: "Так пишут «Казань» по-китайски: Ка-шань. 山 само по себе значит «гора». На картинке башня Сююмбике.",
     colors: ["#2b3d28", "#d3f56b", "#ffffff"],
-    photo: { width: "min(34%, 480px)", right: "0px", bottom: "-88px", mobile: "52%" },
-    big: "310px",
+    landmark: { size: [820, 1984], place: "24%" },
+    big: "290px",
     home: "violet",
     pattern: ["shan", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
   },
   ekaterinburg: {
     name: [["叶", "yè"], ["卡", "kǎ"], ["捷", "jié"], ["琳", "lín"], ["堡", "bǎo"]],
-    note: "Так пишут «Екатеринбург» по-китайски: Е-ка-цзе-линь-бао. 堡 значит «крепость». На фото дом Севастьянова.",
+    note: "Так пишут «Екатеринбург» по-китайски: Е-ка-цзе-линь-бао. 堡 значит «крепость». На картинке Екатеринбургский цирк.",
     colors: ["#ffb9ae", "#ff6338", INK],
-    photo: { width: "min(43%, 610px)", right: "0px", bottom: "calc(var(--z) * 0.8)", mobile: "92%" },
+    landmark: { size: [1300, 860], place: "46%" },
     home: "blue",
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
@@ -63,36 +62,36 @@ export const CITY_LOOKS: Readonly<Record<string, CityLook>> = {
   },
   novosibirsk: {
     name: [["新", "xīn"], ["西", "xī"], ["伯", "bó"], ["利", "lì"], ["亚", "yà"]],
-    note: "Так пишут «Новосибирск» по-китайски: Синь-си-бо-ли-я, «новая Сибирь». На фото Бугринский мост.",
+    note: "Так пишут «Новосибирск» по-китайски: Синь-си-бо-ли-я, «новая Сибирь». На картинке оперный театр.",
     colors: ["#d3f56b", "#2b3d28", INK],
-    photo: { width: "min(43%, 610px)", right: "0px", bottom: "calc(var(--z) * 0.84)", mobile: "96%", multiply: true },
+    landmark: { size: [1400, 795], place: "51%" },
     home: "orange",
     pattern: ["ren", "#2b3d28", "#d3f56b"],
     form: "#eef4d9",
   },
   krasnodar: {
     name: [["克", "kè"], ["拉", "lā"], ["斯", "sī"], ["诺", "nuò"], ["达", "dá"], ["尔", "ěr"]],
-    note: "Так пишут «Краснодар» по-китайски: Кэ-ла-сы-но-да-эр. На фото зеркальные скульптуры в городе.",
+    note: "Так пишут «Краснодар» по-китайски: Кэ-ла-сы-но-да-эр. На картинке стадион «Краснодар».",
     colors: ["#ff6338", "#ffffff", INK],
-    photo: { width: "min(41%, 580px)", right: "6%", bottom: "calc(var(--z) * 0.6)", mobile: "76%" },
+    landmark: { size: [1500, 397], place: "52%" },
     home: "blue",
     pattern: ["hui", "#ff6338", "#ffd9cf"],
     form: "#ffe9e3",
   },
   "rostov-on-don": {
     name: [["顿", "dùn"], ["河", "hé"], ["畔", "pàn"], ["罗", "luó"], ["斯", "sī"], ["托", "tuō"], ["夫", "fū"]],
-    note: "Так пишут «Ростов-на-Дону» по-китайски: Дунь-хэ-пань Ло-сы-то-фу, «Ростов на берегу Дона». На фото кафедральный собор.",
+    note: "Так пишут «Ростов-на-Дону» по-китайски: Дунь-хэ-пань Ло-сы-то-фу, «Ростов на берегу Дона». На картинке театр Горького.",
     colors: ["#1f5bff", "#ffffff", "#ffffff"],
-    photo: { width: "min(24%, 340px)", right: "5%", bottom: "calc(var(--z) * 0.55)", mobile: "52%" },
+    landmark: { size: [1500, 676], place: "51%" },
     home: "orange",
     pattern: ["mi", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",
   },
   vladivostok: {
     name: [["符", "fú"], ["拉", "lā"], ["迪", "dí"], ["沃", "wò"], ["斯", "sī"], ["托", "tuō"], ["克", "kè"]],
-    note: "Так пишут «Владивосток» по-китайски: Фу-ла-ди-во-сы-то-кэ. На фото вантовый мост.",
+    note: "Так пишут «Владивосток» по-китайски: Фу-ла-ди-во-сы-то-кэ. На картинке Токаревский маяк.",
     colors: ["#cfe3ff", "#1f5bff", INK],
-    photo: { width: "min(25%, 350px)", right: "0px", bottom: "calc(var(--z) * 0.5)", mobile: "50%", multiply: true },
+    landmark: { size: [403, 1442], place: "15%" },
     home: "lime",
     pattern: ["shan", "#1f5bff", "#cfe3ff"],
     form: "#e3eeff",

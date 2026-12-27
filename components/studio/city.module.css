@@ -1,16 +1,27 @@
+/* Здание стоит справа на нижнем крае плиты, иероглифы занимают остальное место и его не касаются. */
 :global(.cs) .hero {
-  --z: min(calc(80vw / var(--n)), var(--max, 226px));
+  --z: min(calc(96cqw / var(--n)), var(--max, 250px));
   background: var(--bg);
   color: var(--fg);
-  min-height: min(640px, calc(100svh - 128px));
+  min-height: min(680px, calc(100svh - 110px));
   padding: var(--s-in);
-  display: flex;
-  flex-direction: column;
-  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--place);
+  column-gap: clamp(20px, 2.6vw, 44px);
 }
 
+:global(.cs) .hero .intro {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Заголовок шире своей колонки: над низкими зданиями он заходит на свободное место. */
 :global(.cs) .hero h1 {
-  max-width: 900px;
+  width: 13.6em;
+  max-width: calc(100vw - 120px);
 }
 
 :global(.cs) .hero h1 span {
@@ -22,7 +33,7 @@
   gap: 28px;
   align-items: center;
   margin-top: 28px;
-  max-width: 640px;
+  max-width: 600px;
 }
 
 :global(.cs) .hero .action p {
@@ -30,28 +41,23 @@
 }
 
 :global(.cs) .hero .landmark {
+  position: relative;
+}
+
+:global(.cs) .hero .landmark img {
   position: absolute;
-  z-index: -1;
-  right: var(--right);
-  bottom: var(--bottom);
-  width: var(--width);
-  height: auto;
-  mask: linear-gradient(#000 74%, transparent 97%);
-}
-
-:global(.cs) .hero .landmark[data-stands] {
-  mask: none;
-}
-
-:global(.cs) .hero .landmark[data-multiply="true"] {
-  mix-blend-mode: multiply;
+  right: 0;
+  bottom: calc(var(--s-in) * -1);
+  width: 100%;
+  height: calc(100% + var(--s-in) * 1.35);
+  object-fit: contain;
+  object-position: right bottom;
 }
 
 :global(.cs) .name {
   display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max, 226px) * 1.18)));
-  margin: auto calc(var(--s-in)*-.55) -14px;
-  padding-top: var(--gap, 120px);
+  grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max, 250px) * 1.18)));
+  margin-bottom: -14px;
 }
 
 :global(.cs) .name button {
@@ -91,6 +97,10 @@
   gap: 24px;
   padding: 18px 8px 0;
   color: var(--s-note);
+}
+
+:global(.cs) .caption span:last-child {
+  flex: none;
 }
 
 :global(.cs) .hsk {
@@ -203,42 +213,53 @@
   }
 }
 
-@media (max-width: 760px) {
+@container (max-width: 520px) {
+  :global(.cs) .hero .action {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  :global(.cs) .hero {
+    --z: min(calc(96cqw / var(--n)), 150px);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-height: 0;
+    padding: 24px 20px 0;
+  }
+
+  :global(.cs) .hero .intro {
+    gap: 26px;
+  }
+
+  :global(.cs) .hero h1 {
+    width: auto;
+    max-width: none;
+  }
+
   :global(.cs) .hero h1 span {
     white-space: normal;
   }
 
-  :global(.cs) .hero {
-    min-height: 680px;
-    padding: 24px 20px;
-  }
-
   :global(.cs) .hero .action {
-    flex-direction: column;
     align-items: stretch;
     gap: 18px;
     margin-top: 16px;
   }
-  :global(.cs) .hero {
-    --z: min(calc(82vw / var(--n)), 150px);
-  }
 
-  :global(.cs) .hero .landmark {
-    right: 0;
-    bottom: calc(var(--z) + 44px);
-    width: var(--mobile);
+  :global(.cs) .hero .landmark img {
+    position: static;
+    display: block;
+    height: auto;
+    max-height: 430px;
+    object-position: center bottom;
   }
+}
 
-  :global(.cs) .hero .landmark[data-stands] {
-    mask: linear-gradient(#000 74%, transparent 97%);
-  }
-
-  :global(.cs) .name {
-    margin-inline: -14px;
-    margin-bottom: -6px;
-    padding-top: 270px;
-  }
-
+@media (max-width: 760px) {
   :global(.cs) .name small {
     padding: 4px 8px;
     min-height: 30px;

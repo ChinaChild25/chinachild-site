@@ -190,7 +190,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
   if (!city || !look) notFound();
   const time = describeCityTime(city);
   const [background, hanzi, text] = look.colors;
-  const { photo } = look;
+  const [width, height] = look.landmark.size;
   const people = slug === "saint-petersburg" ? [...team].reverse() : team;
 
   return (
@@ -212,33 +212,33 @@ export default async function CityLandingPage({ params }: CityPageProps) {
               "--hz": hanzi,
               "--fg": text,
               "--n": look.name.length,
-              ...(look.big ? { "--max": look.big, "--gap": "40px" } : null),
-              "--width": photo.width,
-              "--right": photo.right,
-              "--bottom": photo.bottom,
-              "--mobile": photo.mobile,
+              ...(look.big ? { "--max": look.big } : null),
+              "--place": look.landmark.place,
             } as CSSProperties
           }
         >
-          <h1>
-            Курсы китайского языка <span>{city.inCity}</span> онлайн
-          </h1>
-          <div className={s.action}>
-            <TrialButton source={`city-${city.slug}-hero`} light={text !== "#1f1f1f"} />
-            <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
+          <div className={s.intro}>
+            <div>
+              <h1>
+                Курсы китайского языка <span>{city.inCity}</span> онлайн
+              </h1>
+              <div className={s.action}>
+                <TrialButton source={`city-${city.slug}-hero`} light={text !== "#1f1f1f"} />
+                <p>С нуля, детям от 7 лет и взрослым. Группы до 5 человек или один на один.</p>
+              </div>
+            </div>
+            <CityName syllables={look.name} />
           </div>
-          <Image
-            className={s.landmark}
-            data-multiply={photo.multiply}
-            data-stands={look.big ? true : undefined}
-            src={`/studio/city-${city.slug}.webp`}
-            alt={city.imageAlt}
-            width={1000}
-            height={800}
-            sizes="(max-width: 760px) 90vw, 700px"
-            priority
-          />
-          <CityName syllables={look.name} />
+          <div className={s.landmark}>
+            <Image
+              src={`/studio/city-${city.slug}-3d.webp`}
+              alt={city.imageAlt}
+              width={width}
+              height={height}
+              sizes={`(max-width: 900px) 92vw, ${look.landmark.place.replace("%", "vw")}`}
+              priority
+            />
+          </div>
         </div>
         <div className={s.caption}>
           <span>{look.note}</span>
