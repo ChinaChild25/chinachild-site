@@ -52,6 +52,8 @@
 
 .cs,
 .cs-on {
+  --s-btn2: #f1f0ec;
+  --s-btn2-hover: #e5e3dd;
   --s-fg: #1f1f1f;
   --s-mute: #8d8c89;
   --s-note: #6b6a67;
@@ -79,6 +81,8 @@
   --s-pad: clamp(16px, 1.4vw, 20px);
   --s-in: clamp(22px, 3.1vw, 46px);
   --s-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Отклик на наведение и нажатие: спокойный, но без задержки. */
+  --s-t: 0.32s;
   padding: 0 var(--s-pad) calc(var(--s-gap) * 0.6);
   color: var(--s-fg);
   font-size: 17px;
@@ -98,6 +102,8 @@ html[data-theme="dark"] .cs {
   --s-chip: #323232;
   --s-btn: #ededed;
   --s-btn-hover: #ffffff;
+  --s-btn2: #323232;
+  --s-btn2-hover: #414141;
   --s-btn-fg: #1f1f1f;
 }
 
@@ -111,6 +117,12 @@ html[data-theme="dark"] .cs .cs-on {
   --s-btn: #1f1f1f;
   --s-btn-hover: #3a3a3a;
   --s-btn-fg: #ffffff;
+}
+
+.cs-on,
+html[data-theme="dark"] .cs .cs-on {
+  --s-btn2: #ffffff;
+  --s-btn2-hover: rgb(255 255 255 / 0.72);
 }
 
 .cs-on {
@@ -202,8 +214,13 @@ html[data-theme="dark"] .cs .cs-on {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 16px 24px;
   margin-top: 28px;
+}
+
+/* Две кнопки стоят парой, ссылка после них чуть в стороне. */
+.cs-actions:has(> .cs-btn ~ .cs-btn) {
+  gap: 12px;
 }
 
 .cs-center {
@@ -227,6 +244,7 @@ html[data-theme="dark"] .cs .cs-on {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
+  transition: text-underline-offset var(--s-t) var(--s-out);
 }
 
 .cs-crumbs {
@@ -280,7 +298,7 @@ html[data-theme="dark"] .cs .cs-on {
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
-  transition: transform 0.16s var(--s-out), background-color 0.16s;
+  transition: transform var(--s-t) var(--s-out), background-color var(--s-t);
 }
 
 .cs .cs-btn:active {
@@ -290,6 +308,18 @@ html[data-theme="dark"] .cs .cs-on {
 .cs .cs-btn-w {
   background: #ffffff;
   color: #1f1f1f;
+}
+
+/* Вторая кнопка: светлая рядом с главной, белая на цветной плите. */
+.cs .cs-btn-s {
+  background: var(--s-btn2);
+  color: var(--s-fg);
+}
+
+/* Вторая кнопка на тёмной плите, где главная белая. */
+.cs .cs-btn-g {
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
 }
 
 .cs-chips {
@@ -307,7 +337,7 @@ html[data-theme="dark"] .cs .cs-on {
   border-radius: 22px;
   background: var(--s-chip);
   font-size: 16px;
-  transition: background-color 0.18s, color 0.18s, transform 0.16s var(--s-out);
+  transition: background-color var(--s-t), color var(--s-t), transform var(--s-t) var(--s-out);
 }
 
 .cs-chips button:active {
@@ -343,6 +373,18 @@ html[data-theme="dark"] .cs .cs-on {
 
   .cs .cs-btn-w:hover {
     background: #ecebe7;
+  }
+
+  .cs .cs-btn-s:hover {
+    background: var(--s-btn2-hover);
+  }
+
+  .cs .cs-btn-g:hover {
+    background: rgb(255 255 255 / 0.28);
+  }
+
+  .cs-link:hover {
+    text-underline-offset: 0.32em;
   }
 
   .cs-chips a:hover {
@@ -407,7 +449,11 @@ html[data-theme="dark"] .cs .cs-on {
   display: none;
 }
 
-.cs-more[open] summary {
+.cs-more summary {
+  transition: opacity var(--s-t);
+}
+
+.cs-more[open]:not([data-closing]) summary {
   opacity: 0.6;
 }
 
@@ -458,10 +504,10 @@ html[data-theme="dark"] .cs .cs-on {
   height: 18px;
   background: linear-gradient(currentColor 0 0) 50% / 18px 2px no-repeat,
     linear-gradient(currentColor 0 0) 50% / 2px 18px no-repeat;
-  transition: transform 0.3s var(--s-out);
+  transition: transform 0.5s var(--s-out);
 }
 
-.cs-faq [open] summary::after {
+.cs-faq [open]:not([data-closing]) summary::after {
   transform: rotate(45deg);
 }
 
@@ -624,7 +670,7 @@ html[data-theme="dark"] .cs .cs-on {
   text-decoration-color: var(--s-line);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.24em;
-  transition: text-decoration-color 0.18s;
+  transition: text-decoration-color var(--s-t);
 }
 
 @media (hover: hover) {

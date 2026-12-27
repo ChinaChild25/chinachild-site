@@ -115,8 +115,8 @@
   border-radius: 50%;
   background: var(--s-soft);
   transition:
-    background-color 0.18s,
-    transform 0.16s var(--s-out);
+    background-color var(--s-t),
+    transform var(--s-t) var(--s-out);
 }
 
 .controls button:first-child svg {

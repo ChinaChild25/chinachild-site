@@ -183,6 +183,15 @@
   background: var(--t-pale);
 }
 
+.open {
+  padding: 0;
+  background: none;
+}
+
+.terms.open a {
+  background: var(--t-pale);
+}
+
 .terms div p {
   max-width: 440px;
   margin-top: 16px;
@@ -206,14 +215,14 @@
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  transition: background-color 0.18s, color 0.18s, transform 0.16s var(--s-out);
+  transition: background-color var(--s-t), color var(--s-t), transform var(--s-t) var(--s-out);
 }
 
 .terms b {
   color: var(--t-strong);
   font: 700 30px / 1 "Studio Kai", "Kaiti SC", serif;
   white-space: nowrap;
-  transition: color 0.18s;
+  transition: color var(--s-t);
 }
 
 .terms a:active {

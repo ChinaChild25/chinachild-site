@@ -79,7 +79,7 @@ export default async function LearnHskHub() {
           </p>
           <div className="cs-actions">
             <TrialButton source="learn-hsk-hero" course="hsk-preparation" light />
-            <Link href="/courses/hsk-preparation" className="cs-link">
+            <Link href="/courses/hsk-preparation" className="cs-btn cs-btn-g">
               Курс подготовки
             </Link>
           </div>
@@ -138,7 +138,7 @@ export default async function LearnHskHub() {
         course="hsk-preparation"
       />
 
-      <Terms title="Термины" terms={hskTerms} tone="violet" />
+      <Terms title="Термины" terms={hskTerms} tone="violet" open />
     </StudioPage>
   );
 }

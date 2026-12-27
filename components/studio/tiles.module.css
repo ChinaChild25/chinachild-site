@@ -27,6 +27,12 @@
   font-size: clamp(24px, 2vw, 30px);
 }
 
+.tiles a {
+  text-decoration: underline 1.5px transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--s-t);
+}
+
 .tiles a::after {
   content: "";
   position: absolute;
@@ -110,9 +116,7 @@
 
 @media (hover: hover) {
   .tiles li:hover a {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.2em;
+    text-decoration-color: currentcolor;
   }
 }
 

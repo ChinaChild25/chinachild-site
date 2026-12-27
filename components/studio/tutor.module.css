@@ -112,7 +112,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--dot, rgba(255, 255, 255, 0.18));
-  transition: background-color 0.25s;
+  transition: background-color var(--s-t);
   transition-delay: calc(var(--i) * 6ms);
 }
 

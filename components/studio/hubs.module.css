@@ -55,7 +55,7 @@
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-align: left;
-  transition: background-color 0.18s;
+  transition: background-color var(--s-t);
 }
 
 :global(.cs) .ruler small {
@@ -114,7 +114,7 @@
   background: var(--s-sky);
   color: #1f1f1f;
   font-size: 16px;
-  transition: background-color 0.18s;
+  transition: background-color var(--s-t);
 }
 
 .ladder li:first-child a {
@@ -260,7 +260,7 @@
   font-size: 16px;
   line-height: 1.4;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--s-t);
 }
 
 .posters p::before {
@@ -468,6 +468,17 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(26px, 3.04vw, 49px);
+}
+
+/* Кнопки соседних колонок стоят на одной линии. */
+.formats li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.formats li > a {
+  margin-top: auto;
 }
 
 :global(.cs) .formats b {

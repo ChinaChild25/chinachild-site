@@ -95,7 +95,7 @@
   font-size: clamp(64px, 9vw, 136px);
   line-height: 1.05;
   letter-spacing: -0.06em;
-  transition: color 0.2s;
+  transition: color var(--s-t);
 }
 
 .syllables button:hover {
@@ -314,23 +314,18 @@
   align-content: start;
 }
 
-/* Под кнопкой папка с лицензией, видна целиком. */
-.send {
-  display: flex;
-  flex-direction: column;
-}
-
-.send > img {
-  width: min(78%, 440px);
-  height: auto;
-  margin: auto -10px calc(14px - var(--s-in)) auto;
-  pointer-events: none;
-}
-
+/* Под формой: слева как связаться, справа про лицензию. */
 :global(.cs) .form .note {
-  margin-top: 26px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
   color: var(--s-note);
-  max-width: 440px;
+}
+
+.note > * {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
 }
 
 :global(.cs) .zero .zeroText p {
@@ -466,7 +461,7 @@
 
 :global(.cs) .form .note {
   display: grid;
-  gap: 14px;
+  gap: inherit;
 }
 
 :global(.cs) .zero .zeroText :global(.cs-btn) {

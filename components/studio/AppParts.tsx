@@ -113,11 +113,11 @@ export function WriteWater() {
         </p>
         <div className="cs-actions">
           {finished ? (
-            <button type="button" className="cs-link" onClick={() => setDone(0)}>
+            <button type="button" className="cs-btn cs-btn-s" onClick={() => setDone(0)}>
               Написать ещё раз
             </button>
           ) : (
-            <button type="button" className="cs-link" onClick={advance}>
+            <button type="button" className="cs-btn cs-btn-s" onClick={advance}>
               Показать черту
             </button>
           )}

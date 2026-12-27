@@ -131,15 +131,18 @@ export function Terms({
   text,
   terms,
   tone,
+  open = false,
 }: {
   title: string;
   text?: string;
   terms: readonly { slug: string; term: string }[];
   tone: ToneName;
+  /** Без цветной плиты: когда плита уже стоит выше. */
+  open?: boolean;
 }) {
   if (terms.length === 0) return null;
   return (
-    <section className={`cs-block cs-on ${s.terms}`} style={toneStyle(tone) as CSSProperties}>
+    <section className={open ? `${s.terms} ${s.open}` : `cs-block cs-on ${s.terms}`} style={toneStyle(tone) as CSSProperties}>
       <div>
         <h2>{title}</h2>
         {text ? <p className="cs-lead">{glue(text)}</p> : null}

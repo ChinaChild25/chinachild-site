@@ -39,7 +39,9 @@
 
 .contacts a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--s-t);
 }
 
 .contacts a:first-child {
@@ -101,9 +103,7 @@
 
 @media (hover: hover) {
   .contacts a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: currentcolor;
   }
 }
 

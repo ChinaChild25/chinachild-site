@@ -302,10 +302,10 @@ export default async function CityLandingPage({ params }: CityPageProps) {
           ))}
         </ul>
         <div className="cs-actions">
-          <Link href="/courses" className="cs-link">
+          <Link href="/courses" className="cs-btn cs-btn-s">
             Все курсы китайского языка
           </Link>
-          <Link href="/chinese/hsk-test" className="cs-link">
+          <Link href="/chinese/hsk-test" className="cs-btn cs-btn-s">
             Проверить уровень
           </Link>
         </div>
@@ -333,7 +333,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
         <Team people={people} />
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
         </div>

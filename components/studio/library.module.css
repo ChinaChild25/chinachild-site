@@ -36,8 +36,8 @@
   font-size: clamp(48px, 4.7vw, 72px);
   line-height: 1;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color var(--s-t),
+    color var(--s-t);
 }
 
 :global(.cs) .posts h2,
@@ -49,7 +49,9 @@
 .posts a,
 .rules a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--s-t);
 }
 
 /* Нажимается вся строка. */
@@ -138,9 +140,7 @@
 
   .posts li:hover a,
   .rules li:hover a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: currentcolor;
   }
 }
 
@@ -223,8 +223,8 @@
   background: var(--t-pale);
   color: #1f1f1f;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color var(--s-t),
+    color var(--s-t);
 }
 
 .bar b {
@@ -311,7 +311,9 @@
 
 .scales a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--s-t);
 }
 
 .scales a::after {
@@ -338,9 +340,7 @@
 
 @media (hover: hover) {
   .scales li:hover a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: currentcolor;
   }
 }
 

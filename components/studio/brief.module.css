@@ -8,11 +8,12 @@
 }
 
 .tiles > div {
+  --pad: clamp(22px, 2vw, 30px);
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: clamp(420px, 34vw, 500px);
-  padding: clamp(22px, 2vw, 30px);
+  padding: var(--pad);
   overflow: hidden;
   border-radius: var(--s-r);
 }
@@ -26,7 +27,7 @@
   text-decoration-color: rgb(31 31 31 / 0.25);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.18s;
+  transition: text-decoration-color var(--s-t);
 }
 
 /* Вся плитка ведёт на свою страницу. */
@@ -106,24 +107,26 @@
   margin: auto auto 0;
 }
 
-/* Коробка с листом стоит в плитке целиком, обложка папки уходит за левый край. */
-.license img {
-  position: absolute;
-  right: -7%;
-  bottom: -64px;
-  width: 152%;
+/* Папка стоит под текстом, а не поверх: не хватает места — плитка подрастает.
+   --air: сколько прозрачного поля у снимка сверху. */
+.tiles .license {
+  --tile: calc(100% + 2 * var(--pad));
+  --air: 30px;
+}
+
+.tiles .license:has([data-angle="top"]) {
+  --air: 78px;
+}
+
+.tiles .license > p {
+  margin-bottom: calc(34px - var(--air));
+}
+
+.tiles .license img {
+  align-self: flex-end;
+  width: calc(var(--tile) * 1.38);
   max-width: none;
-}
-
-.license [data-angle="top"] {
-  right: -12%;
-  width: 162%;
-}
-
-.license [data-angle="stack"] {
-  right: -11%;
-  bottom: -45px;
-  width: 144%;
+  margin: auto calc(var(--tile) * -0.05 - var(--pad)) calc(-84px - var(--pad)) 0;
 }
 
 .tiles .phone img {

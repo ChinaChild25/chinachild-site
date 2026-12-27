@@ -240,6 +240,20 @@ export default function OnlineChinesePage() {
         />
       </section>
 
+      <section>
+        <div className="cs-head">
+          <h2>Какой онлайн-курс китайского вам нужен</h2>
+          <p>
+            Программа одна, лицензированная HSK 1–2, но цель у всех разная. Нужен только репетитор
+            один на один?{" "}
+            <Link href="/repetitor-kitayskogo" className="cs-link">
+              Есть отдельный формат
+            </Link>
+          </p>
+        </div>
+        <CourseTiles items={routes} />
+      </section>
+
       <section className={`cs-block cs-on ${s.reasons}`}>
         <div className={s.pieces}>
           <Image
@@ -279,33 +293,9 @@ export default function OnlineChinesePage() {
 
       <section>
         <div className="cs-head">
-          <h2>Какой онлайн-курс китайского вам нужен</h2>
-          <p>
-            Программа одна, лицензированная HSK 1–2, но цель у всех разная. Нужен только репетитор
-            один на один?{" "}
-            <Link href="/repetitor-kitayskogo" className="cs-link">
-              Есть отдельный формат
-            </Link>
-          </p>
-        </div>
-        <CourseTiles items={routes} />
-      </section>
-
-      <Prices
-        title={
-          <>
-            Формат и преподаватель <span>под вашу цель</span>
-          </>
-        }
-        hanzi="学"
-        palette="sky"
-      />
-
-      <section>
-        <div className="cs-head">
           <h2>Как выбрать формат</h2>
           <p>
-            <Link href="/compare/mini-group-vs-individual" className="cs-link">
+            <Link href="/compare/mini-group-vs-individual" className="cs-btn cs-btn-s">
               Группа или индивидуально
             </Link>
           </p>
@@ -356,6 +346,16 @@ export default function OnlineChinesePage() {
         </ul>
       </section>
 
+      <Prices
+        title={
+          <>
+            Формат и преподаватель <span>под вашу цель</span>
+          </>
+        }
+        hanzi="学"
+        palette="sky"
+      />
+
       <section>
         <div className="cs-head">
           <h2>Преподаватели школы</h2>
@@ -402,7 +402,7 @@ export default function OnlineChinesePage() {
           </div>
         </div>
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
           <Link href="/methodology" className="cs-link">

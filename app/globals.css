@@ -132,8 +132,10 @@
   --selection-fg: #ffffff;
 
   /* Transitions */
-  --t-fast: 0.1s ease-out;
-  --t-base: 0.2s ease;
+  --t-fast: 0.18s ease-out;
+  --t-base: 0.3s ease;
+  /* Отклик классов Tailwind (transition, transition-colors): мягче 150 мс. */
+  --default-transition-duration: 0.28s;
   --t-color: 0.115s ease-out;
   --t-fade: 0.3s ease;
 

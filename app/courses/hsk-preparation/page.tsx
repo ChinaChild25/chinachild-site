@@ -189,12 +189,6 @@ export default function HskPreparationPage() {
         </div>
       </HskHero>
 
-      <HskGoal
-        title="Какой HSK нужен под вашу цель"
-        note="Точные требования к баллу различаются по странам, вузам и работодателям. Это честные ориентиры, от которых стоит отталкиваться."
-        goals={goals}
-      />
-
       <section>
         <div className="cs-head">
           <h2>
@@ -235,6 +229,12 @@ export default function HskPreparationPage() {
           Часы приблизительные: реальный темп зависит от занятий и практики.
         </p>
       </section>
+
+      <HskGoal
+        title="Какой HSK нужен под вашу цель"
+        note="Точные требования к баллу различаются по странам, вузам и работодателям. Это честные ориентиры, от которых стоит отталкиваться."
+        goals={goals}
+      />
 
       <section className={s.sheet}>
         <h2>
@@ -348,7 +348,7 @@ export default function HskPreparationPage() {
           ]}
         />
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
           <Link href="/methodology" className="cs-link">

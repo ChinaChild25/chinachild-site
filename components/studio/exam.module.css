@@ -41,7 +41,7 @@
   padding: 16px 20px;
   border-radius: 20px;
   background: var(--tab);
-  transition: background-color 0.18s;
+  transition: background-color var(--s-t);
 }
 
 :global(.cs) .scale small {
@@ -140,7 +140,7 @@
   font: 700 clamp(25px, 3.26vw, 47px) / 1.25 "Studio Kai", "Kaiti SC", serif;
   text-align: left;
   color: #8d8c89;
-  transition: color 0.2s;
+  transition: color var(--s-t);
 }
 
 :global(.cs) .phrases [data-active="true"] button {

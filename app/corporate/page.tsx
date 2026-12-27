@@ -185,7 +185,7 @@ export default async function CorporateHub() {
             <TrialButton source="corporate-hero" course="business-chinese">
               Заявка для команды
             </TrialButton>
-            <Link href="/courses/business-chinese" className="cs-link">
+            <Link href="/courses/business-chinese" className="cs-btn cs-btn-s">
               Курс бизнес-китайского
             </Link>
           </div>
@@ -205,7 +205,7 @@ export default async function CorporateHub() {
               </b>
               <h3>{format.title}</h3>
               <p>{format.description}</p>
-              <Link href={format.href} className="cs-link">
+              <Link href={format.href} className="cs-btn cs-btn-s">
                 {format.cta}
               </Link>
             </li>
@@ -230,7 +230,7 @@ export default async function CorporateHub() {
               напрямую&nbsp;— и обнаружили скидки, которые посредник не показывал. Полный кейс с цифрами&nbsp;— в
               статье.
             </p>
-            <Link href={`/blog/${businessPost.slug}`} className="cs-link">
+            <Link href={`/blog/${businessPost.slug}`} className="cs-btn cs-btn-s">
               Прочитать кейс
             </Link>
           </div>

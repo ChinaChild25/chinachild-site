@@ -233,7 +233,7 @@
   color: #1f1f1f;
   font: 700 clamp(50px, 5.92vw, 87px)/1 "Studio Kai", "Kaiti SC", serif;
   text-align: center;
-  transition: transform .2s var(--s-out), background-color .2s;
+  transition: transform var(--s-t) var(--s-out), background-color var(--s-t);
 }
 
 :global(.cs) .game button:active {

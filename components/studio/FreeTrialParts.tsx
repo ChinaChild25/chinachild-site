@@ -5,7 +5,6 @@ import LeadForm from "@/components/forms/LeadForm";
 import { ChoiceChips } from "./chips";
 import Tone from "./Tone";
 import { say } from "./voice";
-import LicenseFolder from "./LicenseFolder";
 import s from "./free-trial.module.css";
 
 const TONES = [
@@ -133,12 +132,9 @@ export function TrialForm({ intro, note }: { intro: ReactNode; note: ReactNode }
         <p key={reason} className={s.reply} data-on={reason !== null} aria-live="polite">
           {reason ? REPLIES[reason] : "Выберите цель, и мы передадим её преподавателю"}
         </p>
-        {note}
       </div>
-      <div className={s.send}>
-        <LeadForm short marketing source="free-trial-page" note={reason ? `Цель: ${reason}` : ""} />
-        <LicenseFolder angle="side" sizes="(max-width: 760px) 90vw, 440px" />
-      </div>
+      <LeadForm short marketing source="free-trial-page" note={reason ? `Цель: ${reason}` : ""} />
+      {note}
     </>
   );
 }

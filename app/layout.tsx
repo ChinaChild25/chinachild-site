@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import FloatingCta from "@/components/layout/FloatingCta";
+import SoftDetails from "@/components/ui/SoftDetails";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import ThemeInitScript from "@/components/theme/ThemeInitScript";
@@ -134,6 +135,7 @@ export default function RootLayout({
             <Footer />
             <FloatingCta />
           </div>
+          <SoftDetails />
           <CookieBanner />
         </ConsentProvider>
       </body>

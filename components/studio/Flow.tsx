@@ -191,7 +191,7 @@ export function BigPair({
           <b aria-hidden="true">{big}</b>
           <p>{glue(body)}</p>
           {link ? (
-            <Link href={link.href} className="cs-link">
+            <Link href={link.href} className="cs-btn cs-btn-w">
               {link.title}
             </Link>
           ) : null}

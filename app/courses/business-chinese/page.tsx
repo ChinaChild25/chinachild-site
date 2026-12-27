@@ -395,7 +395,7 @@ export default function BusinessChinesePage() {
           ]}
         />
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
         </div>

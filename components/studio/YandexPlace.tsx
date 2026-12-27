@@ -35,7 +35,7 @@ export default function YandexPlace() {
             href={YANDEX_BUSINESS_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="cs-link"
+            className="cs-btn cs-btn-s"
           >
             Оставить отзыв
           </a>

@@ -183,7 +183,7 @@ export default async function LearnBeginnersHub() {
         </p>
         <div className="cs-actions">
           <TrialButton source="learn-beginners-hero" course="online-chinese" />
-          <Link href="/courses/online-chinese" className="cs-link">
+          <Link href="/courses/online-chinese" className="cs-btn cs-btn-s">
             Курс с нуля
           </Link>
         </div>
@@ -205,7 +205,7 @@ export default async function LearnBeginnersHub() {
                 <b className={s.number}>{index + 1}</b>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <Link href={item.href} className="cs-link" style={{ display: "inline-block", marginTop: 16 }}>
+                <Link href={item.href} className="cs-btn cs-btn-s" style={{ marginTop: 20 }}>
                   {item.cta}
                 </Link>
               </li>
@@ -233,6 +233,7 @@ export default async function LearnBeginnersHub() {
         text="Если встретили незнакомое слово — оно почти наверняка в глоссарии. Здесь самые частотные термины для уровня HSK 1–2."
         terms={beginnersTerms}
         tone="blue"
+        open
       />
     </StudioPage>
   );

@@ -44,7 +44,7 @@
   border-radius: 26px 26px 6px 26px;
   padding: 16px 24px;
   max-width: 100%;
-  transition: background-color .2s, transform .2s var(--s-out);
+  transition: background-color var(--s-t), transform var(--s-t) var(--s-out);
 }
 
 :global(.cs) .chat button:active {
@@ -198,7 +198,7 @@
 
 /* Нажатое слово показывает обе стороны и выходит вперёд. */
 :global(.cs) .wordList button {
-  transition: background-color 0.2s, padding 0.3s var(--s-out);
+  transition: background-color var(--s-t), padding 0.3s var(--s-out);
 }
 
 :global(.cs) .wordList [aria-expanded="true"] {

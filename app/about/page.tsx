@@ -318,7 +318,7 @@ export default function AboutPage() {
             </p>
             <div className="cs-actions">
               <TrialButton source="about-hero" />
-              <Link href="/methodology" className="cs-link">
+              <Link href="/methodology" className="cs-btn cs-btn-s">
                 Методика школы
               </Link>
             </div>
@@ -394,25 +394,6 @@ export default function AboutPage() {
         items={cabinet}
       />
 
-      <section>
-        <div className={`cs-block ${s.way}`}>
-          <h2>Что ученик умеет в конце каждого этапа</h2>
-          <p className="cs-lead">
-            Программа лицензирована и разбита на этапы: после каждого блока есть понятный результат —
-            не «прошли тему», а «уже могу сказать».
-          </p>
-          <ol>
-            {journey.map((step, index) => (
-              <li key={step.month} style={{ "--step": index + 1 } as CSSProperties}>
-                <div className={s.bar}>{step.month}</div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className={s.versus}>
         <div className="cs-head">
           <h2>Школа vs самоучитель, репетитор и массовые курсы</h2>
@@ -456,6 +437,25 @@ export default function AboutPage() {
       </section>
 
       <section>
+        <div className={`cs-block ${s.way}`}>
+          <h2>Что ученик умеет в конце каждого этапа</h2>
+          <p className="cs-lead">
+            Программа лицензирована и разбита на этапы: после каждого блока есть понятный результат —
+            не «прошли тему», а «уже могу сказать».
+          </p>
+          <ol>
+            {journey.map((step, index) => (
+              <li key={step.month} style={{ "--step": index + 1 } as CSSProperties}>
+                <div className={s.bar}>{step.month}</div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section>
         <div className="cs-head">
           <h2>Методист, носитель и AI&nbsp;— три уровня преподавания</h2>
           <p>
@@ -483,7 +483,7 @@ export default function AboutPage() {
           }}
         />
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
           <Link href="/methodology" className="cs-link">
@@ -524,7 +524,7 @@ export default function AboutPage() {
               <Link href="/license" className="cs-btn">
                 Посмотреть лицензию
               </Link>
-              <Link href="/courses" className="cs-link">
+              <Link href="/courses" className="cs-btn cs-btn-s">
                 Все курсы
               </Link>
             </div>

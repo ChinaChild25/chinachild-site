@@ -204,16 +204,6 @@ export default function FreeTrialPage() {
         </ol>
       </section>
 
-      <section className={`cs-block ${s.tones}`}>
-        <div className={s.tonesIntro}>
-          <h2>Попробуйте прямо сейчас</h2>
-          <p className="cs-lead">
-            Один слог, четыре тона, четыре разных слова. С этого начинается первое занятие.
-          </p>
-        </div>
-        <ToneDemo />
-      </section>
-
       <Essay title="Чем заканчивается пробный урок" sign={["路", "lù", "путь"]} tone="blue">
         <p className="cs-lead">
           Вы уходите не с общими словами, а с конкретным маршрутом: какой курс выбрать, сколько
@@ -229,11 +219,28 @@ export default function FreeTrialPage() {
           <Link href="/courses" className="cs-btn">
             Посмотреть курсы
           </Link>
-          <Link href="/chinese/hsk-test" className="cs-link">
+          <Link href="/chinese/hsk-test" className="cs-btn cs-btn-s">
             Пройти тест HSK
           </Link>
         </div>
       </Essay>
+
+      <section className={`cs-block ${s.tones}`}>
+        <div className={s.tonesIntro}>
+          <h2>Попробуйте прямо сейчас</h2>
+          <p className="cs-lead">
+            Один слог, четыре тона, четыре разных слова. С этого начинается первое занятие.
+          </p>
+        </div>
+        <ToneDemo />
+      </section>
+
+      <section>
+        <div className="cs-head cs-center">
+          <h2>Урок проведёт преподаватель или методист школы</h2>
+        </div>
+        <Team people={teachers} />
+      </section>
 
       <section className={`cs-block cs-on ${s.zero}`}>
         <div className="cs-photo">
@@ -255,12 +262,11 @@ export default function FreeTrialPage() {
         <b aria-hidden="true">0 ₽</b>
       </section>
 
-      <section>
-        <div className="cs-head cs-center">
-          <h2>Урок проведёт преподаватель или методист школы</h2>
-        </div>
-        <Team people={teachers} />
-      </section>
+      <StudioFaq
+        title="Вопросы о пробном уроке"
+        items={trialFaqs}
+        schemaId="free-trial-faq-schema"
+      />
 
       <section id="form" className={`cs-block cs-soft ${s.form}`} data-floating-cta-suppress="true">
         <TrialForm
@@ -272,19 +278,21 @@ export default function FreeTrialPage() {
           }
           note={
             <div className={s.note}>
-              <p>
-                Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На ночные
-                заявки&nbsp;— с начала следующего рабочего периода.
-              </p>
-              <p>
-                <a href={`tel:${CONTACT_PHONE_TEL}`} className="cs-link">
-                  {CONTACT_PHONE}
-                </a>
-                <br />
-                <a href={`mailto:${CONTACT_EMAIL}`} className="cs-link">
-                  {CONTACT_EMAIL}
-                </a>
-              </p>
+              <div>
+                <p>
+                  Отвечаем ежедневно с 09:00 до 21:00 по Москве, обычно в течение 1–2 часов. На ночные
+                  заявки&nbsp;— с начала следующего рабочего периода.
+                </p>
+                <p>
+                  <a href={`tel:${CONTACT_PHONE_TEL}`} className="cs-link">
+                    {CONTACT_PHONE}
+                  </a>
+                  <br />
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="cs-link">
+                    {CONTACT_EMAIL}
+                  </a>
+                </p>
+              </div>
               <p>
                 Школа работает по лицензии № {LICENSE_DETAILS.registrationNumber}. После оплаты
                 курса при соблюдении условий закона можно оформить социальный налоговый вычет;
@@ -294,12 +302,6 @@ export default function FreeTrialPage() {
           }
         />
       </section>
-
-      <StudioFaq
-        title="Вопросы о пробном уроке"
-        items={trialFaqs}
-        schemaId="free-trial-faq-schema"
-      />
     </StudioPage>
   );
 }

@@ -159,19 +159,21 @@
   content: "+";
   font-size: 28px;
   line-height: 1;
-  transition: rotate 0.25s var(--s-out);
+  transition: rotate var(--s-t) var(--s-out);
 }
 
-.plate [open] summary::after {
+.plate [open]:not([data-closing]) summary::after {
   rotate: 45deg;
 }
 
 .plate summary h3 {
-  transition: color 0.18s;
+  transition: color var(--s-t);
 }
 
-.plate summary:hover h3 {
-  color: var(--t-strong);
+@media (hover: hover) {
+  .plate summary:hover h3 {
+    color: var(--t-strong);
+  }
 }
 
 .plate details p {

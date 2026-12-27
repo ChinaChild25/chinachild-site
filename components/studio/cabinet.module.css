@@ -35,7 +35,7 @@
 .items li {
   border-radius: 20px;
   background: rgb(255 255 255 / 0.14);
-  transition: background-color 0.25s, color 0.25s;
+  transition: background-color var(--s-t), color var(--s-t);
 }
 
 .items li[data-on="true"] {

@@ -226,7 +226,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
               сузить выборку.
             </p>
             <p>
-              <Link href="/grammar/tags" className="cs-link">
+              <Link href="/grammar/tags" className="cs-btn cs-btn-s">
                 Все теги
               </Link>
             </p>

@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { Laptop, Phone, Scene, Tablet } from "@/components/studio/Devices";
-import { MistakeBlock } from "@/components/studio/MethodologyParts";
+import { MistakeBlock, VoiceLines } from "@/components/studio/MethodologyParts";
 import {
-  Hanzi,
   Icon,
   StudioFinal,
   StudioPage,
@@ -189,26 +188,20 @@ export default function MethodologyPage() {
             </details>
           </article>
         </div>
-        <div className={`cs-block ${s.speech}`}>
-          <div>
-            <h2>
-              Последняя черта: <span>живая речь</span>
-            </h2>
-            <p className="cs-lead">
-              На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
-              исправление и снова произносить.
-            </p>
-          </div>
-          <figure>
-            <div>
-              <Hanzi name="xue" written={3} />
-              <Hanzi name="xue" written={5} />
-              <Hanzi name="xue" written={7} />
-              <Hanzi name="xue" label="Иероглиф 学, учиться" />
-            </div>
-            <figcaption>xué, учиться</figcaption>
-          </figure>
+      </section>
+
+      <section>
+        <div className={s.speech}>
+          <h2>
+            Живая речь: <span>сказать, ошибиться, повторить</span>
+          </h2>
+          <p className="cs-lead">
+            На китайском нельзя «насмотреться» и заговорить. Нужно произносить, ошибаться, слышать
+            исправление и снова произносить.
+          </p>
         </div>
+        <VoiceLines />
+        <p className={s.hint}>Нажмите на линию и послушайте, как тон меняет слово</p>
       </section>
 
       <MistakeBlock>

@@ -71,7 +71,7 @@
   font-weight: 400;
   font-size: clamp(15px, 1.29vw, 19px);
   color: var(--fg);
-  transition: background-color .2s;
+  transition: background-color var(--s-t);
   border-radius: 20px;
   padding: 4px 14px;
 }
@@ -297,5 +297,5 @@
   display: block;
   width: min(100%, 520px);
   height: auto;
-  margin: -14px 0 -20px -24px;
+  margin: 6px 0 -20px -24px;
 }

@@ -178,7 +178,7 @@ export default function CoursesIndexPage() {
           </p>
           <div className="cs-actions">
             <TrialButton source="courses-hero" />
-            <Link href="/about" className="cs-link">
+            <Link href="/about" className="cs-btn cs-btn-s">
               О школе
             </Link>
           </div>
@@ -224,31 +224,6 @@ export default function CoursesIndexPage() {
 
       <Program title="Программа курса китайского языка по уровням" />
 
-      <Prices
-        title={
-          <>
-            Сколько стоят <span>курсы китайского</span>
-          </>
-        }
-        hanzi="课"
-        palette="lime"
-        note={
-          <>
-            Пробный урок бесплатный.
-            {selfStudy ? (
-              <>
-                {" "}
-                В&nbsp;курсе с&nbsp;нуля{" "}
-                <a href={selfStudy.href} className="cs-link">
-                  первые 3&nbsp;урока бесплатно
-                </a>
-                .
-              </>
-            ) : null}
-          </>
-        }
-      />
-
       <section>
         <div className="cs-head">
           <h2>Сравнение форматов: самостоятельно, в группе или индивидуально</h2>
@@ -280,14 +255,39 @@ export default function CoursesIndexPage() {
           </tbody>
         </table>
         <div className="cs-actions">
-          <Link href="/repetitor-kitayskogo" className="cs-link">
+          <Link href="/repetitor-kitayskogo" className="cs-btn cs-btn-s">
             Репетитор 1 на 1
           </Link>
-          <Link href="/compare/mini-group-vs-individual" className="cs-link">
+          <Link href="/compare/mini-group-vs-individual" className="cs-btn cs-btn-s">
             Группа или индивидуально
           </Link>
         </div>
       </section>
+
+      <Prices
+        title={
+          <>
+            Сколько стоят <span>курсы китайского</span>
+          </>
+        }
+        hanzi="课"
+        palette="lime"
+        note={
+          <>
+            Пробный урок бесплатный.
+            {selfStudy ? (
+              <>
+                {" "}
+                В&nbsp;курсе с&nbsp;нуля{" "}
+                <a href={selfStudy.href} className="cs-link">
+                  первые 3&nbsp;урока бесплатно
+                </a>
+                .
+              </>
+            ) : null}
+          </>
+        }
+      />
 
       <TrailSteps
         title="Как проходит обучение китайскому"
@@ -316,7 +316,7 @@ export default function CoursesIndexPage() {
           ]}
         />
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
         </div>

@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { createBreadcrumbSchema, createFaqSchema, type BreadcrumbItem } from "@/lib/schema";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/site-data";
+import Air from "./Air";
 import { glue } from "./glue";
 import { ICONS, type IconName } from "./icons";
 import LoopVideo from "./LoopVideo";
@@ -42,6 +43,7 @@ export function StudioPage({
         </ol>
       </nav>
       {children}
+      <Air />
     </main>
   );
 }
@@ -209,16 +211,14 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
-/** Плоский иероглиф из настоящих черт. written — сколько черт уже написано, остальные бледные. */
+/** Плоский иероглиф из настоящих черт. */
 export function Hanzi({
   name,
-  written = Infinity,
   label,
   className,
   style,
 }: {
   name: StrokeName;
-  written?: number;
   label?: string;
   className?: string;
   style?: CSSProperties;
@@ -239,7 +239,6 @@ export function Hanzi({
               data-n={index + 1}
               d={d}
               fill="currentColor"
-              opacity={index < written ? undefined : 0.12}
             />
           ))}
         </g>

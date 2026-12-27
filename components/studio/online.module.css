@@ -63,7 +63,7 @@
   border-radius: 50%;
   background: var(--s-pink);
   color: #1f1f1f;
-  transition: background-color 0.2s;
+  transition: background-color var(--s-t);
 }
 
 .word:hover {

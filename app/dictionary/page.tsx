@@ -159,7 +159,7 @@ export default async function DictionaryPage({
               <Link href="/dictionary/hsk/new-hsk/1" className="cs-btn">
                 Начать с Нового HSK 1
               </Link>
-              <Link href="/dictionary/hsk" className="cs-link">
+              <Link href="/dictionary/hsk" className="cs-btn cs-btn-s">
                 Все версии HSK
               </Link>
             </div>

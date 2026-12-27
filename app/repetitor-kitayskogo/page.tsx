@@ -174,6 +174,14 @@ export default function RepetitorPage() {
       </TutorHero>
 
       <section>
+        <div className="cs-head">
+          <h2>Кого учат наши репетиторы</h2>
+          <p>Преподаватель подбирается под возраст, цель и темп.</p>
+        </div>
+        <CourseTiles items={whom} />
+      </section>
+
+      <section>
         <LessonMinutes>
           <h2>Что вы получаете от формата «1 на 1»</h2>
           <p className="cs-lead">
@@ -183,14 +191,6 @@ export default function RepetitorPage() {
         <div className={s.why}>
           <Points items={why} tone="violet" />
         </div>
-      </section>
-
-      <section>
-        <div className="cs-head">
-          <h2>Кого учат наши репетиторы</h2>
-          <p>Преподаватель подбирается под возраст, цель и темп.</p>
-        </div>
-        <CourseTiles items={whom} />
       </section>
 
       <Prices
@@ -233,7 +233,7 @@ export default function RepetitorPage() {
           </div>
         </div>
         <div className="cs-actions">
-          <Link href="/compare/mini-group-vs-individual" className="cs-link">
+          <Link href="/compare/mini-group-vs-individual" className="cs-btn cs-btn-s">
             Подробное сравнение
           </Link>
           <Link href="/courses/online-chinese" className="cs-link">
@@ -285,7 +285,7 @@ export default function RepetitorPage() {
           произношение и поднимает нужные задания в тренажёре.
         </p>
         <div className="cs-actions">
-          <Link href="/team" className="cs-link">
+          <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
           <Link href="/methodology" className="cs-link">
