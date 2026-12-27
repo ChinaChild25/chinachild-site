@@ -181,7 +181,6 @@ html[data-theme="dark"] .cs .cs-on {
   line-height: 1.45;
 }
 
-.cs-zh,
 .cs [lang="zh"] {
   font-family: "Studio Kai", "Kaiti SC", KaiTi, serif;
   font-weight: 700;
@@ -602,24 +601,6 @@ html[data-theme="dark"] .cs .cs-on {
   }
 }
 
-.cs-related {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 24px clamp(28px, 4vw, 64px);
-}
-
-.cs .cs-related h2 {
-  font-size: clamp(20px, 1.6vw, 24px);
-  letter-spacing: -0.025em;
-}
-
-.cs-related ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-}
-
-.cs-related a,
 .cs-team h3 a {
   text-decoration: underline;
   text-decoration-color: var(--s-line);
@@ -628,13 +609,7 @@ html[data-theme="dark"] .cs .cs-on {
   transition: text-decoration-color 0.18s;
 }
 
-.cs-related a {
-  display: inline-block;
-  padding: 6px 0;
-}
-
 @media (hover: hover) {
-  .cs-related a:hover,
   .cs-team h3 a:hover {
     text-decoration-color: currentColor;
   }
@@ -863,7 +838,6 @@ html[data-theme="dark"] .cs .cs-on {
   }
 
   .cs-fin,
-  .cs-related,
   .cs-team[data-count] {
     grid-template-columns: 1fr;
     gap: 22px;

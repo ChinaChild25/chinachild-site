@@ -23,7 +23,6 @@
   color: var(--fg);
 }
 
-.tiles h2,
 .tiles h3 {
   font-size: clamp(24px, 2vw, 30px);
 }
@@ -39,42 +38,6 @@
   max-width: 420px;
   margin-top: 12px;
   font-size: 16px;
-}
-
-/* Главный курс вдвое шире: урок занимает всю правую часть до краёв. */
-.tiles li[data-look="online"] {
-  display: grid;
-  grid-column: span 2;
-  grid-template-columns: 5fr 7fr;
-  padding-block: 0;
-  padding-right: 0;
-}
-
-.tiles li[data-look="online"] > div {
-  padding-block: clamp(22px, 2vw, 30px);
-}
-
-.tiles li[data-look="online"] > .call {
-  position: relative;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* Преподаватель крупно, ученик в углу, как в окне урока. */
-.call img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.call img + img {
-  right: 20px;
-  bottom: 20px;
-  width: clamp(110px, 11vw, 168px);
-  height: auto;
-  border-radius: 16px;
 }
 
 .sheet {
@@ -173,20 +136,6 @@
 
   .tiles li {
     min-height: 0;
-  }
-
-  .tiles li[data-look="online"] {
-    display: flex;
-    grid-column: auto;
-    padding-left: 0;
-  }
-
-  .tiles li[data-look="online"] > div {
-    padding: 22px 22px 0;
-  }
-
-  .tiles li[data-look="online"] > .call {
-    height: 300px;
   }
 
   .sheet {

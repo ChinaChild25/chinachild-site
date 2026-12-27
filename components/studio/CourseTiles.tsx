@@ -1,12 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { glue } from "./glue";
 import s from "./tiles.module.css";
 
 /* У каждого курса свой цвет и своя картинка прямо на нём: чему здесь учат. */
-const LOOKS: Record<string, { bg: string; fg: string; mark: string; sheet?: ReactNode }> = {
-  online: { bg: "#5b45ea", fg: "#ffffff", mark: "#cdbeff" },
+const LOOKS: Record<string, { bg: string; fg: string; mark: string; sheet: ReactNode }> = {
   kids: {
     bg: "#d3f56b",
     fg: "#1f1f1f",
@@ -61,20 +59,14 @@ const LOOKS: Record<string, { bg: string; fg: string; mark: string; sheet?: Reac
 };
 
 export type CourseTile = {
-  look: "online" | "kids" | "adults" | "hsk" | "business";
+  look: "kids" | "adults" | "hsk" | "business";
   title: string;
   body: string;
   href?: string;
 };
 
 /** Мозаика курсов: сверху текст, снизу картинка одной высоты у всех плиток. */
-export default function CourseTiles({
-  items,
-  heading: Heading = "h3",
-}: {
-  items: readonly CourseTile[];
-  heading?: "h2" | "h3";
-}) {
+export default function CourseTiles({ items }: { items: readonly CourseTile[] }) {
   return (
     <ul className={s.tiles} data-count={items.length}>
       {items.map(({ look, title, body, href }) => {
@@ -86,26 +78,12 @@ export default function CourseTiles({
             style={{ "--bg": bg, "--fg": fg, "--mark": mark } as CSSProperties}
           >
             <div>
-              <Heading>{href ? <Link href={href}>{title}</Link> : title}</Heading>
+              <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
               <p>{glue(body)}</p>
             </div>
-            {sheet ? (
-              <div className={s.sheet} aria-hidden="true">
-                {sheet}
-              </div>
-            ) : (
-              <div className={s.call}>
-                <Image
-                  src="/studio/lesson-teacher.webp"
-                  alt="Преподаватель ведёт видеоурок ChinaChild"
-                  width={834}
-                  height={872}
-                  sizes="(max-width: 760px) 100vw, 560px"
-                  priority
-                />
-                <Image src="/studio/lesson-student.webp" alt="" width={400} height={364} sizes="170px" />
-              </div>
-            )}
+            <div className={s.sheet} aria-hidden="true">
+              {sheet}
+            </div>
           </li>
         );
       })}
