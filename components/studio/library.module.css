@@ -95,11 +95,7 @@
   color: var(--s-note);
 }
 
-/* Раздел блога: знак рубрики один, в начале страницы. */
-.plain li {
-  grid-template-columns: 1fr;
-}
-
+/* --- Начало раздела блога --- */
 .hub {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -130,65 +126,8 @@
   line-height: 1;
 }
 
-/* Свежая статья — обложка во всю ширину. */
-.withLead li:first-child {
-  grid-column: 1 / -1;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 0;
-  min-height: clamp(380px, 31vw, 460px);
-  overflow: hidden;
-  border-radius: var(--s-r);
-  background: var(--t-strong);
-  color: var(--t-on);
-}
-
-.withLead li:first-child > div {
-  display: flex;
-  grid-row: 1;
-  flex-direction: column;
-  align-self: stretch;
-  padding: var(--s-in);
-}
-
-.withLead li:first-child > b {
-  grid-column: 2;
-  align-self: stretch;
-  width: auto;
-  aspect-ratio: auto;
-  border-radius: 0;
-  background: none;
-  color: var(--t-pale);
-  font-size: clamp(200px, 23vw, 350px);
-}
-
-:global(.cs) .withLead li:first-child h3 {
-  max-width: 720px;
-  font-size: clamp(28px, 2.95vw, 44px);
-  line-height: 1.12;
-}
-
-.withLead li:first-child p {
-  margin-top: 16px;
-  font-size: clamp(17px, 1.3vw, 19px);
-}
-
-.withLead li:first-child p,
-.withLead li:first-child small {
-  color: inherit;
-}
-
-.withLead strong {
-  margin-top: auto;
-  padding-top: 24px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.3em;
-}
-
 @media (hover: hover) {
-  .posts li:not(:first-child):hover > b,
-  .posts:not(.withLead) li:hover > b {
+  .posts li:hover > b {
     background: var(--t-strong);
     color: var(--t-on);
   }
@@ -520,8 +459,7 @@
   }
 
   /* Рубрику на телефоне показывает знак, поэтому строка помещается целиком. */
-  .posts li:not(:first-child) small span:first-child,
-  .plain small span:first-child {
+  .posts li:not(:first-child) small span:first-child {
     display: none;
   }
 
@@ -532,20 +470,8 @@
     -webkit-line-clamp: 3;
   }
 
-  .withLead li:first-child,
   .hub {
     grid-template-columns: 1fr;
-  }
-
-  .withLead li:first-child > b {
-    grid-row: 2;
-    grid-column: 1;
-    padding-bottom: 24px;
-    font-size: 48vw;
-  }
-
-  .withLead li:first-child > div {
-    padding-bottom: 12px;
   }
 
   .hub > b {

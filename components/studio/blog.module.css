@@ -1,0 +1,312 @@
+.shelf ul,
+.signs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Полка рубрики: плита со знаком и статьи рядом --- */
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.shelf[data-look="side-flip"] {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.shelf[data-look="side-flip"] .sign {
+  order: 1;
+}
+
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  padding: var(--s-in);
+  border-radius: var(--s-r);
+  background: var(--t-strong);
+  color: var(--t-on);
+}
+
+.sign b {
+  color: var(--t-pale);
+  font: 700 clamp(200px, 27vw, 390px) / 1 "Studio Kai", "Kaiti SC", serif;
+}
+
+.shelf[data-look^="side"] .sign {
+  min-height: clamp(480px, 49vw, 720px);
+}
+
+.shelf[data-look^="side"] .sign b {
+  align-self: center;
+  margin: auto;
+}
+
+/* --- Полка целиком на плите --- */
+.shelf[data-look="plate"],
+.shelf[data-look="half"] {
+  gap: 0;
+  align-content: start;
+  overflow: hidden;
+  border-radius: var(--s-r);
+  background: var(--t-pale);
+  color: #1f1f1f;
+}
+
+.shelf[data-look="plate"] {
+  grid-template-columns: minmax(230px, 0.42fr) 1fr;
+}
+
+.shelf[data-look="plate"] .sign,
+.shelf[data-look="half"] .sign {
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+.shelf[data-look="plate"] .sign {
+  align-self: stretch;
+}
+
+.shelf[data-look="plate"] .sign b {
+  position: sticky;
+  top: 120px;
+  margin: clamp(24px, 3vw, 48px) 0 0 -0.06em;
+  color: var(--t-strong);
+  font-size: clamp(150px, 15vw, 220px);
+}
+
+.shelf[data-look="plate"] .list {
+  padding: var(--s-in) var(--s-in) var(--s-in) 0;
+}
+
+.shelf[data-look="plate"] .list ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(24px, 3vw, 48px);
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.shelf[data-look="half"] {
+  grid-template-columns: 1fr;
+}
+
+.shelf[data-look="half"] .sign {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+
+.shelf[data-look="half"] .sign b {
+  color: var(--t-strong);
+  font-size: clamp(110px, 11vw, 160px);
+}
+
+.shelf[data-look="half"] .list {
+  padding: 12px var(--s-in) var(--s-in);
+}
+
+/* --- Строки статей --- */
+.shelf li {
+  position: relative;
+  padding: clamp(16px, 1.6vw, 24px) 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.shelf[data-look^="side"] .list > ul > li:first-child {
+  padding-top: 0;
+  border: 0;
+}
+
+:global(.cs) .shelf h3,
+:global(.cs) .signs h2 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.2;
+}
+
+.shelf h3,
+.shelf li p,
+.signs h2,
+.signs p {
+  word-break: keep-all;
+}
+
+.shelf li p,
+.signs p {
+  max-width: 640px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.shelf[data-look^="side"] li p,
+.signs p {
+  color: var(--s-sub);
+}
+
+.shelf small,
+.signs small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.shelf[data-look^="side"] small,
+.signs small {
+  color: var(--s-note);
+}
+
+.shelf a,
+.signs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Нажимается вся строка. */
+.shelf a::after,
+.signs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.shelf a:focus-visible::after,
+.signs a:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.shelf summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  border-bottom: 1.5px solid currentColor;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.shelf summary::-webkit-details-marker {
+  display: none;
+}
+
+.shelf details[open] summary {
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+/* --- Статьи рубрики: у каждой свой крупный знак --- */
+.signs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 4.4vw, 68px) clamp(28px, 4.4vw, 72px);
+}
+
+.signs li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(18px, 2.2vw, 34px);
+  align-items: start;
+}
+
+.signs b {
+  margin-top: -0.08em;
+  color: var(--t-strong);
+  font: 700 clamp(84px, 9vw, 136px) / 1 "Studio Kai", "Kaiti SC", serif;
+}
+
+:global(html[data-theme="dark"]) .signs b {
+  color: var(--t-pale);
+}
+
+@media (hover: hover) {
+  .shelf li:hover a,
+  .signs li:hover a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+@media (min-width: 1001px) {
+  .shelf[data-look^="side"] .sign {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .shelf,
+  .shelf[data-look="side-flip"],
+  .shelf[data-look="plate"],
+  .halves,
+  .signs {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf[data-look="side-flip"] .sign {
+    order: 0;
+  }
+
+  .shelf[data-look^="side"] .sign,
+  .shelf[data-look="plate"] .sign {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .shelf[data-look="plate"] .sign {
+    padding-bottom: 0;
+  }
+
+  .shelf[data-look="plate"] .list {
+    padding: 12px var(--s-in) var(--s-in);
+  }
+
+  .shelf[data-look^="side"] .sign b,
+  .shelf[data-look="plate"] .sign b {
+    position: static;
+    margin: 0;
+    font-size: clamp(110px, 20vw, 180px);
+  }
+}
+
+@media (max-width: 760px) {
+  .shelf[data-look="plate"] .list ul {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf .sign b {
+    margin-block: -0.08em;
+  }
+
+  .shelf li p,
+  .signs p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .signs li {
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+  }
+
+  .signs b {
+    font-size: 76px;
+  }
+}

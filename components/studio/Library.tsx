@@ -26,44 +26,27 @@ const RUBRICS: Record<string, readonly [hanzi: string, tone: ToneName]> = {
   "О школе": ["校", "violet"],
 };
 
-type Heading = "h2" | "h3";
-
-/** Статьи блога списком: обложка со знаком, заголовок, краткое содержание. */
-export function PostList({
-  posts,
-  as: Title = "h3",
-  lead = false,
-  plain = false,
-}: {
-  posts: readonly BlogPost[];
-  as?: Heading;
-  /** Первая статья крупно. */
-  lead?: boolean;
-  /** Без знаков: все статьи из одной рубрики. */
-  plain?: boolean;
-}) {
+/** Соседние статьи под материалом: обложка со знаком, заголовок, краткое содержание. */
+export function PostList({ posts }: { posts: readonly BlogPost[] }) {
   return (
-    <ul className={`${s.posts} ${lead ? s.withLead : ""} ${plain ? s.plain : ""}`}>
-      {posts.map((post, index) => {
+    <ul className={s.posts}>
+      {posts.map((post) => {
         const [hanzi, tone] = RUBRICS[post.category] ?? ["读", "violet"];
         return (
           <li key={post.slug} style={toneStyle(tone)}>
-            {plain ? null : (
-              <b lang="zh" aria-hidden="true">
-                {articleSign(post.title, hanzi)}
-              </b>
-            )}
+            <b lang="zh" aria-hidden="true">
+              {articleSign(post.title, hanzi)}
+            </b>
             <div>
-              <Title>
+              <h3>
                 <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
-              </Title>
+              </h3>
               <p>{glue(post.excerpt)}</p>
               <small>
                 <span>{post.category}</span>
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span>{post.readingTime}</span>
               </small>
-              {lead && index === 0 ? <strong aria-hidden="true">Читать статью</strong> : null}
             </div>
           </li>
         );

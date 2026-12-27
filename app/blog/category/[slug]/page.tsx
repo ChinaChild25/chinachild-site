@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { Essay } from "@/components/studio/Blocks";
-import { HubHead, PostList } from "@/components/studio/Library";
+import { RubricArticles } from "@/components/studio/Blog";
+import { HubHead } from "@/components/studio/Library";
 import { Terms } from "@/components/studio/Reading";
 import { getAllPosts } from "@/lib/blog";
 import { BLOG_HUBS, getHubBySlug, isPostInHub } from "@/lib/blog-hubs";
@@ -82,16 +83,16 @@ export default async function BlogCategoryPage({
       <div className="cs cs-under">
         <HubHead title={hub.heading} text={hub.intro} category={hub.category} />
 
-        <section>
-          {posts.length === 0 ? (
+        {posts.length === 0 ? (
+          <section>
             <p>
               Пока в этой категории нет статей. Загляните в общий блог&nbsp;— там есть материалы о
               других сторонах изучения китайского.
             </p>
-          ) : (
-            <PostList posts={posts} as="h2" plain />
-          )}
-        </section>
+          </section>
+        ) : (
+          <RubricArticles label={hub.heading} posts={posts} />
+        )}
 
         {hub.relatedTerms && hub.relatedTerms.length > 0 ? (
           <Terms

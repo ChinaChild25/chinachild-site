@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import { PostList } from "@/components/studio/Library";
+import { BlogShelves } from "@/components/studio/Blog";
 import { getAllPosts } from "@/lib/blog";
 import { BLOG_HUBS } from "@/lib/blog-hubs";
 import { buildMetadata } from "@/lib/metadata";
@@ -60,10 +60,7 @@ export default async function BlogPage() {
           </nav>
         </section>
 
-        <section>
-          <h2 className="cs-vh">Все статьи</h2>
-          <PostList posts={posts} lead />
-        </section>
+        <BlogShelves posts={posts} />
       </div>
     </main>
   );

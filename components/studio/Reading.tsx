@@ -15,43 +15,59 @@ type Article = {
   readingTime: string;
 };
 
-const DECK = 6;
+/** Сколько обложек видно в веере. */
+export const FAN = 6;
 const COVER_TONES: readonly ToneName[] = ["violet", "orange", "blue", "lime"];
 
-/** Статьи блога по теме: стопка обложек, остальные раскрываются списком. */
+/** Веер обложек: передняя статья открыта, остальные видны знаками. */
+export function ArticleFan({
+  label,
+  posts,
+  as: Title = "h3",
+}: {
+  label: string;
+  posts: readonly Article[];
+  as?: "h2" | "h3";
+}) {
+  return (
+    <Deck
+      label={label}
+      items={posts.map((post, index) => ({
+        key: post.slug,
+        style: toneStyle(COVER_TONES[index % COVER_TONES.length]),
+        card: (
+          <article className={deck.article}>
+            <small>
+              <span>{post.category}</span>
+              <span>{post.readingTime}</span>
+            </small>
+            <Title>
+              <Link href={`/blog/${post.slug}`} draggable={false}>
+                {glue(post.title)}
+              </Link>
+            </Title>
+            <p>{glue(post.description)}</p>
+            <strong aria-hidden="true">Читать статью</strong>
+            <b lang="zh" aria-hidden="true">
+              {articleSign(post.title)}
+            </b>
+          </article>
+        ),
+      }))}
+    />
+  );
+}
+
+/** Статьи блога по теме: веер обложек, остальные раскрываются списком. */
 export function Articles({ title, posts }: { title: string; posts: readonly Article[] }) {
   if (posts.length === 0) return null;
-  const rest = posts.slice(DECK);
+  const rest = posts.slice(FAN);
   return (
     <section>
       <div className="cs-head">
         <h2>{title}</h2>
       </div>
-      <Deck
-        label={title}
-        items={posts.slice(0, DECK).map((post, index) => ({
-          key: post.slug,
-          style: toneStyle(COVER_TONES[index % COVER_TONES.length]),
-          card: (
-            <article className={deck.article}>
-              <small>
-                <span>{post.category}</span>
-                <span>{post.readingTime}</span>
-              </small>
-              <h3>
-                <Link href={`/blog/${post.slug}`} draggable={false}>
-                  {glue(post.title)}
-                </Link>
-              </h3>
-              <p>{glue(post.description)}</p>
-              <strong aria-hidden="true">Читать статью</strong>
-              <b lang="zh" aria-hidden="true">
-                {articleSign(post.title)}
-              </b>
-            </article>
-          ),
-        }))}
-      />
+      <ArticleFan label={title} posts={posts.slice(0, FAN)} />
       {rest.length > 0 ? (
         <details className="cs-more">
           <summary>Ещё статьи: {rest.length}</summary>
