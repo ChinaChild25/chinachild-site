@@ -1,9 +1,12 @@
+/* Урок как разговор: преподаватель выглядывает из большой реплики, рядом его ответ. */
 :global(.cs) .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  min-height: min(620px, calc(100svh - 128px));
-  background: var(--bg);
-  transition: background-color 0.5s;
+  grid-template-columns: 1fr minmax(0, 41%);
+  gap: clamp(20px, 3vw, 48px);
+  min-height: min(620px, 46vw, calc(100svh - 128px));
+  padding: var(--s-in);
+  background: var(--s-sky);
+  color: #1f1f1f;
 }
 
 :global(.cs) .heroText {
@@ -11,73 +14,74 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding: var(--s-in);
-  padding-right: 0;
 }
 
 :global(.cs) .heroText :global(.cs-lead) {
-  max-width: 580px;
+  max-width: 560px;
 }
 
-:global(.cs) .pick {
+:global(.cs) .action {
+  display: flex;
+  align-items: center;
+  gap: 28px;
   margin-top: auto;
 }
 
-:global(.cs) .pick p {
-  margin-bottom: 14px;
+:global(.cs) .action > :first-child {
+  flex: none;
 }
 
-:global(.cs) .portraits {
+:global(.cs) .action p {
+  max-width: 18em;
+  text-wrap: balance;
+}
+
+:global(.cs) .talk {
   position: relative;
-  display: grid;
+  align-self: end;
+  aspect-ratio: 1.32;
+  margin-top: clamp(60px, 6.4vw, 96px);
+  border-radius: 90px 90px 90px 10px;
+  background: var(--s-blue);
 }
 
-:global(.cs) .portraits figure {
-  display: flex;
-  grid-area: 1 / 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(28px);
-  transition:
-    opacity 0.3s,
-    transform 0.55s var(--s-out);
+/* Снизу фигуру держит край реплики, сверху голова выходит за него. */
+:global(.cs) .portrait {
+  position: absolute;
+  inset: -40% 0 0;
+  overflow: hidden;
+  border-radius: 0 0 90px 10px;
 }
 
-:global(.cs) .portraits [data-active="true"] {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-
-:global(.cs) .portraits img {
+:global(.cs) .portrait img {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 53%;
   width: auto;
-  height: 94%;
+  height: calc(100% / 1.4 * 1.2);
   max-width: none;
   transform: translateX(-50%);
 }
 
-:global(.cs) .portraits figcaption {
-  position: relative;
-  align-self: flex-end;
-  max-width: 330px;
-  margin: 0 clamp(16px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px) 16px;
-  padding: 16px 20px;
-  border-radius: 20px 20px 4px 20px;
+:global(.cs) .reply {
+  position: absolute;
+  top: clamp(-48px, -3vw, -30px);
+  left: clamp(-36px, -2vw, -12px);
+  display: grid;
+  padding: 12px 20px 14px;
+  border-radius: 24px 24px 4px 24px;
   background: #fff;
-  font-size: 16px;
-  line-height: 1.35;
+  color: #1f1f1f;
 }
 
-:global(.cs) .portraits figcaption a {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 17px;
-  font-weight: 500;
+:global(.cs) .reply b {
+  font-size: clamp(26px, 2.4vw, 35px);
+  line-height: 1.15;
+}
+
+:global(.cs) .reply small {
+  font-size: 15px;
+  line-height: 1.35;
 }
 
 :global(.cs) .minutes {
@@ -179,6 +183,53 @@
   rotate: -45deg;
 }
 
+@media (max-width: 960px) {
+  :global(.cs) .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 24px 20px 20px;
+  }
+
+  :global(.cs) .heroText {
+    gap: 16px;
+  }
+
+  :global(.cs) .action {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-top: 6px;
+  }
+
+  :global(.cs) .action p {
+    flex: 1 1 240px;
+    max-width: none;
+  }
+
+  :global(.cs) .talk {
+    justify-self: center;
+    width: min(100%, 440px);
+    aspect-ratio: 1.24;
+    border-radius: 72px 72px 72px 10px;
+  }
+
+  :global(.cs) .portrait {
+    border-radius: 0 0 72px 10px;
+  }
+
+  :global(.cs) .portrait img {
+    left: 55%;
+  }
+
+  :global(.cs) .reply {
+    left: -8px;
+    padding: 10px 16px 12px;
+  }
+
+  :global(.cs) .reply b {
+    font-size: 25px;
+  }
+}
+
 @media (max-width: 760px) {
   .versus {
     grid-template-columns: 1fr;
@@ -186,29 +237,6 @@
 
   .versus > div {
     min-height: 0;
-  }
-
-  :global(.cs) .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  :global(.cs) .heroText {
-    gap: 16px;
-    padding: 24px 20px 0;
-  }
-
-  :global(.cs) .portraits {
-    min-height: 420px;
-  }
-
-  :global(.cs) .portraits img {
-    height: 100%;
-  }
-
-  :global(.cs) .portraits figcaption {
-    margin: 0 14px 14px;
-    padding: 12px 16px;
   }
 
   :global(.cs) .minutes {

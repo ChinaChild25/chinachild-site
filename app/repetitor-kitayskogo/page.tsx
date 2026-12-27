@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
@@ -7,7 +8,7 @@ import CourseTiles, { type CourseTile } from "@/components/studio/CourseTiles";
 import { NightSteps } from "@/components/studio/Flow";
 import Prices from "@/components/studio/Prices";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
-import { LessonMinutes, TutorHero } from "@/components/studio/TutorParts";
+import { LessonMinutes } from "@/components/studio/TutorParts";
 import s from "@/components/studio/tutor.module.css";
 import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
@@ -165,13 +166,40 @@ export default function RepetitorPage() {
     <StudioPage crumbs={breadcrumbs}>
       <JsonLd data={pageSchema} id="repetitor-page-schema" />
 
-      <TutorHero action={<TrialButton source="repetitor-hero" />}>
-        <h1>Репетитор по китайскому языку онлайн</h1>
-        <p className="cs-lead">
-          Один на один с преподавателями, которые учились в университетах Китая, и с носителем
-          путунхуа. С нуля до HSK 6, без Zoom, с лицензией Москвы.
-        </p>
-      </TutorHero>
+      <section className={`cs-block cs-on ${s.hero}`}>
+        <div className={s.heroText}>
+          <h1>Репетитор по китайскому языку онлайн</h1>
+          <p className="cs-lead">
+            Поможем с любой задачей: начать с нуля, подтянуть школьную программу, сдать ОГЭ, ЕГЭ
+            или HSK, выучить китайский для работы. Занятия один на один, а за преподавателем стоит
+            вся школа.
+          </p>
+          <div className={s.action}>
+            <TrialButton source="repetitor-hero" />
+            <p>
+              Первый урок бесплатный. Дальше {individual.lessonCount}&nbsp;занятий
+              от&nbsp;{individual.priceLabel.replace(" ", "\u00a0")}.
+            </p>
+          </div>
+        </div>
+        <div className={s.talk}>
+          <div className={s.portrait}>
+            <Image
+              src="/studio/repetitor-tetradi.webp"
+              alt="Преподавательница с учебными тетрадями улыбается"
+              width={1013}
+              height={1100}
+              sizes="(max-width: 960px) 440px, 620px"
+              priority
+            />
+          </div>
+          <p className={s.reply}>
+            <b lang="zh">我来帮你</b>
+            <small>wǒ lái bāng nǐ</small>
+            <small>я помогу</small>
+          </p>
+        </div>
+      </section>
 
       <section>
         <div className="cs-head">
