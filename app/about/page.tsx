@@ -383,13 +383,11 @@ export default function AboutPage() {
 
       <Cabinet
         title={<>Урок, чат, домашка и отчёты&nbsp;— в одном кабинете</>}
-        lead={
-          <>
-            Меньше трения — больше регулярности. А регулярность в китайском важнее, чем талант.{" "}
-            <Link href="/methodology" className="cs-link">
-              Подробнее о методике и платформе
-            </Link>
-          </>
+        lead="Меньше трения — больше регулярности. А регулярность в китайском важнее, чем талант."
+        action={
+          <Link href="/methodology" className="cs-btn cs-btn-g">
+            Подробнее о методике и платформе
+          </Link>
         }
         items={cabinet}
       />
@@ -486,7 +484,7 @@ export default function AboutPage() {
           <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
-          <Link href="/methodology" className="cs-link">
+          <Link href="/methodology" className="cs-btn cs-btn-s">
             Как устроена методика
           </Link>
         </div>
@@ -551,6 +549,8 @@ export default function AboutPage() {
         <p className="cs-contacts">
           <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
+        <p className="cs-chips">
           <Link href="/diagnostic">Пройти диагностику</Link>
         </p>
       </StudioFinal>

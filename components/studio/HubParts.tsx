@@ -20,7 +20,7 @@ export function TwelveWeeks({ children }: { children: ReactNode }) {
       <div className={s.weeksText}>{children}</div>
       <button type="button" className={s.sign} onClick={(event) => say(stage.sign, event.currentTarget)}>
         <b lang="zh">{stage.sign}</b>
-        <span>{stage.pinyin}</span>
+        <span className="cs-chip">{stage.pinyin}</span>
       </button>
       <div className={s.ruler} role="group" aria-label="Этапы первых двенадцати недель">
         {WEEKS.map((item, index) => (

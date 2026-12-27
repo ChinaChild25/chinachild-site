@@ -45,7 +45,7 @@ export function FirstWords({ children }: { children: ReactNode }) {
       <div>{children}</div>
       <button type="button" className={s.word} data-answer={picked === null ? undefined : right} onClick={(event) => say(word.hanzi, event.currentTarget)}>
         <b lang="zh">{word.hanzi}</b>
-        <span>{word.pinyin}, послушать</span>
+        <span className="cs-chip">{word.pinyin}, послушать</span>
       </button>
       <div className={s.guess}>
         <h3>
@@ -76,7 +76,7 @@ export function FirstWords({ children }: { children: ReactNode }) {
           {right ? (
             <>
               {last ? "Верно. Три китайских слова вы уже узнаёте. " : "Верно. "}
-              <button type="button" onClick={next}>
+              <button type="button" className="cs-btn cs-btn-s" onClick={next}>
                 {last ? "Ещё раз" : "Следующее слово"}
               </button>
             </>

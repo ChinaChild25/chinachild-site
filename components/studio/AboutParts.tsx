@@ -44,7 +44,7 @@ export function OneCabinet() {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => setTogether((value) => !value)}>
+      <button type="button" className="cs-btn cs-btn-s" onClick={() => setTogether((value) => !value)}>
         {together ? "Показать, как бывает обычно" : "Собрать в один кабинет"}
       </button>
     </div>

@@ -153,8 +153,8 @@ export function Team({
       {people.map(({ slug, text, title }) => {
         const [name, image, color] = TEAM[slug];
         return (
-          <li key={slug}>
-            <div className="cs-team-pic" style={{ background: color }}>
+          <li key={slug} className="cs-tile">
+            <div className="cs-team-pic" style={{ "--bg": color } as CSSProperties}>
               <Image
                 src={`/studio/${image}.webp`}
                 alt={name}
@@ -164,14 +164,20 @@ export function Team({
               />
             </div>
             <div>
-              <h3>{title ?? <Link href={`/team/${slug}`}>{name}</Link>}</h3>
+              <h3>
+                {title ?? (
+                  <Link href={`/team/${slug}`} className="cs-go">
+                    {name}
+                  </Link>
+                )}
+              </h3>
               <p>{glue(text)}</p>
             </div>
           </li>
         );
       })}
       {helper ? (
-        <li>
+        <li className="cs-tile">
           <div className="cs-team-pic cs-team-ai">
             <LoopVideo name="ai-helper" />
           </div>

@@ -33,11 +33,6 @@
   font: 700 clamp(198px, min(23.52vw, 38.64svh), 353px) / 1.04 "Studio Kai", "Kaiti SC", serif;
 }
 
-:global(.cs) .sign span {
-  border-bottom: 1.5px solid currentColor;
-  font-size: 18px;
-  color: #1f1f1f;
-}
 
 :global(.cs) .ruler {
   display: flex;
@@ -121,6 +116,15 @@
   border-top-left-radius: 20px;
 }
 
+/* Ступень закрашена сама, нажимается только она, а не весь столбец над ней. */
+.ladder a::before {
+  right: 12px;
+}
+
+.ladder a::after {
+  content: none;
+}
+
 .ladder ol b {
   font-size: clamp(22px, 1.9vw, 28px);
   font-weight: 400;
@@ -161,7 +165,14 @@
 
 /* --- Статьи и термины --- */
 
+:global(.cs) .articles {
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+
 :global(.cs) .articles li {
+  --row: 0 -14px;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px 24px;
@@ -179,6 +190,7 @@
 }
 
 .articles small {
+  padding-right: 34px;
   font-size: 15px;
   color: var(--s-note);
 }
@@ -204,9 +216,12 @@
 }
 
 .posters li {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
   flex: 1 1 0;
   min-width: 0;
+  padding: 0 10px 22px 22px;
   overflow: hidden;
   border-radius: var(--s-r);
   background: #2b2b2b;
@@ -217,8 +232,10 @@
 .posters li::after {
   content: "";
   position: absolute;
-  inset: 40% 0 0;
-  background: linear-gradient(transparent, rgb(12 14 22 / 0.86));
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 0, rgb(12 14 22 / 0.5), transparent 130px),
+    linear-gradient(transparent 40%, rgb(12 14 22 / 0.86));
   pointer-events: none;
 }
 
@@ -227,11 +244,7 @@
 }
 
 .posters li > div {
-  position: absolute;
   z-index: 1;
-  right: 10px;
-  bottom: 22px;
-  left: 22px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 0fr;
@@ -242,14 +255,6 @@
   font-size: clamp(18px, 1.6vw, 24px);
   line-height: 1.12;
   letter-spacing: -0.035em;
-}
-
-/* Афиша нажимается целиком. */
-.posters a::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: -1000px -100px -100px;
 }
 
 /* Ширина текста постоянная: пока афиша раскрывается, строки не переносятся заново. */
@@ -287,15 +292,6 @@
 .posters:not(:hover, :focus-within) li:first-child p {
   opacity: 1;
   transition: opacity 0.35s 0.15s;
-}
-
-.posters li:has(a:focus-visible) {
-  outline: 3px solid var(--s-violet);
-  outline-offset: 2px;
-}
-
-.posters a:focus-visible {
-  outline: none;
 }
 
 .openingNote {
@@ -575,6 +571,9 @@
     grid-template-columns: 1fr;
   }
 
+  .ladder a::before {
+    content: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -708,12 +707,11 @@
     flex: none;
     width: min(78vw, 340px);
     height: min(112vw, 460px);
+    padding-inline: 20px;
     scroll-snap-align: start;
   }
 
   .posters li:nth-child(n) > div {
-    right: 20px;
-    left: 20px;
     grid-template-rows: auto auto;
   }
 

@@ -55,18 +55,22 @@ export default function Brief({
             {action}
           </div>
         </div>
-        <div className={s.license}>
+        <div className={`cs-tile ${s.license}`}>
           <h3>
-            <Link href="/license">Лицензия</Link>
+            <Link href="/license" className="cs-go">
+              Лицензия
+            </Link>
           </h3>
           <p>
             № {LICENSE_DETAILS.registrationNumber}. Документы для&nbsp;налогового вычета выдаём
           </p>
           <LicenseFolder angle={folder} sizes="(max-width: 760px) 560px, 760px" />
         </div>
-        <div className={s.phone}>
+        <div className={`cs-tile ${s.phone}`}>
           <h3>
-            <Link href="/app">Платформа и приложение</Link>
+            <Link href="/app" className="cs-go">
+              Платформа и приложение
+            </Link>
           </h3>
           <p>
             Уроки в браузере без Zoom, отчёты и тренажёры. Для&nbsp;iPhone и Android бесплатно ученикам

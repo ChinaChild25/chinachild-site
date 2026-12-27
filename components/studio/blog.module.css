@@ -116,7 +116,7 @@
 
 /* --- Строки статей --- */
 .shelf li {
-  position: relative;
+  --row: 0 -14px;
   padding: clamp(16px, 1.6vw, 24px) 0;
   border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
 }
@@ -167,49 +167,6 @@
   color: var(--s-note);
 }
 
-.shelf a,
-.signs a {
-  color: inherit;
-  text-decoration: underline 1px transparent;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color var(--s-t);
-}
-
-/* Нажимается вся строка. */
-.shelf a::after,
-.signs a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.shelf a:focus-visible::after,
-.signs a:focus-visible::after {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-
-.shelf summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 10px;
-  border-bottom: 1.5px solid currentColor;
-  font-weight: 500;
-  cursor: pointer;
-  list-style: none;
-}
-
-.shelf summary::-webkit-details-marker {
-  display: none;
-}
-
-.shelf details[open] summary {
-  margin-bottom: 20px;
-  opacity: 0.6;
-}
-
 /* --- Статьи рубрики: у каждой свой крупный знак --- */
 .signs {
   display: grid;
@@ -218,7 +175,6 @@
 }
 
 .signs li {
-  position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: clamp(18px, 2.2vw, 34px);
@@ -233,13 +189,6 @@
 
 :global(html[data-theme="dark"]) .signs b {
   color: var(--t-pale);
-}
-
-@media (hover: hover) {
-  .shelf li:hover a,
-  .signs li:hover a {
-    text-decoration-color: currentcolor;
-  }
 }
 
 @media (min-width: 1001px) {

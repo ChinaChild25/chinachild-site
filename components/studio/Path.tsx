@@ -17,7 +17,7 @@ export default function Path({ stages }: { stages: readonly PathStage[] }) {
   return (
     <ol className={s.path} data-active={active}>
       {stages.map(({ title, body, phrase }, index) => (
-        <li key={phrase.chinese} className="cs-on" data-open={index === active}>
+        <li key={phrase.chinese} className="cs-on cs-tile" data-open={index === active}>
           <button
             type="button"
             className={s.open}
@@ -39,7 +39,7 @@ export default function Path({ stages }: { stages: readonly PathStage[] }) {
             onClick={(event) => say(phrase.chinese, event.currentTarget)}
           >
             <b lang="zh">{phrase.chinese}</b>
-            <span>
+            <span className="cs-chip">
               {phrase.pinyin} {phrase.russian}
             </span>
           </button>

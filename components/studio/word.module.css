@@ -18,10 +18,12 @@
 }
 
 .badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
+  align-items: center;
   font-size: 16px;
+}
+
+.badges span {
+  margin-left: 10px;
 }
 
 /* Размер слова зависит от числа знаков: и один, и пять помещаются в строку. */
@@ -149,6 +151,12 @@
   padding: 0;
   line-height: 1.4;
   list-style: none;
+}
+
+.related li,
+.rules li {
+  --row: -10px -14px;
+  padding-right: 34px;
 }
 
 .related a {

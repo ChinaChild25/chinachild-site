@@ -192,7 +192,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
           source={`team-${teacher.slug}-cta`}
           button="Оставить заявку"
         >
-          <p className="cs-contacts">
+          <p className="cs-chips">
             <Link href="/zayavka">Подробная заявка</Link>
             <Link href="/courses">Все курсы</Link>
           </p>

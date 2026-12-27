@@ -17,7 +17,16 @@ export default function YandexPlace() {
       <div>
         <h2>ChinaChild на Яндекс.Картах</h2>
         <p className="cs-lead" style={{ marginTop: 22 }}>
-          Школа зарегистрирована в Яндекс.Бизнесе как «Курсы китайского языка онлайн»&nbsp;— Москва.
+          Школа зарегистрирована в Яндекс.Бизнесе как{" "}
+          <a
+            href={YANDEX_BUSINESS_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="cs-link"
+          >
+            «Курсы китайского языка онлайн»
+          </a>
+          &nbsp;— Москва.
         </p>
         <p className={s.rating}>
           <b>{YANDEX_RATING}</b>
@@ -38,14 +47,6 @@ export default function YandexPlace() {
             className="cs-btn cs-btn-s"
           >
             Оставить отзыв
-          </a>
-          <a
-            href={YANDEX_BUSINESS_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="cs-link"
-          >
-            Карточка школы
           </a>
         </div>
       </div>

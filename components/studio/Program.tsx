@@ -50,7 +50,7 @@ const PHRASES = [
 
 const items = stages.map((stage) => ({
   title: (
-    <Link href={stage.href} className="cs-link">
+    <Link href={stage.href} className="cs-go">
       {stage.title}
     </Link>
   ),

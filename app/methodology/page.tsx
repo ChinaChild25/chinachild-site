@@ -254,7 +254,11 @@ export default function MethodologyPage() {
             },
           ]}
           helper={{
-            title: <Link href="/blog/ai-trainer-chinese-pronunciation">AI-ассистент</Link>,
+            title: (
+              <Link href="/blog/ai-trainer-chinese-pronunciation" className="cs-go">
+                AI-ассистент
+              </Link>
+            ),
             text: "Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает произношение и поднимает нужные задания.",
           }}
         />
@@ -339,7 +343,7 @@ export default function MethodologyPage() {
         source="methodology-cta"
         course="hsk-preparation"
       >
-        <p className="cs-contacts">
+        <p className="cs-chips">
           <Link href="/results">Результаты учеников</Link>
           <Link href="/blog/online-platform-video-calls-chat">О платформе</Link>
         </p>

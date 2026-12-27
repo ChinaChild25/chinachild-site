@@ -51,7 +51,7 @@ export function HskHero({ rows, children }: { rows: HskRow[]; children: ReactNod
                 {row.level}, уровень {row.cefr}
               </small>
               <h3>{row.outcome}</h3>
-              <Link href={row.href} className="cs-link">
+              <Link href={row.href} className="cs-btn cs-btn-g">
                 Подробнее про {row.level}
               </Link>
             </div>

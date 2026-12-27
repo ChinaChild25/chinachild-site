@@ -138,7 +138,7 @@ export default function ResultsPage() {
           background="#e3eeff"
           source="results-cta"
         >
-          <p className="cs-contacts">
+          <p className="cs-chips">
             <Link href="/reviews">Отзывы учеников</Link>
           </p>
         </StudioFinal>

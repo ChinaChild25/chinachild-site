@@ -130,7 +130,7 @@ export function Ladder({
       </div>
       <ol className={s.ladder} style={{ "--count": items.length } as CSSProperties}>
         {items.map((item, index) => (
-          <li key={item.key ?? index} className="cs-on" style={{ "--n": index } as CSSProperties}>
+          <li key={item.key ?? index} className="cs-on cs-tile" style={{ "--n": index } as CSSProperties}>
             <h3>{item.title}</h3>
             <p>{glue(item.body)}</p>
           </li>

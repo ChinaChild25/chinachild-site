@@ -34,13 +34,15 @@ export function PostList({ posts }: { posts: readonly BlogPost[] }) {
       {posts.map((post) => {
         const [hanzi, tone] = RUBRICS[post.category] ?? ["读", "violet"];
         return (
-          <li key={post.slug} style={toneStyle(tone)}>
+          <li key={post.slug} className="cs-row" style={toneStyle(tone)}>
             <b lang="zh" aria-hidden="true">
               {articleSign(post.title, hanzi)}
             </b>
             <div>
               <h3>
-                <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
+                <Link href={`/blog/${post.slug}`} className="cs-go">
+                  {glue(post.title)}
+                </Link>
               </h3>
               <p>{glue(post.excerpt)}</p>
               <small>
@@ -90,9 +92,11 @@ export function TermIndex({
           <b aria-hidden="true">{letter}</b>
           <ul>
             {items.map((term) => (
-              <li key={term.slug}>
+              <li key={term.slug} className="cs-row">
                 <h2>
-                  <Link href={`/glossary/${term.slug}`}>{term.term}</Link>
+                  <Link href={`/glossary/${term.slug}`} className="cs-go">
+                    {term.term}
+                  </Link>
                 </h2>
                 <p>{glue(term.shortDefinition)}</p>
               </li>
@@ -113,13 +117,13 @@ export function LevelBars({ decks, tone }: { decks: readonly HskDeckSummary[]; t
         const planned = deck.displayCount ?? 0;
         const imported = deck.importedCount ?? 0;
         return (
-          <li key={deck.id}>
+          <li key={deck.id} className="cs-row">
             <Link href={`/dictionary/hsk/${hskVersionSlug(deck.hskVersion)}/${deck.hskLevel}`}>
               <span className={s.bar} style={{ "--share": planned / longest } as CSSProperties}>
                 <b>{planned > 0 ? formatWordCountRu(planned) : "Скоро"}</b>
               </span>
               <span className={s.barText}>
-                <strong>{deck.title.replace(" · ", ", ")}</strong>
+                <strong className="cs-go">{deck.title.replace(" · ", ", ")}</strong>
                 {deck.description ? <span>{glue(deck.description)}</span> : null}
                 {imported > 0 && imported < planned ? <span>Загружено: {imported}</span> : null}
               </span>
@@ -173,13 +177,21 @@ export function Rules({
       style={signs ? toneStyle(signs) : undefined}
     >
       {rules.map((rule) => (
-        <li key={rule.key}>
+        <li key={rule.key} className="cs-row">
           {signs ? (
             <b lang="zh" aria-hidden="true">
               {ruleSign(rule.title)}
             </b>
           ) : null}
-          <h3>{rule.slug ? <Link href={`/grammar/${rule.slug}`}>{rule.title}</Link> : rule.title}</h3>
+          <h3>
+            {rule.slug ? (
+              <Link href={`/grammar/${rule.slug}`} className="cs-go">
+                {rule.title}
+              </Link>
+            ) : (
+              rule.title
+            )}
+          </h3>
           {rule.summary ? <p>{glue(rule.summary)}</p> : null}
           <small className={s.labels}>
             {[...new Set(rule.labels)].map((label) => (
@@ -197,11 +209,13 @@ export function Scales({ versions }: { versions: readonly HskVersionSummary[] })
   return (
     <ul className={s.scales}>
       {versions.map((version) => (
-        <li key={version.id}>
+        <li key={version.id} className="cs-tile">
           <b aria-hidden="true">{version.totalPlanned}</b>
           <div>
             <h2>
-              <Link href={`/dictionary/hsk/${hskVersionSlug(version.id)}`}>{version.label}</Link>
+              <Link href={`/dictionary/hsk/${hskVersionSlug(version.id)}`} className="cs-go">
+                {version.label}
+              </Link>
             </h2>
             <p>{glue(version.description)}</p>
             <small className={s.labels}>
@@ -246,9 +260,9 @@ export function BigSigns({
             <div>
               <h3>{item.title}</h3>
               <p>{glue(item.text)}</p>
-              <div className="cs-actions">
+              <div className="cs-chips">
                 {item.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="cs-link">
+                  <Link key={link.href} href={link.href}>
                     {link.label}
                   </Link>
                 ))}

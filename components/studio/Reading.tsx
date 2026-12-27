@@ -35,18 +35,17 @@ export function ArticleFan({
         key: post.slug,
         style: toneStyle(COVER_TONES[index % COVER_TONES.length]),
         card: (
-          <article className={deck.article}>
+          <article className={`cs-tile ${deck.article}`}>
             <small>
               <span>{post.category}</span>
               <span>{post.readingTime}</span>
             </small>
             <Title>
-              <Link href={`/blog/${post.slug}`} draggable={false}>
+              <Link href={`/blog/${post.slug}`} className="cs-go" draggable={false}>
                 {glue(post.title)}
               </Link>
             </Title>
             <p>{glue(post.description)}</p>
-            <strong aria-hidden="true">Читать статью</strong>
             <b lang="zh" aria-hidden="true">
               {articleSign(post.title)}
             </b>
@@ -69,12 +68,14 @@ export function Articles({ title, posts }: { title: string; posts: readonly Arti
       <ArticleFan label={title} posts={posts.slice(0, FAN)} />
       {rest.length > 0 ? (
         <details className="cs-more">
-          <summary>Ещё статьи: {rest.length}</summary>
+          <summary className="cs-btn cs-btn-s">Ещё статьи: {rest.length}</summary>
           <ul className={s.articles}>
             {rest.map((post) => (
-              <li key={post.slug}>
+              <li key={post.slug} className="cs-row">
                 <h3>
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  <Link href={`/blog/${post.slug}`} className="cs-go">
+                    {post.title}
+                  </Link>
                 </h3>
                 <small>{post.readingTime}</small>
                 <p>{post.description}</p>

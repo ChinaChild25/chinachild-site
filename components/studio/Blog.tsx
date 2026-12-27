@@ -4,6 +4,7 @@ import { glue } from "./glue";
 import { ArticleFan, FAN } from "./Reading";
 import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
+import "./studio.css";
 import s from "./blog.module.css";
 
 /** Сколько статей рубрики видно до раскрытия списка. */
@@ -76,7 +77,10 @@ function ShelfBlock({ shelf }: { shelf: Omit<Shelf, "categories"> & { posts: rea
   const visible = VISIBLE[shelf.look];
   const more = shelf.posts.slice(visible);
   return (
-    <div className={s.shelf} data-look={shelf.look} style={toneStyle(shelf.tone)}>
+    <div
+      className={shelf.look.startsWith("side") ? s.shelf : `cs-on ${s.shelf}`}
+      data-look={shelf.look} style={toneStyle(shelf.tone)}
+    >
       <div className={s.sign}>
         <h2>{shelf.title}</h2>
         <b lang="zh" aria-hidden="true">
@@ -86,8 +90,8 @@ function ShelfBlock({ shelf }: { shelf: Omit<Shelf, "categories"> & { posts: rea
       <div className={s.list}>
         <Rows posts={shelf.posts.slice(0, visible)} />
         {more.length > 0 ? (
-          <details>
-            <summary>Ещё статьи: {more.length}</summary>
+          <details className="cs-more">
+            <summary className="cs-btn cs-btn-s">Ещё статьи: {more.length}</summary>
             <Rows posts={more} />
           </details>
         ) : null}
@@ -100,9 +104,11 @@ function Rows({ posts }: { posts: readonly BlogPost[] }) {
   return (
     <ul>
       {posts.map((post) => (
-        <li key={post.slug}>
+        <li key={post.slug} className="cs-row">
           <h3>
-            <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
+            <Link href={`/blog/${post.slug}`} className="cs-go">
+              {glue(post.title)}
+            </Link>
           </h3>
           <p>{glue(post.excerpt)}</p>
           <Meta post={post} />
@@ -129,13 +135,15 @@ export function SignedArticles({ posts, as: Title }: { posts: readonly BlogPost[
   return (
     <ul className={s.signs}>
       {posts.map((post, index) => (
-        <li key={post.slug} style={toneStyle(SIGN_TONES[Math.floor(index / 2) % SIGN_TONES.length])}>
+        <li key={post.slug} className="cs-row" style={toneStyle(SIGN_TONES[Math.floor(index / 2) % SIGN_TONES.length])}>
           <b lang="zh" aria-hidden="true">
             {articleSign(post.title)}
           </b>
           <div>
             <Title>
-              <Link href={`/blog/${post.slug}`}>{glue(post.title)}</Link>
+              <Link href={`/blog/${post.slug}`} className="cs-go">
+                {glue(post.title)}
+              </Link>
             </Title>
             <p>{glue(post.excerpt)}</p>
             <Meta post={post} />

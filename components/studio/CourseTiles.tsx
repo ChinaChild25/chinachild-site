@@ -74,11 +74,20 @@ export default function CourseTiles({ items }: { items: readonly CourseTile[] })
         return (
           <li
             key={look}
+            className="cs-tile"
             data-look={look}
             style={{ "--bg": bg, "--fg": fg, "--mark": mark } as CSSProperties}
           >
             <div>
-              <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
+              <h3>
+                {href ? (
+                  <Link href={href} className="cs-go">
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
+              </h3>
               <p>{glue(body)}</p>
             </div>
             <div className={s.sheet} aria-hidden="true">

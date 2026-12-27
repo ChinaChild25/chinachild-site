@@ -242,7 +242,7 @@ export default function AppPage() {
         background="#efeaff"
         source="app-page-cta"
       >
-        <p className="cs-contacts">
+        <p className="cs-chips">
           <Link href="/courses">Выбрать курс</Link>
           <Link href="/blog/prilozhenie-chinachild">Статья о запуске приложения</Link>
         </p>

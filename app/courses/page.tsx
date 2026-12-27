@@ -153,7 +153,7 @@ export default function CoursesIndexPage() {
         <h1>Курсы китайского языка: все программы ChinaChild</h1>
         <ul className={s.posters}>
           {COURSES.map((course, index) => (
-            <li key={course.href}>
+            <li key={course.href} className="cs-tile">
               <Image
                 src={POSTERS[index].src}
                 alt=""
@@ -164,7 +164,9 @@ export default function CoursesIndexPage() {
               />
               <div>
                 <h2>
-                  <Link href={course.href}>{course.title}</Link>
+                  <Link href={course.href} className="cs-go">
+                    {course.title}
+                  </Link>
                 </h2>
                 <p>{course.body}</p>
               </div>

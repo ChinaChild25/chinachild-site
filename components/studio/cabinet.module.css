@@ -20,6 +20,10 @@
   margin-top: 14px;
 }
 
+.head > a {
+  margin-top: 22px;
+}
+
 .items {
   position: relative;
   z-index: 1;

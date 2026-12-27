@@ -148,7 +148,7 @@ export default async function WordDetailPage({ params }: Props) {
         <section className={w.top}>
           <header className={`cs-block cs-on ${w.word}`} style={{ background: plate }}>
             {word.hskBadges.length > 0 || word.frequencyRank ? (
-              <div className={w.badges}>
+              <div className={`cs-chips ${w.badges}`}>
                 {word.hskBadges.map((badge) => {
                   const label = formatHskBadge(badge.version, badge.level);
                   if (!label) return null;
@@ -156,7 +156,6 @@ export default async function WordDetailPage({ params }: Props) {
                     <Link
                       key={`${badge.version}-${badge.level}`}
                       href={`/dictionary/hsk/${hskVersionSlug(badge.version)}/${badge.level}`}
-                      className="cs-link"
                     >
                       {label}
                     </Link>
@@ -232,11 +231,11 @@ export default async function WordDetailPage({ params }: Props) {
                   <h3>Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}</h3>
                   <ul className={w.related}>
                     {relatedWords.map((related) => (
-                      <li key={related.slug}>
+                      <li key={related.slug} className="cs-row">
                         <Link
                           href={`/dictionary/word/${related.slug}`}
                           prefetch={false}
-                          className="cs-link"
+                          className="cs-go"
                         >
                           {related.simplified}
                         </Link>
@@ -298,8 +297,8 @@ export default async function WordDetailPage({ params }: Props) {
                 <h2>Связанные правила</h2>
                 <ul className={w.rules}>
                   {relatedGrammar.map((article) => (
-                    <li key={article.id}>
-                      <Link href={`/grammar/${article.slug}`} className="cs-link">
+                    <li key={article.id} className="cs-row">
+                      <Link href={`/grammar/${article.slug}`} className="cs-go">
                         {article.title}
                       </Link>
                       {article.summary ? <p>{article.summary}</p> : null}

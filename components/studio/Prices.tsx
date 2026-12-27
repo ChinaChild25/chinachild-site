@@ -77,12 +77,12 @@ export default function Prices({
           ))}
         </tbody>
       </table>
-      <p className={s.foot}>
-        {note}{" "}
-        <Link href="/price" className="cs-link">
+      <div className={`cs-actions ${s.foot}`}>
+        <Link href="/price" className="cs-btn cs-btn-s">
           Все тарифы
         </Link>
-      </p>
+        <p>{note}</p>
+      </div>
     </section>
   );
 }

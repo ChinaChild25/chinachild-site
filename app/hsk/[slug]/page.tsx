@@ -419,7 +419,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         source={`hsk-${level.slug}-cta`}
         course="hsk-preparation"
       >
-        <p className="cs-contacts">
+        <p className="cs-chips">
           <Link href="/courses/hsk-preparation">Курс подготовки</Link>
           <Link href="/learn/hsk">Экзамен HSK</Link>
         </p>

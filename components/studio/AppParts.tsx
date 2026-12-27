@@ -189,7 +189,9 @@ export function WordCard() {
         }}
       >
         <b lang="zh">{card.hanzi}</b>
-        <span aria-live="polite">{open ? `${card.pinyin}, ${card.meaning}` : "Показать перевод"}</span>
+        <span className="cs-chip" aria-live="polite">
+          {open ? `${card.pinyin}, ${card.meaning}` : "Показать перевод"}
+        </span>
       </button>
       <div className={s.answers} data-open={open}>
         <button type="button" onClick={next} disabled={!open}>

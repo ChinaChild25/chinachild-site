@@ -136,9 +136,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             </div>
             <ul className={s.terms}>
               {matchedTerms.map((term) => (
-                <li key={term.slug}>
+                <li key={term.slug} className="cs-row">
                   <h3>
-                    <Link href={`/glossary/${term.slug}`}>{term.term}</Link>
+                    <Link href={`/glossary/${term.slug}`} className="cs-go">
+                      {term.term}
+                    </Link>
                   </h3>
                   <p>{glue(term.shortDefinition)}</p>
                 </li>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
@@ -260,16 +261,10 @@ export default function RepetitorPage() {
             </ul>
           </div>
         </div>
-        <div className="cs-actions">
-          <Link href="/compare/mini-group-vs-individual" className="cs-btn cs-btn-s">
-            Подробное сравнение
-          </Link>
-          <Link href="/courses/online-chinese" className="cs-link">
-            Курс с нуля
-          </Link>
-          <Link href="/courses" className="cs-link">
-            Все курсы
-          </Link>
+        <div className="cs-chips" style={{ "--s-chip": "var(--s-soft)", marginTop: 28 } as CSSProperties}>
+          <Link href="/compare/mini-group-vs-individual">Подробное сравнение</Link>
+          <Link href="/courses/online-chinese">Курс с нуля</Link>
+          <Link href="/courses">Все курсы</Link>
         </div>
       </section>
 
@@ -316,7 +311,7 @@ export default function RepetitorPage() {
           <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
-          <Link href="/methodology" className="cs-link">
+          <Link href="/methodology" className="cs-btn cs-btn-s">
             Методика школы
           </Link>
         </div>

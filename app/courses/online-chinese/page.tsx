@@ -405,7 +405,7 @@ export default function OnlineChinesePage() {
           <Link href="/team" className="cs-btn cs-btn-s">
             Все преподаватели
           </Link>
-          <Link href="/methodology" className="cs-link">
+          <Link href="/methodology" className="cs-btn cs-btn-s">
             Методика школы
           </Link>
         </div>

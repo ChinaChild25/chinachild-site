@@ -9,9 +9,12 @@
 .path li {
   --bg: var(--s-lilac);
   --mark: var(--s-violet);
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
   flex: 1 1 0;
   min-width: 0;
+  padding: 0 0 clamp(22px, 2.4vw, 34px) clamp(20px, 2.2vw, 32px);
   overflow: hidden;
   border-radius: var(--s-r);
   background: var(--bg);
@@ -59,12 +62,8 @@
   pointer-events: none;
 }
 
-/* Ширина текста не зависит от ширины плитки, поэтому он не прыгает во время раскрытия. */
 .path li > div {
-  position: absolute;
-  right: 0;
-  bottom: clamp(22px, 2.4vw, 34px);
-  left: clamp(20px, 2.2vw, 32px);
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -75,10 +74,16 @@
   letter-spacing: -0.03em;
 }
 
-.path li a {
+/* Закрытая ступень раскрывается, открытая ведёт на свою страницу. */
+.path [data-open="true"] a {
   pointer-events: auto;
 }
 
+.path [data-open="false"] a::before {
+  opacity: 0;
+}
+
+/* Ширина текста не зависит от ширины плитки, поэтому он не прыгает во время раскрытия. */
 .path li p {
   width: clamp(420px, 42vw, 640px);
   max-height: 0;
@@ -100,6 +105,7 @@
 
 .phrase {
   position: absolute;
+  z-index: 2;
   top: clamp(104px, 10vw, 150px);
   left: clamp(20px, 2.2vw, 32px);
   width: clamp(420px, 52vw, 780px);
@@ -119,10 +125,7 @@
 }
 
 .phrase span {
-  display: inline-block;
   margin-top: 12px;
-  border-bottom: 1.5px solid currentColor;
-  font-size: 18px;
 }
 
 [data-open="true"] > .phrase {
@@ -171,9 +174,12 @@
     font-size: 36px;
   }
 
+  .path li {
+    align-items: stretch;
+    padding: 0;
+  }
+
   .path li > div {
-    position: relative;
-    inset: auto;
     padding: 18px 20px 18px 64px;
   }
 
@@ -210,9 +216,5 @@
 
   .path li:first-child .phrase b {
     font-size: 96px;
-  }
-
-  .phrase span {
-    font-size: 16px;
   }
 }

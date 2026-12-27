@@ -150,11 +150,6 @@
   white-space: nowrap;
 }
 
-:global(.cs) .word span {
-  border-bottom: 1.5px solid currentColor;
-  font-size: 18px;
-}
-
 :global(.cs) .answers {
   display: grid;
   grid-template-columns: 1fr 1fr;

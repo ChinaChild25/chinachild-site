@@ -293,10 +293,12 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         </div>
         <ul className={s.courses}>
           {courseLinks.map((course) => (
-            <li key={course.href}>
+            <li key={course.href} className="cs-row">
               <Icon name={course.icon} />
               <h3>
-                <Link href={course.href}>{course.title}</Link>
+                <Link href={course.href} className="cs-go">
+                  {course.title}
+                </Link>
               </h3>
               <p>{course.body}</p>
             </li>

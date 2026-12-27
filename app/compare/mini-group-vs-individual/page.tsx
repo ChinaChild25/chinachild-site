@@ -122,7 +122,7 @@ export default function CompareFormatsPage() {
         flip
         source="compare-formats-cta"
       >
-        <p className="cs-contacts">
+        <p className="cs-chips">
           <Link href="/price">Цены и тарифы</Link>
           <Link href="/courses">Все курсы</Link>
         </p>

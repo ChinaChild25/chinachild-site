@@ -1,7 +1,6 @@
 :global(.cs) .prices {
   background: var(--bg);
   padding: var(--s-in);
-  padding-bottom: clamp(12px, 2vw, 28px);
 }
 
 :global(.cs) .prices .top {
@@ -34,11 +33,10 @@
 
 :global(.cs) .foot {
   position: relative;
-  margin-top: 18px;
   color: var(--note);
 }
 
-:global(.cs) .foot a {
+:global(.cs) .foot p a {
   color: #1f1f1f;
 }
 

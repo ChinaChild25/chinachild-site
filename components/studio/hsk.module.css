@@ -224,9 +224,8 @@
   color: var(--s-sub);
 }
 
-:global(.cs) .info :global(.cs-link) {
-  display: inline-block;
-  margin-top: 14px;
+:global(.cs) .info :global(.cs-btn) {
+  margin-top: 20px;
 }
 
 

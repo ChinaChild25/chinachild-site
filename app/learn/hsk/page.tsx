@@ -86,9 +86,10 @@ export default async function LearnHskHub() {
         </div>
         <ol aria-label="Сколько слов нужно на каждом уровне">
           {hskLevels.map((level) => (
-            <li key={level.slug}>
+            <li key={level.slug} className="cs-row">
               <Link
                 href={`/hsk/${level.slug}`}
+                className="cs-go"
                 style={{ "--step": level.level } as CSSProperties}
               >
                 HSK {level.level}
@@ -110,12 +111,12 @@ export default async function LearnHskHub() {
         </div>
         <ul className={s.levels}>
           {hskLevels.map((level, index) => (
-            <li key={level.slug}>
+            <li key={level.slug} className="cs-row">
               <b lang="zh" aria-hidden="true">
                 {NUMERALS[index]}
               </b>
               <h3>
-                <Link href={`/hsk/${level.slug}`} className="cs-link">
+                <Link href={`/hsk/${level.slug}`} className="cs-go">
                   HSK {level.level}
                 </Link>
               </h3>

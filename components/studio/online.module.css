@@ -105,12 +105,6 @@
   white-space: nowrap;
 }
 
-.word span {
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid currentColor;
-  font-size: clamp(18px, 1.5vw, 22px);
-}
-
 .guess {
   align-self: end;
 }
@@ -131,9 +125,7 @@
 }
 
 .guess p button {
-  border-bottom: 1.5px solid currentColor;
-  color: var(--s-fg);
-  font-weight: 500;
+  margin-left: 12px;
 }
 
 /* Две половины одной плиты: куски кабинета и список. */

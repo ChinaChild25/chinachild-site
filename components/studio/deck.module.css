@@ -47,7 +47,9 @@
 
 :global(.cs) .article small {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px 18px;
+  padding-right: 48px;
   font-size: 16px;
 }
 
@@ -59,24 +61,14 @@
   line-height: 1.12;
 }
 
-/* Вся карточка ведёт на статью. */
-.article a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* Нажатие на карточку сзади сначала выводит её вперёд, поэтому стрелка есть только у открытой. */
+.deck li:not([data-front="true"]) .article a::before {
+  opacity: 0;
 }
 
 :global(.cs) .article p {
   max-width: 400px;
   margin-top: 14px;
-}
-
-.article strong {
-  margin-top: auto;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.3em;
 }
 
 /* Знак статьи стоит у правого края: по нему узнают карточку в стопке. */
@@ -161,6 +153,13 @@
   .deck {
     --card: 86%;
     height: 440px;
+  }
+
+  /* Подпись держится в одну строку слева от стрелки. */
+  :global(.cs) .article small {
+    column-gap: 12px;
+    padding-right: 28px;
+    font-size: 15px;
   }
 
   /* Под текстом остаётся место знаку. */

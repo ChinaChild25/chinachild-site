@@ -65,43 +65,14 @@
   list-style: none;
 }
 
-.terms li {
-  position: relative;
-}
-
 :global(.cs) .terms h3 {
   font-size: clamp(22px, 1.9vw, 28px);
-}
-
-.terms a {
-  color: inherit;
-  text-decoration: underline 1px transparent;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color var(--s-t);
-}
-
-.terms a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.terms a:focus-visible::after {
-  outline: 2px solid var(--s-fg);
-  outline-offset: 8px;
-  border-radius: 12px;
 }
 
 .terms p {
   margin-top: 8px;
   font-size: 16px;
   color: var(--s-sub);
-}
-
-@media (hover: hover) {
-  .terms li:hover a {
-    text-decoration-color: currentcolor;
-  }
 }
 
 @media (max-width: 1000px) {

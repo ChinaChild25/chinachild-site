@@ -280,7 +280,7 @@ export default function BusinessChinesePage() {
               href="https://www.kommersant.ru/doc/6688712"
               target="_blank"
               rel="noopener noreferrer"
-              className="cs-link"
+              className="cs-btn cs-btn-w"
             >
               Исследование SuperJob
             </a>
@@ -355,10 +355,10 @@ export default function BusinessChinesePage() {
             </ul>
           </details>
           <div className="cs-actions">
-            <Link href="/about" className="cs-link">
+            <Link href="/about" className="cs-btn cs-btn-s">
               Лицензия и о школе
             </Link>
-            <Link href="/methodology" className="cs-link">
+            <Link href="/methodology" className="cs-btn cs-btn-s">
               Методика обучения
             </Link>
           </div>

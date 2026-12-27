@@ -10,7 +10,6 @@
 }
 
 .tiles li {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -27,17 +26,9 @@
   font-size: clamp(24px, 2vw, 30px);
 }
 
-.tiles a {
-  text-decoration: underline 1.5px transparent;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--s-t);
-}
-
-.tiles a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* Справа от названия место стрелки. */
+.tiles h3:has(a) {
+  padding-right: 40px;
 }
 
 .tiles li > div:first-child > p {
@@ -112,12 +103,6 @@
   align-self: flex-end;
   border-radius: 22px 22px 4px;
   background: var(--mark);
-}
-
-@media (hover: hover) {
-  .tiles li:hover a {
-    text-decoration-color: currentcolor;
-  }
 }
 
 @media (max-width: 1200px) {

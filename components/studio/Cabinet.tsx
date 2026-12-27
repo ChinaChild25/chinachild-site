@@ -19,10 +19,12 @@ export type CabinetItem = { title: string; body: string; screen: keyof typeof SC
 export default function Cabinet({
   title,
   lead,
+  action,
   items,
 }: {
   title: ReactNode;
   lead: ReactNode;
+  action: ReactNode;
   items: readonly CabinetItem[];
 }) {
   const [[active, previous], setActive] = useState([0, -1]);
@@ -32,6 +34,7 @@ export default function Cabinet({
       <div className={s.head}>
         <h2>{title}</h2>
         <p>{lead}</p>
+        {action}
       </div>
       <div className={s.phone} aria-live="polite">
         <Image
