@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import AudioButton from "@/components/content/AudioButton";
 import StrokeOrderPreview from "@/components/content/StrokeOrderPreview";
+import "@/components/studio/studio.css";
+import w from "@/components/studio/word.module.css";
 import {
   getPublicRelatedWords,
   getPublicWordBySlug,
@@ -19,7 +22,6 @@ import {
 import { platformLinks } from "@/lib/content/platform-links";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
-import { wordHanziDisplayClass } from "@/lib/content/word-hanzi-size";
 import {
   capitalize,
   mainMeaning,
@@ -72,6 +74,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/** Цвет плиты и знаков: у соседних слов он разный, у одного слова постоянный. */
+const PLATES = [
+  ["#cdbeff", "#5b45ea"],
+  ["#cfe3ff", "#1f5bff"],
+  ["#ffb9ae", "#ff6338"],
+  ["#d3f56b", "#2b3d28"],
+] as const;
+
 export default async function WordDetailPage({ params }: Props) {
   const { slug } = await params;
   const word = await getPublicWordBySlug(slug);
@@ -89,6 +99,8 @@ export default async function WordDetailPage({ params }: Props) {
   const firstHsk = word.hskBadges[0];
   const translated = mainMeaning(word.baseTranslationRu);
   const alternateNames = [word.traditional, word.primaryPinyin].filter(Boolean);
+
+  const [plate, tone] = PLATES[(word.simplified.codePointAt(0) ?? 0) % PLATES.length];
 
   const graph = {
     "@context": "https://schema.org",
@@ -129,11 +141,14 @@ export default async function WordDetailPage({ params }: Props) {
       />
       <JsonLd data={graph} id={`word-${word.slug}-graph`} />
 
-      <article className="page-shell-wide section-space pt-10">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
-          <header className="card-block card-block-lg flex h-full flex-col bg-white text-center lg:text-left">
+      <article
+        className="cs cs-under"
+        style={{ "--plate": plate, "--tone": tone, "--signs": [...word.simplified].length } as CSSProperties}
+      >
+        <section className={w.top}>
+          <header className={`cs-block cs-on ${w.word}`} style={{ background: plate }}>
             {word.hskBadges.length > 0 || word.frequencyRank ? (
-              <div className="mb-4 flex flex-wrap justify-center gap-2 lg:justify-end">
+              <div className={w.badges}>
                 {word.hskBadges.map((badge) => {
                   const label = formatHskBadge(badge.version, badge.level);
                   if (!label) return null;
@@ -141,35 +156,21 @@ export default async function WordDetailPage({ params }: Props) {
                     <Link
                       key={`${badge.version}-${badge.level}`}
                       href={`/dictionary/hsk/${hskVersionSlug(badge.version)}/${badge.level}`}
-                      className="inline-flex items-center rounded-[10px] bg-[#f8f7f2] px-3 py-1.5 text-sm font-medium text-[#262626] transition-colors hover:bg-[#ece8df]"
+                      className="cs-link"
                     >
                       {label}
                     </Link>
                   );
                 })}
-                {word.frequencyRank ? (
-                  <span className="inline-flex items-center rounded-[10px] border border-[#e8e3da] bg-white px-3 py-1.5 text-sm font-medium text-[#4b4b4b]">
-                    Частотность #{word.frequencyRank}
-                  </span>
-                ) : null}
+                {word.frequencyRank ? <span>Частотность #{word.frequencyRank}</span> : null}
               </div>
             ) : null}
-            <h1 className={`${wordHanziDisplayClass} leading-none! tracking-tight! text-[#1b1b1b]`}>
-              {word.simplified}
-            </h1>
-            {word.baseTranslationRu ? (
-              <p className="mt-4 text-lg leading-[1.4] text-[#262626]">{word.baseTranslationRu}</p>
-            ) : null}
-            {word.traditional && word.traditional !== word.simplified ? (
-              <p className="mt-3 text-sm text-[#9a9a9a]">
-                Традиционное написание: <span className="text-[#4b4b4b]">{word.traditional}</span>
-              </p>
-            ) : null}
+            <div className={w.hanzi}>
+              <h1>{word.simplified}</h1>
+            </div>
             {word.primaryPinyin || word.id ? (
-              <div className="mt-auto flex flex-wrap items-center justify-center gap-3 pt-4 lg:justify-end">
-                {word.primaryPinyin ? (
-                  <p className="text-2xl font-medium text-[#262626]">{word.primaryPinyin}</p>
-                ) : null}
+              <div className={w.say}>
+                {word.primaryPinyin ? <b>{word.primaryPinyin}</b> : null}
                 <AudioButton
                   src={word.audioUrl}
                   lazyRequest={{ ownerType: "term", ownerId: word.id }}
@@ -178,6 +179,10 @@ export default async function WordDetailPage({ params }: Props) {
                   variant="primary"
                 />
               </div>
+            ) : null}
+            {word.baseTranslationRu ? <p>{word.baseTranslationRu}</p> : null}
+            {word.traditional && word.traditional !== word.simplified ? (
+              <p>Традиционное написание: {word.traditional}</p>
             ) : null}
           </header>
 
@@ -189,56 +194,49 @@ export default async function WordDetailPage({ params }: Props) {
             }))}
             className="h-full"
           />
+        </section>
 
+        <section className={w.cols}>
           {word.senses.length > 0 ? (
-            <section className="card-block h-full bg-white">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Значения</h2>
+            <div>
+              <h2>Значения</h2>
               {translated ? (
-                <p className="mt-4 text-base leading-7 text-[#262626]">
+                <p className={w.lead}>
                   «{capitalize(translated)}» на китайском — {word.simplified}
                   {word.primaryPinyin ? ` (${word.primaryPinyin})` : ""}.
                 </p>
               ) : null}
-              <ol className="mt-4 space-y-3 text-base leading-7 text-[#262626]">
+              <ol className={w.senses}>
                 {word.senses.map((sense, index) => (
-                  <li key={index} className="flex gap-3">
-                    <span className="text-[#9a9a9a]">{index + 1}.</span>
-                    <span>{sense.definition}</span>
-                  </li>
+                  <li key={index}>{sense.definition}</li>
                 ))}
               </ol>
-            </section>
+            </div>
           ) : word.baseTranslationRu ? (
-            <section className="card-block h-full bg-white">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Значение</h2>
-              <p className="mt-4 text-base leading-7 text-[#262626]">{word.baseTranslationRu}</p>
-            </section>
+            <div>
+              <h2>Значение</h2>
+              <p className={w.lead}>{word.baseTranslationRu}</p>
+            </div>
           ) : null}
 
           {word.characters.length > 0 ? (
-            <section className="card-block h-full bg-white">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">
-                Иероглифы в слове
-              </h2>
-              <ul className="mt-4 flex flex-wrap gap-4">
+            <div>
+              <h2>Иероглифы в слове</h2>
+              <ul className={w.signs}>
                 {word.characters.map((char) => (
-                  <li key={char.hanzi}>
-                    <span className="text-4xl font-medium text-[#1b1b1b]">{char.hanzi}</span>
-                  </li>
+                  <li key={char.hanzi}>{char.hanzi}</li>
                 ))}
               </ul>
               {relatedWords.length > 0 ? (
                 <>
-                  <h3 className="mt-6 text-base font-medium text-[#1b1b1b]">
-                    Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}
-                  </h3>
-                  <ul className="mt-3 grid gap-x-6 gap-y-2 text-base leading-7 text-[#262626] sm:grid-cols-2">
+                  <h3>Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}</h3>
+                  <ul className={w.related}>
                     {relatedWords.map((related) => (
                       <li key={related.slug}>
                         <Link
                           href={`/dictionary/word/${related.slug}`}
                           prefetch={false}
-                          className="font-medium text-[#1b1b1b] underline! underline-offset-4"
+                          className="cs-link"
                         >
                           {related.simplified}
                         </Link>
@@ -249,111 +247,88 @@ export default async function WordDetailPage({ params }: Props) {
                   </ul>
                 </>
               ) : null}
-            </section>
+            </div>
           ) : null}
-        </div>
+        </section>
 
         {word.pronunciations.length > 1 ? (
-          <section className="card-block mt-8 bg-white">
-            <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Произношение</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
+          <section>
+            <h2>Произношение</h2>
+            <ul className={w.readings}>
               {word.pronunciations.map((pron, index) => (
-                <li key={index} className="tag-pill bg-[#f8f7f2]">
+                <li key={index}>
                   {pron.pinyinDisplay}
-                  {pron.isPrimary ? " · основное" : null}
+                  {pron.isPrimary ? ", основное" : null}
                 </li>
               ))}
             </ul>
           </section>
         ) : null}
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-          {word.examples.length > 0 ? (
-            <section>
-              <h2 className="text-[1.35rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">
-                Примеры — {formatExampleCountRu(word.examples.length)}
-              </h2>
-              <ol className="mt-4 space-y-3">
-                {word.examples.map((example, index) => (
-                  <li
-                    key={example.id ?? index}
-                    className="content-surface-card flex items-start justify-between gap-3 rounded-[var(--radius-card-md)] bg-white px-5 py-4"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[1.35rem] font-medium leading-snug text-[#1b1b1b]">
-                        {example.hanzi}
-                      </p>
-                      {example.pinyin ? (
-                        <p className="mt-1.5 text-sm italic text-[#5a5a5a]">{example.pinyin}</p>
-                      ) : null}
-                      {example.translationRu ? (
-                        <p className="mt-2 text-[15px] leading-[1.55] text-[#3a3a3a]">
-                          {example.translationRu}
-                        </p>
-                      ) : null}
-                    </div>
-                    <AudioButton
-                      src={example.audioUrl}
-                      lazyRequest={
-                        example.id
-                          ? { ownerType: "example", ownerId: example.id }
-                          : undefined
-                      }
-                      ariaLabel="Прослушать пример"
-                      size="md"
-                      variant="primary"
-                      className="mt-1"
-                    />
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ) : null}
+        {word.examples.length > 0 || relatedGrammar.length > 0 ? (
+          <section className={w.cols}>
+            {word.examples.length > 0 ? (
+              <div>
+                <h2>Примеры — {formatExampleCountRu(word.examples.length)}</h2>
+                <ol className={w.examples}>
+                  {word.examples.map((example, index) => (
+                    <li key={example.id ?? index}>
+                      <AudioButton
+                        src={example.audioUrl}
+                        lazyRequest={
+                          example.id ? { ownerType: "example", ownerId: example.id } : undefined
+                        }
+                        ariaLabel="Прослушать пример"
+                        size="md"
+                        variant="primary"
+                      />
+                      <div>
+                        <b>{example.hanzi}</b>
+                        {example.pinyin ? <p>{example.pinyin}</p> : null}
+                        {example.translationRu ? <p>{example.translationRu}</p> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
 
-          {relatedGrammar.length > 0 ? (
-            <section>
-              <h2 className="text-[1.35rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">
-                Связанные правила
-              </h2>
-              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
-                {relatedGrammar.map((article) => (
-                  <li key={article.id}>
-                    <Link
-                      href={`/grammar/${article.slug}`}
-                      className="text-base font-medium leading-tight text-[var(--foreground)] underline! decoration-[var(--line)] underline-offset-4 hover:decoration-current"
-                    >
-                      {article.title}
-                    </Link>
-                    {article.summary ? (
-                      <p className="mt-2 text-sm leading-[1.5] text-[#4b4b4b]">{article.summary}</p>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
+            {relatedGrammar.length > 0 ? (
+              <div>
+                <h2>Связанные правила</h2>
+                <ul className={w.rules}>
+                  {relatedGrammar.map((article) => (
+                    <li key={article.id}>
+                      <Link href={`/grammar/${article.slug}`} className="cs-link">
+                        {article.title}
+                      </Link>
+                      {article.summary ? <p>{article.summary}</p> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
-        <aside className="mt-12">
-          <div className="card-block card-block-lg card-ink">
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-white">
-              Учите это слово в платформе
-            </h2>
-            <p className="mt-3 text-base leading-7 text-white/85">
+        <section className={`cs-block ${w.practice}`}>
+          <div>
+            <h2>Учите это слово в платформе</h2>
+            <p>
               Сохраняйте слова в карточки, повторяйте их по SRS, тренируйте письмо и следите за личным прогрессом.
             </p>
-            <p className="mt-3 text-base leading-7 text-white/85">
+            <p>
               Хотите не только переводить, но и говорить? Посмотрите{" "}
-              <Link href="/courses" prefetch={false} className="text-white underline! underline-offset-4">
+              <Link href="/courses" prefetch={false} className="cs-link">
                 курсы китайского языка
               </Link>{" "}
               с преподавателем или проверьте себя в{" "}
-              <Link href="/chinese/hsk-test" prefetch={false} className="text-white underline! underline-offset-4">
+              <Link href="/chinese/hsk-test" prefetch={false} className="cs-link">
                 бесплатном тесте HSK
               </Link>
               .
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className={w.actions}>
               <a
                 href={platformLinks.vocabularyWord(word.slug)}
                 target="_blank"
@@ -367,7 +342,6 @@ export default async function WordDetailPage({ params }: Props) {
                 target="_blank"
                 rel="noreferrer"
                 className="btn-pill"
-                style={{ background: "rgba(255,255,255,0.15)", color: "#fff" }}
               >
                 Тренировать написание
               </a>
@@ -375,14 +349,16 @@ export default async function WordDetailPage({ params }: Props) {
                 <Link
                   href={`/dictionary/hsk/${hskVersionSlug(firstHsk.version)}/${firstHsk.level}`}
                   className="btn-pill"
-                  style={{ background: "rgba(255,255,255,0.15)", color: "#fff" }}
                 >
                   Назад к уровню
                 </Link>
               ) : null}
             </div>
           </div>
-        </aside>
+          <div className={w.hanzi} aria-hidden="true">
+            <span>{word.simplified}</span>
+          </div>
+        </section>
       </article>
     </main>
   );
