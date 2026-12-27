@@ -576,12 +576,13 @@ html[data-theme="dark"] .cs .cs-on {
 }
 
 .cs-team-ai {
-  --tc: var(--s-lime);
-  background: var(--s-violet);
+  background: var(--s-lilac);
 }
 
-.cs-team-ai svg {
-  height: 88%;
+.cs-team-ai video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cs-team h3 {

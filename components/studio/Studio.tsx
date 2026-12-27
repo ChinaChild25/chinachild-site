@@ -9,7 +9,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-conf
 import type { FaqItem } from "@/lib/site-data";
 import { glue } from "./glue";
 import { ICONS, type IconName } from "./icons";
-import Panda from "./Panda";
+import LoopVideo from "./LoopVideo";
 import { patternBackground, type PatternName } from "./patterns";
 import { STROKES, type StrokeName } from "./strokes";
 import type { LeadContext } from "./TrialButton";
@@ -171,7 +171,7 @@ export function Team({
       {helper ? (
         <li>
           <div className="cs-team-pic cs-team-ai">
-            <Panda />
+            <LoopVideo name="ai-helper" />
           </div>
           <div>
             <h3>{helper.title}</h3>
