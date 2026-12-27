@@ -9,9 +9,9 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site-conf
 import type { FaqItem } from "@/lib/site-data";
 import { glue } from "./glue";
 import { ICONS, type IconName } from "./icons";
+import Panda from "./Panda";
 import { patternBackground, type PatternName } from "./patterns";
 import { STROKES, type StrokeName } from "./strokes";
-import Tone from "./Tone";
 import type { LeadContext } from "./TrialButton";
 
 export { TrialButton } from "./TrialButton";
@@ -143,7 +143,7 @@ export function Team({
   helper,
 }: {
   people: readonly { slug: keyof typeof TEAM; text: ReactNode; title?: ReactNode }[];
-  /** Последней плиткой AI-ассистент: контур тона, который он слушает. */
+  /** Последней плиткой AI-ассистент. */
   helper?: { title: ReactNode; text: ReactNode };
 }) {
   return (
@@ -171,7 +171,7 @@ export function Team({
       {helper ? (
         <li>
           <div className="cs-team-pic cs-team-ai">
-            <Tone tone={2} />
+            <Panda />
           </div>
           <div>
             <h3>{helper.title}</h3>

@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Essay, Steps } from "@/components/studio/Blocks";
+import { Essay } from "@/components/studio/Blocks";
 import CourseStudio, { courseOfferContext } from "@/components/studio/CourseStudio";
 import { Laptop } from "@/components/studio/Devices";
+import { SideSteps } from "@/components/studio/Flow";
 import { MountainGame, Toy } from "@/components/studio/KidsParts";
 import { Hanzi, Icon, Team, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/kids.module.css";
@@ -76,66 +78,37 @@ const parentPoints = [
   },
 ] as const;
 
-// levels — насколько заполнен каждый из четырёх уровней HSK, в процентах.
+// fill — докуда закрашена строка: чем старше класс, тем дальше.
 const roadmap = [
   {
     stage: "1–2 класс",
     goal: "Мягкий старт: тоны на слух, пиньинь и первые фразы через игры",
     hsk: "Основа перед HSK 1",
     color: "#ffb9ae",
-    levels: [18, 0, 0, 0],
+    fill: "28%",
   },
   {
     stage: "3–4 класс",
     goal: "Базовые диалоги, первые иероглифы, 100–150 слов",
     hsk: "Движение к HSK 1",
     color: "#ff8a68",
-    levels: [62, 0, 0, 0],
+    fill: "28%",
   },
   {
     stage: "5–8 класс",
     goal: "Бытовые диалоги, чтение коротких текстов, 150–300 слов",
     hsk: "HSK 1–2",
     color: "#cdbeff",
-    levels: [100, 100, 0, 0],
+    fill: "77%",
   },
   {
     stage: "9–11 класс",
     goal: "Экзамены: аудирование, письменная речь и экзаменационные сценарии",
     hsk: "Ориентировочно HSK 2–4",
     color: "#d3f56b",
-    levels: [100, 100, 100, 100],
+    fill: "100%",
   },
 ];
-
-/** Сколько человек на уроке. Говорит тот, у кого реплика. */
-function Pupils({ count, phrase }: { count: number; phrase: string }) {
-  const speaker = Math.floor(count / 2);
-  // Реплика шире одного человека: одиночке оставляем место по бокам.
-  const side = count === 1 ? 24 : 0;
-  return (
-    <svg viewBox={`${-side} 0 ${count * 60 + side * 2} 150`} aria-hidden="true">
-      {Array.from({ length: count }, (_, index) => {
-        const x = index * 60 + 30;
-        return (
-          <g key={x} data-speaks={index === speaker}>
-            <circle cx={x} cy="72" r="19" />
-            <path d={`M${x - 27} 150v-22a27 27 0 0 1 54 0v22z`} />
-          </g>
-        );
-      })}
-      <g transform={`translate(${speaker * 60 - 120} 0)`}>
-        <path
-          data-speaks="true"
-          d="M108 0h84a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-34l-8 9-8-9h-34a12 12 0 0 1-12-12V12a12 12 0 0 1 12-12z"
-        />
-        <text x="150" y="29" textAnchor="middle" lang="zh">
-          {phrase}
-        </text>
-      </g>
-    </svg>
-  );
-}
 
 const steps = [
   {
@@ -257,7 +230,7 @@ export default function ChineseForKidsPage() {
         instructorSlug: "milena-karlova",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.kids}
-      tones={{ module: "blue", quotes: "orange", facts: "violet" }}
+      tones={{ module: "blue", facts: "violet", links: "orange" }}
       final={{
         title: "Пусть попробует",
         text: "60 минут онлайн: преподаватель оценит уровень ребёнка, покажет личный кабинет и формат занятий. Решение продолжать — за вами, без давления и автосписаний.",
@@ -336,19 +309,12 @@ export default function ChineseForKidsPage() {
         </div>
       </section>
 
-      <section className={s.classes}>
-        <div>
-          <h2>
-            Класс, уровень <span>и подготовка к ОГЭ и ЕГЭ</span>
-          </h2>
-          <p>
-            Сроки приблизительные, зависят от старта и регулярности занятий. ОГЭ и ЕГЭ по китайскому
-            проводятся по кодификатору ФИПИ и имеют собственную структуру. Соответствие уровням HSK
-            здесь&nbsp;— наш ориентир для планирования, а не официальная шкала.
-          </p>
-        </div>
+      <section className={`cs-block ${s.classes}`}>
+        <h2>
+          Класс, уровень <span>и подготовка к ОГЭ и ЕГЭ</span>
+        </h2>
         <table>
-          <thead className="cs-vh">
+          <thead>
             <tr>
               <th scope="col">Класс</th>
               <th scope="col">Что умеет ребёнок</th>
@@ -357,52 +323,65 @@ export default function ChineseForKidsPage() {
           </thead>
           <tbody>
             {roadmap.map((row) => (
-              <tr key={row.stage} style={{ "--c": row.color } as CSSProperties}>
+              <tr
+                key={row.stage}
+                data-fill={row.fill}
+                style={{ "--c": row.color, "--w": row.fill } as CSSProperties}
+              >
                 <th scope="row">{row.stage}</th>
                 <td>{row.goal}</td>
-                <td>
-                  <span aria-hidden="true">
-                    {row.levels.map((level, index) => (
-                      <i key={index} style={{ "--fill": `${level}%` } as CSSProperties}>
-                        {index + 1}
-                      </i>
-                    ))}
-                  </span>
-                  {row.hsk}
-                </td>
+                <td>{row.hsk}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p>
+          Сроки приблизительные, зависят от старта и регулярности занятий. ОГЭ и ЕГЭ по китайскому
+          проводятся по кодификатору ФИПИ и имеют собственную структуру. Соответствие уровням HSK
+          здесь&nbsp;— наш ориентир для планирования, а не официальная шкала.
+        </p>
       </section>
 
-      <Steps
-        title="Как устроены занятия для школьника"
-        items={steps}
-        shots={["hours", "lesson", "pocket", "tablet"]}
-        tone="blue"
-      />
+      <SideSteps items={steps} tone="orange">
+        <h2>Как устроены занятия для школьника</h2>
+        <Image
+          className={s.schoolgirl}
+          src="/studio/photo-detyam.webp"
+          alt="Девочка с рюкзаком идёт по площадке"
+          width={1300}
+          height={1353}
+          sizes="(max-width: 760px) 92vw, 620px"
+        />
+      </SideSteps>
 
       <section>
         <h2>Индивидуально или в мини-группе</h2>
         <div className={s.formats}>
           <div>
-            <Pupils count={1} phrase="我说！" />
             <h3>Индивидуально для школьника</h3>
-            <b>от {individual.priceLabel}</b>
-            <p>
-              {individual.lessonCount} занятий по {individual.lessonMinutes} минут за месяц. Свой
-              темп, расписание под школу. Автоматического списания нет.
-            </p>
+            <span aria-hidden="true">
+              1<small> на 1</small>
+            </span>
+            <div>
+              <b>от {individual.priceLabel}</b>
+              <p>
+                {individual.lessonCount} занятий по {individual.lessonMinutes} минут за месяц. Свой
+                темп, расписание под школу. Автоматического списания нет.
+              </p>
+            </div>
           </div>
           <div>
-            <Pupils count={5} phrase="大家好！" />
             <h3>Мини-группа до 5 человек</h3>
-            <b>{group.priceLabel}</b>
-            <p>
-              {group.lessonCount} занятий. Живой диалог со сверстниками и поддержка группы&nbsp;—
-              как с репетитором, но дешевле.
-            </p>
+            <span aria-hidden="true">
+              <small>до </small>5
+            </span>
+            <div>
+              <b>{group.priceLabel}</b>
+              <p>
+                {group.lessonCount} занятий. Живой диалог со сверстниками и поддержка группы&nbsp;—
+                как с репетитором, но дешевле.
+              </p>
+            </div>
           </div>
         </div>
         <div className={s.formatsNote}>

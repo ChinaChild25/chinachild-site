@@ -188,7 +188,7 @@ export default function BusinessChinesePage() {
         timeRequiredIso: "PT80H",
         instructorSlug: "anastasia-erina",
       }}
-      tones={{ quotes: "blue", facts: "violet" }}
+      tones={{ facts: "violet", links: "lime" }}
       final={{
         button: "Оставить заявку",
         title: "Получите коммерческое предложение для команды",

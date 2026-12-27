@@ -362,184 +362,167 @@
   }
 }
 
-/* Классы: заголовок стоит слева, пока справа проходят строки. */
+/* Классы строками на тёмно-зелёном: чем старше ребёнок, тем дальше закрашена строка. */
 .classes {
-  display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  gap: clamp(36px, 6vw, 100px);
-  align-items: start;
+  padding: var(--s-in) clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px);
+  background: var(--s-forest);
+  color: #fff;
 }
 
-.classes h2 span {
-  color: var(--s-note);
+.classes h2,
+.classes > p {
+  padding-inline: clamp(12px, 2.6vw, 40px);
 }
 
-.classes > div p {
-  max-width: 440px;
-  margin-top: 22px;
-  color: var(--s-note);
-  font-size: 16px;
-}
-
-@media (min-width: 1001px) and (min-height: 620px) {
-  .classes > div {
-    position: sticky;
-    top: 116px;
-  }
+:global(.cs) .classes h2 span,
+.classes thead th,
+.classes > p {
+  color: #a9bf9f;
 }
 
 .classes table {
-  position: relative;
   width: 100%;
-  border-collapse: collapse;
+  margin-top: clamp(28px, 3.4vw, 50px);
+  border-spacing: 0 8px;
+  border-collapse: separate;
 }
 
-.classes td,
-.classes th {
-  padding: clamp(24px, 2.6vw, 38px) clamp(16px, 2vw, 30px) clamp(24px, 2.6vw, 38px) 0;
-  border-bottom: 1px solid var(--s-line);
-  vertical-align: top;
+.classes th,
+.classes td {
+  padding: clamp(20px, 1.9vw, 28px) clamp(14px, 2.6vw, 40px);
+  font-weight: 400;
   text-align: left;
 }
 
-.classes tbody tr:first-child > * {
-  padding-top: 0;
-}
-
-.classes tbody tr:last-child > * {
-  border-bottom: 0;
+.classes thead th {
+  padding-block: 0 4px;
+  font-size: 16px;
 }
 
 .classes tbody th {
-  font-size: clamp(24px, 2.2vw, 33px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  width: 28%;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 
-.classes td:last-child {
-  width: 226px;
-  padding-right: 0;
-  color: var(--s-sub);
-  font-size: 16px;
+.classes tr > :last-child {
+  text-align: right;
   white-space: nowrap;
 }
 
-/* Четыре уровня HSK: заполнено столько, до скольких дойдёт ребёнок. */
-.classes td span {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
+.classes tbody tr {
+  background: linear-gradient(90deg, var(--c) var(--w), rgb(255 255 255 / 0.09) 0);
+  clip-path: inset(0 round 20px);
 }
 
-.classes td i {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  background: linear-gradient(90deg, var(--c) var(--fill), var(--s-soft) 0);
+/* Текст темнеет там, где под ним светлая заливка. */
+.classes tbody th,
+.classes tr[data-fill="77%"] td:nth-child(2),
+.classes tr[data-fill="100%"] td {
   color: #1f1f1f;
-  font-size: 20px;
-  font-style: normal;
 }
 
-:global(html[data-theme="dark"]) .classes td i[style*=" 0%"],
-:global(html[data-theme="dark"]) .classes td i[style*=":0%"] {
-  color: var(--s-note);
+.classes > p {
+  max-width: 860px;
+  padding-block: 18px 14px;
+  font-size: 16px;
 }
 
-/* Форматы: ученики стоят на одной черте, под ней цена. */
+/* Девочка с рюкзаком рядом с шагами. */
+:global(.cs) .schoolgirl {
+  width: 100%;
+  height: clamp(420px, 37vw, 540px);
+  margin-top: clamp(28px, 2.8vw, 42px);
+  border-radius: var(--s-r);
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* Форматы: один ученик в круге, группа в вытянутом овале. */
 .formats {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  margin-top: clamp(36px, 4vw, 60px);
+  grid-template-columns: 1fr 1.48fr;
+  gap: 12px;
+  margin-top: clamp(32px, 3.4vw, 52px);
 }
 
 .formats > div {
-  --p1: var(--s-orange);
-  --p2: var(--s-pink);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 1;
+  padding-inline: 13%;
+  border-radius: 50%;
+  background: var(--s-pink);
+  color: #1f1f1f;
+  text-align: center;
 }
 
 .formats > div + div {
-  --p1: var(--s-violet);
-  --p2: var(--s-lilac);
-  padding-left: clamp(24px, 4vw, 64px);
+  grid-template-columns: auto 1fr;
+  gap: 0 clamp(20px, 3vw, 48px);
+  align-items: center;
+  justify-items: start;
+  aspect-ratio: auto;
+  padding-inline: clamp(60px, 7vw, 116px);
+  border-radius: 999px;
+  background: var(--s-violet);
+  color: #fff;
+  text-align: left;
 }
 
-.formats svg {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: clamp(170px, 23vw, 350px);
-  overflow: visible;
-  fill: var(--p2);
+.formats > div + div h3 {
+  grid-column: 2;
+  align-self: end;
 }
 
-.formats svg [data-speaks="true"] {
-  fill: var(--p1);
+.formats > div > span {
+  margin: 6px 0 4px;
+  font-size: clamp(150px, 15.4vw, 236px);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
 }
 
-.formats svg text {
-  fill: #fff;
-  font-size: 23px;
+.formats > div + div > span {
+  grid-row: 1 / 3;
+  grid-column: 1;
 }
 
-.formats > div:first-child svg text {
-  fill: #1f1f1f;
+.formats small {
+  font-size: 0.3em;
+  letter-spacing: -0.04em;
 }
 
-.formats h3 {
-  position: relative;
-  padding-top: 26px;
-}
-
-/* Черта под ногами: одна на оба формата. */
-.formats h3::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: var(--s-fg);
-}
-
-.formats > div + div h3::before {
-  left: calc(clamp(24px, 4vw, 64px) * -1);
+.formats > div > div {
+  margin-top: 14px;
 }
 
 .formats b {
-  display: block;
-  margin-top: 14px;
-  font-size: clamp(36px, 4vw, 62px);
+  font-size: clamp(34px, 3.4vw, 50px);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 
 .formats p {
-  max-width: 480px;
-  margin-top: 16px;
-  color: var(--s-sub);
+  margin-top: 12px;
 }
 
 .formatsNote {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  margin-top: 40px;
+  grid-template-columns: 1fr 1.48fr;
+  gap: 14px 12px;
+  margin-top: 28px;
   color: var(--s-note);
   font-size: 16px;
 }
 
 .formatsNote p {
   max-width: 560px;
-  padding-right: 24px;
-}
-
-.formatsNote p + p {
-  padding: 0 0 0 clamp(24px, 4vw, 64px);
+  padding-inline: 12px 24px;
 }
 
 @media (max-width: 1100px) {
@@ -580,10 +563,6 @@
     align-self: center;
     width: 100%;
     margin: 0;
-  }
-
-  .classes {
-    grid-template-columns: 1fr;
   }
 
   .scene > div {
@@ -688,46 +667,64 @@
     justify-self: end;
   }
 
+  .classes {
+    padding: 26px 10px 10px;
+  }
+
+  .classes thead {
+    display: none;
+  }
+
   .classes table,
-  .classes tbody,
-  .classes tr,
-  .classes td,
-  .classes tbody th {
-    display: block;
+  .classes tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  /* На телефоне закрашена вся строка: текст стоит столбиком и не попадает на границу цвета. */
+  .classes tbody tr {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--c);
+    clip-path: none;
+    color: #1f1f1f;
+  }
+
+  .classes tbody tr > * {
     width: auto;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
   }
 
-  .classes tr {
-    padding-block: 26px;
-    border-bottom: 1px solid var(--s-line);
+  .classes td:last-child {
+    font-weight: 500;
   }
 
-  .classes tr:last-child {
-    border-bottom: 0;
-  }
-
-  .classes td,
-  .classes tbody th {
-    padding: 0 0 14px !important;
-    border: 0;
+  :global(.cs) .schoolgirl {
+    height: 400px;
   }
 
   .formats,
   .formatsNote {
     grid-template-columns: 1fr;
-    gap: 56px;
   }
 
-  .formats > div + div,
-  .formatsNote p + p {
-    padding-left: 0;
+  .formats > div,
+  .formats > div + div {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    aspect-ratio: auto;
+    padding: 72px 34px;
+    border-radius: 190px;
+    text-align: center;
   }
 
-  .formats > div + div h3::before {
-    left: 0;
-  }
-
-  .formatsNote {
-    gap: 14px;
+  .formats > div + div h3,
+  .formats > div + div > span {
+    grid-row: auto;
+    grid-column: 1;
   }
 }

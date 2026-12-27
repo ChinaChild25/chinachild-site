@@ -152,7 +152,7 @@ export default function ChineseForAdultsPage() {
         instructorSlug: "anastasia-ponomareva",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.adults}
-      tones={{ module: "violet", quotes: "orange", facts: "lime" }}
+      tones={{ module: "violet", facts: "lime", links: "violet" }}
       final={{
         title: "Начните с первого тона",
         text: "60 минут с преподавателем онлайн: проверим фонетику, обсудим цель и покажем личный кабинет. Никаких автосписаний и подписок — продолжать или нет, решаете вы.",

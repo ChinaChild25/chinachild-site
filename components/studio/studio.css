@@ -560,14 +560,11 @@ html[data-theme="dark"] .cs .cs-on {
 
 .cs-team-ai {
   --tc: var(--s-lime);
-  --tw: 6;
-  align-items: center;
   background: var(--s-violet);
-  color: #fff;
 }
 
 .cs-team-ai svg {
-  width: 62%;
+  height: 88%;
 }
 
 .cs-team h3 {
@@ -695,6 +692,15 @@ html[data-theme="dark"] .cs .cs-on {
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
+}
+
+/* Отзывы с главной: поля по бокам и сверху уже даёт страница. */
+.cs > #otzyvy {
+  padding-block: 0;
+}
+
+.cs > #otzyvy > .page-shell-wide {
+  width: 100%;
 }
 
 /* --- Рисунки -------------------------------------------------------------- */

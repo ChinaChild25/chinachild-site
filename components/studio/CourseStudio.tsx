@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import EducationOfferTracker from "@/components/analytics/EducationOfferTracker";
+import ReviewsSection, { REVIEWS_FACTS } from "@/components/sections/ReviewsSection";
 import JsonLd from "@/components/seo/JsonLd";
 import type { EducationOfferAnalyticsContext } from "@/lib/analytics";
 import { INDIVIDUAL_MODULE_TERMS, type IndividualCourseModule } from "@/lib/course-modules";
 import { createCourseSchema, createIndividualModuleSchema, createReviewNode } from "@/lib/schema";
 import { getReviewsForCourse, type Course, type FaqItem } from "@/lib/site-data";
-import { ModulePlan, Quotes } from "./Blocks";
+import { ModulePlan } from "./Blocks";
 import Brief from "./Brief";
+import { LinkLine } from "./Flow";
 import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "./Studio";
 import type { PatternName } from "./patterns";
 import type { ToneName } from "./tones";
@@ -35,7 +36,7 @@ type CourseStudioProps = {
   schemaCourse: Course;
   individualModule?: IndividualCourseModule;
   /** Цвета общих блоков, чтобы они не спорили с соседями на своей странице. */
-  tones: { module?: ToneName; quotes: ToneName; facts: ToneName };
+  tones: { module?: ToneName; facts: ToneName; links: ToneName };
   final: {
     title: string;
     text: string;
@@ -100,7 +101,7 @@ export default function CourseStudio({
 
       {individualModule ? <ModulePlan module={individualModule} tone={tones.module ?? "violet"} /> : null}
 
-      <Quotes title="Что говорят выпускники курса" items={reviews} tone={tones.quotes} />
+      <ReviewsSection note={REVIEWS_FACTS} />
 
       <Brief
         id="course-facts-title"
@@ -125,22 +126,11 @@ export default function CourseStudio({
         offerContext={offerContext}
       />
 
-      <RelatedLinks links={[...related, { title: "Цены и пакеты", href: "/price" }]} />
+      <LinkLine
+        title="Также может пригодиться"
+        links={[...related, { title: "Цены и пакеты", href: "/price" }]}
+        tone={tones.links}
+      />
     </StudioPage>
-  );
-}
-
-export function RelatedLinks({ links }: { links: { title: string; href: string }[] }) {
-  return (
-    <section className="cs-related">
-      <h2>Также может пригодиться</h2>
-      <ul>
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.title}</Link>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
