@@ -230,7 +230,7 @@ export default function ChineseForKidsPage() {
         instructorSlug: "milena-karlova",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.kids}
-      tones={{ module: "blue", facts: "violet", links: "orange" }}
+      tones={{ module: "blue", facts: "violet" }}
       final={{
         title: "Пусть попробует",
         text: "60 минут онлайн: преподаватель оценит уровень ребёнка, покажет личный кабинет и формат занятий. Решение продолжать — за вами, без давления и автосписаний.",

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Deck from "./Deck";
-import { LinkLine } from "./Flow";
 import { glue } from "./glue";
 import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
@@ -85,27 +84,5 @@ export function Articles({ title, posts }: { title: string; posts: readonly Arti
         </details>
       ) : null}
     </section>
-  );
-}
-
-/** Слова глоссария строкой ссылок. */
-export function Terms({
-  title,
-  text,
-  terms,
-  tone,
-}: {
-  title: string;
-  text?: string;
-  terms: readonly { slug: string; term: string }[];
-  tone: ToneName;
-}) {
-  return (
-    <LinkLine
-      title={title}
-      text={text}
-      links={terms.map((term) => ({ title: term.term, href: `/glossary/${term.slug}` }))}
-      tone={tone}
-    />
   );
 }

@@ -319,10 +319,7 @@ export default async function CityLandingPage({ params }: CityPageProps) {
         palette={look.prices}
       />
 
-      <Program
-        title="Чему вы научитесь на курсе китайского"
-        route={{ background: look.prices === "lime" ? "var(--s-lilac)" : "var(--s-lime)" }}
-      />
+      <Program title="Чему вы научитесь на курсе китайского" speaking />
 
       <section id="prepodavateli">
         <div className="cs-head">

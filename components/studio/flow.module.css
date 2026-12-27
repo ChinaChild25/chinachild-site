@@ -208,45 +208,6 @@
   }
 }
 
-/* --- Маршрут на плите --- */
-.route {
-  padding: clamp(24px, 3.2vw, 48px);
-}
-
-.route > div {
-  max-width: 820px;
-}
-
-.route > div p {
-  margin-top: 16px;
-}
-
-.route ol {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px clamp(24px, 2.8vw, 44px);
-  margin-top: clamp(40px, 5vw, 76px);
-}
-
-.route b {
-  display: block;
-  margin-bottom: 20px;
-  font-size: clamp(64px, 6.6vw, 104px);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-}
-
-.route li p {
-  margin-top: 12px;
-  font-size: 16px;
-}
-
-.route[data-dark] {
-  color: #fff;
-}
-
-/* --- Ссылки строкой --- */
 /* --- Ступени с иероглифами --- */
 :global(.cs) .stairs h2 {
   max-width: min(48%, 620px);
@@ -339,65 +300,6 @@
   margin-top: 20px;
 }
 
-.links {
-  --t-ink: var(--t-strong);
-}
-
-:global(html[data-theme="dark"]) .links {
-  --t-ink: var(--t-pale);
-}
-
-.links h2,
-.links ul,
-.links li {
-  display: inline;
-}
-
-.links h2,
-.links ul {
-  font-size: clamp(25px, 2.7vw, 40px);
-  line-height: 1.24;
-  letter-spacing: -0.035em;
-}
-
-:global(.cs) .links h2 {
-  font-size: clamp(25px, 2.7vw, 40px);
-  line-height: 1.24;
-}
-
-.links h2::after {
-  content: ": ";
-}
-
-.links h2:has(+ p)::after {
-  content: none;
-}
-
-.links li:not(:last-child)::after {
-  content: ", ";
-  color: var(--t-ink);
-}
-
-.links a {
-  color: var(--t-ink);
-  text-decoration: underline transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.16em;
-  transition: text-decoration-color 0.18s;
-}
-
-.links > p {
-  max-width: 620px;
-  margin: 12px 0 20px;
-  color: var(--s-note);
-}
-
-@media (hover: hover) {
-  .links a:hover {
-    text-decoration-color: currentColor;
-  }
-}
-
 @media (max-width: 1100px) {
   :global(.cs) .stairs h2 {
     max-width: none;
@@ -413,10 +315,6 @@
   }
 
   .night ol,
-  .route ol {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 48px;
-  }
 
   .ladder li {
     width: calc(100% - (var(--count) - 1 - var(--n)) * 5%);
@@ -468,10 +366,6 @@
   }
 
   .night ol,
-  .route ol {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
 
   .night li {
     padding-right: 0;
@@ -537,18 +431,4 @@
     padding: 24px 20px;
   }
 
-  .route {
-    padding: 26px 22px 30px;
-  }
-
-  .route li {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-  }
-
-  .route b {
-    grid-row: 1 / span 2;
-    margin: 0;
-    font-size: 56px;
-  }
 }

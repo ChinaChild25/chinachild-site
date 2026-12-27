@@ -151,7 +151,7 @@ export default function HskPreparationPage() {
         instructorSlug: "anastasia-erina",
       }}
       individualModule={INDIVIDUAL_COURSE_MODULES.hsk}
-      tones={{ module: "orange", facts: "lime", links: "blue" }}
+      tones={{ module: "orange", facts: "lime" }}
       final={{
         title: "Узнайте свой уровень",
         text: "60 минут с преподавателем онлайн: определим уровень, обсудим целевой балл и дату экзамена, покажем личный кабинет и тренажёры. Без обязательств.",

@@ -8,7 +8,7 @@ import { createCourseSchema, createIndividualModuleSchema, createReviewNode } fr
 import { getReviewsForCourse, type Course, type FaqItem } from "@/lib/site-data";
 import { ModulePlan } from "./Blocks";
 import Brief from "./Brief";
-import { LinkLine } from "./Flow";
+import { RelatedTiles } from "./Related";
 import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "./Studio";
 import type { PatternName } from "./patterns";
 import type { ToneName } from "./tones";
@@ -36,7 +36,7 @@ type CourseStudioProps = {
   schemaCourse: Course;
   individualModule?: IndividualCourseModule;
   /** Цвета общих блоков, чтобы они не спорили с соседями на своей странице. */
-  tones: { module?: ToneName; facts: ToneName; links: ToneName };
+  tones: { module?: ToneName; facts: ToneName };
   final: {
     title: string;
     text: string;
@@ -126,10 +126,9 @@ export default function CourseStudio({
         offerContext={offerContext}
       />
 
-      <LinkLine
+      <RelatedTiles
         title="Также может пригодиться"
         links={[...related, { title: "Цены и пакеты", href: "/price" }]}
-        tone={tones.links}
       />
     </StudioPage>
   );

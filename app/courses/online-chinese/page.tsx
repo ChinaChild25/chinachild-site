@@ -201,7 +201,7 @@ export default function OnlineChinesePage() {
         timeRequiredIso: "PT80H",
         instructorSlug: "anastasia-ponomareva",
       }}
-      tones={{ facts: "blue", links: "orange" }}
+      tones={{ facts: "blue" }}
       final={{
         title: "Начните с бесплатного урока",
         text: "60 минут с преподавателем онлайн: проверим уровень, обсудим цель и покажем платформу. Поможем выбрать формат — самостоятельно, в группе или индивидуально.",

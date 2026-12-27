@@ -6,7 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Essay } from "@/components/studio/Blocks";
 import { RubricArticles } from "@/components/studio/Blog";
 import { HubHead } from "@/components/studio/Library";
-import { Terms } from "@/components/studio/Reading";
+import { Terms } from "@/components/studio/Related";
 import { getAllPosts } from "@/lib/blog";
 import { BLOG_HUBS, getHubBySlug, isPostInHub } from "@/lib/blog-hubs";
 import { getAllGlossaryTerms } from "@/lib/glossary";

@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { Essay } from "@/components/studio/Blocks";
 import { Phrases } from "@/components/studio/ExamParts";
-import { BigPair, LinkLine } from "@/components/studio/Flow";
+import { BigPair } from "@/components/studio/Flow";
+import { RelatedTiles } from "@/components/studio/Related";
 import { StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/exam.module.css";
 import type { PatternName } from "@/components/studio/patterns";
@@ -432,7 +433,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
         />
       </section>
 
-      <LinkLine
+      <RelatedTiles
         title="Другие уровни HSK"
         links={[
           ...hskLevels
@@ -440,7 +441,6 @@ export default async function HskLevelPage({ params }: HskPageProps) {
             .map((item) => ({ title: `HSK ${item.level}`, href: `/hsk/${item.slug}` })),
           { title: "Экзамен HSK", href: "/learn/hsk" },
         ]}
-        tone={look.use}
       />
     </StudioPage>
   );
