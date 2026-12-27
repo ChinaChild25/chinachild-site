@@ -345,7 +345,10 @@
   }
 
   :global(.cs) .topics,
-  :global(.cs) .advice,
+  :global(.cs) .advice {
+    grid-template-columns: 1fr;
+  }
+
   :global(.cs) .timeline {
     flex-direction: column;
   }
