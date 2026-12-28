@@ -145,9 +145,12 @@ async function main(): Promise<void> {
   }
 
   if (command === "visits") {
-    const { filename, history, dates, metrika } = await collectSiteVisits(config);
+    const { filename, history, dates, lateServers, metrika } = await collectSiteVisits(config);
     console.log(formatSiteVisits(history, dates, metrika));
     console.log(`\nStored ${dates.length} complete days in ${filename}`);
+    for (const address of lateServers) {
+      console.warn(`Nightly count on ${address} is not running: check chinachild-site-visits.timer (site-visits-install.sh)`);
+    }
     return;
   }
 

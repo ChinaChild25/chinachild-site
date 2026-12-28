@@ -1,18 +1,24 @@
-"""Counts visits from the site's Nginx access log. Runs on a web server over SSH (see site-visits.mts).
+"""Counts visits from the site's Nginx access log. Runs on a web server: over SSH (see site-visits.mts) and
+every night by a timer (site-visits-install.sh), because the log itself lives only about five days.
 
-Prints totals only: addresses and browser strings are compared in memory and never leave the server.
+Prints totals only: addresses and browser strings are compared in memory, never stored and never leave the server.
 Arguments: --skip=IP,IP (the servers' own addresses), then optional log files (tests); without files the
-log of the running site proxy container is read.
+log of the running site proxy container is read. With --save the days this log covers from midnight to midnight,
+Moscow time, are added to the saved totals (--saved=FILE) instead of printing them; without it the saved totals
+are printed next to the counted ones.
 """
 import collections
 import datetime as dt
 import glob
 import json
+import os
 import re
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+SAVED = '/var/lib/chinachild-site-visits/days.json'
+SAVED_DAYS = 400
 MOSCOW = dt.timezone(dt.timedelta(hours=3))
 VISIT_GAP_SECONDS = 1800  # the same pause that starts a new visit in Metrika
 LINE = re.compile(r'^(\S+) - \S+ \[([^\]]+)\] "(\S+) (\S+) [^"]*" (\d+) \d+ "([^"]*)" "([^"]*)"')
@@ -46,12 +52,45 @@ def source(uri, referrer):
     return 'returned' if host == 'chinachild.ru' or host.endswith('.chinachild.ru') else 'otherSites'
 
 
+def moscow_day(timestamp):
+    return dt.datetime.fromtimestamp(timestamp, MOSCOW).date()
+
+
+def read_saved(path):
+    try:
+        with open(path, encoding='utf8') as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {}
+
+
+def save(path, first, last, days):
+    """Adds the whole days between the log's first and last line; a day without a single visit is saved as zero."""
+    saved = read_saved(path)
+    day = moscow_day(first) + dt.timedelta(days=1)
+    added = []
+    while day < moscow_day(last):
+        added.append(day.isoformat())
+        saved[added[-1]] = days[added[-1]]
+        day += dt.timedelta(days=1)
+    with open(path + '.new', 'w', encoding='utf8') as file:
+        json.dump(dict(sorted(saved.items())[-SAVED_DAYS:]), file, ensure_ascii=False)
+    os.replace(path + '.new', path)
+    print(f'site visits: {len(added)} whole days in the log ({added[0]} to {added[-1]}), {len(saved)} saved' if added
+          else f'site visits: no whole day in the log, {len(saved)} saved')
+
+
 def main():
     skip = set()
     files = []
+    saved, saving = SAVED, False
     for argument in sys.argv[1:]:
         if argument.startswith('--skip='):
             skip.update(argument[7:].split(','))
+        elif argument.startswith('--saved='):
+            saved = argument[8:]
+        elif argument == '--save':
+            saving = True
         else:
             files.append(argument)
     first = last = None
@@ -87,14 +126,19 @@ def main():
                 visit['script'] = visit['script'] or script
     days = collections.defaultdict(lambda: {'visits': 0, 'unconfirmed': 0, 'sources': collections.Counter(), 'landings': collections.Counter()})
     for visit in visits:
-        day = days[dt.datetime.fromtimestamp(visit['start'], MOSCOW).date().isoformat()]
+        day = days[moscow_day(visit['start']).isoformat()]
         if not visit['script']:  # the page's scripts were never requested: almost always a robot posing as a browser
             day['unconfirmed'] += 1
             continue
         day['visits'] += 1
         day['sources'][visit['source']] += 1
         day['landings'][visit['page'] + ' ' + visit['source']] += 1
-    print(json.dumps({'first': first, 'last': last, 'days': days}, ensure_ascii=False))
+    if saving:
+        if first is None:
+            sys.exit('site visits: the access log is empty')
+        save(saved, first, last, days)
+    else:
+        print(json.dumps({'first': first, 'last': last, 'days': days, 'saved': read_saved(saved)}, ensure_ascii=False))
 
 
 main()
