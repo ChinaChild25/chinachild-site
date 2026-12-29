@@ -1,3 +1,4 @@
+import { BlogArt } from "@/components/content/BlogArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
@@ -203,6 +204,7 @@ export default async function LearnBeginnersHub() {
             {ROADMAP.map((item, index) => (
               <li key={item.href}>
                 <b className={s.number}>{index + 1}</b>
+                {item.href.startsWith("/blog/") && <BlogArt slug={item.href.slice(6)} />}
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <Link href={item.href} className="cs-btn cs-btn-s" style={{ marginTop: 20 }}>

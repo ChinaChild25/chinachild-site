@@ -1,3 +1,4 @@
+import { BlogArt } from "@/components/content/BlogArt";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -257,6 +258,7 @@ export default function MethodologyPage() {
             title: (
               <Link href="/blog/ai-trainer-chinese-pronunciation" className="cs-go">
                 AI-ассистент
+                <BlogArt slug="ai-trainer-chinese-pronunciation" />
               </Link>
             ),
             text: "Не заменяет преподавателя, а держит ритм между уроками: напоминает слабые слова, слушает произношение и поднимает нужные задания.",
@@ -345,7 +347,10 @@ export default function MethodologyPage() {
       >
         <p className="cs-chips">
           <Link href="/results">Результаты учеников</Link>
-          <Link href="/blog/online-platform-video-calls-chat">О платформе</Link>
+          <Link href="/blog/online-platform-video-calls-chat">
+            <BlogArt slug="online-platform-video-calls-chat" />
+            О платформе
+          </Link>
         </p>
       </StudioFinal>
     </StudioPage>

@@ -1,7 +1,6 @@
 /* Справочные страницы: блог, глоссарий, словарь, грамматика. Списки лежат
    прямо на фоне страницы, цвет живёт в знаках и полосах. */
 
-.posts,
 .index ul,
 .bars,
 .rules {
@@ -10,60 +9,14 @@
   list-style: none;
 }
 
-/* --- Статьи --- */
-.posts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(36px, 3.6vw, 56px) clamp(28px, 4.4vw, 72px);
-}
-
-.posts li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: clamp(16px, 1.7vw, 26px);
-  align-items: start;
-}
-
-.posts li > b {
-  display: grid;
-  place-items: center;
-  width: clamp(84px, 8vw, 124px);
-  aspect-ratio: 1;
-  border-radius: 24px;
-  background: var(--t-pale);
-  color: var(--t-strong);
-  font-size: clamp(48px, 4.7vw, 72px);
-  line-height: 1;
-  transition:
-    background-color var(--s-t),
-    color var(--s-t);
-}
-
-:global(.cs) .posts h2,
-:global(.cs) .posts h3 {
-  font-size: clamp(20px, 1.6vw, 24px);
-  line-height: 1.2;
-}
-
 /* Китайские слова не рвутся посередине. */
-:global(.cs) .posts h2,
-:global(.cs) .posts h3,
 :global(.cs) .index h2,
 :global(.cs) .rules h3,
-.posts p,
 .index p,
 .rules p {
   word-break: keep-all;
 }
 
-.posts p {
-  max-width: 560px;
-  margin-top: 8px;
-  font-size: 16px;
-  color: var(--s-sub);
-}
-
-.posts small,
 .labels {
   display: flex;
   flex-wrap: wrap;
@@ -73,45 +26,9 @@
   color: var(--s-note);
 }
 
-/* --- Начало раздела блога --- */
-.hub {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  overflow: hidden;
-  border-radius: var(--s-r);
-  background: var(--t-soft);
-  color: #1f1f1f;
-}
-
-.hub > div {
-  align-self: center;
-  max-width: 860px;
-  padding: clamp(32px, 4vw, 60px) var(--s-in);
-}
-
-.hub > div > p {
-  margin-top: 22px;
-  font-size: clamp(17px, 1.3vw, 19px);
-}
-
-.hub > b {
-  display: grid;
-  place-items: center;
-  min-height: clamp(300px, 27vw, 400px);
-  background: var(--t-strong);
-  color: var(--t-pale);
-  font-size: clamp(170px, 18vw, 270px);
-  line-height: 1;
-}
-
 @media (hover: hover) {
   .signed li:hover b {
     scale: 1.08;
-  }
-
-  .posts li:hover > b {
-    background: var(--t-strong);
-    color: var(--t-on);
   }
 }
 
@@ -204,11 +121,14 @@
 }
 
 .barText strong {
-  padding-right: 34px;
   font-size: clamp(18px, 1.4vw, 20px);
   font-weight: 400;
   letter-spacing: -0.03em;
   color: var(--s-fg);
+}
+
+.bars .barText strong::before {
+  content: none;
 }
 
 @media (hover: hover) {
@@ -300,6 +220,14 @@
   line-height: 1.2;
 }
 
+.rules li h3 {
+  padding-right: 0;
+}
+
+.rules li :global(.cs-go)::before {
+  content: none;
+}
+
 .rules p {
   margin-top: 8px;
   font-size: 16px;
@@ -384,7 +312,6 @@
 }
 
 @media (max-width: 1000px) {
-  .posts,
   .bigSigns {
     grid-template-columns: 1fr;
   }
@@ -419,38 +346,6 @@
 
   .bigSigns b {
     font-size: 76px;
-  }
-
-  .posts {
-    gap: 34px;
-  }
-
-  .posts li > b {
-    width: 72px;
-    border-radius: 18px;
-    font-size: 40px;
-  }
-
-  /* Рубрику на телефоне показывает знак, поэтому строка помещается целиком. */
-  .posts li:not(:first-child) small span:first-child {
-    display: none;
-  }
-
-  .posts li:not(:first-child) p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-
-  .hub {
-    grid-template-columns: 1fr;
-  }
-
-  .hub > b {
-    order: -1;
-    min-height: 200px;
-    font-size: 36vw;
   }
 
   .index > div {

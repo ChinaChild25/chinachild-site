@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
+import Field from "@/components/forms/Field";
 import type { GrammarTagGroup } from "@/lib/content/types";
 
 type Props = {
@@ -18,6 +19,7 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [query, setQuery] = useState(initialQuery);
   const containerRef = useRef<HTMLDivElement>(null);
+  const searchInputId = useId();
 
   const selectedTags = new Set((searchParams.get("tags") ?? "").split(",").filter(Boolean));
 
@@ -85,7 +87,7 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
   return (
     <div ref={containerRef} className="grammar-filter-bar mx-auto flex w-full max-w-2xl flex-col items-center">
       <form
-        className="flex w-full items-center gap-2 rounded-[var(--radius-input)] bg-[#f5f5f6] px-5 py-3 transition-colors focus-within:bg-[#ebeaed]"
+        className="lead-fields flex w-full items-center gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           submitQuery(query);
@@ -93,15 +95,20 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
         role="search"
         aria-label="Поиск по правилам грамматики"
       >
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Ищи правило, тему или конструкцию"
-          aria-label="Запрос поиска"
-          className="w-full border-0 bg-transparent text-sm outline-none placeholder:text-[#9a9a9a]"
-        />
-        <button type="submit" className="btn-pill btn-pill-compact btn-ink">
+        <div className="compact-search-field min-w-0 flex-1">
+          <Field id={searchInputId} label="Поиск">
+            <input
+              id={searchInputId}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Ищи правило, тему или конструкцию"
+              aria-label="Запрос поиска"
+              className="lead-input"
+            />
+          </Field>
+        </div>
+        <button type="submit" className="btn-pill btn-ink">
           Найти
         </button>
       </form>
@@ -120,7 +127,7 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
         {(selectedTags.size > 0 || (searchParams.get("q") ?? "").length > 0) && (
           <button
             type="button"
-            className="btn-pill btn-pill-compact btn-ghost"
+            className="btn-pill btn-ghost"
             onClick={resetAll}
             aria-label="Сбросить фильтры"
           >
@@ -128,7 +135,7 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
           </button>
         )}
         {pending ? (
-          <span className="text-xs text-[#9a9a9a]" aria-live="polite">
+          <span className="text-sm text-[#9a9a9a]" aria-live="polite">
             Обновляем…
           </span>
         ) : null}
@@ -184,7 +191,7 @@ function FilterDropdown({
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={onToggle}
-        className={`btn-pill btn-pill-compact ${selectedInGroup > 0 ? "btn-ink" : "btn-white"}`}
+        className={`btn-pill ${selectedInGroup > 0 ? "btn-ink" : "btn-white"}`}
       >
         {group.label}
         {selectedInGroup > 0 ? (

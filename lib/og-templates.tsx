@@ -1,3 +1,4 @@
+import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -41,7 +42,7 @@ function getLogoDataUrl() {
   logoDataUrl ??=
     "data:image/svg+xml;utf8," +
     encodeURIComponent(
-      readFileSync(path.join(process.cwd(), "public", "brand", "logo.svg"), "utf8"),
+      readFileSync(path.join(process.cwd(), "public", "brand", "chinachild-mark.svg"), "utf8"),
     );
 
   return logoDataUrl;
@@ -85,21 +86,14 @@ export function getOgImageOptions(size: { width: number; height: number } = OG_S
   };
 }
 
-export const Logo = (): ReactElement => (
-  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-    <img
-      src={getLogoDataUrl()}
-      alt=""
-      width={56}
-      height={56}
-      style={{
-        width: 56,
-        height: 56,
-      }}
-    />
-    <div style={{ fontSize: 28, fontWeight: 600 }}>ChinaChild</div>
-  </div>
-);
+export function Logo({ size = 56 }: { size?: number }): ReactElement {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: size * 0.3 }}>
+      <img src={getLogoDataUrl()} alt="" width={size} height={size} />
+      <ChinaChildWordmark height={Math.round(size * 13 / 32)} />
+    </div>
+  );
+}
 
 function OgBadge({ children }: { children: string }) {
   return (

@@ -1,3 +1,4 @@
+import { coverImages } from "@/lib/blog-art";
 import { getAllPosts } from "@/lib/blog";
 import { careers } from "@/lib/careers";
 import { renderSitemap, type UrlEntry } from "@/lib/sitemap-helpers";
@@ -212,13 +213,7 @@ export async function GET() {
     ...posts.map((post): UrlEntry => ({
       loc: absoluteUrl(`/blog/${post.slug}`),
       lastmod: new Date(post.dateModified).toISOString(),
-      images: [
-        {
-          loc: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
-          title: post.title,
-          caption: post.description,
-        },
-      ],
+      images: coverImages(post.slug).map(({ path }) => ({ loc: absoluteUrl(path) })),
     })),
     // Реальные фото преподавателей — отдельный канал в Yandex.Картинки /
     // Google Images. Подпись и caption строятся из imageAlt / specialization.

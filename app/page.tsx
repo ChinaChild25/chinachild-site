@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const latestPosts = await getLatestPosts(3);
+  const latestPosts = await getLatestPosts(6);
 
   return (
     <main>

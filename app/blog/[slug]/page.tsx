@@ -1,9 +1,13 @@
+import s from "@/components/content/article.module.css";
+import { BlogArt, BlogExample, articlePalette } from "@/components/content/BlogArt";
+import { coverFor, coverImages } from "@/lib/blog-art";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import ShareButtons from "@/components/ui/ShareButtons";
 import Avatar from "@/components/ui/Avatar";
 import ArticleFaq from "@/components/content/article-blocks/ArticleFaq";
 import Callout from "@/components/content/article-blocks/Callout";
@@ -19,6 +23,7 @@ import ArticleEndCta from "@/components/content/ArticleEndCta";
 import RelatedPosts from "@/components/content/RelatedPosts";
 import {
   formatPostDate,
+  formatShortPostDate,
   getBlogPostBySlug,
   getBlogPostSlugs,
   getRelatedPosts,
@@ -116,17 +121,18 @@ function renderBlock(
   index: number,
   autolink: (text: string) => React.ReactNode | string,
   firstImageIndex: number,
+  headingId?: string,
 ): React.ReactNode {
   if (block.type === "heading" && block.level === 2) {
     return (
-      <h2 key={`heading2-${index}`} id={slugifyHeading(block.text)}>
+      <h2 key={`heading2-${index}`} id={headingId}>
         {block.text}
       </h2>
     );
   }
   if (block.type === "heading" && block.level === 3) {
     return (
-      <h3 key={`heading3-${index}`} id={slugifyHeading(block.text)}>
+      <h3 key={`heading3-${index}`} id={headingId}>
         {block.text}
       </h3>
     );
@@ -230,6 +236,7 @@ function renderBlock(
   if (block.type === "mistakes") {
     return (
       <MistakesBlock
+        headingId={headingId}
         key={`mistakes-${index}`}
         heading={block.heading}
         intro={block.intro}
@@ -270,6 +277,7 @@ function renderBlock(
   if (block.type === "faq") {
     return (
       <ArticleFaq
+        headingId={headingId}
         key={`faq-${index}`}
         items={block.items}
         title={block.title}
@@ -308,6 +316,8 @@ export async function generateMetadata({
     description: post.description,
     path: `/blog/${post.slug}`,
     keywords: post.keywords,
+    imagePath: `/blog/${post.slug}/opengraph-image`,
+    imageAlt: `${post.searchTitle}. ${coverFor(post.slug).alt}`,
     article: {
       publishedTime: post.date,
       modifiedTime: post.dateModified,
@@ -327,25 +337,28 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const author = teachers.find((t) => t.slug === post.authorSlug) ?? teachers[0];
-  const relatedPosts = await getRelatedPosts(post.slug, post.category);
+  const relatedPosts = await getRelatedPosts(post.slug, post.category, 6);
   const categoryHub = BLOG_HUBS.find((hub) => isPostInHub(hub, post));
   const blocks = parseArticleBlocks(post.content);
   const autolink = makeAutolinker(post.slug);
   const howto = getBlogHowTo(post.slug);
   const articleUrl = absoluteUrl(`/blog/${post.slug}`);
 
-  // Собираем TOC из H2/H3 блоков. Показываем TOC только когда статья
-  // достаточно структурирована (≥4 H2) — иначе компонент даёт шума больше,
-  // чем пользы. Это эвристика для «длинных» статей; точный word-count в
-  // парсере не считаем, чтобы не усложнять.
-  const tocItems: TocItem[] = blocks
-    .filter(
-      (block): block is Extract<ArticleBlock, { type: "heading" }> =>
-        block.type === "heading",
-    )
-    .map((block) => ({ level: block.level, text: block.text }));
-  const h2Count = tocItems.filter((item) => item.level === 2).length;
-  const showToc = h2Count >= 4;
+  // Keep the first URL for each heading, including existing H3 deep links.
+  const tocItems: TocItem[] = [];
+  const used = new Set<string>();
+  const headingIds = blocks.map((block, index) => {
+    const text = block.type === "heading" ? block.text
+      : block.type === "faq" ? block.title ?? "Отвечаем на вопросы"
+      : block.type === "mistakes" ? block.heading : undefined;
+    if (!text) return;
+    const base = slugifyHeading(text) || `section-${index + 1}`;
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    if (block.type !== "heading" || block.level === 2) tocItems.push({ id, text });
+    return id;
+  });
 
   const firstImageIndex = blocks.findIndex((b) => b.type === "image" && Boolean(b.src));
 
@@ -365,6 +378,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           title: post.title,
           description: post.description,
           category: post.category,
+          images: coverImages(post.slug),
           datePublished: post.date,
           dateModified: post.dateModified,
           authorSlug: post.authorSlug,
@@ -393,58 +407,49 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
       ) : null}
 
-      <article className="page-shell section-space pt-10">
-        <header className="mx-auto max-w-3xl">
-          {categoryHub ? (
-            <Link href={`/blog/category/${categoryHub.slug}`} className="tag-pill">
-              {post.category}
-            </Link>
-          ) : (
-            <span className="tag-pill">{post.category}</span>
-          )}
-          <h1 className="mt-6 text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-[#262626] sm:text-[2.6rem]">
-            {post.title}
-          </h1>
-          <p className="mt-5 text-base leading-[1.55] text-[#4b4b4b] sm:text-[1.125rem]">
-            {post.description}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[rgba(0,0,0,0.06)] pt-6">
-            <Link
-              href={`/team/${author.slug}`}
-              className="flex items-center gap-4 rounded-[12px] transition hover:opacity-75"
-              aria-label={`Профиль автора: ${author.name}`}
-            >
-              <Avatar
-                name={author.name}
-                size={48}
-                src={author.image}
-                alt={author.imageAlt}
-                title={author.imageTitle}
-              />
-              <div className="flex flex-col gap-0.5 text-sm">
-                <span className="font-medium text-[#262626]">{author.name}</span>
-                <span className="text-[#6b6b6b]">{author.specialization}</span>
-              </div>
-            </Link>
-            <div className="ml-auto flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#6b6b6b]">
-              <time dateTime={post.date}>Опубликовано {formatPostDate(post.date)}</time>
+      <article className={s.article}>
+        <header className={s.hero} style={articlePalette(slug)}>
+          <div className={s.headline}>
+            <div className={s.meta}>
+              {categoryHub ? (
+                <Link href={`/blog/category/${categoryHub.slug}`}>{post.category}</Link>
+              ) : <span>{post.category}</span>}
+              <time dateTime={post.date}>{formatShortPostDate(post.date)}</time>
+              <span>{post.readingTime.replace(/^(\d+).*/, "$1 мин")}</span>
               {post.dateModified && post.dateModified !== post.date ? (
-                <time dateTime={post.dateModified}>
-                  Обновлено {formatPostDate(post.dateModified)}
-                </time>
+                <time dateTime={post.dateModified}>Обновлено {formatPostDate(post.dateModified)}</time>
               ) : null}
-              <span>{post.readingTime}</span>
             </div>
+            <h1>{post.title}</h1>
+            <Link href={`/team/${author.slug}`} className={s.author} aria-label={`Профиль автора: ${author.name}`}>
+              <Avatar name={author.name} src={author.image} alt={author.imageAlt} title={author.imageTitle} />
+              <div>{author.name}<small>{author.specialization}</small></div>
+            </Link>
           </div>
+          <BlogArt slug={post.slug} hero />
         </header>
+        {slug === "besplatnye-prilozheniya-dlya-kitayskogo" && (
+          <p className={s.brandNote}>
+            Названия и логотипы Duolingo, Pleco и HelloChinese принадлежат их правообладателям.
+          </p>
+        )}
 
-        <div className="prose-article mx-auto mt-14 max-w-3xl">
-          {showToc ? <ArticleToc items={tocItems} /> : null}
-          {blocks.map((block, index) => renderBlock(block, index, autolink, firstImageIndex))}
+        <div className={s.reading}>
+          <div className={s.sidebar}>
+            {tocItems.length > 0 && <ArticleToc items={tocItems} />}
+            <ArticleEndCta slug={post.slug} category={post.category} />
+          </div>
+          <div className={`prose-article ${s.prose}`}>
+            <p>{post.description}</p>
+            {blocks.map((block, index) => {
+              const node = renderBlock(block, index, autolink, firstImageIndex, headingIds[index]);
+              return block.type === "heading" && block.level === 2
+                ? [node, <BlogExample key={`example-${index}`} slug={post.slug} heading={block.text} />]
+                : node;
+            })}
+            <ShareButtons url={articleUrl} title={post.title} article />
+          </div>
         </div>
-
-        <ArticleEndCta slug={post.slug} category={post.category} />
       </article>
 
       <RelatedPosts posts={relatedPosts} />

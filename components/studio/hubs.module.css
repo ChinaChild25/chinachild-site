@@ -163,45 +163,6 @@
   color: var(--s-sub);
 }
 
-/* --- Статьи и термины --- */
-
-:global(.cs) .articles {
-  margin-top: 28px;
-  padding: 0;
-  list-style: none;
-}
-
-:global(.cs) .articles li {
-  --row: 0 -14px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 24px;
-  padding: 18px 0;
-  border-top: 1px solid var(--s-line);
-}
-
-.articles li:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-:global(.cs) .articles h3 {
-  font-size: clamp(18px, 1.4vw, 20px);
-}
-
-.articles small {
-  padding-right: 34px;
-  font-size: 15px;
-  color: var(--s-note);
-}
-
-.articles p {
-  grid-column: 1;
-  max-width: 620px;
-  font-size: 16px;
-  color: var(--s-sub);
-}
-
 /* --- Каталог --- */
 /* Афиши: пять курсов в ряд, под мышью или фокусом афиша раскрывается. */
 :global(.cs) .opening h1 {
@@ -576,14 +537,6 @@
 }
 
 @media (max-width: 760px) {
-  :global(.cs) .articles li {
-    grid-template-columns: 1fr;
-  }
-
-  .articles small {
-    grid-row: 1;
-  }
-
   :global(.cs) .weeks,
   :global(.cs) .company {
     grid-template-columns: 1fr;
@@ -727,4 +680,8 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.formats li > span {
+  margin: 0 0 14px;
 }

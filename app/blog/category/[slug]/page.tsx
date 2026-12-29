@@ -3,10 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { Essay } from "@/components/studio/Blocks";
-import { RubricArticles } from "@/components/studio/Blog";
-import { HubHead } from "@/components/studio/Library";
-import { Terms } from "@/components/studio/Related";
+import { ArticleGrid, BlogNav } from "@/components/studio/Blog";
+import s from "@/components/studio/blog.module.css";
 import { getAllPosts } from "@/lib/blog";
 import { BLOG_HUBS, getHubBySlug, isPostInHub } from "@/lib/blog-hubs";
 import { getAllGlossaryTerms } from "@/lib/glossary";
@@ -80,40 +78,19 @@ export default async function BlogCategoryPage({
       />
       <JsonLd data={itemListSchema} id={`category-${hub.slug}-list`} />
 
-      <div className="cs cs-under">
-        <HubHead title={hub.heading} text={hub.intro} category={hub.category} />
-
-        {posts.length === 0 ? (
-          <section>
-            <p>
-              Пока в этой категории нет статей. Загляните в общий блог&nbsp;— там есть материалы о
-              других сторонах изучения китайского.
-            </p>
+      <div className={s.page}>
+        <h1>{hub.heading}</h1>
+        <BlogNav active={hub.slug} />
+        {posts.length ? <ArticleGrid posts={posts} /> : <p>Пока в этой категории нет статей.</p>}
+        <p className={s.intro}>{hub.intro}</p>
+        {hub.relatedTerms?.length ? (
+          <section className={s.terms}>
+            <h2>Связанные термины</h2>
+            {terms.filter(term => hub.relatedTerms?.includes(term.slug)).map(term => (
+              <Link key={term.slug} href={`/glossary/${term.slug}`}>{term.term}</Link>
+            ))}
           </section>
-        ) : (
-          <RubricArticles label={hub.heading} posts={posts} />
-        )}
-
-        {hub.relatedTerms && hub.relatedTerms.length > 0 ? (
-          <Terms
-            tone="violet"
-            title="Связанные термины"
-            text="Чтобы лучше разобраться в теме, посмотрите словарные статьи нашего глоссария."
-            terms={terms.filter((term) => hub.relatedTerms?.includes(term.slug))}
-          />
         ) : null}
-
-        <Essay title="Все статьи блога" sign={["读", "dú", "читать"]} tone="blue">
-          <p className="cs-lead">
-            Полный список материалов: методика, грамматика, подготовка к HSK, бизнес-китайский,
-            истории учеников и преподавателей школы.
-          </p>
-          <div className="cs-actions">
-            <Link href="/blog" className="cs-btn">
-              Открыть весь блог
-            </Link>
-          </div>
-        </Essay>
       </div>
     </main>
   );

@@ -1,0 +1,126 @@
+.card, .large {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  position: relative;
+  container-type: inline-size;
+  content-visibility: auto;
+  pointer-events: none;
+  border-radius: 16px;
+  --ink: var(--day);
+  --ink-wide: var(--wide);
+}
+
+.illustration { background: var(--paper-day); }
+
+:global(html[data-theme="dark"]) .illustration {
+  background: var(--paper-night);
+  --ink: var(--night);
+  --ink-wide: var(--wide-night);
+}
+
+.card.illustration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink) center / 100% auto no-repeat;
+}
+
+.large.illustration img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.light { display: block; }
+.dark { display: none; }
+:global(html[data-theme="dark"]) .light { display: none; }
+:global(html[data-theme="dark"]) .dark { display: block; }
+
+@container (min-width: 380px) {
+  .card.illustration::before { background-image: var(--ink-wide); }
+}
+
+:global(.cs-chips) a > .card {
+  margin: 0 0 10px;
+}
+
+:global(.cs-fin .cs-chips) a:has(> .card) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 0 16px;
+}
+
+.card { margin-block: 16px; }
+.large { margin-bottom: clamp(20px, 3vw, 40px); }
+.example .large { margin: 0; }
+
+@font-face {
+  font-family: "Blog Kai";
+  src: url("/fonts/blog-kai.ttf") format("truetype");
+  unicode-range: U+4E00-9FFF;
+  font-display: swap;
+}
+
+.example {
+  margin-block: 28px;
+}
+
+.example figcaption {
+  margin-top: 12px;
+  font-family: "Blog Kai", var(--font-family-base);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  background: #ededee;
+  color: #646469;
+  font: 400 15px/1.2 var(--font-family-base);
+  letter-spacing: normal;
+}
+
+:global(html[data-theme="dark"]) .missing {
+  background: #303033;
+  color: #bdbdc2;
+}
+
+.large.missing {
+  aspect-ratio: auto;
+  min-height: 80px;
+}
+
+.showcase {
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  background: #c8baff;
+}
+
+:global(html[data-theme="dark"]) .showcase { background: #514584; }
+.large.showcase { border-radius: 20px; }
+
+.showcase > span {
+  position: absolute;
+  top: 4%;
+  height: 118%;
+  aspect-ratio: 1480 / 1314;
+}
+
+.showcase img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+header > .large {
+  margin: 0;
+  aspect-ratio: 1.5;
+}
+header > .large.showcase { align-self: end; border-radius: 0; }
+@media (max-width: 960px) {
+  header > .large.showcase { margin-top: 16px; }
+}
+header > .large.missing, :global(html[data-theme="dark"]) header > .large.missing {
+  background: transparent;
+  color: inherit;
+  opacity: .8;
+}

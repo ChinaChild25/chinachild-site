@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
+import Field from "@/components/forms/Field";
 
 // Global dictionary search input on /dictionary.
 // The actual results are server-rendered by the page below; this component
@@ -17,6 +18,7 @@ export default function DictionaryHomeSearch({
   const searchParams = useSearchParams();
   const [value, setValue] = useState(initialQuery);
   const [pending, startTransition] = useTransition();
+  const searchInputId = useId();
 
   // Keep the input in sync if the URL changes (e.g. back button).
   useEffect(() => {
@@ -48,28 +50,33 @@ export default function DictionaryHomeSearch({
     <form
       role="search"
       onSubmit={submit}
-      className="flex w-full max-w-2xl items-center gap-2 rounded-[var(--radius-input)] bg-[#f5f5f6] px-5 py-3 transition-colors focus-within:bg-[#ebeaed]"
+      className="lead-fields flex w-full max-w-2xl items-center gap-2"
       aria-label="Поиск по китайскому словарю"
     >
-      <input
-        type="search"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        placeholder={placeholder}
-        aria-label="Запрос поиска"
-        className="w-full border-0 bg-transparent text-sm outline-none placeholder:text-[#9a9a9a]"
-      />
+      <div className="compact-search-field min-w-0 flex-1">
+        <Field id={searchInputId} label="Поиск">
+          <input
+            id={searchInputId}
+            type="search"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            placeholder={placeholder}
+            aria-label="Запрос поиска"
+            className="lead-input"
+          />
+        </Field>
+      </div>
       {initialQuery ? (
         <button
           type="button"
           onClick={clear}
-          className="text-xs text-[#6b6b6b] underline-offset-4 hover:underline"
+          className="text-sm text-[#6b6b6b] underline-offset-4 hover:underline"
           aria-label="Сбросить запрос"
         >
           Сбросить
         </button>
       ) : null}
-      <button type="submit" className="btn-pill btn-pill-compact btn-ink" disabled={pending}>
+      <button type="submit" className="btn-pill btn-ink" disabled={pending}>
         {pending ? "…" : "Найти"}
       </button>
     </form>

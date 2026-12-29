@@ -382,7 +382,8 @@ export async function getPublicWordBySlug(slug: string): Promise<WordDetail | nu
   // character so the public page can render a clean static fallback when the
   // stored Hanzi Writer JSON is not available yet.
   const characters: WordDetail["characters"] = [];
-  const uniqueHanzi = Array.from(new Set(Array.from(term.simplified)));
+  // Punctuation in constructions like 不但…而且… has no stroke sequence.
+  const uniqueHanzi = Array.from(new Set(term.simplified.match(/\p{Script=Han}/gu) ?? []));
   if (uniqueHanzi.length > 0) {
     const charRows = (snapshot.tables.vocabCharacters as CharacterRow[])
       .filter((row) => uniqueHanzi.includes(row.hanzi));

@@ -233,10 +233,19 @@ export async function getBlogPostSlugs(): Promise<string[]> {
     .map((fileName) => fileName.replace(/\.mdx$/, ""));
 }
 
+const shortPostDate = new Intl.DateTimeFormat("ru-RU", {
+  day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Moscow",
+});
+
+export function formatShortPostDate(date: string): string {
+  return shortPostDate.format(new Date(date));
+}
+
 export function formatPostDate(date: string): string {
   return new Intl.DateTimeFormat("ru-RU", {
     day: "numeric",
     month: "long",
+    timeZone: "Europe/Moscow",
     year: "numeric",
   }).format(new Date(date));
 }

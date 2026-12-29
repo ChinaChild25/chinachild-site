@@ -1,9 +1,9 @@
 import Link from "next/link";
 import LeadModal from "@/components/forms/LeadModal";
-import { buttonStyles } from "@/components/ui/button";
+import s from "./article.module.css";
 
 /**
- * Блок заявки в конце статьи.
+ * Блок заявки рядом со статьёй, на телефоне — после текста.
  *
  * До сентября 2026 у страницы статьи не было ни одного пути к заявке: ни формы,
  * ни ссылки на тест, ни похожих материалов. Блог давал 69% органики и 0,113%
@@ -32,32 +32,26 @@ export default function ArticleEndCta({ slug, category }: ArticleEndCtaProps) {
     : "Методист разберёт вашу цель, определит текущий уровень и подберёт программу и преподавателя. Бесплатно и без обязательств.";
 
   return (
-    <aside className="mx-auto mt-16 max-w-3xl">
-      <div className="card-block card-cream-soft">
-        <span className="eyebrow eyebrow-on-light">ChinaChild</span>
-        <h2 className="mt-4 text-[1.5rem] font-medium leading-[1.2] tracking-[-0.01em] text-[#1b1b1b] sm:text-[1.75rem]">
-          {title}
-        </h2>
-        <p className="mt-3 max-w-[520px] text-base leading-[1.55] text-[#4b4b4b]">
-          {body}
-        </p>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <LeadModal
-            triggerClassName={buttonStyles({ size: "large" })}
-            source={`blog-${slug}`}
-            defaultCourse={examOriented ? "hsk-preparation" : ""}
-            ariaLabel="Записаться на бесплатный пробный урок"
-            suppressFloatingCta
-          >
-            Записаться на пробный урок
-          </LeadModal>
-          <Link
-            href={examOriented ? "/chinese/hsk-test" : "/courses"}
-            className={buttonStyles({ variant: "secondary", size: "large" })}
-          >
-            {examOriented ? "Пройти бесплатный тест" : "Курсы китайского языка"}
-          </Link>
-        </div>
+    <aside className={s.offer}>
+      <h2>{title}</h2>
+      <p>{body}</p>
+      <div>
+        <LeadModal
+          triggerClassName={s.action}
+          source={`blog-${slug}`}
+          defaultCourse={examOriented ? "hsk-preparation" : ""}
+          ariaLabel="Записаться на бесплатный пробный урок"
+          suppressFloatingCta
+        >
+          Пробный урок
+        </LeadModal>
+        <Link
+          href={examOriented ? "/chinese/hsk-test" : "/courses"}
+          className={s.action}
+          aria-label={examOriented ? "Пройти бесплатный тест" : "Курсы китайского языка"}
+        >
+          {examOriented ? "Тест HSK" : "Все курсы"}
+        </Link>
       </div>
     </aside>
   );

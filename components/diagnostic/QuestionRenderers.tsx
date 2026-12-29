@@ -10,6 +10,7 @@ import type {
   QuestionE,
   QuestionF,
 } from "@/lib/diagnostic/types";
+import AudioWave01Icon from "@/components/ui/AudioWave01Icon";
 import { getStoredTestAudioUrl } from "@/lib/content/stored-test-audio";
 import HanziStroke from "./HanziStroke";
 import ToneArc from "./ToneArc";
@@ -76,12 +77,11 @@ export function QuestionBRenderer({ question, onAnswer }: QuestionRendererProps<
         <div style={{ fontSize: "1.5rem", color: "var(--d-muted)" }}>{question.syllable}?</div>
         <button
           type="button"
-          className="d-btn-ghost"
+          className="audio-wave-button"
           onClick={speak}
           aria-label="Прослушать произношение"
-          style={{ border: "1px solid var(--d-line-strong)", borderRadius: 12, padding: "10px 14px" }}
         >
-          <Icon name="sound" />
+          <AudioWave01Icon />
         </button>
       </div>
       <div className="d-tone-grid">
@@ -244,7 +244,7 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
         disabled={evaluating}
         aria-label={listening ? "Говорите" : "Записать произношение"}
       >
-        <Icon name="mic" />
+        <MicIcon />
       </button>
 
       <div className="d-mic-transcript d-zh">
@@ -465,16 +465,7 @@ function ActionRow({
 
 // ---------- Icon set --------------------------------------------------------
 
-function Icon({ name }: { name: "sound" | "mic" }) {
-  if (name === "sound") {
-    return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M11 5 L6 9 H2 v6 h4 l5 4 V5z" />
-        <path d="M19 5 a 9 9 0 0 1 0 14" />
-        <path d="M15.5 8.5 a 5 5 0 0 1 0 7" />
-      </svg>
-    );
-  }
+function MicIcon() {
   return (
     <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <rect x="9" y="3" width="6" height="12" rx="3" />

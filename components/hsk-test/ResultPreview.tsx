@@ -1,3 +1,4 @@
+import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import TestArt from "./TestArt";
 
 /**
@@ -13,7 +14,7 @@ export default function ResultPreview() {
     <div className="hsk-preview" aria-hidden>
       <div className="hsk-preview-card">
         <div className="hsk-preview-top">
-          <span className="hsk-preview-brand">ChinaChild</span>
+          <ChinaChildWordmark className="hsk-preview-brand" height={13} />
           <div className="hsk-preview-dots">
             <span />
             <span />

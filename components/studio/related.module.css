@@ -291,3 +291,13 @@
     font-size: 23px;
   }
 }
+
+.related li .shape[data-kind="art"]:has(> span) {
+  aspect-ratio: 16 / 7;
+  border-radius: 0;
+  background: transparent;
+}
+
+.shape[data-kind="art"] > span {
+  margin: 0;
+}

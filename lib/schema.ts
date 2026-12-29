@@ -760,6 +760,7 @@ export function createMobileAppNode(description: string): JsonLd {
  * to Google — a separate ranking lane for educational publishers.
  */
 export function createArticleGraph(input: {
+  images: { path: string; width: number; height: number }[];
   url: string;
   title: string;
   description: string;
@@ -783,6 +784,9 @@ export function createArticleGraph(input: {
         "@id": articleId,
         url,
         headline: input.title,
+        image: input.images.map(({ path, width, height }) => ({
+          "@type": "ImageObject", url: absoluteUrl(path), width, height,
+        })),
         description: input.description,
         articleSection: input.category,
         inLanguage: "ru-RU",

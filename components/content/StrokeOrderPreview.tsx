@@ -1,24 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Feather, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type HanziWriter from "hanzi-writer";
+import type { CharacterJson } from "hanzi-writer";
+import w from "@/components/studio/word.module.css";
+import BrushIcon from "@/components/ui/BrushIcon";
 import { strokeHanziCellClass } from "@/lib/content/word-hanzi-size";
 
 type StoredStrokeData = {
   hanzi: string;
   strokes: unknown;
   medians: unknown;
-};
-
-type CharacterJson = {
-  strokes: string[];
-  medians: number[][][];
-};
-
-type WriterInstance = {
-  animateCharacter: (options?: { onComplete?: () => void }) => void;
-  showCharacter: (options?: { duration?: number; onComplete?: () => void }) => void;
-  updateDimensions: (options: { width: number; height: number; padding?: number }) => void;
 };
 
 /** Reject incomplete DB stroke JSON; Hanzi Writer CDN is used as fallback. */
@@ -44,276 +36,126 @@ function validateCharacterJson(value: StoredStrokeData): CharacterJson | null {
   };
 }
 
-function RiceGrid() {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      className="absolute inset-0 size-full text-[#7d735f]"
-      aria-hidden
-      preserveAspectRatio="none"
-    >
-      <rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="currentColor" strokeOpacity="0.38" />
-      <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeOpacity="0.24" />
-      <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeOpacity="0.24" />
-      <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeOpacity="0.16" strokeDasharray="4 4" />
-      <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeOpacity="0.16" strokeDasharray="4 4" />
-    </svg>
-  );
+// Hanzi Writer 3.7 registers document listeners per instance and has no destroy().
+// Reuse a single detached SVG for the dictionary, including across word navigation.
+function createPlayer(Writer: typeof HanziWriter) {
+  const host = document.createElement("span");
+  let data: CharacterJson;
+  const writer = new Writer(host, {
+    width: 256,
+    height: 256,
+    padding: 0,
+    showOutline: true,
+    showCharacter: false,
+    strokeAnimationSpeed: 1.15,
+    delayBetweenStrokes: 90,
+    strokeColor: "#1f1f1f",
+    outlineColor: "rgba(31,31,31,0.18)",
+    charDataLoader: () => data,
+  });
+  host.querySelector("svg")?.setAttribute("viewBox", "0 0 256 256");
+  return {
+    host,
+    async draw(hanzi: string, strokes: CharacterJson) {
+      data = strokes;
+      await writer.setCharacter(hanzi);
+      await writer.animateCharacter();
+    },
+    stop() {
+      host.remove();
+      void writer.showCharacter({ duration: 0 });
+    },
+  };
 }
 
-function StrokeCell({
-  character,
-  active,
-  onComplete,
-}: {
-  character: StoredStrokeData;
-  active: boolean;
-  onComplete: () => void;
-}) {
-  const cellRef = useRef<HTMLDivElement | null>(null);
-  const targetRef = useRef<HTMLDivElement | null>(null);
-  const writerRef = useRef<WriterInstance | null>(null);
-  const onCompleteRef = useRef(onComplete);
-  const [renderPx, setRenderPx] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const [writerReady, setWriterReady] = useState(false);
-  const charData = useMemo(() => validateCharacterJson(character), [character]);
-
-  onCompleteRef.current = onComplete;
-
-  useEffect(() => {
-    const cell = cellRef.current;
-    if (!cell) return undefined;
-
-    const syncSize = () => {
-      const { width, height } = cell.getBoundingClientRect();
-      const px = Math.floor(Math.min(width, height));
-      if (px > 0) setRenderPx(px);
-    };
-
-    syncSize();
-    const ro = new ResizeObserver(syncSize);
-    ro.observe(cell);
-    return () => ro.disconnect();
-  }, [character.hanzi]);
-
-  useEffect(() => {
-    const writer = writerRef.current;
-    if (!writer || renderPx <= 0) return;
-    writer.updateDimensions({ width: renderPx, height: renderPx, padding: 12 });
-  }, [renderPx]);
-
-  // Writer-init must not re-run on every renderPx change — ResizeObserver fires
-  // sub-pixel adjustments during the animation (hanzi-writer's own SVG tweaks
-  // height by fractions), so listing renderPx here used to tear down the
-  // writer mid-animation, cancel the running onComplete callback, and restart
-  // forever. We only need to wait until renderPx > 0 once, then leave further
-  // resize updates to the dedicated updateDimensions effect.
-  const renderPxRef = useRef(renderPx);
-  renderPxRef.current = renderPx;
-  const isSized = renderPx > 0;
-
-  useEffect(() => {
-    const el = targetRef.current;
-    if (!el || !isSized) {
-      writerRef.current = null;
-      setWriterReady(false);
-      if (el) el.innerHTML = "";
-      return undefined;
-    }
-
-    let cancelled = false;
-    const initialPx = renderPxRef.current;
-    el.innerHTML = "";
-    setLoadFailed(false);
-    setLoading(true);
-    setWriterReady(false);
-
-    import("hanzi-writer")
-      .then(({ default: HanziWriter }) => {
-        if (cancelled || !targetRef.current) return;
-        const writer = HanziWriter.create(targetRef.current, character.hanzi, {
-          width: initialPx,
-          height: initialPx,
-          padding: 12,
-          showOutline: true,
-          showCharacter: true,
-          strokeAnimationSpeed: 1.15,
-          delayBetweenStrokes: 90,
-          strokeColor: "#262626",
-          radicalColor: null,
-          outlineColor: "#d8c79a",
-          highlightColor: "#ffdf39",
-          drawingColor: "#262626",
-          highlightCompleteColor: "#fee47c",
-          ...(charData
-            ? {
-                charDataLoader: (_char: string, onLoad: (json: CharacterJson) => void) =>
-                  onLoad(charData),
-              }
-            : {}),
-          onLoadCharDataSuccess: () => {
-            if (cancelled) return;
-            setLoading(false);
-            setWriterReady(true);
-            writer.showCharacter({ duration: 0 });
-          },
-          onLoadCharDataError: () => {
-            if (cancelled) return;
-            setLoading(false);
-            setLoadFailed(true);
-            setWriterReady(false);
-          },
-        }) as WriterInstance;
-        writerRef.current = writer;
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setLoading(false);
-          setLoadFailed(true);
-          setWriterReady(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-      writerRef.current = null;
-      setWriterReady(false);
-      if (el) el.innerHTML = "";
-    };
-  }, [character.hanzi, charData, isSized]);
-
-  useEffect(() => {
-    const writer = writerRef.current;
-    if (!writer || !writerReady || loadFailed) return;
-
-    let cancelled = false;
-
-    if (active) {
-      writer.animateCharacter({
-        onComplete: () => {
-          if (!cancelled) onCompleteRef.current();
-        },
-      });
-    } else {
-      writer.showCharacter({ duration: 0 });
-    }
-
-    return () => {
-      cancelled = true;
-    };
-  }, [active, writerReady, loadFailed]);
-
-  const unavailable = loadFailed;
-
-  const square = (
-    <>
-      <RiceGrid />
-      {unavailable ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-2 text-center">
-          <span className="text-3xl font-medium leading-none text-[#1b1b1b] sm:text-4xl">
-            {character.hanzi}
-          </span>
-          <span className="mt-2 text-[10px] leading-3 text-[#6b6b6b]">Недоступно</span>
-        </div>
-      ) : null}
-      <div
-        ref={targetRef}
-        className={unavailable ? "hidden" : "absolute inset-0"}
-        role="img"
-        aria-label={`Порядок черт: ${character.hanzi}`}
-      />
-      {loading ? (
-        <div className="absolute inset-0 grid place-items-center bg-[#fbfaf5]/70 text-xs text-[#6b6b6b]">
-          …
-        </div>
-      ) : null}
-    </>
-  );
-
-  return (
-    <div ref={cellRef} className={strokeHanziCellClass}>
-      {square}
-    </div>
-  );
-}
+let player: ReturnType<typeof createPlayer> | undefined;
 
 export default function StrokeOrderPreview({
+  word,
   characters,
-  className = "",
+  children,
 }: {
+  word: string;
   characters: StoredStrokeData[];
-  className?: string;
+  children: ReactNode;
 }) {
-  const animatableIndices = useMemo(() => characters.map((_, index) => index), [characters]);
-  const [hasFinished, setHasFinished] = useState(false);
-  const [activePosition, setActivePosition] = useState<number | null>(null);
-  const isRunning = activePosition !== null;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const run = useRef<symbol | null>(null);
+  const cache = useRef(new Map<string, CharacterJson>());
+  const [running, setRunning] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [error, setError] = useState("");
 
-  function start() {
-    if (animatableIndices.length === 0) return;
-    setHasFinished(false);
-    setActivePosition(0);
-  }
+  useEffect(() => {
+    const node = heading.current;
+    return () => {
+      run.current = null;
+      if (player && node?.contains(player.host)) player.stop();
+    };
+  }, []);
 
-  const completeActive = useCallback(function completeActive() {
-    setActivePosition((position) => {
-      if (position === null) return null;
-      const next = position + 1;
-      if (next >= animatableIndices.length) {
-        setHasFinished(true);
-        return null;
+  async function toggle() {
+    if (running) {
+      run.current = null;
+      player?.stop();
+      setRunning(false);
+      return;
+    }
+    const attempt = Symbol();
+    run.current = attempt;
+    setError("");
+    setRunning(true);
+    try {
+      const { default: Writer } = await import("hanzi-writer");
+      for (const [index, hanzi] of Array.from(word).entries()) {
+        const character = characters.find((item) => item.hanzi === hanzi);
+        if (!character) continue; // Ellipses in expressions remain visible.
+        const data =
+          cache.current.get(hanzi) ??
+          validateCharacterJson(character) ??
+          (await Writer.loadCharacterData(hanzi));
+        if (run.current !== attempt) return;
+        const cell = heading.current?.children[index];
+        if (!cell || !data) throw new Error("Missing stroke data");
+        cache.current.set(hanzi, data);
+        player ??= createPlayer(Writer);
+        cell.appendChild(player.host);
+        await player.draw(hanzi, data);
+        if (run.current !== attempt) return;
       }
-      return next;
-    });
-  }, [animatableIndices.length]);
-
-  if (characters.length === 0) {
-    return (
-      <section className={`card-block card-cream h-full ${className}`}>
-        <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Порядок черт</h2>
-        <p className="mt-3 text-sm leading-6 text-[#6b6b6b]">Порядок черт пока недоступен</p>
-      </section>
-    );
+      setFinished(true);
+    } catch {
+      if (run.current === attempt) setError("Не удалось показать порядок черт. Попробуйте ещё раз.");
+    } finally {
+      if (run.current === attempt) {
+        player?.host.remove();
+        setRunning(false);
+      }
+    }
   }
 
-  const activeIndex = activePosition === null ? null : animatableIndices[activePosition];
-  const actionLabel = hasFinished ? "Повторить" : "Показать порядок";
   return (
-    <section className={`card-block card-cream flex h-full flex-col ${className}`}>
-      <div className="relative shrink-0 pr-11">
-        <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] text-[#1b1b1b]">Порядок черт</h2>
-        <p className="mt-2 text-sm leading-6 text-[#5a5a5a]">
-          Короткая анимация написания. Полная практика остаётся в платформе.
-        </p>
-        {animatableIndices.length > 0 ? (
+    <>
+      <h1 className={w.headword} ref={heading} aria-label={word}>
+        {Array.from(word, (hanzi, index) => (
+          <span key={index} className={strokeHanziCellClass}>{hanzi}</span>
+        ))}
+      </h1>
+      <div className={w.controls}>
+        <div className={w.say}>{children}</div>
+        {characters.length > 0 && (
           <button
             type="button"
-            onClick={start}
-            disabled={isRunning}
-            aria-label={actionLabel}
-            title={actionLabel}
-            className="btn-media-primary absolute right-0 top-0 grid size-9 place-items-center rounded-full transition-opacity"
+            onClick={toggle}
+            className={w.draw}
+            title={running ? "Остановить показ" : "Показать порядок черт"}
           >
-            {hasFinished ? (
-              <RotateCcw className="size-4" aria-hidden />
-            ) : (
-              <Feather className="size-4 -rotate-[24deg]" aria-hidden />
-            )}
+            <BrushIcon />
+            {running ? "Остановить" : finished ? "Повторить" : "Нарисовать"}
           </button>
-        ) : null}
+        )}
       </div>
-      <div className="stroke-order-strip mt-4 max-lg:flex-none lg:min-h-0 lg:flex-1">
-        {characters.map((character, index) => (
-          <StrokeCell
-            key={`${character.hanzi}-${index}`}
-            character={character}
-            active={activeIndex === index}
-            onComplete={completeActive}
-          />
-        ))}
-      </div>
-    </section>
+      {error && <p role="status" className={w.error}>{error}</p>}
+    </>
   );
 }

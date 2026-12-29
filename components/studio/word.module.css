@@ -1,18 +1,15 @@
 /* Страница слова: само слово на цветной плите, остальное открытым текстом. */
-.top,
 .cols {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(36px, 5vw, 84px);
 }
 
 .word {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
+  align-self: start;
   min-height: clamp(360px, 32vw, 470px);
   padding: clamp(24px, 2.6vw, 38px);
 }
@@ -26,69 +23,131 @@
   margin-left: 10px;
 }
 
-/* Размер слова зависит от числа знаков: и один, и пять помещаются в строку. */
-.hanzi {
-  container-type: inline-size;
+:global(.cs) .headword {
+  --cell: min(364px, 100cqw / var(--signs));
+  display: flex;
+  justify-content: center;
   margin: auto 0;
-  padding-block: 18px;
-}
-
-:global(.cs) .hanzi h1,
-.hanzi > span {
-  display: block;
-  font-size: clamp(56px, calc(94cqw / var(--signs)), 230px);
+  padding-block: 24px;
+  font-size: calc(var(--cell) * .94);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+  line-height: var(--cell);
+  letter-spacing: 0;
 }
 
+.headword > span {
+  width: var(--cell);
+}
+
+.headword > span:has(svg) {
+  color: transparent;
+}
+
+.headword svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.controls,
 .say {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+.controls {
+  justify-content: space-between;
+}
+
+/* Align the icons with the body of the lowercase letters below the tone marks. */
+.controls button svg {
+  translate: 0 clamp(1px, 0.26cqw, 1.5px);
+}
+
+.say {
+  min-width: 0;
+}
+
+.draw {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  margin-left: auto;
+  transition: color var(--s-t);
+}
+
+.draw:is(:active, :focus-visible) {
+  color: var(--plate-action);
+}
+
+@media (hover: hover) {
+  .draw:hover {
+    color: var(--plate-action);
+  }
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+@container (max-width: 420px) {
+  .controls,
+  .say {
+    gap: 4px;
+  }
+
+  .draw {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .draw svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.say b,
+.exampleReading span {
+  overflow-wrap: anywhere;
 }
 
 .say b {
-  font-size: clamp(28px, 2.7vw, 40px);
+  font-size: clamp(24px, 6.8cqw, 40px);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
-:global(.cs) .word > p {
+:global(.cs) .details > p {
   max-width: 560px;
   margin-top: 10px;
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.3;
 }
 
-:global(.cs) .word > p + p {
+:global(.cs) .details > p + p {
   font-size: 16px;
 }
 
-/* Клетки прописи делят ширину карточки поровну. */
-@media (min-width: 1024px) {
-  .top :global(.stroke-order-strip) {
-    flex: none;
-    width: min(100%, 300px * var(--signs));
-    margin-block: auto;
-  }
-
-  .top :global(.stroke-order-strip) > div {
-    flex: 1;
-    width: auto;
-    height: auto;
-  }
-}
-
-/* Карточка с порядком черт общая, меняется только размер заголовка. */
-:global(.cs) .top h2 {
-  font-size: clamp(22px, 1.9vw, 28px);
-}
-
-:global(.cs) .cols h2 {
+:global(.cs) .cols h2,
+:global(.cs) .rulesHeading {
   font-size: clamp(28px, 2.7vw, 40px);
+}
+
+.alternates {
+  margin-top: 28px;
 }
 
 .lead {
@@ -123,11 +182,11 @@
 .signs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.16em;
-  margin: 10px 0 0;
+  gap: 10px;
+  margin: 18px 0 0;
   padding: 0;
   color: var(--tone);
-  font-size: clamp(64px, 6.4vw, 96px);
+  font-size: clamp(44px, 5vw, 76px);
   font-weight: 500;
   line-height: 1.1;
   list-style: none;
@@ -143,25 +202,73 @@
   letter-spacing: -0.02em;
 }
 
-.related {
+.tile {
+  border: 2px solid var(--s-line);
+  border-radius: 16px;
+  transition: border-color var(--s-t);
+}
+
+.signs li {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 28px;
-  margin: 14px 0 0;
+  place-items: center;
+  width: 1.36em;
+  aspect-ratio: 1;
+}
+
+.related,
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
   padding: 0;
-  line-height: 1.4;
   list-style: none;
 }
 
-.related li,
-.rules li {
-  --row: -10px -14px;
-  padding-right: 34px;
+.rules {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
-.related a {
-  font-size: 1.12em;
+.tile {
+  display: block;
+  height: 100%;
+  padding: clamp(16px, 1.3vw, 22px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tile b {
+  display: block;
+  font-size: 19px;
   font-weight: 500;
+}
+
+.related b {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.tile span {
+  display: block;
+  margin-top: 4px;
+  color: var(--s-note);
+  font-size: 16px;
+}
+
+.tile p {
+  margin-top: 8px;
+  color: var(--s-sub);
+  font-size: 16px;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--s-fg);
+  }
+}
+
+.tile:is(:focus-visible, :active) {
+  border-color: var(--s-fg);
 }
 
 .examples {
@@ -171,9 +278,6 @@
 }
 
 .examples li {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
   padding: 20px 0;
   border-top: 1px solid var(--s-line);
 }
@@ -188,30 +292,18 @@
   font-size: clamp(24px, 2.3vw, 34px);
   font-weight: 500;
   line-height: 1.25;
-  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .examples p {
   margin-top: 6px;
 }
 
-.examples p:first-of-type:not(:last-child) {
+.exampleReading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--s-note);
-}
-
-.rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 28px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rules p {
-  margin-top: 8px;
-  font-size: 16px;
-  color: var(--s-sub);
 }
 
 .readings {
@@ -245,6 +337,7 @@
 }
 
 .practice .hanzi {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   margin: 0;
@@ -252,7 +345,11 @@
 }
 
 .practice .hanzi > span {
-  font-size: clamp(40px, calc(94cqw / var(--signs)), 260px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-size: min(calc(94cqw / var(--signs)), 260px);
 }
 
 .actions {
@@ -262,11 +359,27 @@
   margin-top: 28px;
 }
 
+.actions > a:nth-child(3):last-child {
+  background: transparent;
+  transition:
+    transform var(--s-t) var(--s-out),
+    background-color var(--s-t),
+    color 0.5s var(--s-out);
+}
+
+.actions > a:nth-child(3):last-child:hover {
+  background: transparent;
+  color: rgb(255 255 255 / 0.8);
+}
+
 @media (max-width: 1000px) {
-  .top,
   .cols,
   .practice {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cols .word {
+    min-height: 320px;
   }
 
   .practice .hanzi {
@@ -275,13 +388,8 @@
 }
 
 @media (max-width: 760px) {
-  .word {
-    min-height: 320px;
-  }
-
-  .related,
-  .rules {
-    grid-template-columns: 1fr;
+  .related {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .actions a {

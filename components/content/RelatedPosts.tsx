@@ -1,18 +1,12 @@
 import type { BlogPost } from "@/lib/blog";
-import { PostList } from "@/components/studio/Library";
+import { ArticleRow } from "@/components/studio/Blog";
+import s from "./article.module.css";
 
-/** Похожие статьи под материалом: тот же список, что в ленте блога. */
 export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
   if (!posts.length) return null;
-
   return (
-    <div className="cs cs-under">
-      <section aria-label="Похожие статьи">
-        <div className="cs-head">
-          <h2>Читайте дальше</h2>
-        </div>
-        <PostList posts={posts} />
-      </section>
-    </div>
+    <section className={s.more}>
+      <ArticleRow title="Больше статей из блога" posts={posts} more />
+    </section>
   );
 }

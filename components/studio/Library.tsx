@@ -1,78 +1,12 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { formatPostDate, type BlogPost } from "@/lib/blog";
 import { formatHskBadge, formatWordCountRu, hskVersionSlug } from "@/lib/content/labels";
 import type { GrammarArticleCard, HskDeckSummary, HskVersionSummary } from "@/lib/content/types";
 import { glue } from "./glue";
 import { ruleSign } from "./rule-signs";
-import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
 import "./studio.css";
 import s from "./library.module.css";
-
-// Знак и цвет рубрики блога: по ним список читается без карточек.
-const RUBRICS: Record<string, readonly [hanzi: string, tone: ToneName]> = {
-  "Для начинающих": ["始", "violet"],
-  Методика: ["学", "blue"],
-  Культура: ["文", "orange"],
-  Экзамены: ["考", "lime"],
-  HSK: ["考", "lime"],
-  Подготовка: ["考", "lime"],
-  Сроки: ["时", "lime"],
-  Грамматика: ["语", "blue"],
-  Бизнес: ["商", "violet"],
-  Карьера: ["工", "orange"],
-  "Дети и подростки": ["童", "orange"],
-  Документы: ["证", "blue"],
-  "О школе": ["校", "violet"],
-};
-
-/** Соседние статьи под материалом: обложка со знаком, заголовок, краткое содержание. */
-export function PostList({ posts }: { posts: readonly BlogPost[] }) {
-  return (
-    <ul className={s.posts}>
-      {posts.map((post) => {
-        const [hanzi, tone] = RUBRICS[post.category] ?? ["读", "violet"];
-        return (
-          <li key={post.slug} className="cs-row" style={toneStyle(tone)}>
-            <b lang="zh" aria-hidden="true">
-              {articleSign(post.title, hanzi)}
-            </b>
-            <div>
-              <h3>
-                <Link href={`/blog/${post.slug}`} className="cs-go">
-                  {glue(post.title)}
-                </Link>
-              </h3>
-              <p>{glue(post.excerpt)}</p>
-              <small>
-                <span>{post.category}</span>
-                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-                <span>{post.readingTime}</span>
-              </small>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** Начало раздела блога: заголовок, вступление и знак рубрики. */
-export function HubHead({ title, text, category }: { title: string; text: string; category: string }) {
-  const [hanzi, tone] = RUBRICS[category] ?? ["读", "violet"];
-  return (
-    <section className={s.hub} style={toneStyle(tone)}>
-      <div>
-        <h1>{title}</h1>
-        <p>{glue(text)}</p>
-      </div>
-      <b lang="zh" aria-hidden="true">
-        {hanzi}
-      </b>
-    </section>
-  );
-}
 
 /** Термины по алфавиту: буква слева, её слова справа. */
 export function TermIndex({

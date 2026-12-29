@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -81,6 +82,46 @@ function routeFromFile(file) {
   return route ? `/${route}` : "/";
 }
 
+async function checkBlogImages(route, html, article, imageMap) {
+  const og = `${route}/opengraph-image`;
+  const meta = new Map([...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)]
+    .map(([, key, value]) => [key, value]));
+  for (const key of ["og:image", "twitter:image"]) {
+    if (meta.get(key) !== article?.url + "/opengraph-image" || !meta.get(key + ":alt")?.trim()) {
+      issues.push(`${route}: invalid ${key} or missing description`);
+    }
+  }
+  const header = html.match(/<article\b[^>]*>\s*<header\b[^]*?<\/header>/)?.[0] ?? "";
+  if (!/<img [^>]*alt="[^"]+"[^>]*(?:blog-art\/|app-girl)/.test(header)) {
+    issues.push(`${route}: missing article cover or alt`);
+  }
+  const images = article?.image;
+  if (!Array.isArray(images) || images.length !== 3) {
+    issues.push(`${route}: missing Article image variants`);
+    return;
+  }
+  const formats = new Set(["1536x864", "1200x900", "1200x1200"]);
+  const assets = [{ url: og, width: 1200, height: 630, format: "png" }];
+  for (const { url, width, height } of images) {
+    if (!formats.delete(`${width}x${height}`) || !imageMap.has(url)) {
+      issues.push(`${route}: invalid image dimensions or missing sitemap entry for ${url}`);
+    }
+    assets.push({ url: new URL(url).pathname, width, height, format: "webp" });
+  }
+  for (const { url, width, height, format } of assets) {
+    try {
+      const file = await sharp(path.join(APP_BUILD_DIR, url + ".body")).metadata();
+      if (file.width !== width || file.height !== height || file.format !== format) {
+        issues.push(`${route}: incorrect image size or type for ${url}`);
+      }
+    } catch {
+      issues.push(`${route}: missing or unreadable static image ${url}`);
+    }
+  }
+}
+
+const imageMap = new Set([...(await readFile(path.join(APP_BUILD_DIR, "sitemap-images.xml.body"), "utf8"))
+  .matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, url]) => url));
 const files = await walkHtmlFiles(APP_BUILD_DIR);
 const issues = [];
 let checkedPages = 0;
@@ -102,6 +143,11 @@ for (const file of files) {
         }`,
       );
     }
+  }
+
+  const route = routeFromFile(file);
+  if (/^\/blog\/[^/]+$/.test(route)) {
+    await checkBlogImages(route, html, nodes.find(node => hasType(node, "Article")), imageMap);
   }
 
   const faqCount = nodes.filter((node) => hasType(node, "FAQPage")).length;

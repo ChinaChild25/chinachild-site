@@ -360,15 +360,20 @@ function ExamplesBlock({ blockId, content }: { blockId: string; content: AnyReco
         {cleanItems.map((item, index) => (
           <li
             key={index}
-            className="content-surface-card flex min-w-0 items-start justify-between gap-3 rounded-[var(--radius-card-md)] bg-white px-5 py-4"
+            className="dictionary-kai content-surface-card min-w-0 rounded-[var(--radius-card-md)] bg-white px-5 py-4"
           >
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0">
               <p className="text-[1.45rem] font-medium leading-[1.3] text-[#1b1b1b] sm:text-[1.55rem]">
                 {renderHighlightedHanzi(item.hanzi, item.highlights)}
               </p>
-              {item.pinyin ? (
-                <p className="mt-1.5 text-sm italic text-[#5a5a5a]">{item.pinyin}</p>
-              ) : null}
+              <div className="flex items-center gap-2">
+                {item.pinyin ? <p className="text-sm italic text-[#5a5a5a]">{item.pinyin}</p> : null}
+                <AudioButton
+                  src={item.audioUrl}
+                  lazyRequest={{ ownerType: "grammar_example", ownerId: blockId, index }}
+                  ariaLabel="Прослушать пример"
+                />
+              </div>
               {item.translation ? (
                 <p className="mt-2 text-[15px] leading-[1.55] text-[#3a3a3a]">{item.translation}</p>
               ) : null}
@@ -386,14 +391,6 @@ function ExamplesBlock({ blockId, content }: { blockId: string; content: AnyReco
                 </Link>
               ) : null}
             </div>
-            <AudioButton
-              src={item.audioUrl}
-              lazyRequest={{ ownerType: "grammar_example", ownerId: blockId, index }}
-              ariaLabel="Прослушать пример"
-              size="md"
-              variant="primary"
-              className="mt-1 shrink-0"
-            />
           </li>
         ))}
       </ol>
@@ -484,7 +481,7 @@ function VocabularyLinksBlock({ content }: { content: AnyRecord }) {
               href={`/dictionary/word/${item.slug}`}
               className="flex items-baseline gap-3 rounded-[var(--radius-card-md)] border border-[#e8e3da] bg-white px-4 py-3 transition-colors hover:border-[#d8c79a]"
             >
-              <span className="text-[1.2rem] font-medium leading-none text-[#1b1b1b]">
+              <span className="dictionary-kai text-[1.2rem] font-medium leading-none text-[#1b1b1b]">
                 {item.display}
               </span>
               <span className="flex min-w-0 flex-col leading-tight">

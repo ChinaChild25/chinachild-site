@@ -19,6 +19,7 @@ type MetadataInput = {
   keywords?: string[];
   /** Override OG image manually. Otherwise pages without custom OG routes use the home preview. */
   imagePath?: string;
+  imageAlt?: string;
   /** When set, OG type switches to "article" and emits article:* meta tags */
   article?: ArticleMeta;
 };
@@ -76,6 +77,7 @@ export function buildMetadata({
   canonicalPath,
   keywords = [],
   imagePath,
+  imageAlt,
   article,
 }: MetadataInput): Metadata {
   const canonical = absoluteUrl(canonicalPath ?? path);
@@ -88,7 +90,7 @@ export function buildMetadata({
           url: absoluteUrl(resolvedImagePath),
           width: 1200,
           height: 630,
-          alt: SITE_NAME,
+          alt: imageAlt ?? SITE_NAME,
         },
       ]
     : undefined;
@@ -136,7 +138,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title: metadataTitle,
       description,
-      ...(manualImages ? { images: manualImages.map((i) => i.url) } : {}),
+      ...(manualImages ? { images: imageAlt ? manualImages : manualImages.map((i) => i.url) } : {}),
     },
     other: {
       "format-detection": "telephone=no",

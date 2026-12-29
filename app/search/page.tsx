@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import { SignedArticles } from "@/components/studio/Blog";
+import { ArticleGrid } from "@/components/studio/Blog";
 import { glue } from "@/components/studio/glue";
 import "@/components/studio/studio.css";
 import s from "@/components/studio/search.module.css";
@@ -125,7 +125,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <div className="cs-head">
               <h2>Статьи блога: {matchedPosts.length}</h2>
             </div>
-            <SignedArticles posts={matchedPosts} as="h3" />
+            <ArticleGrid posts={matchedPosts} as="h3" />
           </section>
         ) : null}
 

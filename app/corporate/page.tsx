@@ -1,3 +1,4 @@
+import { BlogArt } from "@/components/content/BlogArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
@@ -200,9 +201,11 @@ export default async function CorporateHub() {
         <ul className={s.formats}>
           {FORMATS.map((format) => (
             <li key={format.title}>
-              <b lang="zh" aria-hidden="true">
-                {format.hanzi}
-              </b>
+              {format.href.startsWith("/blog/") ? (
+                <BlogArt slug={format.href.slice(6)} />
+              ) : (
+                <b lang="zh" aria-hidden="true">{format.hanzi}</b>
+              )}
               <h3>{format.title}</h3>
               <p>{format.description}</p>
               <Link href={format.href} className="cs-btn cs-btn-s">
@@ -222,7 +225,10 @@ export default async function CorporateHub() {
 
       {businessPost ? (
         <section className={`cs-block ${s.case}`}>
-          <h2>Как импортёр электроники окупил курс за 4 месяца</h2>
+          <div>
+            <h2>Как импортёр электроники окупил курс за 4 месяца</h2>
+            <BlogArt slug={businessPost.slug} />
+          </div>
           <div>
             <p>
               Команда из 8 человек прошла программу HSK 1–2 с уклоном в переговоры. Через 4 месяца

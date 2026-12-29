@@ -1138,48 +1138,6 @@ html[data-theme="dark"] .teacher-card:hover .teacher-photo--lime {
   opacity: 1;
 }
 
-/* Карточки блога: вместо приподнятия — потемнение фона + фиолетовая стрелка,
-   которая проворачивается в правый нижний угол при наведении. */
-.blog-preview-card {
-  transition: background-color 180ms ease;
-}
-
-.blog-preview-arrow {
-  position: absolute;
-  top: 28px;
-  right: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (min-width: 768px) {
-  .blog-preview-arrow {
-    top: 36px;
-    right: 36px;
-  }
-}
-
-.blog-preview-card.card-cream-soft:hover {
-  background: #ececec;
-}
-.blog-preview-card.card-sky-soft:hover {
-  background: #bccfe4;
-}
-.blog-preview-card.card-lime-soft:hover {
-  background: #d0df93;
-}
-
-html[data-theme="dark"] .blog-preview-card.card-cream-soft:hover {
-  background: #353029;
-}
-html[data-theme="dark"] .blog-preview-card.card-sky-soft:hover {
-  background: #28333f;
-}
-html[data-theme="dark"] .blog-preview-card.card-lime-soft:hover {
-  background: #343a25;
-}
-
 /* ==========================================================================
    BUTTONS — 1:1 Yandex
    .btn-pill / .btn-ink — основной CTA (тёмный, radius 6, 16px / weight 500)
@@ -1248,16 +1206,51 @@ html[data-theme="dark"] .blog-preview-card.card-lime-soft:hover {
 /* (i)-кнопка-триггер тултипа в словаре. Базовый стиль для светлой темы;
    тёмная переопределяется в html[data-theme="dark"]. */
 .dictionary-info-toggle {
-  background: #f5f5f6;
+  background: transparent;
   color: #6b6b6b;
+  cursor: pointer;
 }
 .dictionary-info-toggle:hover,
 .dictionary-info-toggle[data-open="true"] {
-  background: #ebeaed;
+  background: transparent;
   color: #1e1e1e;
 }
 
-/* Аудио / порядок черт — контрастны на светлых и тёмных карточках. */
+/* Shared pronunciation controls. Keep the hit area larger than the waveform. */
+.audio-wave-button {
+  --wave-active: #1264bf;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+html[data-theme="dark"] .audio-wave-button { --wave-active: #85c4ff; }
+.cs .cs-on { --plate-action: #193b91; }
+.cs .cs-on .audio-wave-button { --wave-active: var(--plate-action); }
+.audio-wave-button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; border-radius: 50%; }
+.audio-wave-button:disabled { cursor: not-allowed; opacity: .46; }
+.audio-wave-button[data-state="error"] { color: #b94126; }
+html[data-theme="dark"] .audio-wave-button[data-state="error"] { color: #ff947d; }
+.audio-wave-button:is(:focus-visible, :enabled:active, [data-state="playing"]) svg { color: var(--wave-active); }
+@media (hover: hover) {
+  .audio-wave-button:enabled:hover svg { color: var(--wave-active); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audio-wave-button svg { transition: scale .16s ease, color .16s ease; }
+  @media (hover: hover) {
+    .audio-wave-button:enabled:hover svg { scale: 1.12; }
+  }
+  .audio-wave-button:enabled:active svg { scale: .9; }
+}
+
+/* Порядок черт */
 .btn-media-primary {
   background: #262626;
   color: #ffffff;
@@ -1945,6 +1938,13 @@ html[data-theme="dark"] .theme-toggle-thumb {
   letter-spacing: var(--tracking-body);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
+  transition: color 0.5s ease-out;
+}
+
+@media (hover: hover) {
+  .mobile-drawer .mobile-drawer-link:hover {
+    color: var(--muted-strong);
+  }
 }
 
 .mobile-drawer-link:active {
@@ -2435,9 +2435,42 @@ html[data-theme="dark"] .theme-toggle-thumb {
   color: color-mix(in srgb, var(--fl-label) 70%, transparent);
 }
 
+.compact-search-field .lead-input::placeholder {
+  color: var(--fl-label);
+  opacity: 1;
+}
+
+.compact-search-field .lead-input:focus::placeholder {
+  color: transparent !important;
+}
+
+.compact-search-field .lead-input {
+  height: 44px;
+  border-radius: var(--radius-button);
+}
+
+.compact-search-field .lead-notch {
+  border-radius: var(--radius-button);
+}
+
+.compact-search-field .lead-notch legend {
+  margin-left: -2px;
+  margin-right: auto;
+}
+
+.compact-search-field .lead-label {
+  top: 10px;
+  opacity: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s, opacity 0.18s;
+}
+
 @media (hover: hover) {
   .lead-input:hover:not(:focus) {
     background-color: var(--fl-hover);
+  }
+
+  .compact-search-field .lead-input:hover:not(:focus) {
+    border-color: var(--fl-line-hover);
   }
 
   .lead-field:hover .lead-notch {
@@ -2447,6 +2480,11 @@ html[data-theme="dark"] .theme-toggle-thumb {
 
 .lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-label {
   transform: translateY(-32px) scale(0.778);
+}
+
+.compact-search-field .lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-label {
+  transform: translateY(-19px) scale(0.778);
+  opacity: 1;
 }
 
 .lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-notch legend {
@@ -2851,6 +2889,17 @@ textarea.lead-input {
 .card-hero-compare { background: #e4eef9; }
 .card-hero-grammar { background: #f8dccd; }
 .card-hero-dictionary { background: #edf5cb; }
+.card-hero-grammar .page-hero-ctas .btn-white,
+.card-hero-dictionary .page-hero-ctas .btn-white {
+  background: transparent;
+  border-radius: 0;
+  transition: color var(--t-base);
+}
+.card-hero-grammar .page-hero-ctas .btn-white:hover,
+.card-hero-dictionary .page-hero-ctas .btn-white:hover {
+  background: transparent;
+  color: var(--muted-strong);
+}
 .card-hero-repetitor { background: #f5f5f5; }
 .card-hero-results { background: hsl(247, 65%, 68%); }
 .card-hero-reviews { background: #f5f5f5; }
@@ -3702,119 +3751,6 @@ html[data-theme="dark"] {
   font-style: italic;
 }
 
-/* ----- TOC (содержание) — навигатор по длинным статьям -------------------
-   Светлая компактная карточка перед TLDR. На мобиле <details> позволяет
-   свернуть и сэкономить экран; на десктопе по умолчанию раскрыт.          */
-.article-toc {
-  margin: 0 0 8px;
-}
-
-.article-toc__details {
-  background: rgba(0, 0, 0, 0.025);
-  border-radius: var(--radius-card-md);
-  padding: 14px 20px;
-}
-
-.article-toc__summary {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.article-toc__summary::-webkit-details-marker {
-  display: none;
-}
-
-.article-toc__label {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: var(--tracking-body);
-}
-
-.article-toc__count {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-/* Селектор с .article-toc обыгрывает по специфичности `.prose-article ol`
-   (который ставит list-style: decimal на все ol внутри статьи) — иначе TOC
-   получает двойную нумерацию: дефолтные маркеры браузера + наш counter(). */
-.article-toc .article-toc__list {
-  margin: 14px 0 4px;
-  padding-left: 0;
-  list-style: none;
-  display: grid;
-  gap: 6px;
-  counter-reset: toc-counter;
-}
-
-/* Flex с align-items: baseline сажает номер на одну линию с текстом
-   ссылки. Раньше position: absolute + top: 0 ставил номер у верха <li>,
-   а ссылка имеет padding: 6px 0 (для touch-target) — из-за этого цифры
-   зависали выше текста и выглядели как надстрочные. */
-.article-toc__item {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-.article-toc__item--level-2 {
-  counter-increment: toc-counter;
-}
-
-.article-toc__item--level-2::before {
-  content: counter(toc-counter) ".";
-  /* flex-basis 22px вмещает «12.» с табулярными цифрами; text-align: right
-     ставит точку во всех номерах строго на одну вертикаль. */
-  flex: 0 0 22px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.article-toc__item--level-3 {
-  padding-left: 30px;
-  font-size: 0.9rem;
-  color: var(--muted-strong);
-}
-
-.article-toc__item--level-3::before {
-  content: "—";
-  flex: 0 0 16px;
-  color: var(--muted);
-}
-
-.article-toc__link {
-  color: var(--ink);
-  text-decoration: none;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
-  text-underline-offset: 4px;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  /* WCAG минимум 24×24px (на мобиле проще пальцем попасть). Достигаем через
-     вертикальный padding, а не height — иначе перенос текста ломается. */
-  display: inline-block;
-  padding: 6px 0;
-  min-height: 24px;
-}
-
-.article-toc__link:hover {
-  text-decoration-color: rgba(0, 0, 0, 0.5);
-}
-
-/* Smooth-scroll к якорю — чтобы клик по TOC не дёргал страницу. */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Offset под header при переходе по якорю. */
 .prose-article h2,
 .prose-article h3 {
@@ -4233,31 +4169,43 @@ html[data-theme="dark"] {
   line-height: 1;
 }
 
-/* Stroke order: wrap on mobile, single strip on desktop. */
-.stroke-order-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  border: 1px solid #e8e3da;
-  background: #fbfaf5;
-  padding: 8px;
+@font-face {
+  font-family: "Dictionary Kai";
+  src: url("/fonts/dictionary-kai.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF65;
 }
 
-@media (min-width: 1024px) {
-  .stroke-order-strip {
-    flex-wrap: nowrap;
-    width: fit-content;
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
-  }
+.dictionary-kai {
+  font-family: "Dictionary Kai", var(--font-family-base);
+}
 
-  .stroke-order-strip > * + * {
-    border-left: 1px solid #e8e3da;
-  }
+.dictionary-level-hero .page-hero-illustration {
+  display: flex;
+  justify-content: center;
+}
+
+.dictionary-level-art {
+  position: relative;
+  width: min(100%, 536px);
+  color: #2b2c32;
+}
+
+.dictionary-level-art img {
+  position: absolute;
+  top: 1.59%;
+  left: 51.9%;
+  width: 41.51%;
+  height: auto;
+}
+
+html[data-theme="dark"] .dictionary-level-art {
+  color: #f0efea;
+}
+
+html[data-theme="dark"] .dictionary-level-art img[src="/dictionary/hsk-1.webp"] {
+  filter: brightness(1.65);
 }
 
 /* Grammar callouts — светлые плашки; в dark отдельные тона. */
@@ -4482,6 +4430,21 @@ html[data-theme="dark"] {
     color: #1e1e1e;
   }
 
+  .compact-search-field .lead-input {
+    color: var(--fl-text) !important;
+    caret-color: var(--fl-text);
+  }
+  .compact-search-field .lead-input::placeholder {
+    color: var(--fl-label) !important;
+  }
+  .compact-search-field .lead-input:focus::placeholder {
+    color: transparent !important;
+  }
+  .compact-search-field .lead-input::selection {
+    background: rgba(255, 255, 255, 0.22);
+    color: var(--fl-text);
+  }
+
   /* Нативный «крестик» сброса в type="search" — Safari/Chromium рисуют
      его системным светлым иконом в dark mode. Перерисовываем тёмным,
      чтобы он не сливался со светлым шейпом поиска. */
@@ -4501,17 +4464,18 @@ html[data-theme="dark"] {
   [role="search"] input[type="search"]::-webkit-search-cancel-button:hover {
     opacity: 1;
   }
+  .compact-search-field .lead-input[type="search"]::-webkit-search-cancel-button {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ededed' stroke-width='1.6' stroke-linecap='round'><path d='M3 3l10 10M13 3L3 13'/></svg>");
+  }
 
-  /* (i)-иконка в словаре: на ховере фон становится светлым,
-     поэтому стрелочные иконки должны быть тёмными — иначе
-     общий dark override превратит их в светлые на светлом. */
+  /* (i)-иконка словаря: фон остаётся прозрачным, меняется только цвет. */
   .dictionary-info-toggle {
-    background: rgba(255, 255, 255, 0.1);
+    background: transparent;
     color: rgba(237, 237, 237, 0.7);
   }
   .dictionary-info-toggle:hover,
   .dictionary-info-toggle[data-open="true"] {
-    background: rgba(255, 255, 255, 0.2);
+    background: transparent;
     color: #ededed;
   }
 
@@ -4668,17 +4632,6 @@ html[data-theme="dark"] {
 
   [class*="bg-[#f8f7f2]"] {
     background-color: rgba(255, 255, 255, 0.1) !important;
-  }
-
-  .stroke-order-strip {
-    background: var(--cream-soft);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  @media (min-width: 1024px) {
-    .stroke-order-strip > * + * {
-      border-left-color: rgba(255, 255, 255, 0.1);
-    }
   }
 
   /* Tag pill на dark — фон под пастель. */
@@ -7842,19 +7795,12 @@ html[data-theme="dark"] .hsk-test-share-btn-ghost:hover {
   width: 64px;
   height: 64px;
 }
-.hsk-test-printable-cert-logo svg {
-  width: 100%;
-  height: 100%;
-}
 .hsk-test-printable-cert-brandname {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 .hsk-test-printable-cert-brand-title {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
   color: #1b1b1b;
 }
 .hsk-test-printable-cert-brand-sub {
@@ -7984,35 +7930,6 @@ html[data-theme="dark"] .hsk-test-share-btn-ghost:hover {
   align-items: center;
   gap: 12px;
 }
-.hsk-test-audio-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: var(--radius-card-md);
-  background: var(--background-2);
-  border: 0;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background-color 0.12s ease;
-}
-.hsk-test-audio-btn:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.06);
-}
-.hsk-test-audio-btn:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-html[data-theme="dark"] .hsk-test-audio-btn {
-  background: rgba(255, 255, 255, 0.08);
-}
-html[data-theme="dark"] .hsk-test-audio-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
-}
-
 /* Landing page density — tighter than generic section-space */
 .hsk-test-landing-hero-wrap {
   padding: 24px 0 0;
@@ -9940,8 +9857,6 @@ html[data-theme="dark"] .hsk-result-section::after {
   margin-bottom: clamp(18px, 3vw, 30px);
 }
 .hsk-preview-brand {
-  font-size: 15px;
-  font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
 }
 .hsk-preview-dots {

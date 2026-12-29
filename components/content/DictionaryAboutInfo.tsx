@@ -1,6 +1,7 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { BadgeInfoIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
 
 export default function DictionaryAboutInfo() {
@@ -17,10 +18,10 @@ export default function DictionaryAboutInfo() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label="Подробнее о словаре"
-        className="dictionary-info-toggle inline-flex size-7 items-center justify-center rounded-[10px] transition-colors"
+        className="dictionary-info-toggle inline-flex size-7 items-center justify-center transition-colors"
         data-open={open}
       >
-        <Info className="size-4" strokeWidth={1.75} aria-hidden />
+        <HugeiconsIcon icon={BadgeInfoIcon} aria-hidden="true" />
       </button>
       <div
         role="tooltip"

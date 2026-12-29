@@ -21,8 +21,6 @@ export default function InlineAudio({ src, hanzi, pinyin, translation }: InlineA
     <div className="article-audio" data-block="audio">
       <AudioButton
         src={src}
-        size="md"
-        variant="primary"
         ariaLabel={`Прослушать «${hanzi}»`}
       />
       <div className="article-audio__text">

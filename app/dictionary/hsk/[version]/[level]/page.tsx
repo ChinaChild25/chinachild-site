@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
@@ -21,6 +22,11 @@ import { platformLinks } from "@/lib/content/platform-links";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
 import { createBreadcrumbNode } from "@/lib/schema";
+
+const scaleTicks = Array.from({ length: 51 }, (_, index) => {
+  const height = index % 10 === 0 ? 25 : index % 5 === 0 ? 16 : 9;
+  return `M${54 + index * 9} 375v${height}`;
+}).join(" ");
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -118,6 +124,7 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
   const { deck, terms, totalImported } = data;
   const planned = deck.displayCount ?? 0;
   const heading = version === "3.0" ? `Новый HSK ${level}` : `HSK ${level}`;
+  const hasArtwork = (version === "3.0" ? /^[1-6]$/ : /^[1-4]$/).test(level);
   const basePath = `/dictionary/hsk/${versionParam}/${level}`;
   const url = absoluteUrl(basePath);
 
@@ -159,7 +166,37 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
       <JsonLd data={graph} id={`hsk-${versionParam}-${level}-graph`} />
 
       <PageHero
-        variant="lime"
+        heroToneClass="card-lime dictionary-level-hero"
+        illustrationContent={hasArtwork && (
+          <div className="dictionary-level-art">
+            <svg viewBox="0 0 1072 504" fill="currentColor" aria-hidden="true">
+              <text x="40" y="335" fontSize="219" fontWeight="600" letterSpacing="-13">HSK</text>
+              {Array.from({ length: 6 }, (_, index) => (
+                <rect
+                  key={index}
+                  x={54 + index * 77}
+                  y="106"
+                  width="62"
+                  height="22"
+                  rx="11"
+                  fill={index < Number(level) ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+              ))}
+              <path d="M54 375H504" stroke="currentColor" strokeWidth="3" />
+              <path d={scaleTicks} stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <Image
+              src={`/dictionary/${hskVersionSlug(version)}-${level}.webp`}
+              alt={heading}
+              width={445}
+              height={488}
+              priority
+              unoptimized
+            />
+          </div>
+        )}
         eyebrow={hskVersionLabel(version)}
         title={`Слова ${version === "3.0" ? "нового " : ""}HSK ${level}`}
         description={

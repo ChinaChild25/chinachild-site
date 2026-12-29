@@ -1,3 +1,4 @@
+import { BlogArt } from "@/components/content/BlogArt";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { articleSign } from "./signs";
 import { toneStyle, type ToneName } from "./tones";
 import s from "./related.module.css";
 
-type Picture = { kind: "photo" | "person" | "phone" | "sign" | "digit"; node: ReactNode };
+type Picture = { kind: "art" | "photo" | "person" | "phone" | "sign" | "digit"; node: ReactNode };
 
 const SIZES = "(max-width: 760px) 46vw, 260px";
 
@@ -38,7 +39,6 @@ const PICTURES: Readonly<Record<string, Picture>> = {
   "/team": portrait("teacher-zhao"),
   "/compare/mini-group-vs-individual": photo("mockups/tablet-two-people-card", "50% 60%"),
   "/chinese/hsk-test": { kind: "phone", node: <Phone screen="progress" alt="" sizes="200px" /> },
-  "/blog/how-to-learn-chinese-from-scratch": photo("mockups/phone-on-books-writing", "44% 50%"),
   "/learn/hsk": sign("级"),
   "/corporate": sign("团"),
   "/methodology": sign("法"),
@@ -47,6 +47,9 @@ const PICTURES: Readonly<Record<string, Picture>> = {
 };
 
 function picture({ href, title }: { href: string; title: string }): Picture {
+  if (href.startsWith("/blog/")) {
+    return { kind: "art", node: <BlogArt slug={href.slice(6)} /> };
+  }
   const level = href.match(/^\/hsk\/hsk-(\d)$/)?.[1];
   return level ? digit(level) : (PICTURES[href] ?? sign(articleSign(title)));
 }

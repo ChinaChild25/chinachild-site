@@ -131,7 +131,7 @@ export default async function WordDetailPage({ params }: Props) {
   };
 
   return (
-    <main>
+    <main className="dictionary-kai">
       <Breadcrumbs
         items={[
           { name: "Главная", path: "/" },
@@ -145,7 +145,7 @@ export default async function WordDetailPage({ params }: Props) {
         className="cs cs-under"
         style={{ "--plate": plate, "--tone": tone, "--signs": [...word.simplified].length } as CSSProperties}
       >
-        <section className={w.top}>
+        <section className={w.cols}>
           <header className={`cs-block cs-on ${w.word}`} style={{ background: plate }}>
             {word.hskBadges.length > 0 || word.frequencyRank ? (
               <div className={`cs-chips ${w.badges}`}>
@@ -164,107 +164,69 @@ export default async function WordDetailPage({ params }: Props) {
                 {word.frequencyRank ? <span>Частотность #{word.frequencyRank}</span> : null}
               </div>
             ) : null}
-            <div className={w.hanzi}>
-              <h1>{word.simplified}</h1>
+            <StrokeOrderPreview
+              key={word.slug}
+              word={word.simplified}
+              characters={word.characters.map(({ hanzi, strokes, medians }) => ({
+                hanzi,
+                strokes,
+                medians,
+              }))}
+            >
+              {word.primaryPinyin ? <b>{word.primaryPinyin}</b> : null}
+              <AudioButton
+                src={word.audioUrl}
+                lazyRequest={{ ownerType: "term", ownerId: word.id }}
+                ariaLabel="Прослушать слово"
+              />
+            </StrokeOrderPreview>
+            <div className={w.details}>
+              {word.baseTranslationRu ? <p>{word.baseTranslationRu}</p> : null}
+              {word.traditional && word.traditional !== word.simplified ? (
+                <p>Традиционное написание: {word.traditional}</p>
+              ) : null}
             </div>
-            {word.primaryPinyin || word.id ? (
-              <div className={w.say}>
-                {word.primaryPinyin ? <b>{word.primaryPinyin}</b> : null}
-                <AudioButton
-                  src={word.audioUrl}
-                  lazyRequest={{ ownerType: "term", ownerId: word.id }}
-                  ariaLabel="Прослушать слово"
-                  size="md"
-                  variant="primary"
-                />
-              </div>
-            ) : null}
-            {word.baseTranslationRu ? <p>{word.baseTranslationRu}</p> : null}
-            {word.traditional && word.traditional !== word.simplified ? (
-              <p>Традиционное написание: {word.traditional}</p>
-            ) : null}
           </header>
 
-          <StrokeOrderPreview
-            characters={word.characters.map(({ hanzi, strokes, medians }) => ({
-              hanzi,
-              strokes,
-              medians,
-            }))}
-            className="h-full"
-          />
+          <div>
+            {word.senses.length > 0 ? (
+              <div>
+                <h2>Значения</h2>
+                {translated ? (
+                  <p className={w.lead}>
+                    «{capitalize(translated)}» на китайском — {word.simplified}
+                    {word.primaryPinyin ? ` (${word.primaryPinyin})` : ""}.
+                  </p>
+                ) : null}
+                <ol className={w.senses}>
+                  {word.senses.map((sense, index) => (
+                    <li key={index}>{sense.definition}</li>
+                  ))}
+                </ol>
+              </div>
+            ) : word.baseTranslationRu ? (
+              <div>
+                <h2>Значение</h2>
+                <p className={w.lead}>{word.baseTranslationRu}</p>
+              </div>
+            ) : null}
+            {word.pronunciations.length > 1 ? (
+              <div className={w.alternates}>
+                <h2>Произношение</h2>
+                <ul className={w.readings}>
+                  {word.pronunciations.map((pron, index) => (
+                    <li key={index}>
+                      {pron.pinyinDisplay}
+                      {pron.isPrimary ? ", основное" : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
         </section>
 
-        <section className={w.cols}>
-          {word.senses.length > 0 ? (
-            <div>
-              <h2>Значения</h2>
-              {translated ? (
-                <p className={w.lead}>
-                  «{capitalize(translated)}» на китайском — {word.simplified}
-                  {word.primaryPinyin ? ` (${word.primaryPinyin})` : ""}.
-                </p>
-              ) : null}
-              <ol className={w.senses}>
-                {word.senses.map((sense, index) => (
-                  <li key={index}>{sense.definition}</li>
-                ))}
-              </ol>
-            </div>
-          ) : word.baseTranslationRu ? (
-            <div>
-              <h2>Значение</h2>
-              <p className={w.lead}>{word.baseTranslationRu}</p>
-            </div>
-          ) : null}
-
-          {word.characters.length > 0 ? (
-            <div>
-              <h2>Иероглифы в слове</h2>
-              <ul className={w.signs}>
-                {word.characters.map((char) => (
-                  <li key={char.hanzi}>{char.hanzi}</li>
-                ))}
-              </ul>
-              {relatedWords.length > 0 ? (
-                <>
-                  <h3>Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}</h3>
-                  <ul className={w.related}>
-                    {relatedWords.map((related) => (
-                      <li key={related.slug} className="cs-row">
-                        <Link
-                          href={`/dictionary/word/${related.slug}`}
-                          prefetch={false}
-                          className="cs-go"
-                        >
-                          {related.simplified}
-                        </Link>
-                        {related.pinyin ? ` ${related.pinyin}` : null}
-                        {related.translation ? ` — ${related.translation}` : null}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-            </div>
-          ) : null}
-        </section>
-
-        {word.pronunciations.length > 1 ? (
-          <section>
-            <h2>Произношение</h2>
-            <ul className={w.readings}>
-              {word.pronunciations.map((pron, index) => (
-                <li key={index}>
-                  {pron.pinyinDisplay}
-                  {pron.isPrimary ? ", основное" : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {word.examples.length > 0 || relatedGrammar.length > 0 ? (
+        {word.examples.length > 0 || word.characters.length > 0 ? (
           <section className={w.cols}>
             {word.examples.length > 0 ? (
               <div>
@@ -272,41 +234,69 @@ export default async function WordDetailPage({ params }: Props) {
                 <ol className={w.examples}>
                   {word.examples.map((example, index) => (
                     <li key={example.id ?? index}>
-                      <AudioButton
-                        src={example.audioUrl}
-                        lazyRequest={
-                          example.id ? { ownerType: "example", ownerId: example.id } : undefined
-                        }
-                        ariaLabel="Прослушать пример"
-                        size="md"
-                        variant="primary"
-                      />
-                      <div>
-                        <b>{example.hanzi}</b>
-                        {example.pinyin ? <p>{example.pinyin}</p> : null}
-                        {example.translationRu ? <p>{example.translationRu}</p> : null}
+                      <b>{example.hanzi}</b>
+                      <div className={w.exampleReading}>
+                        {example.pinyin ? <span>{example.pinyin}</span> : null}
+                        <AudioButton
+                          src={example.audioUrl}
+                          lazyRequest={
+                            example.id ? { ownerType: "example", ownerId: example.id } : undefined
+                          }
+                          ariaLabel="Прослушать пример"
+                        />
                       </div>
+                      {example.translationRu ? <p>{example.translationRu}</p> : null}
                     </li>
                   ))}
                 </ol>
               </div>
             ) : null}
-
-            {relatedGrammar.length > 0 ? (
+            {word.characters.length > 0 ? (
               <div>
-                <h2>Связанные правила</h2>
-                <ul className={w.rules}>
-                  {relatedGrammar.map((article) => (
-                    <li key={article.id} className="cs-row">
-                      <Link href={`/grammar/${article.slug}`} className="cs-go">
-                        {article.title}
-                      </Link>
-                      {article.summary ? <p>{article.summary}</p> : null}
-                    </li>
+                <h2>Иероглифы в слове</h2>
+                <ul className={w.signs}>
+                  {word.characters.map((char) => (
+                    <li key={char.hanzi}>{char.hanzi}</li>
                   ))}
                 </ul>
+                {relatedWords.length > 0 ? (
+                  <>
+                    <h3>Слова с {word.characters.length > 1 ? "этими иероглифами" : "этим иероглифом"}</h3>
+                    <ul className={w.related}>
+                      {relatedWords.map((related) => (
+                        <li key={related.slug}>
+                          <Link
+                            href={`/dictionary/word/${related.slug}`}
+                            prefetch={false}
+                            className={w.tile}
+                          >
+                            <b>{related.simplified}</b>
+                            {related.pinyin ? <span>{related.pinyin}</span> : null}
+                            {related.translation ? <p>{related.translation}</p> : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
               </div>
             ) : null}
+          </section>
+        ) : null}
+
+        {relatedGrammar.length > 0 ? (
+          <section>
+            <h2 className={w.rulesHeading}>Связанные правила</h2>
+            <ul className={w.rules}>
+              {relatedGrammar.map((article) => (
+                <li key={article.id}>
+                  <Link href={`/grammar/${article.slug}`} className={w.tile}>
+                    <b>{article.title}</b>
+                    {article.summary ? <p>{article.summary}</p> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

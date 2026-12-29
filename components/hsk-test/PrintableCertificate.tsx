@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import { forwardRef } from "react";
 import { getHskTestLevel } from "@/lib/hsk-test/levels";
 import type { HskTestLevel, HskTestResult } from "@/lib/hsk-test/types";
@@ -62,25 +64,10 @@ const PrintableCertificate = forwardRef<HTMLDivElement, Props>(
         <div className="hsk-test-printable-cert-head">
           <div className="hsk-test-printable-cert-brand">
             <span className="hsk-test-printable-cert-logo" aria-hidden>
-              {/* Inlined ChinaChild logo so html-to-image doesn't have to
-                  fetch an external SVG (cross-origin issues during capture). */}
-              <svg viewBox="0 0 150 150" width="64" height="64">
-                <circle
-                  cx="75"
-                  cy="75"
-                  r="72.75"
-                  fill="#1A1A1A"
-                  stroke="#1A1A1A"
-                  strokeWidth="4.5"
-                />
-                <path
-                  d="M67.33 111H55.42V89.22c-3.31 1.16-6.36 2.02-9.15 2.6-2.74.58-5.5.87-8.29.87-5.26 0-9.39-1.26-12.39-3.79-2.95-2.57-4.42-6.23-4.42-10.96V54.67h11.91v19.88c0 2.74.63 4.79 1.89 6.16 1.26 1.37 3.39 2.05 6.39 2.05 2.21 0 4.42-.24 6.63-.71 2.21-.48 4.68-1.19 7.41-2.13V54.67h11.92zM124.73 111h-11.91V89.22c-3.31 1.16-6.36 2.02-9.15 2.6-2.74.58-5.5.87-8.28.87-5.26 0-9.39-1.26-12.39-3.79-2.95-2.57-4.42-6.23-4.42-10.96V54.67h11.92v19.88c0 2.74.63 4.79 1.89 6.16 1.26 1.37 3.39 2.05 6.39 2.05 2.21 0 4.42-.24 6.63-.71 2.21-.48 4.68-1.19 7.41-2.13V54.67h11.91z"
-                  fill="#FEFEFE"
-                />
-              </svg>
+              <Image src="/brand/chinachild-mark.svg" width={64} height={64} alt="" loading="eager" />
             </span>
             <div className="hsk-test-printable-cert-brandname">
-              <div className="hsk-test-printable-cert-brand-title">ChinaChild</div>
+              <ChinaChildWordmark className="hsk-test-printable-cert-brand-title" height={26} />
               <div className="hsk-test-printable-cert-brand-sub">
                 Школа китайского языка · HSK+
               </div>

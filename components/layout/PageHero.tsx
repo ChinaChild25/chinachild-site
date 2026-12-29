@@ -27,6 +27,7 @@ type PageHeroProps = {
    *  чтобы тон совпадал с карточкой курса на главной. */
   heroToneClass?: string;
   illustration?: string;
+  illustrationContent?: React.ReactNode;
   illustrationAlt?: string;
   illustrationWidth?: number;
   illustrationHeight?: number;
@@ -56,12 +57,13 @@ export default function PageHero({
   variant = "violet",
   heroToneClass,
   illustration,
+  illustrationContent,
   illustrationAlt = "",
   illustrationWidth = 480,
   illustrationHeight = 480,
   illustrationFill = false,
 }: PageHeroProps) {
-  const hasContained = Boolean(illustration) && !illustrationFill;
+  const hasContained = Boolean(illustration || illustrationContent) && !illustrationFill;
   const hasMedia = Boolean(illustration) && illustrationFill;
 
   return (
@@ -95,14 +97,16 @@ export default function PageHero({
           {/* ── Иллюстрация-карточка (по центру правой колонки) ── */}
           {hasContained && (
             <div className="page-hero-illustration" aria-hidden>
-              <Image
-                src={illustration!}
-                alt={illustrationAlt || ""}
-                width={illustrationWidth}
-                height={illustrationHeight}
-                className="page-hero-illustration-img"
-                priority
-              />
+              {illustrationContent ?? (
+                <Image
+                  src={illustration!}
+                  alt={illustrationAlt || ""}
+                  width={illustrationWidth}
+                  height={illustrationHeight}
+                  className="page-hero-illustration-img"
+                  priority
+                />
+              )}
             </div>
           )}
 

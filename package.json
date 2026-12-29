@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node --env-file-if-exists=.env.local scripts/generate-public-content-snapshot.mjs && CHECK_ONLY=1 node scripts/generate-blog-audio.mjs && CHECK_ONLY=1 node scripts/generate-learning-audio.mjs",
+    "prebuild": "node scripts/blog-covers.mjs && node --env-file-if-exists=.env.local scripts/generate-public-content-snapshot.mjs && CHECK_ONLY=1 node scripts/generate-blog-audio.mjs && CHECK_ONLY=1 node scripts/generate-learning-audio.mjs",
     "build": "next build",
     "postbuild": "node scripts/audit-built-jsonld.mjs",
     "start": "next start",
@@ -45,11 +45,14 @@
     "seo:yandex-education:structure": "node scripts/seo/cli.mts yandex-education --allow-empty",
     "seo:yandex-education:artifacts": "node scripts/seo/yandex-education-artifacts.mts",
     "test:seo": "node --test scripts/seo/tests/*.test.mts",
+    "check:covers": "node scripts/blog-covers.mjs",
     "test:blog": "node --test scripts/blog-tests/*.test.mjs scripts/blog-tests/*.test.mts",
     "test:leads": "node --test scripts/lead-tests/*.test.mts",
     "test:monitoring": "node --experimental-test-module-mocks --test scripts/monitoring-tests/*.test.mts"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "4.5.2",
+    "@hugeicons/react": "1.1.11",
     "@sentry/nextjs": "11.15.0",
     "@supabase/supabase-js": "^2.105.4",
     "@yandex/smart-captcha": "2.9.1",

@@ -117,7 +117,7 @@ export default async function DictionaryPage({
             placeholder="Ищи слово, иероглиф, pinyin или перевод"
           />
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <p className="text-xs text-[#9a9a9a]">
+            <p className="text-sm text-[#9a9a9a]">
               Понимает иероглифы, pinyin с тонами, без тонов и тональные числа, а также русские
               переводы.
             </p>

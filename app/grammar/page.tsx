@@ -1,3 +1,4 @@
+import { BlogArt } from "@/components/content/BlogArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -258,6 +259,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
           }))}
         >
           <p className="mt-12">
+            <BlogArt slug="grammatika-kitayskogo-s-nulya" />
             Подробный разбор с таблицами&nbsp;— в статье{" "}
             <Link href="/blog/grammatika-kitayskogo-s-nulya" className="cs-link">
               грамматика китайского с нуля

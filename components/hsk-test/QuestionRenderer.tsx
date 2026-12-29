@@ -13,6 +13,7 @@ import type {
   SentenceOrderQuestion,
   ToneIdQuestion,
 } from "@/lib/hsk-test/types";
+import AudioWave01Icon from "@/components/ui/AudioWave01Icon";
 import { getStoredTestAudioUrl } from "@/lib/content/stored-test-audio";
 
 interface RendererProps<Q extends HskTestQuestion> {
@@ -510,24 +511,14 @@ function AudioPlayer({ text }: { text: string }) {
     <div className="hsk-test-audio">
       <button
         type="button"
-        className="hsk-test-audio-btn"
+        className="audio-wave-button"
         onClick={play}
         disabled={!ready}
-        aria-label="Воспроизвести аудио"
+        aria-label={unavailable ? "Аудио недоступно" : "Воспроизвести аудио"}
       >
-        <svg
-          aria-hidden
-          width="22"
-          height="22"
-          viewBox="0 0 22 22"
-          focusable="false"
-        >
-          <path d="M6 5 L6 17 L17 11 Z" fill="currentColor" />
-        </svg>
-        <span>
-          {unavailable ? "Аудио недоступно" : "Прослушать"}
-        </span>
+        <AudioWave01Icon />
       </button>
+      {unavailable && <span>Аудио недоступно</span>}
       {src ? (
         <audio
           ref={audioRef}

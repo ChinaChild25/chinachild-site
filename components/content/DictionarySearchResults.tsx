@@ -16,7 +16,7 @@ export default function DictionarySearchResults({
 }) {
   if (result.hits.length === 0) {
     return (
-      <section className="page-shell-wide section-space" aria-live="polite">
+      <section className="dictionary-kai page-shell-wide section-space" aria-live="polite">
         <header className="mb-6">
           <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
             Результаты поиска
@@ -48,7 +48,7 @@ export default function DictionarySearchResults({
   }
 
   return (
-    <section className="page-shell-wide section-space" aria-live="polite">
+    <section className="dictionary-kai page-shell-wide section-space" aria-live="polite">
       <header className="mb-6">
         <h2 className="text-[2rem] font-medium leading-tight tracking-[-0.015em] text-[#1b1b1b]">
           Результаты поиска

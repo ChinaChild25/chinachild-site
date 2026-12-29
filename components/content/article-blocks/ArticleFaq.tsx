@@ -3,6 +3,7 @@ import { createFaqSchema } from "@/lib/schema";
 import type { FaqEntry } from "@/lib/blog";
 
 type ArticleFaqProps = {
+  headingId?: string;
   items: FaqEntry[];
   title?: string;
   description?: string;
@@ -14,6 +15,7 @@ type ArticleFaqProps = {
  *  styling. Mirrors the visual contract of <FAQSection>, but skips the wide
  *  SectionShell so it sits flush inside the 768px article column. */
 export default function ArticleFaq({
+  headingId,
   items,
   title = "Отвечаем на вопросы",
   description,
@@ -29,7 +31,7 @@ export default function ArticleFaq({
       aria-label={title}
     >
       <header className="article-faq__head">
-        {title ? <h2 className="article-faq__title">{title}</h2> : null}
+        {title ? <h2 id={headingId} className="article-faq__title">{title}</h2> : null}
         {description ? (
           <p className="article-faq__description">{description}</p>
         ) : null}

@@ -1,6 +1,7 @@
 import type { MistakeItem } from "@/lib/blog";
 
 type MistakesBlockProps = {
+  headingId?: string;
   items: MistakeItem[];
   heading?: string;
   intro?: string;
@@ -10,6 +11,7 @@ type MistakesBlockProps = {
  *  «1. Заголовок ошибки. Описание идёт сразу после жирного заголовка
  *  в одном абзаце.» Без сетки карточек, без обводки, без бэйджей.  */
 export default function MistakesBlock({
+  headingId,
   items,
   heading,
   intro,
@@ -20,7 +22,7 @@ export default function MistakesBlock({
     <section className="article-mistakes" data-block="mistakes">
       {(heading || intro) && (
         <header className="article-mistakes__head">
-          {heading ? <h2 className="article-mistakes__title">{heading}</h2> : null}
+          {heading ? <h2 id={headingId} className="article-mistakes__title">{heading}</h2> : null}
           {intro ? <p className="article-mistakes__intro">{intro}</p> : null}
         </header>
       )}
