@@ -4,6 +4,8 @@ import { completeJson, hasOpenAIKey } from "@/lib/diagnostic/openai-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const MAX_SCORING_FIELD_LENGTH = 1024;
+
 interface SpeechPayload {
   expectedHanzi: string;
   expectedPinyin: string;
@@ -47,11 +49,12 @@ function localFallback(payload: SpeechPayload): SpeechEval {
   const expected = payload.expectedHanzi.replace(/\s+/g, "");
   let matches = 0;
   // Each heard character counts once: one «谢» is only half of «谢谢».
-  const heard = [...transcript];
+  const available = new Map<string, number>();
+  for (const ch of transcript) available.set(ch, (available.get(ch) ?? 0) + 1);
   for (const ch of expected) {
-    const at = heard.indexOf(ch);
-    if (at < 0) continue;
-    heard.splice(at, 1);
+    const count = available.get(ch) ?? 0;
+    if (count === 0) continue;
+    available.set(ch, count - 1);
     matches += 1;
   }
   const score = expected.length === 0 ? 0 : matches / expected.length;
@@ -61,10 +64,19 @@ function localFallback(payload: SpeechPayload): SpeechEval {
 }
 
 export async function POST(req: Request) {
-  let payload: SpeechPayload;
+  let payload: SpeechPayload | null;
   try {
-    payload = (await req.json()) as SpeechPayload;
+    payload = (await req.json()) as SpeechPayload | null;
   } catch {
+    return Response.json({ ok: false, error: "invalid payload" }, { status: 400 });
+  }
+
+  if (
+    typeof payload?.expectedHanzi !== "string" ||
+    typeof payload.transcript !== "string" ||
+    payload.expectedHanzi.length > MAX_SCORING_FIELD_LENGTH ||
+    payload.transcript.length > MAX_SCORING_FIELD_LENGTH
+  ) {
     return Response.json({ ok: false, error: "invalid payload" }, { status: 400 });
   }
 

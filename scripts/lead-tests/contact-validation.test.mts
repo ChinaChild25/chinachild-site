@@ -91,3 +91,11 @@ test("email нормализуется и проверяется", () => {
   assert.equal(normalizeEmail("user@@example.ru"), null);
   assert.equal(normalizeEmail(""), null);
 });
+
+test("the nine digit minimum applies only to international numbers outside the +7 numbering plan", () => {
+  assert.equal(normalizePhone("+298 201 234"), "+298201234");
+  assert.equal(formatPhoneInput("+298 201 234"), "+298201234");
+  for (const phone of ["298 201 234", "+298 201 23", "+098 201 234", "+7 912 345 67"]) {
+    assert.equal(normalizePhone(phone), null, phone);
+  }
+});

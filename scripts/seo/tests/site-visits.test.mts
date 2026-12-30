@@ -126,3 +126,16 @@ test("a stopped nightly count is noticed while the log still holds the missing d
   assert.equal(nightlyCountIsLate(server({ "2026-12-26": day(1) })), true);
   assert.equal(nightlyCountIsLate(server({})), true);
 });
+
+test("a complete live day supersedes its saved copy and counts each server once", () => {
+  const first = at("2026-12-23T22:00:00Z");
+  const last = at("2026-12-25T22:00:00Z");
+  const date = "2026-12-25";
+  const result = completeDays([
+    { first, last, days: { [date]: { visits: 3, unconfirmed: 1, sources: { yandex: 3 }, landings: { "/blog": 3 } } }, saved: { [date]: day(99) } },
+    { first, last, days: { [date]: { visits: 2, unconfirmed: 2, sources: { direct: 2 }, landings: { "/blog": 1, "/price": 1 } } }, saved: {} },
+  ]);
+  assert.deepEqual(result, {
+    [date]: { visits: 5, unconfirmed: 3, sources: { yandex: 3, direct: 2 }, landings: { "/blog": 4, "/price": 1 } },
+  });
+});
