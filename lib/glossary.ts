@@ -84,6 +84,7 @@ export async function getAllGlossaryTerms(): Promise<GlossaryTerm[]> {
 }
 
 export async function getGlossaryTermBySlug(slug: string): Promise<GlossaryTerm | null> {
+  if (!/^[\w-]+$/.test(slug)) return null;
   try {
     const source = await readFile(path.join(GLOSSARY_DIR, `${slug}.mdx`), "utf8");
     return build(slug, source);

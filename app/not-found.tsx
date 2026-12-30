@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   // несуществующей странице заставляет Google классифицировать мёртвые URL
   // (старые /home, /guidebook и т.п.) как «вариант страницы с canonical»
   // вместо честного 404 и конфликтует с noindex.
+  // null убирает canonical главной, унаследованный от app/layout.tsx.
+  alternates: null,
   robots: { index: false, follow: true },
 };
 

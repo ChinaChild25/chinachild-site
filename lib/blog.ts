@@ -219,7 +219,11 @@ export async function getRelatedPosts(
   return [...sameCategory, ...rest].slice(0, limit);
 }
 
+/** A published article's file name: never a path to another folder, such as the queue of unpublished ones. */
+const SLUG = /^[\w-]+$/;
+
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  if (!SLUG.test(slug)) return null;
   try {
     const source = await readFile(path.join(BLOG_DIRECTORY, `${slug}.mdx`), "utf8");
     return buildBlogPost(slug, source);
