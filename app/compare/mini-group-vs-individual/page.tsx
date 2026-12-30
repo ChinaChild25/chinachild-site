@@ -68,7 +68,6 @@ export default function CompareFormatsPage() {
     <StudioPage
       crumbs={[
         { name: "Главная", path: "/" },
-        { name: "Сравнения", path: "/compare/mini-group-vs-individual" },
         { name: "Группа или индивидуально", path: "/compare/mini-group-vs-individual" },
       ]}
     >

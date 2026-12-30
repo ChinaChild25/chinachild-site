@@ -17,7 +17,6 @@ const steps = [
     tone: styles.stepPurple,
     badge: styles.stepBadgePurple,
     titleClassName: "",
-    revealClassName: "",
     art: styles.stepOneArt,
     image: "step-1-purple-shape.webp",
     darkImage: null,
@@ -35,7 +34,6 @@ const steps = [
     tone: styles.stepCream,
     badge: styles.stepBadgeCream,
     titleClassName: "",
-    revealClassName: "",
     art: styles.stepTwoArt,
     image: "Step 2 laptop.svg",
     darkImage: "step-2-laptop-dark.svg",
@@ -53,7 +51,6 @@ const steps = [
     tone: styles.stepLime,
     badge: styles.stepBadgeLime,
     titleClassName: styles.stepThreeTitle,
-    revealClassName: styles.stepThreeReveal,
     art: styles.stepThreeArt,
     image: "step-3-green-present.webp",
     darkImage: null,
@@ -71,7 +68,6 @@ const steps = [
     tone: styles.stepSky,
     badge: styles.stepBadgeSky,
     titleClassName: "",
-    revealClassName: "",
     art: styles.stepFourArt,
     image: "Step 4 Clip path group.svg",
     darkImage: "step-4-clip-path-group-dark.svg",
@@ -98,7 +94,7 @@ export default function ProcessSection() {
         </div>
         <div className={styles.processGrid}>
           {steps.map((step) => (
-            <Reveal key={step.label} className={step.revealClassName}>
+            <Reveal key={step.label}>
               <article className={`${styles.stepCard} ${step.tone}`}>
                 <div className={styles.stepCopy}>
                   <div className={`${styles.stepBadge} ${step.badge}`}>{step.label}</div>

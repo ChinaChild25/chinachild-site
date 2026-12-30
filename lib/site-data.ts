@@ -238,7 +238,8 @@ export const courses: Course[] = [
     href: "/courses/online-chinese",
     level: "HSK 1–2",
     duration: "80 занятий",
-    format: "Мини-группа до 5 человек",
+    // The price below is the self-study one, so the entry names every format of the page.
+    format: "Онлайн: самостоятельно, мини-группа или индивидуально",
     price: `от ${COURSE_PACKAGES.introduction.priceLabel} за курс`,
     priceValue: String(COURSE_PACKAGES.introduction.priceRub),
     description:

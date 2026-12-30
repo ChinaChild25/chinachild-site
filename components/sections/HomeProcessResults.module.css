@@ -204,11 +204,6 @@
   text-wrap: pretty;
 }
 
-.resultBlue .resultCopy h3,
-.resultBlue .resultCopy p {
-  color: #ffffff;
-}
-
 .resultCopy p {
   margin: 18px 0 0;
   color: rgba(36, 36, 36, 0.62);
@@ -218,6 +213,11 @@
   letter-spacing: 0;
   overflow-wrap: break-word;
   text-wrap: pretty;
+}
+
+/* The blue is darker than the other cards: the shared grey falls below 4.5:1 on it. */
+.resultBlue .resultCopy p {
+  color: rgba(36, 36, 36, 0.72);
 }
 
 .resultPeople {
@@ -1065,26 +1065,6 @@
     margin-top: 14px;
     font-size: 16px;
     line-height: 1.08;
-  }
-
-  .processGrid > :global(.reveal):nth-child(1) {
-    order: 1;
-  }
-
-  .processGrid > :global(.reveal):nth-child(2) {
-    order: 3;
-  }
-
-  .processGrid > :global(.reveal):nth-child(3) {
-    order: 2;
-  }
-
-  .processGrid > :global(.reveal):nth-child(4) {
-    order: 4;
-  }
-
-  .stepThreeReveal {
-    order: 2;
   }
 }
 

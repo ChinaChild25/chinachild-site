@@ -68,7 +68,7 @@ function FlipArrowIcon() {
 }
 
 export default function PricingFlipCard({ tier }: { tier: PricingTier }) {
-  // Тап-разворот для тач-устройств (на десктопе разворот по :hover/:focus в CSS).
+  // Тап-разворот для тач-устройств (на десктопе разворот по :hover в CSS).
   const [flipped, setFlipped] = useState(false);
   const featured = Boolean(tier.featured);
 
@@ -123,7 +123,8 @@ export default function PricingFlipCard({ tier }: { tier: PricingTier }) {
   return (
     // Разворот — прогрессивное улучшение: контент обеих граней присутствует в DOM
     // и доступен скринридеру независимо от состояния. Десктоп переворачивает по
-    // hover/focus (CSS), тач — по тапу. Поэтому клавиатурный обработчик не нужен.
+    // hover, тач — по тапу, клавиатура — переходом Tab на кнопку оборота (CSS).
+    // Поэтому клавиатурный обработчик не нужен.
     <div
       className={styles.card}
       data-featured={featured}

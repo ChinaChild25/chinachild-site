@@ -3,8 +3,9 @@
    Воздушный 3D-разворот (perspective + rotateY).
    Лицо — иллюстрация + описание, оборот — список того, что входит в тариф.
 
-   Десктоп (устройства с указателем) разворачивают карточку по :hover / :focus.
+   Десктоп (устройства с указателем) разворачивают карточку по :hover.
    Тач-устройства (hover: none) — по тапу через data-flipped.
+   Клавиатура на любом устройстве — по тому, на какой грани кнопка в фокусе.
 
    Почему грани вращаются ПО ОТДЕЛЬНОСТИ, а не один общий слой с preserve-3d:
    iOS Safari игнорирует backface-visibility, когда у элемента с
@@ -81,14 +82,12 @@
 }
 
 /* --- Разворот --------------------------------------------------------------
-   Десктоп: по наведению / фокусу. Тач: по тапу (data-flipped). */
+   Десктоп: по наведению. Тач: по тапу (data-flipped). */
 @media (hover: hover) {
-  .card:hover .front,
-  .card:focus-within .front {
+  .card:hover .front {
     transform: rotateY(180deg);
   }
-  .card:hover .back,
-  .card:focus-within .back {
+  .card:hover .back {
     transform: rotateY(0deg);
   }
 }
@@ -100,6 +99,22 @@
   .card[data-flipped="true"] .back {
     transform: rotateY(0deg);
   }
+}
+
+/* Клавиатура: видна та грань, чья кнопка в фокусе. Первый Tab — лицо, второй —
+   оборот со списком. Эти правила сильнее наведения и тапа, поэтому кнопка в
+   фокусе никогда не остаётся на спрятанной грани. */
+.card:has(.front :focus-visible) .front,
+.card:has(.back :focus-visible) .back {
+  transform: rotateY(0deg);
+}
+
+.card:has(.front :focus-visible) .back {
+  transform: rotateY(-180deg);
+}
+
+.card:has(.back :focus-visible) .front {
+  transform: rotateY(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
