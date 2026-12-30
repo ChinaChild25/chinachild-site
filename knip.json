@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
+    "scripts/export-blog-art.mjs",
     "scripts/generate-favicon.mjs",
     "scripts/optimize-hsk-test-images.mjs",
     "scripts/recover-lead-measurements.mts",
