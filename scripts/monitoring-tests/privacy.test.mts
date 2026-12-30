@@ -48,3 +48,25 @@ test("non-error payloads are dropped and attacker-controlled exception types are
   assert.equal(event?.exception?.values?.[0].type, "Error");
   assert.equal(event?.release, undefined);
 });
+
+test("fixed wording and the way an error was caught survive, visitor data does not", () => {
+  const scrub = (type: string, value: string) => privateErrorEvent({ type: undefined, exception: { values: [
+    { type, value, mechanism: { type: "auto.browser.global_handlers.onunhandledrejection", handled: false, data: { input: "privacy-canary" } } },
+  ] } })?.exception?.values?.[0];
+  const cases: [string, string, string][] = [
+    ["TypeError", "Failed to fetch (chinachild.ru)", "Request failed without an answer"],
+    ["ChunkLoadError", "Loading chunk 123 failed.\n(error: https://chinachild.ru/_next/static/chunks/privacy-canary.js)", "Loading chunk failed"],
+    ["Error", "An error occurred in the Server Components render. The specific message is omitted", "Server Components render failed"],
+    ["Error", "Minified React error #418; visit https://react.dev/errors/418?args[]=privacy-canary", "Minified React error #418"],
+    ["UnhandledRejection", "Object captured as promise rejection with keys: privacy-canary", "Rejection with an object"],
+    ["UnhandledRejection", "Non-Error promise rejection captured with value: privacy-canary", "Rejection with a plain value"],
+    ["TypeError", "Failed to fetch (privacy canary)", "Application error (details removed)"],
+  ];
+  for (const [type, value, expected] of cases) {
+    const result = scrub(type, value);
+    assert.equal(result?.type, type);
+    assert.equal(result?.value, expected);
+    assert.deepEqual(result?.mechanism, { type: "auto.browser.global_handlers.onunhandledrejection", handled: false });
+    assert.ok(!JSON.stringify(result).includes("canary"));
+  }
+});
