@@ -10,7 +10,7 @@ import YandexLocalSection from "@/components/sections/YandexLocalSection";
 import { buttonStyles } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
 import { createReviewSchemas } from "@/lib/schema";
-import { YANDEX_BUSINESS_REVIEWS_URL } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-config";
 import {
   getReviewYandexUrl,
   REVIEW_SOURCE_LABELS,
@@ -47,7 +47,7 @@ export default function ReviewsPage() {
         eyebrow={`Средняя оценка ${siteFacts.aggregateRating} из 5`}
         title="Отзывы учеников ChinaChild"
         description="Что пишут наши ученики после прохождения курса. Все отзывы — из формы обратной связи на сайте."
-        primaryCta={{ label: "Оставить отзыв", href: YANDEX_BUSINESS_REVIEWS_URL, external: true }}
+        primaryCta={{ label: "Оставить отзыв", href: absoluteUrl("/reviews"), external: true }}
         secondaryCta={{ label: "Записаться на пробное", modal: true }}
         heroToneClass="card-hero-reviews"
         illustration="/heroes/otzivi.webp"
