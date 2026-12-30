@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import MobileComparison from "./MobileComparison";
 import { TrialButton } from "./TrialButton";
 import { MinuteDots } from "./TutorParts";
 import s from "./compare.module.css";
@@ -128,7 +129,10 @@ export function FormatQuiz({ prices }: { prices: readonly [string, string] }) {
   );
 }
 
-export type CompareRow = { feature: string; values: readonly [individual: string, group: string] };
+export type CompareRow = {
+  feature: string;
+  values: readonly [individual: string, group: string];
+};
 
 export function FormatTable({ title, rows }: { title: string; rows: readonly CompareRow[] }) {
   const { format } = useFormat();
@@ -138,7 +142,8 @@ export function FormatTable({ title, rows }: { title: string; rows: readonly Com
       <div className="cs-head">
         <h2>{title}</h2>
       </div>
-      <table data-format={format}>
+      <MobileComparison names={NAMES} rows={rows} selected={format} />
+      <table className="cs-formats" data-format={format}>
         <thead>
           <tr>
             <th scope="col">

@@ -2215,10 +2215,12 @@ html[data-theme="dark"] .theme-toggle-thumb {
   padding: 0;
   background: transparent;
   width: 100%;
-  height: 100%;
   max-width: 100vw;
-  max-height: 100vh;
-  inset: 0;
+  max-height: 100dvh;
+  inset: var(--visible-top, 0px) 0 auto;
+  height: var(--visible-height, 100dvh);
+  overflow: hidden;
+  overscroll-behavior: contain;
   margin: 0;
   pointer-events: auto;
 }
@@ -2237,27 +2239,39 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .lead-dialog[open] {
   display: grid;
   place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
 .lead-dialog-card {
   position: relative;
   width: min(720px, calc(100% - 32px));
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 32px);
+  overflow: hidden;
   border-radius: 24px;
   background: #f5640a;
   color: #ffffff;
-  padding: 56px 56px 40px;
+  padding-top: 56px;
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.25),
     0 8px 18px rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 640px) {
-  .lead-dialog-card {
-    padding: 56px 22px 28px;
-    border-radius: var(--radius-card);
-  }
+.lead-dialog-header {
+  flex: none;
+  padding-inline: 56px;
+}
+
+.lead-dialog-caption {
+  display: none;
+}
+
+.lead-dialog-content {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 16px;
+  padding: 10px 56px 40px;
 }
 
 .lead-dialog-close {
@@ -2817,6 +2831,117 @@ textarea.lead-input {
 
 .lead-dialog-card .lead-success-text {
   color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 760px), (max-height: 540px) {
+  .lead-dialog[open] {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  .lead-dialog-card {
+    width: min(100%, 560px);
+    max-height: 100%;
+    padding: 0;
+    background: #ff703d;
+    color: #1f1f1f;
+    color-scheme: light;
+  }
+
+  .lead-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 20px;
+    border-bottom: 1px solid rgb(31 31 31 / 16%);
+  }
+
+  .lead-dialog-header :is(.lead-dialog-title, .lead-dialog-caption) {
+    display: block;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+  }
+
+  .lead-dialog-close {
+    position: static;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+  }
+
+  .lead-dialog-close:hover {
+    background: transparent;
+  }
+
+  .lead-dialog-close svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lead-dialog-close:active svg {
+    scale: .9;
+  }
+
+  .lead-dialog-content {
+    padding: 16px clamp(14px, 5vw, 22px) 22px;
+  }
+
+  .lead-dialog-card .lead-form {
+    gap: 16px;
+    --fl-text: #1f1f1f;
+    --fl-label: #1f1f1f;
+    --fl-line: rgb(31 31 31 / 60%);
+    --fl-line-hover: #1f1f1f;
+    --fl-focus: #1f1f1f;
+    --fl-error: #1f1f1f;
+    --fl-tick: white;
+  }
+
+  .lead-dialog-card .lead-input {
+    height: 52px;
+    font-size: 16px;
+    padding-inline: 14px;
+  }
+
+  .lead-dialog-card .lead-select {
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231f1f1f' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+  }
+
+  .lead-dialog-card textarea.lead-input {
+    min-height: 80px;
+    padding-block: 14px;
+  }
+
+  .lead-dialog-card .lead-label {
+    top: 14px;
+    left: 14px;
+    max-width: calc(100% - 28px);
+    font-size: 16px;
+  }
+
+  .lead-dialog-card .lead-notch {
+    padding-inline: 7px;
+  }
+
+  .lead-dialog-card .lead-input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .lead-label {
+    transform: translateY(-25px) scale(.875);
+  }
+
+  .lead-dialog-card :is(.lead-dialog-description, .lead-checkbox, .lead-success, .lead-success-title, .lead-success-text) {
+    color: inherit;
+    line-height: 1.38;
+  }
+
+  .lead-dialog-card .lead-submit {
+    margin-top: 0;
+  }
 }
 
 /* ==========================================================================

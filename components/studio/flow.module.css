@@ -362,7 +362,10 @@
     min-height: 340px;
   }
 
-  .night ol,
+  .night ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
 
   .ladder li {
     width: calc(100% - (var(--count) - 1 - var(--n)) * 5%);
@@ -413,7 +416,9 @@
     padding: 26px 22px 30px;
   }
 
-  .night ol,
+  .night ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .night li {
     padding-right: 0;
@@ -430,7 +435,12 @@
   }
 
   .night [data-line] li {
-    padding: 0 0 34px 34px;
+    padding: 4px 0 28px 44px;
+  }
+
+  .night [data-line] li p {
+    margin-top: 8px;
+    line-height: 1.4;
   }
 
   .night [data-line] li:last-child {
@@ -438,10 +448,10 @@
   }
 
   .night [data-line] li::before {
-    top: 8px;
+    top: 32px;
     right: auto;
-    bottom: -8px;
-    left: 6px;
+    bottom: 0;
+    left: 15px;
     width: 2px;
     height: auto;
   }
@@ -451,7 +461,14 @@
   }
 
   .night [data-line] li::after {
-    top: 6px;
+    content: counter(list-item);
+    top: 0;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    color: #1f1f1f;
   }
 
   .plate {

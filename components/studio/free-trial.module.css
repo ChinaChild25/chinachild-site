@@ -46,6 +46,37 @@
   aspect-ratio: 2;
   right: 2%;
   bottom: 3%;
+  pointer-events: none;
+}
+
+.glass > span {
+  overflow: hidden;
+  --frost: blur(9px) saturate(1.55) brightness(1.24);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  background: linear-gradient(145deg, #f8ffff59, #dcf4ff0d 48%, #cbdcff42);
+}
+
+@media (min-width: 761px) and (pointer: fine) {
+  .glass > span {
+    backdrop-filter: var(--refraction, var(--frost));
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 34%, #bfefff33 43%, #fff9 47%, #f5daff42 50%, transparent 62%);
+    animation: glassShine 6s ease-in-out infinite;
+  }
+}
+
+@keyframes glassShine {
+  0%, 12% { transform: translateX(-100%); }
+  57%, 100% { transform: translateX(100%); }
 }
 
 :global(.cs) .bubble {
@@ -519,7 +550,7 @@
   }
 
   :global(.cs) .hero .glass {
-    width: 300px;
+    width: min(300px, calc(100% - 28px));
     right: 14px;
     bottom: 92px;
   }

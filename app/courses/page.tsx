@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Essay, TrailSteps } from "@/components/studio/Blocks";
 import CityTiles from "@/components/studio/CityTiles";
 import { COURSES } from "@/components/studio/course-list";
+import MobileComparison from "@/components/studio/MobileComparison";
 import Prices from "@/components/studio/Prices";
 import Program from "@/components/studio/Program";
 import { StudioFaq, StudioFinal, StudioPage, Team, TrialButton } from "@/components/studio/Studio";
@@ -230,7 +231,11 @@ export default function CoursesIndexPage() {
         <div className="cs-head">
           <h2>Сравнение форматов: самостоятельно, в группе или индивидуально</h2>
         </div>
-        <table className={`cs-table ${s.versus}`}>
+        <MobileComparison
+          names={FORMAT_NAMES}
+          rows={formatRows.map(([feature, ...values]) => ({ feature, values }))}
+        />
+        <table className={`cs-table cs-formats ${s.versus}`}>
           <thead>
             <tr>
               <th scope="col">
@@ -248,7 +253,7 @@ export default function CoursesIndexPage() {
               <tr key={label}>
                 <th scope="row">{label}</th>
                 {cells.map((cell, index) => (
-                  <td key={FORMAT_NAMES[index]} data-label={FORMAT_NAMES[index]}>
+                  <td key={FORMAT_NAMES[index]}>
                     {cell}
                   </td>
                 ))}
