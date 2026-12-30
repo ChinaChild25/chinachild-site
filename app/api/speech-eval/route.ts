@@ -46,8 +46,13 @@ function localFallback(payload: SpeechPayload): SpeechEval {
   }
   const expected = payload.expectedHanzi.replace(/\s+/g, "");
   let matches = 0;
+  // Each heard character counts once: one «谢» is only half of «谢谢».
+  const heard = [...transcript];
   for (const ch of expected) {
-    if (transcript.includes(ch)) matches += 1;
+    const at = heard.indexOf(ch);
+    if (at < 0) continue;
+    heard.splice(at, 1);
+    matches += 1;
   }
   const score = expected.length === 0 ? 0 : matches / expected.length;
   if (score >= 0.85) return { score: 1, verdict: "native", note: "Чисто и понятно." };
