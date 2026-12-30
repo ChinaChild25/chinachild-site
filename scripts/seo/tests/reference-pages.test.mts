@@ -55,7 +55,7 @@ test("a rule with several schemes and headings loses none of them", () => {
 test("every word of a level lands in exactly one group", () => {
   const list = ["我", "是", "新词"].map((simplified, index) => ({ id: String(index), simplified, partOfSpeech: ["pronoun", "verb", null][index] }));
   for (const [version, level] of [["2.0", "1"], ["3.0", "2"]] as const) {
-    const ids = groupWords(list as Parameters<typeof groupWords>[0], version, level).flatMap((group) => group.words.map((word) => word.id));
+    const ids = groupWords(list as unknown as Parameters<typeof groupWords>[0], version, level).flatMap((group) => group.words.map((word) => word.id));
     assert.deepEqual(ids.sort(), ["0", "1", "2"]);
   }
 });
