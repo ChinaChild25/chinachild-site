@@ -136,6 +136,10 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   compress: true,
   outputFileTracingIncludes: {
+    "/dictionary/word/*/social.png": [
+      "./public/heroes/library/dictionary-light-1080.webp",
+      "./lib/fonts/dictionary-kai.ttf",
+    ],
     "/dictionary/**/*": ["./.generated/public-content-snapshot.json"],
     "/grammar/**/*": ["./.generated/public-content-snapshot.json"],
   },

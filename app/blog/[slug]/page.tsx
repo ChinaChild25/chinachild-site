@@ -379,6 +379,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           description: post.description,
           category: post.category,
           images: coverImages(post.slug),
+          imageCaption: coverFor(post.slug).alt,
           datePublished: post.date,
           dateModified: post.dateModified,
           authorSlug: post.authorSlug,

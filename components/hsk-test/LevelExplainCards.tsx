@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -63,9 +64,12 @@ function Card({
   return (
     <article className="hsk-explain-card" style={{ "--i": i } as CSSProperties}>
       <div className="hsk-explain-text">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={icon}
+          width={640}
+          height={336}
+          sizes="(min-width: 768px) 153px, 122px"
+          quality={95}
           alt=""
           aria-hidden
           className="hsk-explain-badge"

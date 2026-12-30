@@ -1,3 +1,4 @@
+import { levelImage } from "@/lib/library-art";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -124,7 +125,7 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
   const { deck, terms, totalImported } = data;
   const planned = deck.displayCount ?? 0;
   const heading = version === "3.0" ? `Новый HSK ${level}` : `HSK ${level}`;
-  const hasArtwork = (version === "3.0" ? /^[1-6]$/ : /^[1-4]$/).test(level);
+  const artwork = levelImage(hskVersionSlug(version), level);
   const basePath = `/dictionary/hsk/${versionParam}/${level}`;
   const url = absoluteUrl(basePath);
 
@@ -135,6 +136,7 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
         "@type": "CollectionPage",
         "@id": `${url}#collection`,
         name: heading,
+        image: artwork ? absoluteUrl(artwork) : undefined,
         url,
         inLanguage: "ru-RU",
         description: deck.description ?? undefined,
@@ -167,7 +169,7 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
 
       <PageHero
         heroToneClass="card-lime dictionary-level-hero"
-        illustrationContent={hasArtwork && (
+        illustrationContent={artwork && (
           <div className="dictionary-level-art">
             <svg viewBox="0 0 1072 504" fill="currentColor" aria-hidden="true">
               <text x="40" y="335" fontSize="219" fontWeight="600" letterSpacing="-13">HSK</text>
@@ -188,8 +190,8 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
               <path d={scaleTicks} stroke="currentColor" strokeWidth="2" />
             </svg>
             <Image
-              src={`/dictionary/${hskVersionSlug(version)}-${level}.webp`}
-              alt={heading}
+              src={artwork}
+              alt=""
               width={445}
               height={488}
               priority
@@ -264,9 +266,8 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
             </a>
             <Link
               href="/free-trial"
-              className="btn-pill"
+              className="btn-pill btn-on-dark"
               data-floating-cta-suppress="true"
-              style={{ background: "rgba(255,255,255,0.15)", color: "#fff" }}
             >
               Записаться на пробный урок
             </Link>

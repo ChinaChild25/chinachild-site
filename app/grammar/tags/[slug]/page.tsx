@@ -1,3 +1,4 @@
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -55,6 +56,7 @@ export default async function GrammarTagPage({ params }: Props) {
         ]}
       />
       <PageHero
+        illustrationContent={<LibraryArt topic={tag.slug} />}
         variant="lime"
         eyebrow={tagGroupLabel(tag.groupKey)}
         title={tag.labelRu}

@@ -1,18 +1,16 @@
-import { renderGenericOg } from "@/lib/og-templates";
+import { renderHeroOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Работа в ChinaChild";
+export const alt = "Делать китайский ближе. Вместе. — Карьера";
 
-export default function CareersOgImage() {
-  return renderGenericOg({
-    badge: "Карьера",
+export default function Image() {
+  return renderHeroOg({
     title: "Делать китайский ближе. Вместе.",
-    subtitle: "Полностью онлайн, гибкая занятость и 4 открытые роли.",
-    footer: "chinachild.ru / careers",
+    section: "Карьера",
     background: "#dce8ff",
-    cta: "Смотреть вакансии",
+    artwork: "/careers/chinachild-online-teacher-hero-poster.webp",
   });
 }

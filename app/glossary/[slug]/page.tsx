@@ -169,21 +169,13 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
               </Link>
               <Link
                 href="/courses/hsk-preparation"
-                className="btn-pill"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
+                className="btn-pill btn-on-dark"
               >
                 Подготовка к HSK
               </Link>
               <Link
                 href="/glossary"
-                className="btn-pill"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
+                className="btn-pill btn-on-dark"
               >
                 Все термины
               </Link>

@@ -30,7 +30,11 @@
 
 .stepCard {
   position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(100px, 1fr);
+  row-gap: 12px;
   aspect-ratio: 365 / 247;
+  min-height: 254px;
   overflow: visible;
   border-radius: 14px;
   background: var(--step-bg);
@@ -76,6 +80,8 @@
 
 .stepPurple {
   --step-bg: #d8d3ff;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
 }
 
 .stepCream {
@@ -122,19 +128,31 @@
   display: none;
 }
 
+.stepArt {
+  grid-row: 2;
+  height: 100%;
+}
+
 .stepOneArt {
-  right: -6%;
-  bottom: -1px;
-  left: -6%;
-  height: 46%;
-  object-position: bottom center;
+  /* Show the upper half of the lens flush with the bottom edge. */
+  position: relative;
+  align-self: end;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3.2;
+}
+
+.stepOneArt .artImage {
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.06);
+  transform-origin: center top;
 }
 
 .stepTwoArt {
-  right: -2%;
+  right: 0;
   bottom: -1px;
   width: 78%;
-  height: 58%;
   object-position: bottom center;
 }
 
@@ -142,7 +160,6 @@
   bottom: -1px;
   left: 20px;
   width: 52%;
-  height: 50%;
   object-position: bottom left;
 }
 
@@ -150,7 +167,6 @@
   right: 17%;
   bottom: -1px;
   width: 46%;
-  height: 55%;
   object-position: bottom center;
 }
 
@@ -362,7 +378,7 @@
 
   .stepCard {
     aspect-ratio: auto;
-    height: clamp(304px, 40.5vw, 338px);
+    min-height: clamp(304px, 40.5vw, 338px);
     border-radius: 20px;
   }
 
@@ -387,28 +403,19 @@
     max-width: 100%;
   }
 
-  .stepOneArt {
-    right: -8%;
-    left: -8%;
-    height: 43%;
-  }
-
   .stepTwoArt {
     right: 0;
     width: 72%;
-    height: 61%;
   }
 
   .stepThreeArt {
     left: 14px;
     width: 43%;
-    height: 50%;
   }
 
   .stepFourArt {
     right: 21%;
     width: 40%;
-    height: 53%;
   }
 
   .resultsShell {
@@ -611,7 +618,7 @@
   }
 
   .stepCard {
-    height: clamp(320px, 35vw, 360px);
+    min-height: clamp(320px, 35vw, 360px);
   }
 
   .stepTitle {
@@ -660,7 +667,7 @@
 
   .stepCard {
     aspect-ratio: 590 / 398;
-    height: auto;
+    min-height: 0;
     border-radius: 20px;
   }
 
@@ -685,28 +692,19 @@
     max-width: 100%;
   }
 
-  .stepOneArt {
-    right: -8%;
-    left: -8%;
-    height: 36%;
-  }
-
   .stepTwoArt {
     right: 5%;
     width: 64%;
-    height: 52%;
   }
 
   .stepThreeArt {
     left: 34px;
     width: 35%;
-    height: 40%;
   }
 
   .stepFourArt {
     right: 24%;
     width: 32%;
-    height: 42%;
   }
 
   .resultsShell {
@@ -834,26 +832,19 @@
     font-size: 35px;
   }
 
-  .stepOneArt {
-    height: 43%;
-  }
-
   .stepTwoArt {
     right: 5%;
     width: 68%;
-    height: 65%;
   }
 
   .stepThreeArt {
     left: 36px;
     width: 42%;
-    height: 51%;
   }
 
   .stepFourArt {
     right: 23%;
     width: 37%;
-    height: 55%;
   }
 
   .resultsShell {

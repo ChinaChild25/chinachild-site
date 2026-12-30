@@ -1,12 +1,7 @@
 # HSK-test illustrations
 
-Curated assets for the test funnel (Praktikum-style). `<TestArt name="…">`
-(`components/hsk-test/TestArt.tsx`) loads `/hsk-test/<name>.png` by default;
-names listed in its `WEBP_ASSETS` set are served as `.webp` instead. If a file
-is missing it falls back to a calligraphic-hanzi placeholder.
-
-To swap an illustration, keep the same name; only touch the component when the
-extension changes (add/remove the name in `WEBP_ASSETS`).
+The HSK test uses ChinaChild renders. TestArt resolves the typed name in
+lib/hsk-test/artwork.ts to /hsk-test/<name>.webp.
 
 All heavy raster art is WebP (high quality, q86–90) for fast loads. The three
 small flat badges stay PNG — they encode smaller than WebP at that size.
@@ -15,11 +10,11 @@ small flat badges stay PNG — they encode smaller than WebP at that size.
 | File                 | Object                          | Used in |
 |----------------------|---------------------------------|---------|
 | `shape-folder.webp`  | папка с орбитой                 | step 3 «Покажем уровень» |
-| `shape-masks.webp`   | хром-маски                      | step 1 «Зададим вопросы» |
+| `shape-pro.webp`   | буквы PRO из фольги                      | step 1 «Зададим вопросы» |
 | `shape-spinner.webp` | лоадер-кольцо + стрелка         | step 2 «Посчитаем ответы» |
 | `shape-toggle.webp`  | оранжевый тумблер               | step 4 «Подберём курс» |
-| `result-shapes.webp` | курсор + перо + плюс (кластер)  | result hero, result preview |
-| `center.webp`        | глянцевый тёмный «девайс»       | «Типичная ошибка» collage |
+| `result-shapes.webp` | курсор, звезда и плюс (кластер)  | result hero, result preview |
+| `hsk-error-display.webp`        | глянцевый тёмный «девайс»       | «Типичная ошибка» collage |
 | `rings.webp`         | кольца                          | «Вопросы по структуре HSK» |
 
 ## Per-level hero / grid art (transparent 3D)
@@ -43,6 +38,6 @@ small flat badges stay PNG — they encode smaller than WebP at that size.
 ## Badges / vector
 | File             | Where |
 |------------------|-------|
-| `icon1…3.png`    | бейджи карточек «Как устроен тест» (PNG: меньше WebP) |
+| `icon1…3.png`    | бейджи «Как устроен тест» 2160×1134, размер для экрана подбирает Next Image |
 | `hero-badge.svg` | значок ChinaChild на promo-hero |
 | `blue-arrow.svg` | стрелка |

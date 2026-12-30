@@ -9,7 +9,7 @@ import LevelGrid from "@/components/hsk-test/LevelGrid";
 import TestArt from "@/components/hsk-test/TestArt";
 import HeroPeople from "@/components/hsk-test/HeroPeople";
 import ResultPreview from "@/components/hsk-test/ResultPreview";
-import StepCards from "@/components/hsk-test/StepCards";
+import StepCards, { type Step } from "@/components/hsk-test/StepCards";
 import { hskTestFaq } from "@/lib/hsk-test/faq";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -48,10 +48,10 @@ const breadcrumbs = [
 
 /** «Что даст тест» — 4 интерактивные карточки (Praktikum). `long` — текст,
  *  который раскрывается по клику. */
-const STEPS: { key: string; art: string; title: string; long: string }[] = [
+const STEPS: Step[] = [
   {
     key: "ask",
-    art: "shape-masks",
+    art: "shape-pro",
     title: "Зададим вопросы по 4 навыкам",
     long: "Это не случайный набор: задания собраны по официальной шкале HSK 1–4 — лексика, грамматика, чтение и понимание на слух — и идут от простого к сложному, чтобы точно поймать ваш уровень.",
   },
@@ -299,7 +299,7 @@ export default function HskTestLandingPage() {
                 href="/courses/hsk-preparation"
                 className={buttonStyles({
                   size: "large",
-                  className: "bg-white/15 text-white hover:bg-white/25",
+                  className: "btn-on-dark",
                 })}
               >
                 Все курсы HSK

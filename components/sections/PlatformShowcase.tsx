@@ -185,15 +185,10 @@ export default function PlatformShowcase() {
           </div>
         </div>
 
-        {/* Правая «рамка» — только на десктопе. Высоту берём из
-            grid-stretch (= высота левой карточки), скриншот внутри
-            заполняет рамку через object-cover, чтобы не оставалось
-            пустых полей даже при небольшом расхождении аспектов. */}
-        <div className="hidden lg:flex bg-[#262626] rounded-[24px] p-5 overflow-hidden">
+        <div className="hidden lg:flex items-center bg-[#262626] rounded-[24px] p-5 overflow-hidden">
           <FeatureMediaStack
             activeId={active.id}
             preloadMedia={preloadMedia}
-            fillContainer
           />
         </div>
       </div>
@@ -204,22 +199,15 @@ export default function PlatformShowcase() {
 function FeatureMediaStack({
   activeId,
   preloadMedia,
-  fillContainer,
 }: {
   activeId: string;
   preloadMedia: boolean;
-  fillContainer?: boolean;
 }) {
   const active = features.find((feature) => feature.id === activeId) ?? features[0];
   const renderedFeatures = preloadMedia ? features : [active];
 
   return (
-    <div className={`relative w-full ${
-        fillContainer
-          ? "h-full min-w-0"
-          : "aspect-[756/491]"
-      }`}
-    >
+    <div className="relative w-full min-w-0 aspect-[3456/2234]">
       {renderedFeatures.map((feature) => {
         const isActive = feature.id === activeId;
         return (
@@ -232,7 +220,7 @@ function FeatureMediaStack({
             sizes="(min-width: 1536px) 820px, (min-width: 1024px) 56vw, 92vw"
             loading={preloadMedia ? "eager" : "lazy"}
             fetchPriority={isActive ? "auto" : "low"}
-            className={`rounded-[12px] object-cover ${
+            className={`rounded-[12px] object-contain ${
               isActive ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           />

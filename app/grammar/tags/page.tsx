@@ -1,3 +1,4 @@
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -30,6 +31,7 @@ export default async function GrammarTagsPage() {
         ]}
       />
       <PageHero
+        illustrationContent={<LibraryArt name="tags" />}
         variant="cream"
         eyebrow="Грамматика"
         title="Теги по грамматике"

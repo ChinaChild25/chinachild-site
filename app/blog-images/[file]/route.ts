@@ -1,5 +1,6 @@
 import { getBlogPostSlugs } from "@/lib/blog";
-import { coverFormats, coverImages } from "@/lib/blog-art";
+import { artworkXmp } from "@/lib/artwork-xmp.mjs";
+import { coverFor, coverFormats, coverImages } from "@/lib/blog-art";
 import { renderBlogArt } from "@/lib/blog-art-render";
 
 export const dynamic = "force-static";
@@ -16,6 +17,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   const format = coverFormats.find(f => f.ratio === match?.[2]);
   if (!match || !format) return new Response(null, { status: 404 });
   const image = await renderBlogArt(match[1], format.width, format.height);
-  const bytes = await image.webp({ quality: 88 }).toBuffer();
+  const bytes = await image.withXmp(artworkXmp(coverFor(match[1]).alt)).webp({ quality: 88 }).toBuffer();
   return new Response(new Uint8Array(bytes), { headers: { "Content-Type": "image/webp" } });
 }

@@ -1,5 +1,7 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import hskFolders from "@/public/home-redesign/podgotovka-hsk-papki-dokumenty.webp";
+import businessFolder from "@/public/home-redesign/korporativnyy-kitajskiy-papka-dokumenty.webp";
 import type { ReactNode } from "react";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./HomeRedesignDraftSections.module.css";
@@ -16,7 +18,7 @@ type TextLine = {
 };
 
 type AssetLayer = {
-  file: string;
+  file: string | StaticImageData;
   className: string;
   alt: string;
   sizes?: string;
@@ -99,9 +101,9 @@ const audienceCards: readonly AudienceCard[] = [
     className: styles.audienceHsk,
     images: [
       {
-        file: "podgotovka-hsk-papki-dokumenty.webp",
+        file: hskFolders,
         className: styles.audienceHskFolders,
-        alt: "Подготовка к экзамену HSK 1-6 и документы",
+        alt: "Папки с материалами для подготовки к HSK 1–6",
         sizes: "(min-width: 900px) 18vw, 70vw",
       },
     ],
@@ -126,9 +128,9 @@ const audienceCards: readonly AudienceCard[] = [
         sizes: "(min-width: 900px) 24vw, 72vw",
       },
       {
-        file: "korporativnyy-kitajskiy-papka-dokumenty.webp",
+        file: businessFolder,
         className: styles.audienceBusinessFolder,
-        alt: "Документы для корпоративного курса китайского языка",
+        alt: "Чёрная папка с документами для корпоративного курса китайского языка",
         sizes: "(min-width: 900px) 40vw, 86vw",
       },
       {
@@ -265,9 +267,9 @@ const whyCards: readonly WhyCard[] = [
 
 function AssetLayers({ images }: { images: readonly AssetLayer[] }) {
   return images.map((image) => (
-    <span key={image.file} className={`${styles.cardImage} ${image.className}`}>
+    <span key={image.className} className={`${styles.cardImage} ${image.className}`}>
       <Image
-        src={`${assetPath}${image.file}`}
+        src={typeof image.file === "string" ? `${assetPath}${image.file}` : image.file}
         alt={image.alt}
         fill
         sizes={image.sizes ?? "(min-width: 900px) 12vw, 34vw"}

@@ -19,10 +19,10 @@ const DIR = path.join(process.cwd(), "public/hsk-test");
 const TARGETS = [
   // Level art — shared by the per-level hero (≤ ~480px tall) and the 500px
   // landing cards. Square objects → 720; hsk-2 is the level-page LCP → a touch
-  // larger/cleaner; hsk-3 is the wide tilted spiral (1.748:1) → 1280 long edge.
+  // larger/cleaner; keep the silicone lettering sharp on HSK 3.
   { file: "hsk-1.webp", width: 720 },
   { file: "hsk-2.webp", width: 760, quality: 82 },
-  { file: "hsk-3.webp", width: 1280 },
+  { file: "hsk-3.webp", width: 900 },
   { file: "hsk-4.webp", width: 720 },
   { file: "hsk-4-dark.webp", width: 720 },
   // «Что дальше» ladder — rendered ≤ ~930px on desktop, far below the fold.
@@ -34,10 +34,10 @@ const TARGETS = [
   { file: "hero-people.webp", width: 1200, quality: 82 },
   { file: "rings.webp", width: 1000 },
   { file: "result-photo.webp", width: 700 },
-  // Explain-card badges — rendered 114×60.
-  { file: "icon1.png", width: 240 },
-  { file: "icon2.png", width: 240 },
-  { file: "icon3.png", width: 240 },
+  // Keep the 80:42 canvas at more than 4× the 153px display width.
+  { file: "icon1.png", width: 640 },
+  { file: "icon2.png", width: 640 },
+  { file: "icon3.png", width: 640 },
 ];
 
 let savedTotal = 0;
@@ -53,7 +53,7 @@ for (const { file, width, quality = 80 } of TARGETS) {
     continue;
   }
 
-  let pipe = sharp(input).resize({ width, withoutEnlargement: true });
+  let pipe = sharp(input).keepXmp().resize({ width, withoutEnlargement: true });
   pipe = file.endsWith(".png")
     ? pipe.png({ quality, compressionLevel: 9, palette: true })
     : pipe.webp({ quality, effort: 6 });

@@ -146,7 +146,8 @@ export default function PricingFlipCard({ tier }: { tier: PricingTier }) {
                 width={tier.image.width}
                 height={tier.image.height}
                 className={styles.illo}
-                sizes="(min-width: 768px) 360px, 90vw"
+                sizes={featured ? "(min-width: 768px) 360px, 90vw" : "300px"}
+                quality={featured ? 75 : 95}
               />
             </div>
             {price}

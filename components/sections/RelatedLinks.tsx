@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import hskFolders from "@/public/home-redesign/podgotovka-hsk-papki-dokumenty.webp";
+import businessFolder from "@/public/home-redesign/korporativnyy-kitajskiy-papka-dokumenty.webp";
 import RelatedLinkIcon, { type RelatedLinkIconName } from "@/components/sections/RelatedLinkIcon";
 import Reveal from "@/components/ui/Reveal";
 
@@ -32,9 +34,7 @@ const toneIconColor: Record<string, string> = {
   "card-cream-soft": "#c4c4c4",
 };
 
-// Иллюстрации сидят в правом нижнем углу: верх-лево (северо-запад) всегда видно,
-// за край уходит только нижний правый угол. Размер — доля ширины карточки с
-// потолком (крупно на широких одноколоночных карточках, аккуратно на узких).
+// Полные 3D-объекты сохраняют отступ от закруглённых углов карточки.
 const defaultItems: LinkItem[] = [
   {
     title: "Подготовка к HSK 1–6",
@@ -42,11 +42,11 @@ const defaultItems: LinkItem[] = [
     description: "Все уровни международного экзамена в одном маршруте — от базы до продвинутого.",
     tone: "card-violet-soft",
     icon: "award",
-    image: "/home-redesign/podgotovka-hsk-papki-dokumenty.webp",
-    imageW: 848,
-    imageH: 848,
-    imageAlt: "3D-папки с документами — подготовка к экзамену HSK 1–6 в онлайн-школе китайского ChinaChild",
-    imageClassName: "-bottom-2 -right-2 w-[50%] max-w-[230px]",
+    image: hskFolders.src,
+    imageW: hskFolders.width,
+    imageH: hskFolders.height,
+    imageAlt: "Папки с материалами для подготовки к HSK 1–6",
+    imageClassName: "bottom-2 right-2 max-h-[78%] w-[41%] max-w-[230px] object-contain object-right-bottom",
   },
   {
     title: "Курсы китайского языка онлайн",
@@ -90,11 +90,11 @@ const defaultItems: LinkItem[] = [
     description: "Корпоративные мини-группы, отчётность для HR и закрывающие документы.",
     tone: "card-lime-soft",
     icon: "briefcase",
-    image: "/home-redesign/korporativnyy-kitajskiy-papka-dokumenty.webp",
-    imageW: 1720,
-    imageH: 1100,
-    imageAlt: "Чёрная папка с документами — корпоративное обучение китайскому языку для команд в ChinaChild",
-    imageClassName: "-bottom-1 -right-1 w-[64%] max-w-[320px]",
+    image: businessFolder.src,
+    imageW: businessFolder.width,
+    imageH: businessFolder.height,
+    imageAlt: "Чёрная папка с документами для корпоративного курса китайского языка",
+    imageClassName: "bottom-2 right-0 max-h-[78%] w-[44%] max-w-[300px] object-contain object-right-bottom",
   },
   {
     title: "О школе и лицензия",

@@ -1,3 +1,5 @@
+import { libraryImage } from "@/lib/library-art";
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
@@ -30,6 +32,7 @@ export default async function DictionaryHskPage() {
         "@id": `${url}#collection`,
         name: "HSK — шкалы и уровни",
         url,
+        image: absoluteUrl(libraryImage("stairs")),
         inLanguage: "ru-RU",
         description: "Списки слов по шкалам Новый HSK 3.0 и HSK 2.0.",
       },
@@ -54,6 +57,7 @@ export default async function DictionaryHskPage() {
       />
       <JsonLd data={graph} id="dictionary-hsk-graph" />
       <PageHero
+        illustrationContent={<LibraryArt name="stairs" />}
         variant="violet"
         eyebrow="HSK"
         title="HSK — шкалы и уровни"

@@ -1,3 +1,5 @@
+import { libraryImage } from "@/lib/library-art";
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -79,6 +81,7 @@ export default async function DictionaryPage({
         "@id": `${absoluteUrl("/dictionary")}#collection`,
         name: "Китайский словарь",
         url: absoluteUrl("/dictionary"),
+        image: absoluteUrl(libraryImage("dictionary")),
         inLanguage: "ru-RU",
         description:
           "Списки слов HSK 1–6 и Нового HSK 1–7/9 с пиньинем и переводами. Бесплатный справочник китайских слов и иероглифов.",
@@ -103,11 +106,7 @@ export default async function DictionaryPage({
         description="HSK-списки, pinyin, значения, примеры и карточки слов. Бесплатно, на русском."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Глоссарий терминов", href: "/glossary" }}
-        illustration="/heroes/kitajskij-slovar.webp"
-        illustrationAlt="Китайский словарь ChinaChild с HSK-словами, pinyin и карточками терминов"
-        illustrationWidth={1500}
-        illustrationHeight={1500}
-        illustrationFill
+        illustrationContent={<LibraryArt name="dictionary" />}
       />
 
       <section className="page-shell-wide section-space">

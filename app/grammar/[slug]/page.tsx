@@ -180,22 +180,14 @@ export default async function GrammarArticlePage({ params }: Props) {
               </a>
               <Link
                 href="/free-trial"
-                className="btn-pill"
+                className="btn-pill btn-on-dark"
                 data-floating-cta-suppress="true"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
               >
                 Записаться на пробный урок
               </Link>
               <Link
                 href="/grammar"
-                className="btn-pill"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
+                className="btn-pill btn-on-dark"
               >
                 Все правила
               </Link>

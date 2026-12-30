@@ -35,25 +35,10 @@
   margin-top: clamp(28px, 3vw, 44px);
 }
 
-.head input {
-  flex: 1;
-  min-width: 0;
-  height: 56px;
-  padding: 0 22px;
-  border-radius: 14px;
-  background: #fff;
-  color: #1f1f1f;
-  font-size: 18px;
-  outline: none;
-}
-
-.head input:focus-visible {
-  box-shadow: 0 0 0 2px #1f1f1f;
-}
-
-.head form button {
+:global(.cs) .head form button {
   flex: none;
-  height: 56px;
+  min-height: var(--compact-field-height);
+  border-radius: var(--radius-button);
 }
 
 .terms {

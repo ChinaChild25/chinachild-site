@@ -1,8 +1,10 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
+import { libraryImage, topicArt } from "@/lib/library-art";
 import {
   getPublicGrammarSectionBySlug,
   getPublicGrammarSections,
 } from "@/lib/content/grammar";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -21,12 +23,11 @@ export default async function GrammarSectionOgImage({ params }: Params) {
   const { slug } = await params;
   const { section } = await getPublicGrammarSectionBySlug(slug);
 
-  return renderGenericOg({
-    badge: "Грамматика",
-    title: section?.titleRu ?? "Раздел грамматики",
-    subtitle: section?.descriptionRu ?? "Навигация по темам грамматики китайского языка.",
-    footer: `chinachild.ru / grammar / sections / ${slug}`,
-    background: "#f4f0e8",
-    cta: "Открыть раздел",
+  if (!section) notFound();
+  return renderHeroOg({
+    title: section.titleRu,
+    section: "Грамматика · Раздел",
+    background: "#cddcee",
+    artwork: libraryImage(topicArt(section.slug)),
   });
 }

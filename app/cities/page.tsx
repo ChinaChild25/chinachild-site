@@ -68,7 +68,7 @@ export default function CitiesIndexPage() {
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         heroToneClass="card-hero-cities"
         illustration="/heroes/kursy-kitajskogo-v-gorodah-rossii.webp"
-        illustrationAlt="Онлайн-курсы китайского языка ChinaChild для учеников из городов России"
+        illustrationAlt="Открытка с собором Василия Блаженного между указателем направлений и глобусом"
         illustrationWidth={3024}
         illustrationHeight={1730}
         illustrationFill

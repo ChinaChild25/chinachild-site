@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { ChinaChildWordmark } from "@/components/brand/ChinaChildWordmark";
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
@@ -6,34 +7,9 @@ import type { ReactElement } from "react";
 
 /* eslint-disable @next/next/no-img-element */
 
-export type CourseOgInput = {
-  badge: string;
-  title: string;
-  subtitle: string;
-  price: string;
-  cta?: string;
-  /** Background tone — passed through inline style */
-  background: string;
-};
-
-export type GenericOgInput = {
-  badge: string;
-  title: string;
-  subtitle: string;
-  footer?: string;
-  background?: string;
-  cta?: string;
-};
-
-export type SectionOgInput = GenericOgInput & {
-  imagePath: string;
-  imageMime?: "image/jpeg" | "image/png";
-};
-
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_FONT_FAMILY = "Inter";
 const OG_INK = "#1b1b1b";
-const OG_CTA_TEXT = "#ffffff";
 
 let ogFonts: NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"] | null = null;
 let logoDataUrl: string | null = null;
@@ -73,12 +49,6 @@ function getOgFonts() {
   return ogFonts;
 }
 
-function readPublicAssetDataUrl(assetPath: string, mime: string) {
-  const cleanPath = assetPath.replace(/^\/+/, "");
-  const bytes = readFileSync(path.join(process.cwd(), "public", cleanPath));
-  return `data:${mime};base64,${bytes.toString("base64")}`;
-}
-
 export function getOgImageOptions(size: { width: number; height: number } = OG_SIZE) {
   return {
     ...size,
@@ -95,265 +65,75 @@ export function Logo({ size = 56 }: { size?: number }): ReactElement {
   );
 }
 
-function OgBadge({ children }: { children: string }) {
-  return (
-    <div
-      style={{
-        padding: "12px 24px",
-        background: OG_INK,
-        color: OG_CTA_TEXT,
-        borderRadius: 8,
-        fontSize: 22,
-        fontWeight: 700,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
+type HeroCard = {
+  title: string;
+  section: string;
+  artwork: string | Buffer;
+  background: string;
+  color?: string;
+  alignBottom?: boolean;
+  pinyin?: string;
+  meaning?: string;
+};
 
-function OgCta({ children }: { children: string }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        borderRadius: 8,
-        padding: "12px 24px",
-        background: OG_INK,
-        color: OG_CTA_TEXT,
-        fontSize: 22,
-        fontWeight: 700,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
+let kai: Buffer | undefined;
 
-export function renderCourseOg(input: CourseOgInput) {
+// Only trusted, local artwork selected by the page. Satori needs PNG or JPEG.
+export async function renderHeroOg({
+  title, section, artwork, background, color = OG_INK, pinyin, meaning, alignBottom,
+}: HeroCard) {
+  const { data, info } = await sharp(typeof artwork === "string" ? path.join(process.cwd(), "public", artwork) : artwork)
+    .resize(580, 510, { fit: "inside" }).png().toBuffer({ resolveWithObject: true });
+  const { fonts = [] } = getOgImageOptions();
+  const hanzi = /[\p{Script=Han}〇]/u.test(title);
+  const word = Boolean(pinyin || meaning);
+  // Keep the Chinese spelling of a glossary term on its own line.
+  const lines = title.split(/ (?=\([^()]*\p{Script=Han}[^()]*\)$)/u);
+  const length = Array.from(title).length;
+  const longest = Math.max(...title.split(/\s+/).map(w => w.length));
+  const fontSize = word
+    ? Math.min(124, Math.floor(535 / length))
+    : Math.min(70, Math.floor(420 / Math.sqrt(length)), Math.floor(845 / longest));
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 80,
-          background: input.background,
-          color: "#1b1b1b",
-          fontFamily: OG_FONT_FAMILY,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Logo />
-          <OgBadge>{input.badge}</OgBadge>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              fontSize: 68,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.04em",
-              maxWidth: 1040,
-            }}
-          >
-            {input.title}
-          </div>
-          <div
-            style={{
-              fontSize: 30,
-              opacity: 0.78,
-              maxWidth: 940,
-              lineHeight: 1.3,
-            }}
-          >
-            {input.subtitle}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 24,
-            fontSize: 22,
-          }}
-        >
-          <div style={{ opacity: 0.65 }}>chinachild.ru</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ color: "#1b1b1b", fontWeight: 700 }}>{input.price}</div>
-            <OgCta>{input.cta ?? "Записаться"}</OgCta>
-          </div>
-        </div>
+    <div style={{
+      width: "100%", height: "100%", display: "flex", background, color,
+      fontFamily: OG_FONT_FAMILY, fontWeight: 600, alignItems: "center",
+    }}>
+      <div style={{ position: "absolute", left: 56, top: 46, display: "flex" }}><Logo size={50} /></div>
+      <div style={{ display: "flex", flexDirection: "column", width: 546, marginLeft: 56, marginTop: 16 }}>
+        {lines.map((line, index) => (
+          <div key={index} style={{
+            fontSize: index ? Math.min(50, fontSize) : fontSize,
+            letterSpacing: word ? "0" : "-0.04em",
+            lineHeight: 1.08,
+          }}>{line}</div>
+        ))}
+        {pinyin && <div style={{ fontSize: 36, marginTop: 12, fontWeight: 400 }}>{pinyin}</div>}
+        {meaning && <div style={{ fontSize: 32, marginTop: 16 }}>{meaning}</div>}
       </div>
-    ),
-    getOgImageOptions(),
+      <img src={`data:image/png;base64,${data.toString("base64")}`} width={info.width} height={info.height}
+        alt="" style={{
+          position: "absolute",
+          ...(alignBottom
+            ? { bottom: 0, right: 0 }
+            : { left: 894 - info.width / 2, top: 315 - info.height / 2, borderRadius: info.channels === 4 ? 0 : 28 }),
+        }} />
+      <div style={{ position: "absolute", bottom: 46, left: 56, fontWeight: 400, fontSize: 26 }}>{section}</div>
+    </div>,
+    {
+      ...OG_SIZE,
+      fonts: hanzi ? [...fonts, {
+        name: "WenKai", data: kai ??= readFileSync(path.join(process.cwd(), "lib/fonts/dictionary-kai.ttf")), weight: 600,
+      }] : fonts,
+    },
   );
 }
 
-export function renderGenericOg(input: GenericOgInput) {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 80,
-          background: input.background ?? "#f4f0e8",
-          color: "#1b1b1b",
-          fontFamily: OG_FONT_FAMILY,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Logo />
-          <OgBadge>{input.badge}</OgBadge>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              fontSize: 68,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.04em",
-              maxWidth: 1040,
-            }}
-          >
-            {input.title}
-          </div>
-          <div
-            style={{
-              fontSize: 30,
-              opacity: 0.78,
-              maxWidth: 980,
-              lineHeight: 1.3,
-            }}
-          >
-            {input.subtitle}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 24,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, opacity: 0.65 }}>
-            {input.footer ?? "chinachild.ru"}
-          </div>
-          <OgCta>{input.cta ?? "Открыть на сайте"}</OgCta>
-        </div>
-      </div>
-    ),
-    getOgImageOptions(),
-  );
-}
-
-export function renderSectionOg(input: SectionOgInput) {
-  const imageDataUrl = readPublicAssetDataUrl(input.imagePath, input.imageMime ?? "image/jpeg");
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          padding: "72px 76px 68px",
-          background: input.background ?? "#f4f0e8",
-          color: "#1b1b1b",
-          fontFamily: OG_FONT_FAMILY,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Logo />
-          <OgBadge>{input.badge}</OgBadge>
-        </div>
-
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 72,
-            paddingTop: 30,
-            paddingBottom: 26,
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 610 }}>
-            <div
-              style={{
-                fontSize: 62,
-                fontWeight: 700,
-                lineHeight: 1.06,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              {input.title}
-            </div>
-            <div
-              style={{
-                fontSize: 28,
-                opacity: 0.78,
-                lineHeight: 1.32,
-              }}
-            >
-              {input.subtitle}
-            </div>
-          </div>
-
-          <div
-            style={{
-              width: 380,
-              height: 328,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src={imageDataUrl}
-              alt=""
-              width={328}
-              height={328}
-              style={{
-                width: 328,
-                height: 328,
-                objectFit: "contain",
-              }}
-            />
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 24,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, opacity: 0.65 }}>
-            {input.footer ?? "chinachild.ru"}
-          </div>
-          <OgCta>{input.cta ?? "Открыть раздел"}</OgCta>
-        </div>
-      </div>
-    ),
-    getOgImageOptions(),
-  );
+// A neutral folder with no exam, licence or course labels.
+export function renderDocumentOg(input: Pick<HeroCard, "title" | "background">) {
+  return renderHeroOg({
+    ...input,
+    section: "Документы",
+    artwork: "/home-redesign/korporativnyy-kitajskiy-papka-dokumenty.webp",
+  });
 }

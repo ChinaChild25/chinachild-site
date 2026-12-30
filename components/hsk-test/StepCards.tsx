@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import type { TestArtName } from "@/lib/hsk-test/artwork";
 import TestArt from "./TestArt";
 
 export type Step = {
   key: string;
-  art: string;
+  art: TestArtName;
   title: string;
   /** Full text shown when the card is expanded. */
   long: string;

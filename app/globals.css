@@ -109,7 +109,7 @@
   --radius-card: 20px;              /* крупные карточки */
   --radius-card-md: 16px;            /* средние блоки */
   --radius-media: 12px;              /* медиа / средние карточки */
-  --radius-input: 11px;
+  --compact-field-height: 44px;
   --radius-button: 6px;              /* основной для CTA */
   --radius-header-btn: 4px;
   --radius-tag: 10px;
@@ -522,16 +522,6 @@ a:focus-visible {
 
 .home-hero-secondary-cta {
   min-width: 190px;
-}
-
-/* Compound с .btn-white, чтобы перебить базовый светлый фон кнопки
-   (.btn-white объявлен ниже и при равной специфичности выигрывал). */
-.btn-white.home-hero-secondary-cta {
-  background: #f5f5f5;
-}
-
-.btn-white.home-hero-secondary-cta:hover {
-  background: #dedfe9;
 }
 
 .home-hero-cta-icon {
@@ -1193,6 +1183,31 @@ html[data-theme="dark"] .teacher-card:hover .teacher-photo--lime {
 }
 .btn-white:hover {
   background: #ebeaed;
+}
+
+/* Считаем только кнопки: между ними может стоять скрытый dialog. */
+.card-ink .btn-pill.btn-on-dark {
+  color: #fff;
+}
+
+:is(.btn-white, .btn-on-dark, .cs-btn-s, .cs-btn-g) {
+  &:nth-child(2 of .btn-pill, .cs-btn) {
+    background: transparent;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+
+  &:nth-child(3 of .btn-pill, .cs-btn) {
+    background: transparent;
+    transition: opacity var(--t-base), transform var(--t-base);
+
+    &:hover {
+      background: transparent;
+      opacity: 0.78;
+    }
+  }
 }
 
 .btn-ghost {
@@ -2449,20 +2464,27 @@ html[data-theme="dark"] .theme-toggle-thumb {
   color: color-mix(in srgb, var(--fl-label) 70%, transparent);
 }
 
-.compact-search-field .lead-input::placeholder {
+.compact-search-field .lead-input {
+  text-overflow: ellipsis;
+}
+
+.compact-search-field .lead-input::placeholder,
+.hsk-test-name-input .lead-input::placeholder {
   color: var(--fl-label);
   opacity: 1;
 }
 
 .compact-search-field .lead-input:focus::placeholder {
-  color: transparent !important;
+  color: transparent;
 }
 
-.compact-search-field .lead-input {
-  height: 44px;
-  border-radius: var(--radius-button);
+.compact-search-field .lead-input,
+.hsk-test-name-input .lead-input {
+  height: var(--compact-field-height);
 }
 
+.compact-search-field .lead-input,
+.hsk-test-name-input .lead-input,
 .compact-search-field .lead-notch {
   border-radius: var(--radius-button);
 }
@@ -2483,7 +2505,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
     background-color: var(--fl-hover);
   }
 
-  .compact-search-field .lead-input:hover:not(:focus) {
+  .hsk-test-name-input .lead-input:hover:not(:focus) {
     border-color: var(--fl-line-hover);
   }
 
@@ -3014,17 +3036,6 @@ textarea.lead-input {
 .card-hero-compare { background: #e4eef9; }
 .card-hero-grammar { background: #f8dccd; }
 .card-hero-dictionary { background: #edf5cb; }
-.card-hero-grammar .page-hero-ctas .btn-white,
-.card-hero-dictionary .page-hero-ctas .btn-white {
-  background: transparent;
-  border-radius: 0;
-  transition: color var(--t-base);
-}
-.card-hero-grammar .page-hero-ctas .btn-white:hover,
-.card-hero-dictionary .page-hero-ctas .btn-white:hover {
-  background: transparent;
-  color: var(--muted-strong);
-}
 .card-hero-repetitor { background: #f5f5f5; }
 .card-hero-results { background: hsl(247, 65%, 68%); }
 .card-hero-reviews { background: #f5f5f5; }
@@ -3277,6 +3288,15 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
   display: none;
 }
 
+@media (max-width: 767px) {
+  .card-hero-price .page-hero-illustration {
+    display: flex;
+    justify-content: center;
+    max-width: min(58vw, 260px);
+    justify-self: center;
+  }
+}
+
 @media (min-width: 768px) {
   .page-hero-illustration {
     display: flex;
@@ -3322,6 +3342,11 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
   object-position: right bottom;
 }
 
+.card-hero-grammar .page-hero-media-img,
+.card-hero-reviews .page-hero-media-img {
+  object-position: center;
+}
+
 /* Мобильные: кадр — нижняя «полоса» блока, прижатая к правому нижнему углу.
    Идёт после кнопок в потоке, поэтому не перекрывает текст. Отрицательные
    поля «съедают» паддинг блока — кадр упирается в правый и нижний край. */
@@ -3332,14 +3357,11 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
     height: clamp(196px, 60vw, 290px);
   }
 
-  .card-hero-grammar .page-hero-media,
-  .card-hero-dictionary .page-hero-media,
   .card-hero-beginners .page-hero-media,
   .card-hero-cities .page-hero-media,
   .card-hero-compare .page-hero-media,
   .card-hero-repetitor .page-hero-media,
-  .card-hero-results .page-hero-media,
-  .card-hero-reviews .page-hero-media {
+  .card-hero-results .page-hero-media {
     height: clamp(230px, 70vw, 360px);
   }
 
@@ -3358,8 +3380,9 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
     height: clamp(218px, 62vw, 320px);
   }
 
+  .card-hero-grammar .page-hero-media,
   .card-hero-reviews .page-hero-media {
-    margin: 22px -24px 0 0;
+    margin: 22px 0 0;
     height: clamp(218px, 62vw, 320px);
   }
 
@@ -3422,16 +3445,6 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
     width: 46%;
     max-width: 760px;
     height: 94%;
-  }
-
-  .card-hero-dictionary.page-hero-card--media .page-hero-layout {
-    padding-right: 47%;
-  }
-
-  .card-hero-dictionary.page-hero-card--media .page-hero-media {
-    width: 45%;
-    max-width: 700px;
-    height: 90%;
   }
 
   .card-hero-beginners.page-hero-card--media .page-hero-layout,
@@ -4306,6 +4319,39 @@ html[data-theme="dark"] {
   font-family: "Dictionary Kai", var(--font-family-base);
 }
 
+.library-art {
+  display: block;
+  width: min(100%, 540px);
+  aspect-ratio: 2;
+  pointer-events: none;
+}
+
+.library-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.library-art .library-night,
+html[data-theme="dark"] .library-day { display: none; }
+html[data-theme="dark"] .library-night { display: block; }
+
+.library-art-inline {
+  width: 100%;
+  height: clamp(156px, 30vw, 360px);
+  background-color: #c6bff2;
+  background-origin: content-box;
+  padding: clamp(12px, 2vw, 26px);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  content-visibility: auto;
+}
+
+html[data-theme="dark"] .library-art-inline {
+  background-color: #343148;
+}
+
+.page-hero-illustration:has(.library-art),
 .dictionary-level-hero .page-hero-illustration {
   display: flex;
   justify-content: center;
@@ -4526,73 +4572,6 @@ html[data-theme="dark"] {
     background: #ffffff;
   }
 
-  /* Поисковые «Найти» внутри <form role="search"> — оставляем
-     чёрно-белыми: светлый шейп ловит контраст с тёмной кнопкой
-     лучше, чем со светлой. */
-  [role="search"] .btn-pill,
-  [role="search"] .btn-ink {
-    background: #1e1e1e;
-    color: #ffffff;
-  }
-  [role="search"] .btn-pill:hover,
-  [role="search"] .btn-ink:hover {
-    background: #2d2d2d;
-  }
-
-  /* Поле ввода в поиске — шейп светлый (по требованию), значит
-     текст и placeholder должны быть тёмными, иначе var(--ink)=#ededed
-     даёт «белое на белом». !important нужен, потому что body
-     задаёт color: var(--foreground) на все потомки. */
-  [role="search"] input {
-    color: #1e1e1e !important;
-    caret-color: #1e1e1e;
-  }
-  [role="search"] input::placeholder {
-    color: rgba(30, 30, 30, 0.5) !important;
-  }
-  [role="search"] input::selection {
-    background: rgba(30, 30, 30, 0.22);
-    color: #1e1e1e;
-  }
-
-  .compact-search-field .lead-input {
-    color: var(--fl-text) !important;
-    caret-color: var(--fl-text);
-  }
-  .compact-search-field .lead-input::placeholder {
-    color: var(--fl-label) !important;
-  }
-  .compact-search-field .lead-input:focus::placeholder {
-    color: transparent !important;
-  }
-  .compact-search-field .lead-input::selection {
-    background: rgba(255, 255, 255, 0.22);
-    color: var(--fl-text);
-  }
-
-  /* Нативный «крестик» сброса в type="search" — Safari/Chromium рисуют
-     его системным светлым иконом в dark mode. Перерисовываем тёмным,
-     чтобы он не сливался со светлым шейпом поиска. */
-  [role="search"] input[type="search"]::-webkit-search-cancel-button {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 16px;
-    width: 16px;
-    margin-left: 6px;
-    cursor: pointer;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231e1e1e' stroke-width='1.6' stroke-linecap='round'><path d='M3 3l10 10M13 3L3 13'/></svg>");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 12px 12px;
-    opacity: 0.7;
-  }
-  [role="search"] input[type="search"]::-webkit-search-cancel-button:hover {
-    opacity: 1;
-  }
-  .compact-search-field .lead-input[type="search"]::-webkit-search-cancel-button {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ededed' stroke-width='1.6' stroke-linecap='round'><path d='M3 3l10 10M13 3L3 13'/></svg>");
-  }
-
   /* (i)-иконка словаря: фон остаётся прозрачным, меняется только цвет. */
   .dictionary-info-toggle {
     background: transparent;
@@ -4670,16 +4649,6 @@ html[data-theme="dark"] {
 
   .home-hero-stat-label {
     color: var(--muted-strong);
-  }
-
-  .home-hero-secondary-cta {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ededed;
-    box-shadow: none;
-  }
-
-  .home-hero-secondary-cta:hover {
-    background: rgba(255, 255, 255, 0.14);
   }
 
   .home-hero-orbit-line {
@@ -4845,7 +4814,7 @@ html[data-theme="dark"] {
     border: 0;
   }
 
-  .lead-fields,
+  .lead-fields:not(.cs-on .compact-search-field),
   .lead-form:not(.lead-dialog-card .lead-form, .cs-on .lead-form) {
     --fl-label: #b9b8b4;
     --fl-line: rgba(255, 255, 255, 0.28);
@@ -6582,7 +6551,7 @@ html[data-theme="dark"] .d-share-btn:hover { background: rgba(255,255,255,0.04);
 
 /* ---- Level cards (pixel-matched to the brand reference) ----
    Theme-adaptive: light surface + dark ink by default, inverted under
-   [data-theme="dark"]. The bottom illustration bleeds past the card edge;
+   [data-theme="dark"].
    HSK 4 swaps to a dark-interior variant in dark mode (CSS-only, SSR-safe). */
 .hsk-test-level-card {
   /* Light theme (matches the light master ref). */
@@ -6643,7 +6612,7 @@ html[data-theme="dark"] .hsk-test-level-card:hover {
   position: relative;
   z-index: 1;
   margin: 7cqw 0 0 7.6cqw; /* lands subtitle ~150px from card top, left 38 */
-  max-width: var(--sub-w);
+  max-width: 88%;
   font-size: 4.8cqw;
   font-weight: 400;
   line-height: 1.06;
@@ -6661,27 +6630,19 @@ html[data-theme="dark"] .hsk-test-level-card:hover {
   color: var(--card-ink);
 }
 
-/* Illustration layer — spans the whole card (no padding on the card, so % and
-   cqw map cleanly to the 500px box). Sits below the text. Each level has its
-   own width / offset / rotation — objects are NOT centred uniformly. */
+/* All levels use complete square renders below the two-line subtitle. */
 .hsk-test-level-card-art {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  right: 3%;
+  bottom: 3%;
+  width: 54%;
   pointer-events: none;
 }
 
 .hsk-test-level-card-art-img {
-  position: absolute;
-  width: var(--img-w);
-  height: auto; /* width-driven; keep aspect ratio (next/image needs one auto) */
-  max-width: none; /* allow >100% bleed (HSK 3) past the global img reset */
-  left: var(--img-left, auto);
-  right: var(--img-right, auto);
-  bottom: var(--img-bottom);
-  transform: rotate(var(--img-rot, 0deg));
-  object-fit: contain;
-  object-position: center bottom;
+  display: block;
+  width: 100%;
+  height: auto;
   user-select: none;
 }
 
@@ -6693,7 +6654,7 @@ html[data-theme="dark"] .hsk-test-level-card-art-img--dark { display: block; }
 /* ==========================================================================
    Level-page hero — same dark-card language as the landing #levels grid:
    theme-adaptive graphite surface, big light title, the level's own 3D object
-   bleeding off the bottom-right corner. Reuses the landing's per-theme tokens.
+   contained in the second grid cell. Reuses the landing's per-theme tokens.
    ========================================================================== */
 .hsk-test-level-hero {
   --card-bg: #ececec;
@@ -6838,99 +6799,28 @@ html[data-theme="dark"] .hsk-test-level-hero-chip {
   background: color-mix(in srgb, var(--card-ink) 14%, transparent);
 }
 
-/* Object area. Mobile: a fixed zone BELOW the text (the object lives inside this
-   cell, so it can never sit over the text). Desktop: the object anchors to the
-   whole card and bleeds off its RIGHT + BOTTOM edges — the only crop is
-   off-frame (hidden by the card's overflow), never a visible cut inside the
-   card, and it's sized so its left edge always clears the text column. */
+/* Keep the whole silhouette inside its own grid cell at every width. */
 .hsk-test-level-hero-art {
-  position: relative; /* mobile: object positions inside this row */
-  overflow: hidden;   /* mobile: clip the object to this zone (full-width →
-                         clips at the card edges, never over the text above) */
+  position: relative;
   height: clamp(230px, 60vw, 350px);
-  pointer-events: none;
+  margin: 20px;
 }
+
 @media (min-width: 860px) {
   .hsk-test-level-hero-art {
-    position: static; /* desktop: object anchors to the whole card */
-    overflow: visible; /* object bleeds off the CARD edge (card clips it) */
     height: auto;
+    align-self: stretch;
+    margin: 28px;
   }
 }
 
-/* Mobile: object contained in its row below the text, centred, bleeds off the
-   bottom (the card clips that off-frame). */
 .hsk-test-level-hero-img {
   position: absolute;
-  left: 50%;
-  bottom: var(--h-bottom, -4%);
+  inset: 0;
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: none;
-  transform: translateX(-50%) rotate(var(--h-rot, 0deg));
-  transform-origin: center bottom;
+  object-fit: contain;
   user-select: none;
-}
-
-/* Desktop: sized by height (so it never crops top/bottom inside the card) and
-   anchored to the right with the right/bottom edges bleeding OFF the card. */
-@media (min-width: 860px) {
-  .hsk-test-level-hero-img {
-    left: auto;
-    right: var(--h-right, -4%);
-    bottom: var(--h-bottom, -6%);
-    height: var(--h-h, 78%);
-    width: auto;
-    transform: rotate(var(--h-rot, 0deg));
-    transform-origin: center bottom;
-  }
-  /* Square objects (HSK 1, 4) sit vertically centred in the right zone. */
-  .hsk-test-level-hero[data-level="1"] .hsk-test-level-hero-img,
-  .hsk-test-level-hero[data-level="4"] .hsk-test-level-hero-img {
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%) rotate(var(--h-rot, 0deg));
-    transform-origin: center;
-  }
-  /* HSK 3's object is wide (a tilted spiral), so height-% would blow it up on
-     narrow cards (tall text) and hit the copy. Scale it by viewport instead so
-     it shrinks as the card narrows and the left edge always clears the text. */
-  .hsk-test-level-hero[data-level="3"] .hsk-test-level-hero-img {
-    height: clamp(210px, 30vw, 480px);
-    transform-origin: center;
-  }
-}
-
-/* Mobile: the HSK 3 spiral is wide (1.75:1) and tilted, with flat-cut ends. It's
-   given a taller, squarer zone and anchored to bleed off the RIGHT + BOTTOM (the
-   right end runs off the right edge, the left end off the bottom — same idea as
-   desktop), so neither cut end shows and the top stays the object's natural edge
-   (no horizontal crop). ✦ and 三级 stay in frame; clipped to the zone above. */
-@media (max-width: 859px) {
-  .hsk-test-level-hero[data-level="3"] .hsk-test-level-hero-art {
-    /* track the viewport so the zone matches the object's size at each width
-       (no dead space above it on small phones, no top crop on large ones) */
-    height: clamp(250px, 62vw, 520px);
-  }
-  .hsk-test-level-hero[data-level="3"] .hsk-test-level-hero-img {
-    left: auto;
-    right: -12%;
-    bottom: -8%;
-    width: 73%;
-    height: auto;
-    transform: rotate(var(--h-rot, -24deg));
-    transform-origin: center bottom;
-  }
-  /* HSK 2's object is exported with ~32% transparent headroom in its square
-     frame (vs ~5–9% for HSK 1/4). Bottom-anchored at height:100%, that empty
-     top filled the visible art zone while the object sat below the fold /
-     behind the fixed cookie banner — so HSK 2 read as "no illustration" on
-     phones. Scale by the object (~68% of the frame) so it fills the zone like
-     the other levels; the empty top spills above and is clipped. */
-  .hsk-test-level-hero[data-level="2"] .hsk-test-level-hero-img {
-    height: 122%;
-    bottom: -5%;
-  }
 }
 
 /* Level 4 art: light variant by default, dark variant under dark theme. */
@@ -7786,27 +7676,12 @@ html[data-theme="dark"] .hsk-test-cert-chip {
   font-size: 14px;
   color: var(--muted);
 }
-.hsk-test-name-input input {
-  padding: 12px 14px;
-  border-radius: var(--radius-input);
-  border: 0;
-  background: rgba(255, 255, 255, 0.7);
-  font-size: 16px;
-  color: var(--ink);
-  font-family: inherit;
-  outline: none;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+.hsk-test-name-input .lead-input {
+  border: 1.5px solid var(--fl-line);
 }
-.hsk-test-name-input input:focus {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-html[data-theme="dark"] .hsk-test-name-input input {
-  background: rgba(255, 255, 255, 0.08);
-}
-html[data-theme="dark"] .hsk-test-name-input input:focus {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 0 0 2px var(--ink);
+
+.hsk-test-name-input .lead-input:focus {
+  border: 2px solid var(--fl-focus);
 }
 
 /* Share buttons */
@@ -8088,9 +7963,6 @@ html[data-theme="dark"] .hsk-test-share-btn-ghost:hover {
   flex-direction: column;
   gap: 12px;
 }
-.hsk-test-lead-form .hsk-test-name-input {
-  margin-top: 0;
-}
 .hsk-test-lead-consent {
   display: flex;
   align-items: flex-start;
@@ -8122,11 +7994,6 @@ html[data-theme="dark"] .hsk-test-lead-error {
 .hsk-test-lead-inline-success {
   text-align: left;
 }
-
-/* Inline lead form should keep its dark-card inputs theme-aware too —
-   the card-cream-soft bg flips dark on dark, but the input keeps using
-   --surface from the general .hsk-test-name-input rules. */
-
 
 /* ----- DARK THEME OVERRIDES --------------------------------------------- */
 html[data-theme="dark"] {
@@ -8301,6 +8168,7 @@ html[data-theme="dark"] {
      user can't linger here behind the (now-covered) banner. */
   z-index: 1001;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   background: radial-gradient(125% 120% at 50% 0%, #26262d 0%, #18181c 58%, #131317 100%);
   font-family: var(--font-family-base);
@@ -8621,6 +8489,19 @@ html[data-theme="dark"] .hsk-quiz {
   .hsk-quiz-back { padding: 11px 14px; }
   .hsk-quiz-next { padding: 11px 18px; min-width: 0; }
   .hsk-quiz-progress-pill { font-size: 12px; }
+}
+
+@media (max-width: 440px) {
+  .hsk-quiz-bottom {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  .hsk-quiz-progress {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .hsk-quiz-next { justify-self: end; }
 }
 
 /* ==========================================================================
@@ -9338,7 +9219,7 @@ html[data-theme="dark"] .hsk-explain-lead {
   max-width: 720px;
   margin: 0 auto;
   aspect-ratio: 705 / 725;
-  background: url("/hsk-test/center.webp") center / contain no-repeat;
+  background: url("/hsk-test/hsk-error-display.webp") center / contain no-repeat;
 }
 .hsk-mistake-expert {
   order: 6;
@@ -9743,10 +9624,11 @@ html[data-theme="dark"] .hsk-mistake-expert-text {
 .hsk-next-ladder {
   position: absolute;
   z-index: 1;
-  right: 0;
-  bottom: clamp(-56px, -3vw, -24px);
-  width: min(56%, 820px);
-  height: auto;
+  right: 3%;
+  top: 7%;
+  width: 42%;
+  height: 86%;
+  object-fit: contain;
   pointer-events: none;
 }
 
@@ -9766,20 +9648,13 @@ html[data-theme="dark"] .hsk-mistake-expert-text {
   }
   .hsk-next-title {
     margin-bottom: 2.55cqw;
-    font-size: clamp(42px, 2.7cqw, 78px);
+    font-size: clamp(24px, 2.9cqw, 78px);
     line-height: 1.04;
-    white-space: nowrap;
   }
   .hsk-next-text {
-    max-width: 31cqw;
-    font-size: clamp(24px, 1.44cqw, 42px);
+    max-width: 38cqw;
+    font-size: clamp(15px, 1.55cqw, 42px);
     line-height: 1.22;
-  }
-  .hsk-next-ladder {
-    right: 3.4%;
-    bottom: auto;
-    top: 36.2%;
-    width: 58.4%;
   }
 }
 
@@ -9794,9 +9669,9 @@ html[data-theme="dark"] .hsk-mistake-expert-text {
   .hsk-next-ladder {
     position: static;
     display: block;
-    width: min(100%, 520px);
-    max-width: 100%;
-    margin: 28px auto 0;
+    width: min(100%, 390px);
+    height: auto;
+    margin: 28px auto 22px;
   }
 }
 
@@ -10300,15 +10175,14 @@ html[data-theme="dark"] .yandex-widget-attribution {
 
 .vychet-hero {
   position: relative;
-  height: clamp(170px, 30vw, 260px);
+  /* The folders end on row 779. Exclude the blank strip below them. */
+  aspect-ratio: 2080 / 779;
   background: #dcebf8;
 }
 
-/* cover — баннер заполняется без полей по бокам; у вашей широкой иллюстрации
-   собственный светло-голубой фон совпадёт с фоном зоны. */
 .vychet-hero-img {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .vychet-card {

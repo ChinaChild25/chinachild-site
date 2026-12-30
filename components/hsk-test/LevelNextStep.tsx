@@ -11,9 +11,6 @@ export default function LevelNextStep({
   level: number;
   note: string;
 }) {
-  const imageSize =
-    level === 1 ? { width: 1700, height: 917 } : { width: 1700, height: 1040 };
-
   return (
     <div className="hsk-next">
       <div className="hsk-next-body">
@@ -24,10 +21,9 @@ export default function LevelNextStep({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/hsk-test/hsk-ladder-${level}.webp`}
-        alt=""
-        aria-hidden
-        width={imageSize.width}
-        height={imageSize.height}
+        alt={`Шкала уровней китайского языка с отметкой HSK ${level}`}
+        width={1200}
+        height={1200}
         className="hsk-next-ladder"
         loading="lazy"
         draggable={false}

@@ -246,3 +246,6 @@ old_path,old_url,new_path,new_url,status,confidence,reason
 /blog/kitajskij-dlya-detej-s-chego-nachat,https://chinachild.ru/blog/kitajskij-dlya-detej-s-chego-nachat,/blog/s-kakogo-vozrasta-uchit-kitayskiy,https://chinachild.ru/blog/s-kakogo-vozrasta-uchit-kitayskiy,301,medium,"repo legacy redirect; current kids learning article"
 /blog/zachem-biznesu-kitajskij-yazyk,https://chinachild.ru/blog/zachem-biznesu-kitajskij-yazyk,/blog/business-chinese-online-courses,https://chinachild.ru/blog/business-chinese-online-courses,301,medium,"repo legacy redirect; current business Chinese article"
 /courses/hsk-1,https://chinachild.ru/courses/hsk-1,/hsk/hsk-1,https://chinachild.ru/hsk/hsk-1,301,high,"dead course address still in the Yandex index; current HSK 1 page"
+/hsk-test/shape-masks.webp,https://chinachild.ru/hsk-test/shape-masks.webp,/hsk-test/shape-pro.webp,https://chinachild.ru/hsk-test/shape-pro.webp,301,high,"renamed ChinaChild illustration"
+/hsk-test/center.webp,https://chinachild.ru/hsk-test/center.webp,/hsk-test/hsk-error-display.webp,https://chinachild.ru/hsk-test/hsk-error-display.webp,301,high,"renamed ChinaChild illustration"
+/heroes/otzivi.webp,https://chinachild.ru/heroes/otzivi.webp,/heroes/otzyvy-uchenikov.webp,https://chinachild.ru/heroes/otzyvy-uchenikov.webp,301,high,"renamed ChinaChild illustration"

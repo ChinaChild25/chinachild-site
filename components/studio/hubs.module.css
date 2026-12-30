@@ -454,9 +454,9 @@
 
 :global(.cs) .case {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: clamp(26px, 3.8vw, 61px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
   padding: var(--s-in);
   background: var(--s-forest);
   color: #fff;
@@ -467,7 +467,13 @@
 }
 
 :global(.cs) .case p {
-  margin-bottom: 18px;
+  margin: clamp(16px, 1.6vw, 24px) 0;
+}
+
+.case > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Ширина блоков — как у программ: длинная и короткая. */

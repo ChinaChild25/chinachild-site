@@ -1,17 +1,16 @@
+import { renderHeroOg } from "@/lib/og-templates";
+
 export const runtime = "nodejs";
+export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Китайский для детей от 7 лет — ChinaChild";
-
-import { renderCourseOg } from "@/lib/og-templates";
+export const alt = "Курс китайского языка для детей онлайн — Курсы";
 
 export default function Image() {
-  return renderCourseOg({
-    badge: "Курсы",
-    title: "Китайский для детей от 7 лет онлайн",
-    subtitle: "Индивидуальный модуль для детей от 7 лет · 8 занятий по 60 минут",
-    price: "от 17 990 ₽",
-    background: "#cfe0f4",
-    cta: "Записаться",
+  return renderHeroOg({
+    title: "Курс китайского языка для детей онлайн",
+    section: "Курсы",
+    background: "#d3f56b",
+    artwork: "/heroes/kitajskij-dlya-detej-card.webp",
   });
 }

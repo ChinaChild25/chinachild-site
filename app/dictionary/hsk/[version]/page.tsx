@@ -1,3 +1,5 @@
+import { libraryImage } from "@/lib/library-art";
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -64,6 +66,7 @@ export default async function HskVersionPage({ params }: Props) {
         "@id": `${url}#collection`,
         name: versionLabel,
         url,
+        image: absoluteUrl(libraryImage(version === "3.0" ? "modern" : "classic")),
         inLanguage: "ru-RU",
         description: `Все уровни шкалы ${versionLabel} с пиньинем и переводами.`,
       },
@@ -91,6 +94,7 @@ export default async function HskVersionPage({ params }: Props) {
       />
       <JsonLd data={graph} id={`dictionary-hsk-${versionParam}-graph`} />
       <PageHero
+        illustrationContent={<LibraryArt name={version === "3.0" ? "modern" : "classic"} />}
         variant="violet"
         eyebrow="HSK"
         title={versionLabel}

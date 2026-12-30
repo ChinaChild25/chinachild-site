@@ -1,4 +1,5 @@
-import { renderGenericOg } from "@/lib/og-templates";
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
 import { teachers } from "@/lib/site-data";
 
 export const runtime = "nodejs";
@@ -17,14 +18,11 @@ export default async function TeacherOgImage({ params }: Params) {
   const { slug } = await params;
   const teacher = teachers.find((item) => item.slug === slug);
 
-  return renderGenericOg({
-    badge: "Команда",
-    title: teacher?.displayName ?? teacher?.name ?? "Команда ChinaChild",
-    subtitle: teacher
-      ? `${teacher.specialization} · ${teacher.experience}`
-      : "Методисты и носители китайского языка",
-    footer: "chinachild.ru / team",
-    background: "#fff3dc",
-    cta: "Открыть профиль",
+  if (!teacher) notFound();
+  return renderHeroOg({
+    title: teacher.displayName ?? teacher.name,
+    section: "Преподаватели",
+    background: "#d8d3ff",
+    artwork: teacher.image ?? "/heroes/team.webp",
   });
 }

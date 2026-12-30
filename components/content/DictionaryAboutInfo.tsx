@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeInfoIcon } from "@hugeicons/core-free-icons";
+import BadgeInfoIcon from "@hugeicons/core-free-icons/BadgeInfoIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
 

@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
 import { hskLevels, getHskLevelBySlug } from "@/lib/hsk-levels";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -17,16 +18,13 @@ export default async function HskOgImage({ params }: Params) {
   const { slug } = await params;
   const level = getHskLevelBySlug(slug);
 
-  return renderGenericOg({
-    badge: "HSK",
-    title: level
-      ? `HSK ${level.level}: слова, иероглифы и экзамен`
-      : "HSK: уровни и подготовка",
-    subtitle: level
-      ? `${level.words}+ слов · ${level.hanziCount} иероглифов · CEFR ${level.cefrEquivalent}`
-      : "Подготовка к международному экзамену по китайскому",
-    footer: "chinachild.ru / hsk",
-    background: "#e7e6ff",
-    cta: "Открыть уровень",
+  if (!level) notFound();
+  const background = ["#d3f56b", "#cfe3ff", "#ffb9ae", "#cdbeff", "#1f5bff", "#2b3d28"][level.level - 1];
+  return renderHeroOg({
+    title: `HSK ${level.level}`,
+    section: "Экзамен и подготовка",
+    background: background,
+    color: level.level > 4 ? "#ffffff" : "#1f1f1f",
+    artwork: `/dictionary/new-hsk-${level.level}.webp`,
   });
 }

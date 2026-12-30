@@ -1,4 +1,4 @@
-import { BlogArt } from "@/components/content/BlogArt";
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -166,6 +166,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
     "@id": `${absoluteUrl("/grammar")}#collection`,
     name: "Грамматика китайского языка",
     url: absoluteUrl("/grammar"),
+    image: absoluteUrl("/heroes/library/grammar.webp"),
     inLanguage: "ru-RU",
     description:
       "Справочник правил, схем и примеров грамматики китайского языка. Бесплатные материалы для самостоятельного изучения и подготовки к HSK.",
@@ -195,10 +196,10 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
         description="Правила, схемы, примеры и объяснения для изучающих китайский. Структурированный справочник: от порядка слов до сложных конструкций."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все термины и понятия", href: "/glossary" }}
-        illustration="/heroes/grammatika-kitajskogo-yazyka.webp"
-        illustrationAlt="Справочник по грамматике китайского языка ChinaChild с правилами и примерами"
-        illustrationWidth={1500}
-        illustrationHeight={1500}
+        illustration="/heroes/library/grammar.webp"
+        illustrationAlt="Папка с правилами китайской грамматики"
+        illustrationWidth={1440}
+        illustrationHeight={960}
         illustrationFill
       />
 
@@ -259,7 +260,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
           }))}
         >
           <p className="mt-12">
-            <BlogArt slug="grammatika-kitayskogo-s-nulya" />
+            <LibraryArt inline />
             Подробный разбор с таблицами&nbsp;— в статье{" "}
             <Link href="/blog/grammatika-kitayskogo-s-nulya" className="cs-link">
               грамматика китайского с нуля

@@ -4,6 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type HanziWriter from "hanzi-writer";
 import type { CharacterJson } from "hanzi-writer";
 import w from "@/components/studio/word.module.css";
+import IterationCcwIcon from "@hugeicons/core-free-icons/IterationCcwIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import SquarePauseIcon from "@hugeicons/core-free-icons/SquarePauseIcon";
+import { HugeiconsIcon } from "@hugeicons/react";
 import BrushIcon from "@/components/ui/BrushIcon";
 import { strokeHanziCellClass } from "@/lib/content/word-hanzi-size";
 
@@ -56,6 +60,8 @@ function createPlayer(Writer: typeof HanziWriter) {
   host.querySelector("svg")?.setAttribute("viewBox", "0 0 256 256");
   return {
     host,
+    pause: () => writer.pauseAnimation(),
+    resume: () => writer.resumeAnimation(),
     async draw(hanzi: string, strokes: CharacterJson) {
       data = strokes;
       await writer.setCharacter(hanzi);
@@ -70,6 +76,14 @@ function createPlayer(Writer: typeof HanziWriter) {
 
 let player: ReturnType<typeof createPlayer> | undefined;
 
+const labels = {
+  idle: "Показать порядок черт",
+  loading: "Загрузка порядка черт",
+  playing: "Приостановить показ",
+  paused: "Продолжить показ",
+  finished: "Повторить показ",
+};
+
 export default function StrokeOrderPreview({
   word,
   characters,
@@ -82,8 +96,11 @@ export default function StrokeOrderPreview({
   const heading = useRef<HTMLHeadingElement>(null);
   const run = useRef<symbol | null>(null);
   const cache = useRef(new Map<string, CharacterJson>());
-  const [running, setRunning] = useState(false);
-  const [finished, setFinished] = useState(false);
+  const [state, setState] = useState<keyof typeof labels>("idle");
+  const icon = state === "playing" ? SquarePauseIcon
+    : state === "paused" ? PlayIcon
+    : state === "finished" ? IterationCcwIcon
+    : null;
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -95,16 +112,20 @@ export default function StrokeOrderPreview({
   }, []);
 
   async function toggle() {
-    if (running) {
-      run.current = null;
-      player?.stop();
-      setRunning(false);
+    if (state === "playing") {
+      void player?.pause();
+      setState("paused");
+      return;
+    }
+    if (state === "paused") {
+      void player?.resume();
+      setState("playing");
       return;
     }
     const attempt = Symbol();
     run.current = attempt;
     setError("");
-    setRunning(true);
+    setState("loading");
     try {
       const { default: Writer } = await import("hanzi-writer");
       for (const [index, hanzi] of Array.from(word).entries()) {
@@ -120,16 +141,20 @@ export default function StrokeOrderPreview({
         cache.current.set(hanzi, data);
         player ??= createPlayer(Writer);
         cell.appendChild(player.host);
+        setState("playing");
         await player.draw(hanzi, data);
         if (run.current !== attempt) return;
+        setState("loading");
       }
-      setFinished(true);
+      setState("finished");
     } catch {
-      if (run.current === attempt) setError("Не удалось показать порядок черт. Попробуйте ещё раз.");
+      if (run.current !== attempt) return;
+      setState("idle");
+      setError("Не удалось показать порядок черт. Попробуйте ещё раз.");
     } finally {
       if (run.current === attempt) {
         player?.host.remove();
-        setRunning(false);
+        run.current = null;
       }
     }
   }
@@ -147,11 +172,12 @@ export default function StrokeOrderPreview({
           <button
             type="button"
             onClick={toggle}
-            className={w.draw}
-            title={running ? "Остановить показ" : "Показать порядок черт"}
+            className="audio-wave-button"
+            aria-label={labels[state]}
+            aria-busy={state === "loading"}
+            disabled={state === "loading"}
           >
-            <BrushIcon />
-            {running ? "Остановить" : finished ? "Повторить" : "Нарисовать"}
+            {icon ? <HugeiconsIcon icon={icon} size={28} aria-hidden="true" /> : <BrushIcon />}
           </button>
         )}
       </div>

@@ -235,8 +235,8 @@
   .scene {
     position: relative;
     right: auto;
-    width: 108%;
-    margin: 20px 0 0 -7%;
+    width: 94%;
+    margin: 20px auto 0;
   }
 
   :global(.cs) .write {

@@ -35,9 +35,9 @@ export default function TeamPage() {
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "О школе", href: "/about" }}
         illustration="/heroes/team.webp"
-        illustrationAlt="Команда преподавателей онлайн-школы ChinaChild"
-        illustrationWidth={744}
-        illustrationHeight={962}
+        illustrationAlt="Бейдж с надписью «Лаоши» — учитель"
+        illustrationWidth={1500}
+        illustrationHeight={1500}
       />
 
       <section className="page-shell-wide section-space">

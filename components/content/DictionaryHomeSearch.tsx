@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useState, useTransition } from "react";
-import Field from "@/components/forms/Field";
+import { useEffect, useState, useTransition } from "react";
+import SearchField from "@/components/forms/SearchField";
 
 // Global dictionary search input on /dictionary.
 // The actual results are server-rendered by the page below; this component
@@ -18,7 +18,6 @@ export default function DictionaryHomeSearch({
   const searchParams = useSearchParams();
   const [value, setValue] = useState(initialQuery);
   const [pending, startTransition] = useTransition();
-  const searchInputId = useId();
 
   // Keep the input in sync if the URL changes (e.g. back button).
   useEffect(() => {
@@ -50,22 +49,15 @@ export default function DictionaryHomeSearch({
     <form
       role="search"
       onSubmit={submit}
-      className="lead-fields flex w-full max-w-2xl items-center gap-2"
+      className="flex w-full max-w-2xl items-center gap-2"
       aria-label="Поиск по китайскому словарю"
     >
-      <div className="compact-search-field min-w-0 flex-1">
-        <Field id={searchInputId} label="Поиск">
-          <input
-            id={searchInputId}
-            type="search"
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            placeholder={placeholder}
-            aria-label="Запрос поиска"
-            className="lead-input"
-          />
-        </Field>
-      </div>
+      <SearchField
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        placeholder={placeholder}
+        aria-label="Запрос поиска"
+      />
       {initialQuery ? (
         <button
           type="button"

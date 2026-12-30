@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
-import Field from "@/components/forms/Field";
+import SearchField from "@/components/forms/SearchField";
 import type { GrammarTagGroup } from "@/lib/content/types";
 
 type Props = {
@@ -19,7 +19,6 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [query, setQuery] = useState(initialQuery);
   const containerRef = useRef<HTMLDivElement>(null);
-  const searchInputId = useId();
 
   const selectedTags = new Set((searchParams.get("tags") ?? "").split(",").filter(Boolean));
 
@@ -87,7 +86,7 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
   return (
     <div ref={containerRef} className="grammar-filter-bar mx-auto flex w-full max-w-2xl flex-col items-center">
       <form
-        className="lead-fields flex w-full items-center gap-2"
+        className="flex w-full items-center gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           submitQuery(query);
@@ -95,19 +94,12 @@ export default function GrammarFilterBar({ groups, initialQuery }: Props) {
         role="search"
         aria-label="Поиск по правилам грамматики"
       >
-        <div className="compact-search-field min-w-0 flex-1">
-          <Field id={searchInputId} label="Поиск">
-            <input
-              id={searchInputId}
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Ищи правило, тему или конструкцию"
-              aria-label="Запрос поиска"
-              className="lead-input"
-            />
-          </Field>
-        </div>
+        <SearchField
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Ищи правило, тему или конструкцию"
+          aria-label="Запрос поиска"
+        />
         <button type="submit" className="btn-pill btn-ink">
           Найти
         </button>

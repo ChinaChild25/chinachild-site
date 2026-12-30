@@ -50,10 +50,10 @@ export default function ReviewsPage() {
         primaryCta={{ label: "Оставить отзыв", href: absoluteUrl("/reviews"), external: true }}
         secondaryCta={{ label: "Записаться на пробное", modal: true }}
         heroToneClass="card-hero-reviews"
-        illustration="/heroes/otzivi.webp"
-        illustrationAlt="Отзывы учеников ChinaChild о курсах китайского языка и результатах обучения"
-        illustrationWidth={494}
-        illustrationHeight={420}
+        illustration="/heroes/otzyvy-uchenikov.webp"
+        illustrationAlt="Переключатель с сердцем — отзывы учеников ChinaChild"
+        illustrationWidth={1280}
+        illustrationHeight={1089}
         illustrationFill
       />
 
@@ -145,7 +145,7 @@ export default function ReviewsPage() {
             >
               Записаться
             </LeadModal>
-            <Link href="/courses" className={buttonStyles({ size: "large", className: "bg-white/15 text-white hover:bg-white/25" })}>
+            <Link href="/courses" className={buttonStyles({ size: "large", className: "btn-on-dark" })}>
               Все курсы
             </Link>
           </div>
