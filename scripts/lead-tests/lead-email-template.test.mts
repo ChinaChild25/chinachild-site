@@ -65,3 +65,25 @@ test("lead email renders explicit placeholders for omitted optional fields", () 
   assert.doesNotMatch(email.html, /href="mailto:Не указано"/);
   assert.match(email.html, /💬&nbsp;Сообщение[\s\S]*Не указано/);
 });
+
+test("lead email preserves the address text and encodes reserved mailto characters", () => {
+  const email = buildLeadEmail(
+    {
+      id: "lead-mailto",
+      name: "Анна",
+      phone: "+79991234567",
+      email: "anna+lesson&info@example.test",
+      consent_pd: true,
+      consent_marketing: false,
+      consent_pd_version: "v1",
+      consent_pd_content_hash: "a".repeat(64),
+      consent_marketing_version: "v1",
+      consent_marketing_content_hash: "b".repeat(64),
+      consent_accepted_at: "2026-12-01T10:00:00.000Z",
+    },
+    { siteUrl: "https://chinachild.ru", recipient: "info@chinachild.ru" },
+  );
+  assert.match(email.html, /href="mailto:anna%2Blesson%26info@example\.test"/);
+  assert.match(email.html, />anna\+lesson&amp;info@example\.test</);
+  assert.match(email.text, /anna\+lesson&info@example\.test/);
+});
