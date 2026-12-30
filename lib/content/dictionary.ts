@@ -291,6 +291,7 @@ export async function getPublicHskLevelTerms(
         primaryPinyin: pron?.pinyin_display ?? null,
         primarySense: sense?.definition ?? term.base_translation_ru ?? null,
         audioUrl: termAudioMap.get(term.id) ?? null,
+        partOfSpeech: term.part_of_speech,
       };
       if (query) {
         const haystack = [

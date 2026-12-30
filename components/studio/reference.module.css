@@ -1,0 +1,273 @@
+/* Плитки справочника: печати правил и пропись слов.
+   Под курсором фигура мягко меняет форму: круглая становится квадратной и наоборот. */
+.group {
+  scroll-margin-top: 100px;
+}
+
+.group + .group {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+:global(.cs) .group > h2 {
+  margin-bottom: 28px;
+  font-size: clamp(26px, 2.5vw, 36px);
+}
+
+.jump {
+  margin-bottom: clamp(44px, 4.4vw, 64px);
+}
+
+:global(.cs) .jump a {
+  background: color-mix(in srgb, var(--s-fg) 6%, transparent);
+  transition: background-color 0.5s;
+}
+
+.seals a,
+.strips a {
+  display: block;
+}
+
+:global(.cs) :is(.seals, .strips) small {
+  display: block;
+  color: var(--s-note);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* --- Форма: --a в покое, --b под курсором. --x крупное скругление, --y мелкое --- */
+.seal,
+.strip {
+  --a: var(--x);
+  --b: var(--y);
+  border-radius: var(--a);
+  background: var(--f);
+  color: var(--h);
+  transition:
+    border-radius 0.55s cubic-bezier(0.3, 0.1, 0.3, 1),
+    clip-path 0.55s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+
+:is(.seal, .strip)[data-shape="square"] {
+  --a: var(--y);
+  --b: var(--x);
+}
+
+:is(.seal, .strip)[data-shape="arch"] {
+  --a: var(--x) var(--x) var(--y) var(--y);
+  --b: var(--y) var(--y) var(--x) var(--x);
+}
+
+:is(.seal, .strip)[data-shape="dome"] {
+  --a: var(--y) var(--y) var(--x) var(--x);
+  --b: var(--x) var(--x) var(--y) var(--y);
+}
+
+:is(.seal, .strip)[data-shape="leaf"] {
+  --a: var(--x) var(--y) var(--x) var(--y);
+  --b: var(--y) var(--x) var(--y) var(--x);
+}
+
+:is(.seal, .strip)[data-shape="drop"] {
+  --a: var(--x) var(--x) var(--y) var(--x);
+  --b: var(--y) var(--x) var(--x) var(--x);
+}
+
+.seal[data-shape="eight"] {
+  border-radius: 0;
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+}
+
+/* --- Печати --- */
+.seals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  gap: 40px 22px;
+}
+
+.wide {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 48px 36px;
+}
+
+.seal {
+  --x: 82px;
+  --y: 14px;
+  display: grid;
+  place-content: center;
+  width: 164px;
+  height: 164px;
+  margin-bottom: 16px;
+}
+
+:global(.cs) .seal b {
+  font-family: "Studio Kai", "Studio Kai Rules", "Kaiti SC", serif;
+  font-size: 112px;
+  line-height: 1;
+}
+
+.seal[data-n="2"] {
+  --x: 58px;
+  width: 116px;
+}
+
+:global(.cs) .seal[data-n="2"] b {
+  font-size: 72px;
+}
+
+:global(.cs) .seals h3 {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+:global(.cs) .seals h3 i {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.seals p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--s-sub);
+}
+
+.seals small {
+  margin-top: 4px;
+}
+
+.seals p + small {
+  margin-top: 10px;
+}
+
+/* --- Пропись --- */
+.strips {
+  --cell: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 16px;
+}
+
+.strips li {
+  width: calc(var(--n) * var(--cell));
+}
+
+.strips li[data-n="1"] {
+  width: calc(var(--cell) + 12px);
+}
+
+.strip {
+  --x: calc(var(--cell) / 2);
+  --y: 12px;
+  display: flex;
+  width: fit-content;
+  margin-bottom: 10px;
+  overflow: clip;
+}
+
+:global(.cs) .strip {
+  font-family: "Dictionary Kai", "Studio Kai", "Kaiti SC", serif;
+}
+
+.strip b {
+  --line: color-mix(in srgb, var(--h) 20%, transparent);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  font-size: calc(var(--cell) * 0.69);
+  line-height: 1;
+  background:
+    linear-gradient(var(--line) 0 0) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--line) 0 0) 0 50% / 100% 1.5px no-repeat;
+}
+
+.strip b + b {
+  box-shadow: -2px 0 var(--background);
+}
+
+:global(.cs) .strips small {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+:is(.seals, .strips) a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+@media (hover: hover) {
+  :global(.cs) .jump a:hover {
+    background: color-mix(in srgb, var(--s-fg) 13%, transparent);
+  }
+
+  a:hover > :is(.seal, .strip) {
+    border-radius: var(--b);
+  }
+
+  a:hover > .seal[data-shape="eight"] {
+    border-radius: 0;
+    clip-path: polygon(6% 0, 94% 0, 100% 6%, 100% 94%, 94% 100%, 6% 100%, 0 94%, 0 6%);
+  }
+}
+
+@media (max-width: 760px) {
+  .jump {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--s-pad) * -1);
+    padding-inline: var(--s-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump a {
+    flex: none;
+  }
+
+  .seals {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 14px;
+  }
+
+  .seal {
+    --x: 75px;
+    width: 150px;
+    height: 150px;
+  }
+
+  :global(.cs) .seal b {
+    font-size: 102px;
+  }
+
+  .seal[data-n="2"] {
+    --x: 54px;
+    width: 108px;
+  }
+
+  :global(.cs) .seal[data-n="2"] b {
+    font-size: 62px;
+  }
+
+  .strips {
+    --cell: 76px;
+    gap: 24px 12px;
+  }
+
+  .strips li[data-n="1"] {
+    width: calc(var(--cell) + 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal,
+  .strip {
+    transition: none;
+  }
+}

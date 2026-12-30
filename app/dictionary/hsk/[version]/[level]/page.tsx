@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import WordCard from "@/components/content/WordCard";
 import DictionarySearch from "@/components/content/DictionarySearch";
+import { groupClass, Jump, WordStrips } from "@/components/studio/ReferenceTiles";
+import { tint } from "@/components/studio/tints";
 import {
   getPublicHskLevelTerms,
   getPublicHskVersions,
@@ -18,6 +19,7 @@ import {
   hskVersionSlug,
   normalizeHskVersionParam,
 } from "@/lib/content/labels";
+import { groupWords } from "@/lib/content/word-themes";
 import { platformLinks } from "@/lib/content/platform-links";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
@@ -122,6 +124,10 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
   });
   if (!data) notFound();
   const { deck, terms, totalImported } = data;
+  // Поиск даёт короткий список, поэтому он идёт без тем.
+  const themes = query.trim()
+    ? [{ id: "naydeno", name: "", words: terms }]
+    : groupWords(terms, version, level);
   const planned = deck.displayCount ?? 0;
   const heading = version === "3.0" ? `Новый HSK ${level}` : `HSK ${level}`;
   const hasArtwork = (version === "3.0" ? /^[1-6]$/ : /^[1-4]$/).test(level);
@@ -235,13 +241,23 @@ export default async function HskLevelPage({ params, searchParams }: Props) {
               : "По этому запросу ничего не нашли. Попробуйте другой."}
           </p>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {terms.map((word) => (
-              <li key={word.id}>
-                <WordCard word={word} />
-              </li>
+          <div className="cs p-0">
+            <Jump items={themes} />
+            {themes.map((theme, index) => (
+              <div key={theme.id} id={theme.id} className={groupClass} style={tint(index)}>
+                {theme.name ? <h2>{theme.name}</h2> : null}
+                <WordStrips
+                  shift={index}
+                  words={theme.words.map((word) => ({
+                    slug: word.slug,
+                    hanzi: word.simplified,
+                    pinyin: word.primaryPinyin,
+                    ru: word.baseTranslationRu,
+                  }))}
+                />
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </section>
 

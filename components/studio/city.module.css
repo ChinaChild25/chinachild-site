@@ -185,7 +185,7 @@
 :global(.cs) .courses {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(33px, 3.04vw, 49px) clamp(26px, 3.04vw, 49px);
+  gap: clamp(36px, 3.04vw, 49px) clamp(36px, 3.04vw, 49px);
 }
 
 :global(.cs) .courses li {
@@ -346,7 +346,7 @@
 
   :global(.cs) .courses {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 36px;
   }
 
   :global(.cs) .courses li {

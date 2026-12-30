@@ -3,7 +3,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { formatHskBadge, formatWordCountRu, hskVersionSlug } from "@/lib/content/labels";
 import type { GrammarArticleCard, HskDeckSummary, HskVersionSummary } from "@/lib/content/types";
 import { glue } from "./glue";
-import { ruleSign } from "./rule-signs";
 import { toneStyle, type ToneName } from "./tones";
 import "./studio.css";
 import s from "./library.module.css";
@@ -97,26 +96,15 @@ export function toRule(article: GrammarArticleCard): Rule {
 export function Rules({
   rules,
   numbered = false,
-  signs,
 }: {
   rules: readonly Rule[];
   /** Темы идут по порядку изучения. */
   numbered?: boolean;
-  /** Над каждым правилом крупно слово, о котором оно рассказывает. */
-  signs?: ToneName;
 }) {
   return (
-    <ul
-      className={`${s.rules} ${numbered ? s.numbered : ""} ${signs ? s.signed : ""}`}
-      style={signs ? toneStyle(signs) : undefined}
-    >
+    <ul className={`${s.rules} ${numbered ? s.numbered : ""}`}>
       {rules.map((rule) => (
         <li key={rule.key} className="cs-row">
-          {signs ? (
-            <b lang="zh" aria-hidden="true">
-              {ruleSign(rule.title)}
-            </b>
-          ) : null}
           <h3>
             {rule.slug ? (
               <Link href={`/grammar/${rule.slug}`} className="cs-go">

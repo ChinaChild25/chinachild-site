@@ -26,12 +26,6 @@
   color: var(--s-note);
 }
 
-@media (hover: hover) {
-  .signed li:hover b {
-    scale: 1.08;
-  }
-}
-
 /* --- Глоссарий --- */
 .index {
   display: grid;
@@ -58,7 +52,7 @@
 .index ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px clamp(28px, 3.6vw, 60px);
+  gap: 36px clamp(36px, 3.6vw, 60px);
 }
 
 :global(.cs) .index h2 {
@@ -75,7 +69,7 @@
 /* --- Уровни словаря --- */
 .bars {
   display: grid;
-  gap: 10px;
+  gap: 18px;
 }
 
 .bars li {
@@ -204,7 +198,7 @@
 .rules {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(30px, 3vw, 46px) clamp(24px, 3.4vw, 52px);
+  gap: clamp(36px, 3vw, 46px) clamp(36px, 3.4vw, 52px);
 }
 
 .rules li {
@@ -259,13 +253,6 @@
 }
 
 /* Над правилом его слово: по нему и ищут. */
-.signed li {
-  --row: -14px;
-  padding: 0;
-  border: 0;
-}
-
-.signed b,
 .bigSigns b {
   --sign: var(--t-strong);
   color: var(--sign);
@@ -273,15 +260,8 @@
   letter-spacing: -0.04em;
 }
 
-:global(html[data-theme="dark"]) .signed b,
 :global(html[data-theme="dark"]) .bigSigns b {
   --sign: var(--t-pale);
-}
-
-.signed b {
-  margin: 0 0 14px -0.05em;
-  transform-origin: 0 100%;
-  transition: scale 0.3s var(--s-out);
 }
 
 .bigSigns {
@@ -326,19 +306,6 @@
 }
 
 @media (max-width: 760px) {
-  .signed li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0 16px;
-  }
-
-  .signed b {
-    grid-row: 1 / 4;
-    min-width: 76px;
-    margin: 0;
-    font-size: 72px;
-  }
-
   .bigSigns li {
     grid-template-columns: 76px 1fr;
     gap: 14px;

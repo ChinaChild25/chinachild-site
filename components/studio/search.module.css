@@ -59,7 +59,7 @@
 .terms {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: clamp(28px, 3vw, 44px) clamp(24px, 3.4vw, 52px);
+  gap: clamp(36px, 3vw, 44px) clamp(36px, 3.4vw, 52px);
   margin: 0;
   padding: 0;
   list-style: none;

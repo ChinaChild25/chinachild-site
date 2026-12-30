@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import TermTheses from "@/components/studio/TermTheses";
 import { getAllGlossaryTerms, getGlossarySlugs, getGlossaryTermBySlug } from "@/lib/glossary";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-config";
@@ -95,102 +95,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
       />
       <JsonLd data={graph} id={`glossary-${term.slug}-graph`} />
 
-      <article className="page-shell section-space pt-10" itemScope itemType="https://schema.org/DefinedTerm">
-        <header className="mx-auto max-w-3xl">
-          <span className="tag-pill">Глоссарий</span>
-          <h1
-            className="mt-6 text-[2.4rem] font-medium leading-[1.08] tracking-[-0.025em] text-[#262626] sm:text-[3rem]"
-            itemProp="name"
-          >
-            {term.term}
-          </h1>
-          <p className="mt-5 text-lg leading-[1.55] text-[#4b4b4b]" itemProp="description">
-            {term.shortDefinition}
-          </p>
-          <p className="mt-6 text-xs text-[#9a9a9a]">
-            Обновлено{" "}
-            <time dateTime={term.updatedAt} itemProp="dateModified">
-              {new Date(term.updatedAt).toLocaleDateString("ru-RU", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </time>
-          </p>
-        </header>
-
-        <div
-          className="prose-article mx-auto mt-12 max-w-3xl"
-          // bodyHtml уже отрендерен из доверенного локального .mdx (parses
-          // только то, что мы сами авторим в /content/glossary). XSS-вектор
-          // отсутствует — пользовательский контент сюда не попадает.
-          dangerouslySetInnerHTML={{ __html: term.bodyHtml }}
-        />
-
-        {related.length > 0 ? (
-          <aside className="mx-auto mt-16 max-w-3xl">
-            <div className="card-block card-cream">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.01em] leading-[1.2] text-[#1b1b1b]">
-                Связанные термины
-              </h2>
-              <ul className="mt-4 flex flex-wrap gap-3">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link
-                      href={`/glossary/${r.slug}`}
-                      className="tag-pill underline-offset-4 hover:underline"
-                    >
-                      {r.term}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        ) : null}
-
-        {/* CTA block — every glossary term links back to the money pages.
-            Builds an internal cluster: term → course → enrollment. */}
-        <aside className="mx-auto mt-8 max-w-3xl">
-          <div className="card-block card-block-lg card-ink">
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.01em] leading-[1.2] text-white">
-              Хотите освоить {term.term} на практике?
-            </h2>
-            <p className="mt-3 text-base leading-7 text-white/85">
-              Запишитесь на бесплатный пробный урок — преподаватель оценит ваш уровень
-              и подберёт подходящий курс.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/courses/online-chinese"
-                className="btn-pill btn-white"
-              >
-                Курс с нуля
-              </Link>
-              <Link
-                href="/courses/hsk-preparation"
-                className="btn-pill"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
-              >
-                Подготовка к HSK
-              </Link>
-              <Link
-                href="/glossary"
-                className="btn-pill"
-                style={{
-                  background: "rgba(255,255,255,0.15)",
-                  color: "#ffffff",
-                }}
-              >
-                Все термины
-              </Link>
-            </div>
-          </div>
-        </aside>
-      </article>
+      <TermTheses term={term} related={related} />
     </main>
   );
 }

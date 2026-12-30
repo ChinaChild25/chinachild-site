@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import { Rules, toRule } from "@/components/studio/Library";
+import { Seals } from "@/components/studio/ReferenceTiles";
 import { getPublicGrammarTagBySlug, getPublicGrammarTags } from "@/lib/content/grammar";
 import { formatArticleCountRu, tagGroupLabel } from "@/lib/content/labels";
 import { buildMetadata } from "@/lib/metadata";
@@ -67,7 +67,7 @@ export default async function GrammarTagPage({ params }: Props) {
           {articles.length === 0 ? (
             <p>По этому тегу пока нет опубликованных статей.</p>
           ) : (
-            <Rules rules={articles.map(toRule)} signs="lime" />
+            <Seals rules={articles} summaries />
           )}
         </section>
       </div>

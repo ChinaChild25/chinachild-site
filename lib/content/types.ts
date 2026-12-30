@@ -145,6 +145,8 @@ export type WordCard = {
   primaryPinyin: string | null;
   primarySense: string | null;
   audioUrl: string | null;
+  /** Часть речи из базы. Нужна только списку уровня. */
+  partOfSpeech?: string | null;
 };
 
 export type WordDetail = WordCard & {

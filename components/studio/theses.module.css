@@ -1,0 +1,222 @@
+/* Страница термина: всё в одной узкой колонке. */
+:global(.cs).theses > section {
+  max-width: 860px;
+}
+
+:global(.cs).theses > section + section {
+  margin-top: clamp(64px, 6.6vw, 100px);
+}
+
+:global(.cs).theses [lang="zh"] {
+  font-family: "Dictionary Kai", "Studio Kai", "Kaiti SC", serif;
+}
+
+:global(.cs).theses :is(h1, h2, span) > i[lang="zh"] {
+  display: inline;
+  font-style: normal;
+}
+
+.theses h1 {
+  margin-top: 30px;
+}
+
+.theses h1 + p {
+  max-width: 640px;
+  margin-top: 20px;
+}
+
+.date {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--s-note);
+}
+
+.lead {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+:is(.lead, .text) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.theses strong {
+  font-weight: 600;
+}
+
+/* --- Мысли по одной --- */
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 40px -20px 0;
+}
+
+.list > details > summary,
+.only {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 76px;
+  padding: 12px 20px;
+  border-radius: 22px;
+  list-style: none;
+  transition: background-color 0.5s;
+}
+
+.list > details > summary {
+  cursor: pointer;
+}
+
+.list > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.list > details > summary::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat;
+  transition: rotate 0.5s var(--s-out);
+}
+
+.list > details[open] > summary::after {
+  rotate: 45deg;
+}
+
+.list > details > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+:global(.cs) .list summary h2,
+.only span {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.list :is(summary, p) > b {
+  flex: none;
+  font-size: 46px;
+  line-height: 1;
+  color: #ff6338;
+}
+
+.text {
+  max-width: 720px;
+  padding: 6px 20px 30px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.loose {
+  padding-block: 12px;
+}
+
+.text > * + * {
+  margin-top: 14px;
+}
+
+.text :is(ul, ol) {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.text ol {
+  list-style: decimal;
+}
+
+.text li + li {
+  margin-top: 10px;
+}
+
+.action {
+  padding: var(--s-in);
+  background: #1f1f1f;
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .action {
+  background: #323232;
+}
+
+.action p {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+/* --- Соседние термины --- */
+.near ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px 28px;
+  margin-top: 32px;
+}
+
+.near a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.near b {
+  font-size: 52px;
+  line-height: 1.05;
+  white-space: nowrap;
+  transition: color 0.5s;
+}
+
+.near span {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.near small {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--s-note);
+}
+
+@media (hover: hover) {
+  .list > details > summary:hover {
+    background: color-mix(in srgb, var(--s-fg) 6%, transparent);
+  }
+
+  .near a:hover b {
+    color: color-mix(in srgb, var(--s-orange) 78%, var(--s-fg));
+  }
+}
+
+@media (max-width: 760px) {
+  .list {
+    margin-inline: -10px;
+  }
+
+  .list > details > summary,
+  .only {
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px;
+  }
+
+  :global(.cs) .list summary h2,
+  .only span {
+    font-size: 21px;
+  }
+
+  .list :is(summary, p) > b {
+    font-size: 34px;
+  }
+
+  .text {
+    padding-inline: 10px;
+  }
+}

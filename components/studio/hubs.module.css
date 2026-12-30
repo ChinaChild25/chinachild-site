@@ -89,6 +89,7 @@
 .ladder ol {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
   align-items: end;
   padding-top: var(--s-in);
 }
@@ -142,7 +143,7 @@
 :global(.cs) .levels {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(33px, 3.34vw, 52px) clamp(26px, 3.8vw, 61px);
+  gap: clamp(36px, 3.34vw, 52px) clamp(36px, 3.8vw, 61px);
 }
 
 :global(.cs) .levels li {

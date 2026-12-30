@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import { Rules, toRule } from "@/components/studio/Library";
+import { Seals } from "@/components/studio/ReferenceTiles";
 import {
   getPublicGrammarSectionBySlug,
   getPublicGrammarSections,
@@ -71,7 +71,7 @@ export default async function GrammarSectionPage({ params }: Props) {
           {articles.length === 0 ? (
             <p>В этом разделе пока нет опубликованных статей.</p>
           ) : (
-            <Rules rules={articles.map(toRule)} signs="blue" />
+            <Seals rules={articles} summaries />
           )}
         </section>
       </div>

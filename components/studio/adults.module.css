@@ -47,7 +47,7 @@
 :global(.cs) .phrase {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(4px, 0.7vw, 12px);
+  gap: 8px clamp(8px, 0.7vw, 12px);
   max-width: min(54vw, 800px);
   margin: 0 -10px;
 }

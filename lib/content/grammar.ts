@@ -434,6 +434,15 @@ export async function getRelatedGrammarArticles(
     .map((candidate) => mapArticleCard(candidate.article, snap));
 }
 
+/** Карточки правил в заданном порядке. */
+export async function getPublicGrammarCards(slugs: readonly string[]): Promise<GrammarArticleCard[]> {
+  const snap = await getCachedSnapshot();
+  return [...new Set(slugs)].flatMap((slug) => {
+    const article = snap.articles.find((candidate) => candidate.slug === slug);
+    return article ? [mapArticleCard(article, snap)] : [];
+  });
+}
+
 export async function getPublicGrammarSlugs(): Promise<string[]> {
   const snap = await getCachedSnapshot();
   return snap.articles.map((article) => article.slug);

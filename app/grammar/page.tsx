@@ -5,9 +5,10 @@ import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { BigSigns, Rules, toRule } from "@/components/studio/Library";
+import { groupRules } from "@/components/studio/rule-topics";
+import { groupClass, Jump, Seals } from "@/components/studio/ReferenceTiles";
 import { StudioFaq } from "@/components/studio/Studio";
 import GrammarFilterBar from "@/components/content/GrammarFilterBar";
-import GrammarLoadMore from "@/components/content/GrammarLoadMore";
 import { getPublicGrammarHomeData } from "@/lib/content/grammar";
 import { formatArticleCountRu } from "@/lib/content/labels";
 import { buildMetadata } from "@/lib/metadata";
@@ -137,28 +138,20 @@ function readParam(value: string | string[] | undefined): string {
   return "";
 }
 
-function readNumberParam(value: string | string[] | undefined, fallback: number): number {
-  const raw = readParam(value);
-  const parsed = Number.parseInt(raw, 10);
-  if (!Number.isFinite(parsed)) return fallback;
-  return Math.max(1, parsed);
-}
-
 export default async function GrammarPage({ searchParams }: GrammarPageProps) {
   const params = await searchParams;
   const query = readParam(params.q);
   const tagSlugs = readParam(params.tags).split(",").filter(Boolean);
-  const limit = readNumberParam(params.limit, 21);
-
   const data = await getPublicGrammarHomeData({
     query: query || undefined,
     tagSlugs,
-    limit,
+    limit: Infinity,
   });
 
   const featuredTopics = data.featuredTopics;
   const articles = data.articles;
-  const remaining = Math.max(0, data.totalArticles - articles.length);
+  // Поиск и теги дают короткий список: темы в нём только мешают.
+  const topics = query.trim() || tagSlugs.length ? [] : groupRules(articles);
 
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -169,7 +162,7 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
     inLanguage: "ru-RU",
     description:
       "Справочник правил, схем и примеров грамматики китайского языка. Бесплатные материалы для самостоятельного изучения и подготовки к HSK.",
-    hasPart: articles.map((article) => ({
+    hasPart: articles.slice(0, 21).map((article) => ({
       "@type": "LearningResource",
       "@id": `${absoluteUrl(`/grammar/${article.slug}`)}#article`,
       name: article.title,
@@ -241,10 +234,17 @@ export default async function GrammarPage({ searchParams }: GrammarPageProps) {
             </p>
           ) : (
             <div className="mt-12">
-              <Rules rules={articles.map(toRule)} signs="orange" />
-              {remaining > 0 ? (
-                <GrammarLoadMore nextLimit={limit + 21} remaining={remaining} />
-              ) : null}
+              <Jump items={topics} />
+              {topics.length ? (
+                topics.map((topic) => (
+                  <div key={topic.id} id={topic.id} className={groupClass}>
+                    <h2>{topic.name}</h2>
+                    <Seals rules={topic.rules} />
+                  </div>
+                ))
+              ) : (
+                <Seals rules={articles} />
+              )}
             </div>
           )}
         </section>
