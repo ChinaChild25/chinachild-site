@@ -276,36 +276,38 @@
 }
 
 /* Сравнение форматов: столбец мини-группы выделен. */
-.versus td:nth-child(3),
-.versus thead th:nth-child(3) {
-  padding-inline: 24px;
-  border-color: rgb(31 31 31 / 0.12);
-  background: var(--s-sky);
-  color: #1f1f1f;
-}
+@media (width > 760px) {
+  .versus td:nth-child(3),
+  .versus thead th:nth-child(3) {
+    padding-inline: 24px;
+    border-color: rgb(31 31 31 / 0.12);
+    background: var(--s-sky);
+    color: #1f1f1f;
+  }
 
-.versus td:nth-child(4),
-.versus thead th:nth-child(4) {
-  padding-left: 32px;
-}
+  .versus td:nth-child(4),
+  .versus thead th:nth-child(4) {
+    padding-left: 32px;
+  }
 
-.versus thead th:nth-child(3) {
-  padding-top: 20px;
-  border-radius: 24px 24px 0 0;
-}
+  .versus thead th:nth-child(3) {
+    padding-top: 20px;
+    border-radius: 24px 24px 0 0;
+  }
 
-.versus tbody tr:last-child td:nth-child(3) {
-  padding-bottom: 28px;
-  border-radius: 0 0 24px 24px;
-}
+  .versus tbody tr:last-child td:nth-child(3) {
+    padding-bottom: 28px;
+    border-radius: 0 0 24px 24px;
+  }
 
-.versus td:last-child:last-child:last-child {
-  color: var(--s-fg);
-}
+  .versus td:last-child:last-child:last-child {
+    color: var(--s-fg);
+  }
 
-.versus tbody tr:first-child td {
-  font-size: clamp(22px, 1.9vw, 28px);
-  letter-spacing: -0.03em;
+  .versus tbody tr:first-child td {
+    font-size: clamp(22px, 1.9vw, 28px);
+    letter-spacing: -0.03em;
+  }
 }
 
 /* --- Компании --- */
@@ -612,12 +614,6 @@
   :global(.cs) .case,
   :global(.cs) .cost {
     grid-template-columns: 1fr;
-  }
-
-  .versus tbody tr:nth-child(n) td:nth-child(n) {
-    padding: 0;
-    background: none;
-    color: inherit;
   }
 
   :global(.cs) .company > div {
