@@ -65,7 +65,7 @@ export function buildCareerEmail(input: CareerEmailInput): {
           <table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;">
             <tr><td style="padding:7px 0;color:#777;width:180px;">Кандидат</td><td style="padding:7px 0;font-weight:600;">${escapeHtml(input.name)}</td></tr>
             <tr><td style="padding:7px 0;color:#777;">Телефон</td><td style="padding:7px 0;"><a href="tel:${escapeHtml(input.phone)}">${escapeHtml(input.phone)}</a></td></tr>
-            <tr><td style="padding:7px 0;color:#777;">Email</td><td style="padding:7px 0;"><a href="mailto:${escapeHtml(input.email)}">${escapeHtml(input.email)}</a></td></tr>
+            <tr><td style="padding:7px 0;color:#777;">Email</td><td style="padding:7px 0;"><a href="mailto:${encodeURIComponent(input.email).replace("%40", "@")}">${escapeHtml(input.email)}</a></td></tr>
             <tr><td style="padding:7px 0;color:#777;">Опыт</td><td style="padding:7px 0;">${escapeHtml(input.experience || "—")}</td></tr>
             <tr><td style="padding:7px 0;color:#777;">Пожелания по оплате</td><td style="padding:7px 0;">${escapeHtml(input.salaryExpectations || "—")}</td></tr>
             <tr><td style="padding:7px 0;color:#777;">Портфолио</td><td style="padding:7px 0;word-break:break-word;">${escapeHtml(input.portfolioUrl || "—")}</td></tr>

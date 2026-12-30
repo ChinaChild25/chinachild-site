@@ -18,11 +18,13 @@ function useActiveSectionId(ids: string[]) {
     const headings = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
     if (headings.length === 0) return;
 
+    // The active section is the last one whose heading is above the reading line. Counted on every
+    // change, so scrolling back up into a long section also names that section.
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }
+      () => {
+        const line = window.innerHeight * 0.3;
+        const passed = headings.filter((heading) => heading.getBoundingClientRect().top <= line);
+        setActiveId((passed.at(-1) ?? headings[0]).id);
       },
       { rootMargin: "-96px 0px -70% 0px", threshold: 0 }
     );

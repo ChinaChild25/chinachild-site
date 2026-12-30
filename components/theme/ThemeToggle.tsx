@@ -12,6 +12,14 @@ export default function ThemeToggle() {
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     setTheme(stored);
     applyTheme(stored);
+
+    // The header has two of these buttons (wide and narrow screen) and legal pages have a third one:
+    // a press on any of them has to reach the others.
+    const observer = new MutationObserver(() => {
+      setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
 
   function toggle() {

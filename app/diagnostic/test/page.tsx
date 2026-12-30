@@ -9,6 +9,7 @@ import {
   QuestionDRenderer,
   QuestionERenderer,
   QuestionFRenderer,
+  type OnAnswer,
 } from "@/components/diagnostic/QuestionRenderers";
 import { useDiagnostic } from "@/lib/diagnostic/state";
 import { confidenceProgress } from "@/lib/diagnostic/cat-engine";
@@ -42,6 +43,11 @@ export default function TestPage() {
     if (!hydrated || requestedRef.current) return;
     if (!state.calibration) return;
     requestedRef.current = true;
+    // The test is finished: another answer would overwrite the saved result.
+    if (state.result) {
+      router.replace("/diagnostic/result");
+      return;
+    }
     const q = beginTest();
     if (q) {
       setCurrent(q);
@@ -49,32 +55,33 @@ export default function TestPage() {
     } else {
       router.replace("/diagnostic/analyzing");
     }
-  }, [hydrated, state.calibration, beginTest, router]);
+  }, [hydrated, state.calibration, state.result, beginTest, router]);
 
   // Insight-полоса
   useEffect(() => {
     const idx = state.engine.history.length;
     const found = INSIGHTS.find((i) => i.at === idx);
-    if (found) {
-      setInsight(found.text);
-      const id = setTimeout(() => setInsight(null), 6500);
-      return () => clearTimeout(id);
-    }
+    if (found) setInsight(found.text);
   }, [state.engine.history.length]);
+  useEffect(() => {
+    if (!insight) return;
+    const id = setTimeout(() => setInsight(null), 6500);
+    return () => clearTimeout(id);
+  }, [insight]);
 
   const progress = useMemo(() => confidenceProgress(state.engine), [state.engine]);
   const questionNumber = state.engine.history.length + (current ? 1 : 0);
 
-  const handleAnswer = (correct: boolean, partialScore?: number) => {
+  const handleAnswer: OnAnswer = (correct, partialScore, details) => {
     if (!current) return;
-    const ms = Date.now() - askStartRef.current;
+    const ms = (details?.answeredAt ?? Date.now()) - askStartRef.current;
     track({
       name: "test_question_answered",
       params: { id: current.id, type: current.type, correct, ms },
     });
     // Атомарный submitAnswer возвращает done + next одним вызовом —
     // никакой гонки между двумя setState.
-    const { done, next } = submitAnswer(current, correct, ms, partialScore);
+    const { done, next } = submitAnswer(current, correct, ms, partialScore, details?.skipped);
     if (done || !next) {
       router.push("/diagnostic/analyzing");
       return;
@@ -130,7 +137,7 @@ export default function TestPage() {
   );
 }
 
-function renderQuestion(q: Question, onAnswer: (correct: boolean, partialScore?: number) => void) {
+function renderQuestion(q: Question, onAnswer: OnAnswer) {
   switch (q.type) {
     case "A": return <QuestionARenderer question={q} onAnswer={onAnswer} />;
     case "B": return <QuestionBRenderer question={q} onAnswer={onAnswer} />;

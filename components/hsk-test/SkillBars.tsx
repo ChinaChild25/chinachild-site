@@ -20,7 +20,7 @@ export default function SkillBars({ skills }: SkillBarsProps) {
   const topPct = Math.max(...entries.map((e) => e.pct));
 
   return (
-    <div className="hsk-chart" role="img" aria-label="Результат по навыкам">
+    <div className="hsk-chart" role="group" aria-label="Результат по навыкам">
       <span className="hsk-chart-axis">100%</span>
       <div className="hsk-chart-bars">
         {ORDER.map((skill) => {

@@ -129,6 +129,7 @@ export function updateAbility(
   correct: boolean,
   responseTimeMs: number,
   partialScore?: number,
+  skipped?: boolean,
 ): void {
   const score = partialScore !== undefined ? partialScore : correct ? 1 : 0;
   const diff = question.difficulty;
@@ -160,6 +161,7 @@ export function updateAbility(
     correct,
     score: partialScore,
     responseTimeMs,
+    skipped,
   });
   if (state.lastType === question.type) {
     state.consecutiveSameType += 1;

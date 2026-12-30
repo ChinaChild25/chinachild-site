@@ -151,7 +151,7 @@ export function buildLeadEmail(
           <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" class="info-card" style="background-color:#ffffff;border-radius:16px;padding:20px;">
             <tr><td style="padding-bottom:14px;"><span style="color:#B3B3B7;font-size:12px;font-weight:600;letter-spacing:0.4px;">👤&nbsp;Имя</span><br><span style="color:#1A1A1A;font-size:16px;font-weight:600;">${escapeHtml(cleanInline(lead.name))}</span></td></tr>
             ${infoRow("📞&nbsp;Телефон", cleanInline(lead.phone), { href: `tel:${cleanInline(lead.phone)}` })}
-            ${infoRow("✉️&nbsp;Email", email, lead.email ? { href: `mailto:${lead.email}` } : undefined)}
+            ${infoRow("✉️&nbsp;Email", email, lead.email ? { href: `mailto:${encodeURIComponent(lead.email).replace("%40", "@")}` } : undefined)}
             ${infoRow("🕒&nbsp;Удобное время звонка", callTime)}
             ${infoRow("🌍&nbsp;Часовой пояс браузера", timeZone)}
             <tr><td style="border-top:1px solid #F0F0F2;padding-top:14px;"><span style="color:#B3B3B7;font-size:12px;font-weight:600;letter-spacing:0.4px;">💬&nbsp;Сообщение</span><br><span style="color:#4A4A4D;font-size:15px;line-height:21px;">${multilineHtml(lead.message)}</span></td></tr>

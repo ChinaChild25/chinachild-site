@@ -141,7 +141,7 @@ function readNumberParam(value: string | string[] | undefined, fallback: number)
   const raw = readParam(value);
   const parsed = Number.parseInt(raw, 10);
   if (!Number.isFinite(parsed)) return fallback;
-  return Math.max(1, Math.min(parsed, 105));
+  return Math.max(1, parsed);
 }
 
 export default async function GrammarPage({ searchParams }: GrammarPageProps) {

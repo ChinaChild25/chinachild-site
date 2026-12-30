@@ -367,7 +367,7 @@ export async function getPublicGrammarHomeData(
   params: GrammarHomeParams = {},
 ): Promise<GrammarHomeData> {
   const snap = await getCachedSnapshot();
-  const limit = Math.max(1, Math.min(params.limit ?? 21, 105));
+  const limit = Math.max(1, params.limit ?? 21);
   const tagSlugs = new Set(params.tagSlugs?.filter(Boolean) ?? []);
   const sectionSlugs = new Set(params.sectionSlugs?.filter(Boolean) ?? []);
   const query = params.query?.trim().toLowerCase() ?? "";
@@ -576,9 +576,10 @@ export async function getPublicGrammarArticleBySlug(
     locale: article.locale,
     blocks: articleBlocks.map((block) => {
       let content: unknown = block.content;
-      if (block.block_type === "examples" && looksLikeRecord(content)) {
+      // Examples may also be stored under `examples`: an empty `items` would hide them.
+      if (block.block_type === "examples" && looksLikeRecord(content) && Array.isArray(content.items)) {
         const original = content as GrammarBlockContent;
-        const items = Array.isArray(original.items) ? original.items : [];
+        const items = original.items ?? [];
         const itemsWithAudio = items.map((item, index) => {
           const url = audioByBlockIndex.get(`${block.id}|${index}`);
           if (!url) return item;

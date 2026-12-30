@@ -13,9 +13,15 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+/** Atom wants a date with time and zone, articles carry a plain date. */
+function atomDate(value: string): string {
+  return new Date(value).toISOString();
+}
+
 export async function GET() {
   const posts = await getAllPosts();
-  const updated = posts[0]?.dateModified ?? new Date().toISOString();
+  const updated =
+    posts.map((post) => atomDate(post.dateModified)).sort().at(-1) ?? new Date().toISOString();
 
   const entries = posts
     .map((post) => {
@@ -27,8 +33,8 @@ export async function GET() {
   <id>${url}</id>
   <title>${escapeXml(post.title)}</title>
   <link rel="alternate" type="text/html" href="${url}"/>
-  <published>${post.date}</published>
-  <updated>${post.dateModified}</updated>
+  <published>${atomDate(post.date)}</published>
+  <updated>${atomDate(post.dateModified)}</updated>
   <author>
     <name>${escapeXml(author.name)}</name>
   </author>

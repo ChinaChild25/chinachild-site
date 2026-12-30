@@ -85,7 +85,9 @@ export async function POST(req: Request) {
       ],
     });
     // An answer without a number would break the whole estimate of the level.
-    if (!Number.isFinite(result.score)) throw new Error("score is not a number");
+    if (!Number.isFinite(result.score) || result.score < 0 || result.score > 1) {
+      throw new Error("score is not a number from 0 to 1");
+    }
     return Response.json({ ok: true, eval: result });
   } catch (err) {
     console.error("[speech-eval] OpenAI failure", err);

@@ -49,6 +49,7 @@ export default function AppShowcase({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const targetRef = useRef<number | null>(null);
+  const settleRef = useRef<number | undefined>(undefined);
   const dragRef = useRef<{ x: number; left: number; moved: boolean } | null>(null);
 
   const goTo = useCallback((index: number) => {
@@ -130,6 +131,7 @@ export default function AppShowcase({
       const delta = event.clientX - drag.x;
       if (!drag.moved && Math.abs(delta) > 6) {
         drag.moved = true;
+        window.clearTimeout(settleRef.current);
         targetRef.current = null;
         track.setPointerCapture(event.pointerId);
         track.dataset.dragging = "true";
@@ -154,7 +156,7 @@ export default function AppShowcase({
     // Короткого рывка достаточно, чтобы перелистнуть.
     const next = Math.abs(delta) > 40 ? (delta < 0 ? Math.ceil(raw) : Math.floor(raw)) : Math.round(raw);
     goTo(Math.max(0, Math.min(slides.length - 1, next)));
-    window.setTimeout(() => {
+    settleRef.current = window.setTimeout(() => {
       delete track.dataset.dragging;
     }, 450);
   };

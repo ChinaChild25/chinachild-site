@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CircleUser } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import LeadModal from "@/components/forms/LeadModal";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -153,7 +153,12 @@ export default function Header() {
       setOpenDesktopMenu(null);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenDesktopMenu(null);
+      if (event.key !== "Escape") return;
+      const focused = Object.keys(panelRefs.current).find((id) =>
+        panelRefs.current[id]?.contains(document.activeElement),
+      );
+      setOpenDesktopMenu(null);
+      if (focused) triggerRefs.current[focused]?.focus();
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -189,6 +194,24 @@ export default function Header() {
       window.removeEventListener("scroll", update);
     };
   }, [openDesktopMenu]);
+
+  // Panels live at the end of <body>, so Tab alone would reach their links only after the whole page.
+  const tabIntoPanel = (id: string, event: ReactKeyboardEvent) => {
+    if (event.key !== "Tab" || event.shiftKey || openDesktopMenu !== id) return;
+    const first = panelRefs.current[id]?.querySelector("a");
+    if (!first) return;
+    event.preventDefault();
+    first.focus();
+  };
+  // From the first and the last link the focus returns to the button; the next Tab goes on along the header.
+  const tabOutOfPanel = (id: string, event: ReactKeyboardEvent) => {
+    if (event.key !== "Tab") return;
+    const links = event.currentTarget.querySelectorAll("a");
+    if (document.activeElement !== links[event.shiftKey ? 0 : links.length - 1]) return;
+    event.preventDefault();
+    setOpenDesktopMenu(null);
+    triggerRefs.current[id]?.focus();
+  };
 
   return (
     <>
@@ -248,6 +271,7 @@ export default function Header() {
                         aria-expanded={isOpen}
                         aria-controls={`site-header-dropdown-${group.id}`}
                         onClick={() => setOpenDesktopMenu(isOpen ? null : group.id)}
+                        onKeyDown={(event) => tabIntoPanel(group.id, event)}
                       >
                         {group.label}
                         <span className="site-header-chevron" aria-hidden />
@@ -318,6 +342,7 @@ export default function Header() {
                     panelRefs.current[group.id] = el;
                   }}
                   id={`site-header-dropdown-${group.id}`}
+                  onKeyDown={(event) => tabOutOfPanel(group.id, event)}
                   className={`site-header-dropdown-panel ${group.panelClassName} ${
                     isOpen ? "is-open" : ""
                   }`}

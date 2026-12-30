@@ -63,8 +63,12 @@ export default function QuizRunner() {
     const { body } = document;
     const prev = body.style.overflow;
     body.style.overflow = "hidden";
+    // The quiz covers the page, so Tab must not reach the header and footer underneath.
+    const covered = document.querySelectorAll<HTMLElement>(".site-header, .site-footer, .floating-cta-shell");
+    covered.forEach((element) => { element.inert = true; });
     return () => {
       body.style.overflow = prev;
+      covered.forEach((element) => { element.inert = false; });
     };
   }, []);
 

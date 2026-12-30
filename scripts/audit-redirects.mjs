@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const BASE_URL = normalizeOrigin(process.env.AUDIT_BASE_URL ?? "https://chinachild-site.vercel.app");
+const BASE_URL = normalizeOrigin(process.env.AUDIT_BASE_URL ?? "https://chinachild.ru");
 const REPORT_PATH = path.join(process.cwd(), "docs/cutover/redirect-check-results.md");
 const CSV_PATH = path.join(process.cwd(), "docs/cutover/redirect-map.csv");
 

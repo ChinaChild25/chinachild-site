@@ -47,7 +47,7 @@ export default function HanziStroke({
       animateCharacter: (opts?: { onComplete?: () => void }) => void;
       animateStroke: (i: number, opts?: { onComplete?: () => void }) => void;
       loopCharacterAnimation: () => void;
-      cancelCharacterAnimation?: () => void;
+      pauseAnimation: () => void;
       hideCharacter: () => void;
     };
     type WriterModule = {
@@ -128,8 +128,8 @@ export default function HanziStroke({
 
     return () => {
       cancelled = true;
-      if (writer && typeof writer.cancelCharacterAnimation === "function") {
-        try { writer.cancelCharacterAnimation(); } catch { /* ignore */ }
+      if (writer) {
+        try { writer.pauseAnimation(); } catch { /* ignore */ }
       }
       if (node) node.innerHTML = "";
     };

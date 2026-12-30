@@ -40,6 +40,7 @@ const EXACT_CUSTOM_OG_PATHS = new Set([
   "/dictionary",
   "/glossary",
   "/grammar",
+  "/learn/beginners",
   "/learn/hsk",
   "/methodology",
   "/price",

@@ -38,6 +38,8 @@ test("международный номер без плюса не превра�
 
 test("международные номера с плюсом проходят", () => {
   assert.equal(normalizePhone("+1 202 555 0143"), "+12025550143");
+  assert.equal(normalizePhone("+376 312 345"), "+376312345");
+  assert.equal(normalizePhone("376 312 345"), null);
   assert.equal(normalizePhone("+36 70 789 3622"), "+36707893622");
   assert.equal(normalizePhone("+49 151 12345678"), "+4915112345678");
 });

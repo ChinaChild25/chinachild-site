@@ -63,6 +63,7 @@ interface DiagnosticContextValue {
     correct: boolean,
     responseTimeMs: number,
     partialScore?: number,
+    skipped?: boolean,
   ) => SubmitResult;
   reset: () => void;
   /** Финализирует результат, если он ещё не вычислен. */
@@ -263,10 +264,11 @@ export function DiagnosticProvider({ children }: { children: React.ReactNode }) 
       correct: boolean,
       responseTimeMs: number,
       partialScore?: number,
+      skipped?: boolean,
     ): SubmitResult => {
       const cur = stateRef.current;
       const engine = cloneEngine(cur.engine);
-      updateAbility(engine, question, correct, responseTimeMs, partialScore);
+      updateAbility(engine, question, correct, responseTimeMs, partialScore, skipped);
 
       const done = isDone(engine);
       const nextQ = done ? null : selectNextItem(engine, QUESTION_BANK);

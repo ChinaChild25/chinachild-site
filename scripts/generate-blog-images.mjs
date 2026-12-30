@@ -207,6 +207,7 @@ async function main() {
       }
     } catch (err) {
       console.error(`✗ ${path.basename(file)}: ${err.message ?? err}`);
+      process.exitCode = 1;
     }
   }
   console.log(`\nDone. Generated ${totalGenerated} new image(s).`);

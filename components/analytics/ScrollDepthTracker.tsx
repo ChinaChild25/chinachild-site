@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { hasAnalyticsConsent } from "@/lib/attribution/browser";
 
 type Props = {
   /** Slug статьи для сегментации в Я.Метрике (по какой статье дочитывают). */
@@ -27,6 +28,8 @@ export default function ScrollDepthTracker({ slug }: Props) {
     const fired = new Set<number>();
 
     const onScroll = () => {
+      // До согласия рубеж не отправится, поэтому и пройденным его считать нельзя.
+      if (!hasAnalyticsConsent()) return;
       const rect = article.getBoundingClientRect();
       const viewportH = window.innerHeight;
       const articleH = article.scrollHeight;

@@ -20,9 +20,16 @@ import ToneArc from "./ToneArc";
 // корректно один раз на вопрос. Родитель обнуляет компонент через key.
 // =============================================================================
 
+export type OnAnswer = (
+  correct: boolean,
+  partialScore?: number,
+  /** `answeredAt`: when the person answered, if the check took time after it. */
+  details?: { skipped?: boolean; answeredAt?: number },
+) => void;
+
 export interface QuestionRendererProps<Q extends Question> {
   question: Q;
-  onAnswer: (correct: boolean, partialScore?: number) => void;
+  onAnswer: OnAnswer;
 }
 
 // ---------- Type A: Recognition (иероглиф → значение) -----------------------
@@ -49,7 +56,7 @@ export function QuestionARenderer({ question, onAnswer }: QuestionRendererProps<
       <ActionRow
         disabled={selected === null}
         onSubmit={() => selected !== null && onAnswer(selected === question.correctIndex)}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => onAnswer(false, 0, { skipped: true })}
       />
     </div>
   );
@@ -101,7 +108,7 @@ export function QuestionBRenderer({ question, onAnswer }: QuestionRendererProps<
       <ActionRow
         disabled={selected === null}
         onSubmit={() => selected !== null && onAnswer(selected === question.correctTone)}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => onAnswer(false, 0, { skipped: true })}
       />
     </div>
   );
@@ -134,10 +141,10 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
   const [supported, setSupported] = useState(true);
   // «Пропустить» работает и во время оценки: поздняя оценка не должна ответить на вопрос второй раз.
   const answeredRef = useRef<string | null>(null);
-  const answerOnce = (correct: boolean, score: number) => {
+  const answerOnce: OnAnswer = (correct, score, details) => {
     if (answeredRef.current === question.id) return;
     answeredRef.current = question.id;
-    onAnswer(correct, score);
+    onAnswer(correct, score, details);
   };
 
   useEffect(() => {
@@ -181,6 +188,7 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
 
   const submit = async () => {
     if (!transcript) return;
+    const answeredAt = Date.now();
     setEvaluating(true);
     try {
       const res = await fetch("/api/speech-eval", {
@@ -201,10 +209,10 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
       const correct = evalRes.score >= 0.6;
       // короткая пауза для драматургии
       await new Promise((r) => setTimeout(r, 600));
-      answerOnce(correct, evalRes.score);
+      answerOnce(correct, evalRes.score, { answeredAt });
     } catch {
       // на ошибку — отдаём ответ как неверный, но без скоринга
-      answerOnce(false, 0.2);
+      answerOnce(false, 0.2, { answeredAt });
     } finally {
       setEvaluating(false);
     }
@@ -219,7 +227,7 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
         <button
           type="button"
           className="d-btn d-btn-compact"
-          onClick={() => onAnswer(false, 0.5)}
+          onClick={() => onAnswer(false, 0.5, { skipped: true })}
         >
           Пропустить
         </button>
@@ -255,7 +263,7 @@ export function QuestionCRenderer({ question, onAnswer }: QuestionRendererProps<
         disabled={!transcript || evaluating}
         primaryLabel="Оценить"
         onSubmit={submit}
-        onSkip={() => answerOnce(false, 0)}
+        onSkip={() => answerOnce(false, 0, { skipped: true })}
       />
     </div>
   );
@@ -340,7 +348,7 @@ export function QuestionDRenderer({ question, onAnswer }: QuestionRendererProps<
       <ActionRow
         disabled={picked.length !== question.tiles.length}
         onSubmit={() => onAnswer(correct)}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => onAnswer(false, 0, { skipped: true })}
       />
     </div>
   );
@@ -378,7 +386,7 @@ export function QuestionERenderer({ question, onAnswer }: QuestionRendererProps<
       <ActionRow
         disabled={selected === null}
         onSubmit={() => selected !== null && onAnswer(selected === question.correctIndex)}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => onAnswer(false, 0, { skipped: true })}
       />
     </div>
   );
@@ -427,7 +435,7 @@ export function QuestionFRenderer({ question, onAnswer }: QuestionRendererProps<
           const userSaysCorrect = selected === "yes";
           onAnswer(userSaysCorrect === question.correctOrder);
         }}
-        onSkip={() => onAnswer(false, 0)}
+        onSkip={() => onAnswer(false, 0, { skipped: true })}
       />
     </div>
   );

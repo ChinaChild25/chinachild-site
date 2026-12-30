@@ -170,9 +170,11 @@ function buildBlogPost(slug: string, source: string): BlogPost {
     date,
     dateModified: fields.dateModified ?? date,
     authorSlug: fields.author ?? "anastasia-ponomareva",
+    // Written either as `a, b` or as `["a", "b"]`.
     keywords: (fields.keywords ?? "")
+      .replace(/^\[|\]$/g, "")
       .split(",")
-      .map((keyword) => keyword.trim())
+      .map((keyword) => keyword.trim().replace(/^["']|["']$/g, ""))
       .filter(Boolean),
     content,
   };

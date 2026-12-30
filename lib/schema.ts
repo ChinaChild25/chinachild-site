@@ -339,11 +339,9 @@ export function createTeacherNode(
 }
 
 export function createCourseNode(course: Course): JsonLd {
-  // Rolling enrollment: each cohort starts at the next month boundary,
-  // 3 months long. Yandex/Google reward Course nodes with concrete instances.
+  // Enrolment is open all year and the courses last differently, so the instance
+  // names its workload and no dates.
   const now = new Date();
-  const startDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  const endDate = new Date(now.getFullYear(), now.getMonth() + 4, 1);
   const validUntil = new Date(now.getFullYear() + 1, now.getMonth(), 1);
 
   const offer: JsonLd = {
@@ -379,8 +377,6 @@ export function createCourseNode(course: Course): JsonLd {
       courseMode: "Online",
       ...(course.timeRequiredIso ? { courseWorkload: course.timeRequiredIso } : {}),
       inLanguage: "ru-RU",
-      startDate: startDate.toISOString().slice(0, 10),
-      endDate: endDate.toISOString().slice(0, 10),
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
       location: {

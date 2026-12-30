@@ -32,7 +32,7 @@ export default function AnalyzingPage() {
 
   // Финализируем результат сразу при монтировании (если ещё не финализован)
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || state.engine.history.length === 0) return;
     const result = finalize();
     if (result) {
       const archetype = ARCHETYPES[result.archetype];

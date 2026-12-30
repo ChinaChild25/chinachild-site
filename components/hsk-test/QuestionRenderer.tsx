@@ -436,9 +436,10 @@ function PairMatchingRenderer({
 
   const set = (leftIdx: number, rightIdx: number) => {
     const next = assignments.slice();
-    // Remove rightIdx from any previous spot.
+    // An option taken by another row moves here, and that row gets this row's option:
+    // otherwise a mistake could not be corrected once every row is filled.
     for (let i = 0; i < next.length; i++) {
-      if (next[i] === rightIdx) next[i] = -1;
+      if (next[i] === rightIdx) next[i] = next[leftIdx];
     }
     next[leftIdx] = rightIdx;
     setAssignments(next);
@@ -456,7 +457,7 @@ function PairMatchingRenderer({
               <div className="hsk-test-pair-left">{leftItem}</div>
               <div className="hsk-test-pair-right">
                 {shuffledRight.map((rightIdx) => {
-                  const disabled =
+                  const takenByAnotherRow =
                     used.has(rightIdx) && currentRight !== rightIdx;
                   const active = currentRight === rightIdx;
                   return (
@@ -466,11 +467,12 @@ function PairMatchingRenderer({
                       className={
                         "hsk-test-pair-option" +
                         (active ? " hsk-test-pair-option-active" : "") +
-                        (disabled ? " hsk-test-pair-option-disabled" : "")
+                        (takenByAnotherRow
+                          ? " hsk-test-pair-option-disabled cursor-pointer!"
+                          : "")
                       }
-                      onClick={() => !disabled && set(leftIdx, rightIdx)}
+                      onClick={() => set(leftIdx, rightIdx)}
                       aria-pressed={active}
-                      disabled={disabled}
                     >
                       {question.right[rightIdx]}
                     </button>

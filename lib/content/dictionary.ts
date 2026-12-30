@@ -495,6 +495,8 @@ export async function searchPublicDictionary(
   }
 
   const matchedTermIds = new Map<string, DictionarySearchMatch>();
+  // A lookup that failed must not read as "nothing found": the page then offers to try again.
+  let lookupError: string | null = null;
 
   // 1) Direct term fields — hanzi, default_display, Russian + English meanings.
   if (text) {
@@ -511,7 +513,8 @@ export async function searchPublicDictionary(
       .select("id, metadata")
       .or(filters)
       .limit(cleanLimit);
-    if (!error && data) {
+    if (error) lookupError = error.message;
+    else if (data) {
       for (const row of (data as Array<Pick<TermRow, "id" | "metadata">>).filter(isPublicTerm)) {
         matchedTermIds.set(row.id, normalized.hasHanzi ? "hanzi" : "meaning");
       }
@@ -532,7 +535,8 @@ export async function searchPublicDictionary(
         .select("term_id")
         .or(pronFilters)
         .limit(cleanLimit);
-      if (!error && data) {
+      if (error) lookupError = error.message;
+      else if (data) {
         for (const row of data as Array<{ term_id: string }>) {
           if (!matchedTermIds.has(row.term_id)) matchedTermIds.set(row.term_id, "pinyin");
         }
@@ -547,7 +551,8 @@ export async function searchPublicDictionary(
       .select("term_id")
       .ilike("definition", `%${text}%`)
       .limit(cleanLimit);
-    if (!error && data) {
+    if (error) lookupError = error.message;
+    else if (data) {
       for (const row of data as Array<{ term_id: string }>) {
         if (!matchedTermIds.has(row.term_id)) matchedTermIds.set(row.term_id, "sense");
       }
@@ -556,6 +561,7 @@ export async function searchPublicDictionary(
 
   const termIds = [...matchedTermIds.keys()].slice(0, cleanLimit);
   if (termIds.length === 0) {
+    if (lookupError) throw new Error(`Dictionary search failed: ${lookupError}`);
     return { ...emptyResult, hasHanzi: normalized.hasHanzi };
   }
 
@@ -579,6 +585,7 @@ export async function searchPublicDictionary(
     fetchAudioUrls("term", termIds),
   ]);
 
+  if (termsRes.error) throw new Error(`Dictionary search failed: ${termsRes.error.message}`);
   const termsRawUnfiltered = (termsRes.data ?? []) as Array<{
     id: string;
     slug: string;

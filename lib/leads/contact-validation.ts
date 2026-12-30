@@ -74,7 +74,8 @@ export function normalizePhone(value: string): string | null {
     else if (digits.length === 11 && digits.startsWith("8")) digits = `7${digits.slice(1)}`;
   }
 
-  if (digits.length < 10 || digits.length > 15) return null;
+  // С «+» бывают и 9-значные номера: Андорра (+376 312 345), Фарерские острова (+298 201 234).
+  if (digits.length < (hasInternationalPrefix ? 9 : 10) || digits.length > 15) return null;
   if (isJunk(digits)) return null;
 
   // Россия и Казахстан.
@@ -96,7 +97,7 @@ export function normalizePhone(value: string): string | null {
   // Любая другая страна — только с явным «+», иначе это скорее опечатка,
   // чем международный номер, и угадывать мы не будем.
   if (!hasInternationalPrefix) return null;
-  if (!/^[1-9]\d{9,14}$/.test(digits)) return null;
+  if (!/^[1-9]\d{8,14}$/.test(digits)) return null;
   return `+${digits}`;
 }
 

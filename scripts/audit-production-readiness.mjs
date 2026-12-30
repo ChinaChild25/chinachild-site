@@ -1,7 +1,7 @@
 import { readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const BASE_URL = normalizeOrigin(process.env.AUDIT_BASE_URL ?? "https://chinachild-site.vercel.app");
+const BASE_URL = normalizeOrigin(process.env.AUDIT_BASE_URL ?? "https://chinachild.ru");
 const EXPECTED_SITE_URL = normalizeOrigin(process.env.EXPECTED_SITE_URL ?? BASE_URL);
 const REPORT_PATH = path.join(process.cwd(), "docs/cutover/production-readiness-results.md");
 
