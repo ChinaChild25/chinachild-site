@@ -970,6 +970,10 @@ html[data-theme="dark"] .cs .cs-on {
   }
 }
 
+.cs-comparison {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .cs-table thead {
     display: none;
@@ -988,19 +992,129 @@ html[data-theme="dark"] .cs .cs-on {
     grid-column: 1 / -1;
   }
 
-  .cs-table td[data-label] {
-    grid-column: 1 / -1;
-  }
-
-  .cs-table td[data-label]::before {
-    content: attr(data-label) ": ";
-    color: var(--s-note);
-  }
-
   .cs-table tbody th,
   .cs-table tbody td {
     padding: 0;
     border: 0;
+  }
+
+  .cs-formats {
+    display: none;
+  }
+
+  .cs-comparison {
+    --inset: clamp(16px, 5vw, 24px);
+    display: block;
+    border-radius: var(--s-r);
+    background: var(--s-soft);
+  }
+
+  .cs-comparison details {
+    position: relative;
+    transition: background-color .22s, color .22s;
+  }
+
+  .cs-comparison details[open] {
+    background: var(--s-sky);
+    color: var(--s-ink);
+    border-radius: var(--s-r);
+  }
+
+  .cs-comparison[data-selected="0"] details[open] {
+    background: var(--s-lilac);
+  }
+
+  .cs-comparison details[open] + details[open] {
+    margin-top: 8px;
+  }
+
+  .cs-comparison details:not([open]) + details:not([open])::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--inset) auto;
+    height: 1px;
+    background: var(--s-line);
+  }
+
+  .cs-comparison summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 18px var(--inset);
+    font-size: 19px;
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cs-comparison summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cs-comparison summary:focus-visible {
+    outline-offset: -5px;
+    border-radius: 16px;
+  }
+
+  .cs-comparison summary::after {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  }
+
+  .cs-comparison [open]:not([data-closing]) summary::after {
+    background-size: 100% 2px, 2px 0;
+  }
+
+  .cs-comparison [open] summary {
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .cs-comparison dl {
+    display: grid;
+    gap: 18px;
+    padding: 4px var(--inset) 24px;
+  }
+
+  .cs-comparison [data-first] {
+    order: -1;
+  }
+
+  .cs-comparison dt {
+    font-size: 15px;
+    line-height: 1.3;
+    color: #423c56;
+  }
+
+  .cs-comparison dd {
+    margin-top: 4px;
+    font-size: 19px;
+    line-height: 1.23;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+  }
+
+  .cs-comparison:not([data-selected]) details:first-child dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  .cs-comparison:not([data-selected]) details:first-child dd {
+    margin: 0;
+    font-size: clamp(20px, 6vw, 28px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+    white-space: nowrap;
   }
 
   .cs-trio {

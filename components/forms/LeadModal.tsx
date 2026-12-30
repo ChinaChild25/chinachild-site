@@ -72,6 +72,7 @@ export default function LeadModal({
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
+    dialog.querySelector(".lead-dialog-content")?.scrollTo(0, 0);
     trackEvent("course_cta_click", {
       source: source ?? "modal",
       course: defaultCourse,
@@ -89,9 +90,28 @@ export default function LeadModal({
 
   useEffect(() => {
     if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const viewport = window.visualViewport;
+    // Клавиатура Safari уменьшает видимую область, но не высоту страницы.
+    const fitDialog = (event?: Event) => {
+      if (!viewport) return;
+      dialog.style.setProperty("--visible-height", `${viewport.height}px`);
+      dialog.style.setProperty("--visible-top", `${viewport.offsetTop}px`);
+      if (event?.type === "resize") {
+        dialog.querySelector(".lead-input:focus")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    };
+    fitDialog();
+    viewport?.addEventListener("resize", fitDialog);
+    viewport?.addEventListener("scroll", fitDialog);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      viewport?.removeEventListener("resize", fitDialog);
+      viewport?.removeEventListener("scroll", fitDialog);
+      dialog.style.removeProperty("--visible-height");
+      dialog.style.removeProperty("--visible-top");
       document.body.style.overflow = previous;
     };
   }, [open]);
@@ -129,42 +149,48 @@ export default function LeadModal({
         className="lead-dialog"
       >
         <div className="lead-dialog-card">
-          <button
-            type="button"
-            onClick={closeDialog}
-            aria-label="Закрыть форму"
-            className="lead-dialog-close"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 22 22"
-              aria-hidden
-              focusable="false"
+          <div className="lead-dialog-header">
+            {title ? (
+              <h2 className="lead-dialog-title">{title}</h2>
+            ) : (
+              <span className="lead-dialog-caption">Оставить заявку</span>
+            )}
+            <button
+              type="button"
+              onClick={closeDialog}
+              aria-label="Закрыть форму"
+              className="lead-dialog-close"
             >
-              <path
-                d="M5 5 L17 17 M17 5 L5 17"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-          {title ? (
-            <h2 className="lead-dialog-title">{title}</h2>
-          ) : null}
-          {description ? (
-            <p className="lead-dialog-description">{description}</p>
-          ) : null}
-          <div className="lead-dialog-form">
-            {hasOpenedOnce ? (
-              <LeadForm
-                compact
-                source={source ?? "modal"}
-                defaultCourse={defaultCourse}
-                offerContext={offerContext}
-              />
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 22 22"
+                aria-hidden
+                focusable="false"
+              >
+                <path
+                  d="M5 5 L17 17 M17 5 L5 17"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div className="lead-dialog-content">
+            {description ? (
+              <p className="lead-dialog-description">{description}</p>
             ) : null}
+            <div className="lead-dialog-form">
+              {hasOpenedOnce ? (
+                <LeadForm
+                  compact
+                  source={source ?? "modal"}
+                  defaultCourse={defaultCourse}
+                  offerContext={offerContext}
+                />
+              ) : null}
+            </div>
           </div>
         </div>
       </dialog>
