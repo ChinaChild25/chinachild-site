@@ -10,6 +10,7 @@ import sharp from "sharp";
 const root = new URL("../../", import.meta.url);
 const hooks = registerHooks({
   resolve(specifier: string, context: { parentURL?: string }, next: (specifier: string, context: { parentURL?: string }) => unknown) {
+    if (specifier === "server-only") return { url: "data:text/javascript,export {}", shortCircuit: true };
     if (specifier.startsWith("@/")) {
       const file = specifier.slice(2);
       return next(new URL(path.extname(file) ? file : `${file}.ts`, root).href, context);
@@ -47,10 +48,18 @@ const slug = "100-fraz-na-kitayskom";
 const cover = coverFor(slug);
 
 before(async () => {
-  for (const dir of ["content/blog", "content/glossary", "public/blog-art", "public/studio"]) {
+  for (const dir of [".generated", "content/blog", "content/glossary", "public/blog-art", "public/studio"]) {
     await mkdir(dir, { recursive: true });
   }
   await Promise.all([
+    writeFile(".generated/public-content-snapshot.json", JSON.stringify({
+      version: 1, publicWordCount: 0,
+      tables: {
+        vocabDecks: [], vocabDeckItems: [], vocabTerms: [], vocabPronunciations: [], vocabSenses: [],
+        vocabExamples: [], vocabAudioAssets: [], vocabCharacters: [], characterStrokeAssets: [],
+        grammarArticles: [], grammarBlocks: [], grammarTags: [], grammarSections: [], grammarArticleTags: [], grammarArticleSections: [],
+      },
+    })),
     writeFile(`content/blog/${slug}.mdx`, '---\ntitle: Чай & кофе\ndate: 2026-12-06\ndateModified: 2026-12-07\nkeywords: ["чай", "кофе", ""]\n---\n## Чай'),
     writeFile("content/blog/prilozhenie-chinachild.mdx", "---\ndate: 2026-12-01\ndateModified: 2026-12-09\nkeywords: китайский язык, 汉字\n---\n## Приложение"),
     sharp({ create: { width: 32, height: 14, channels: 4, background: "#00000000" } })
@@ -133,11 +142,14 @@ test("article JSON-LD advertises the absolute URL and dimensions of each cover",
   const graph = createArticleGraph({
     url: `/blog/${slug}`, title: "Чай", description: "Описание", category: "Блог",
     datePublished: "2026-12-06", dateModified: "2026-12-07", authorSlug: "anastasia-ponomareva",
-    breadcrumbs: [], images: coverImages(slug),
+    breadcrumbs: [], images: coverImages(slug), imageCaption: cover.alt,
   });
   assert.deepEqual((graph["@graph"] as { image?: unknown }[]).find((entry) => entry.image)?.image,
     variants.map(({ file, width, height }) => ({
       "@type": "ImageObject", url: absoluteUrl(`/blog-images/${file}`), width, height,
+      contentUrl: absoluteUrl(`/blog-images/${file}`), caption: cover.alt,
+      creator: { "@type": "Organization", name: "ChinaChild", url: new URL("/", absoluteUrl("/")).href },
+      creditText: "ChinaChild", copyrightNotice: "© ChinaChild",
     })));
 });
 
@@ -159,10 +171,11 @@ test("cover alt text is carried into both Open Graph and Twitter metadata", () =
   const metadata = buildMetadata({ ...input, imagePath, imageAlt: cover.alt, article: { publishedTime: "2026-12-06" } });
   assert.deepEqual(metadata.openGraph?.images, [image]);
   assert.deepEqual(metadata.twitter?.images, [image]);
-  assert.deepEqual(buildMetadata({ ...input, imagePath }).twitter?.images, [image.url]);
+  assert.deepEqual(buildMetadata({ ...input, imagePath }).twitter?.images, [{ ...image, alt: input.title }]);
   const beginners = buildMetadata({ ...input, path: "/learn/beginners" });
-  assert.equal(beginners.openGraph?.images, undefined);
-  assert.equal(beginners.twitter?.images, undefined);
+  const fallback = { ...image, url: absoluteUrl("/learn/beginners/opengraph-image"), alt: input.title };
+  assert.deepEqual(beginners.openGraph?.images, [fallback]);
+  assert.deepEqual(beginners.twitter?.images, [fallback]);
 });
 
 test("courses with open enrollment omit cohort dates while preserving their workload", () => {

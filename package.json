@@ -14,7 +14,8 @@
     "not dead"
   ],
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
+    "check:dev": "node scripts/check-dev-payload.mjs",
     "prebuild": "node scripts/blog-covers.mjs && node --env-file-if-exists=.env.local scripts/generate-public-content-snapshot.mjs && CHECK_ONLY=1 node scripts/generate-blog-audio.mjs && CHECK_ONLY=1 node scripts/generate-learning-audio.mjs",
     "build": "next build",
     "postbuild": "node scripts/audit-built-jsonld.mjs",

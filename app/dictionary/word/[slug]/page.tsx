@@ -1,3 +1,4 @@
+import { wordPlate } from "@/lib/word-plate";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -74,14 +75,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Цвет плиты и знаков: у соседних слов он разный, у одного слова постоянный. */
-const PLATES = [
-  ["#cdbeff", "#5b45ea"],
-  ["#cfe3ff", "#1f5bff"],
-  ["#ffb9ae", "#ff6338"],
-  ["#d3f56b", "#2b3d28"],
-] as const;
-
 export default async function WordDetailPage({ params }: Props) {
   const { slug } = await params;
   const word = await getPublicWordBySlug(slug);
@@ -100,7 +93,7 @@ export default async function WordDetailPage({ params }: Props) {
   const translated = mainMeaning(word.baseTranslationRu);
   const alternateNames = [word.traditional, word.primaryPinyin].filter(Boolean);
 
-  const [plate, tone] = PLATES[(word.simplified.codePointAt(0) ?? 0) % PLATES.length];
+  const [plate, tone, action] = wordPlate(word.simplified);
 
   const graph = {
     "@context": "https://schema.org",
@@ -146,7 +139,10 @@ export default async function WordDetailPage({ params }: Props) {
         style={{ "--plate": plate, "--tone": tone, "--signs": [...word.simplified].length } as CSSProperties}
       >
         <section className={w.cols}>
-          <header className={`cs-block cs-on ${w.word}`} style={{ background: plate }}>
+          <header
+            className={`cs-block cs-on ${w.word}`}
+            style={{ background: plate, "--plate-action": action } as CSSProperties}
+          >
             {word.hskBadges.length > 0 || word.frequencyRank ? (
               <div className={`cs-chips ${w.badges}`}>
                 {word.hskBadges.map((badge) => {

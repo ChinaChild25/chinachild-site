@@ -1,3 +1,4 @@
+import priceCoin from "@/public/heroes/price.webp";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
@@ -42,10 +43,11 @@ export default function PricePage() {
         description="Обучение проходит последовательными модулями. Один индивидуальный модуль стоит 17 990 ₽, рассчитан на месяц и включает 8 занятий по 60 минут. После него можно продолжить обучение, отдельно оплатив следующий модуль. Автоматического списания и обязательной покупки нет."
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
-        illustration="/heroes/price.webp"
-        illustrationAlt="Цены на курсы китайского языка: фиолетовый ценник"
-        illustrationWidth={1254}
-        illustrationHeight={1254}
+        heroToneClass="card-violet card-hero-price"
+        illustration={priceCoin.src}
+        illustrationAlt="Фиолетовый жетон с рельефным знаком рубля"
+        illustrationWidth={priceCoin.width}
+        illustrationHeight={priceCoin.height}
       />
 
       <PricingSection />

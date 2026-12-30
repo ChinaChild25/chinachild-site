@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SearchField from "@/components/forms/SearchField";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { ArticleGrid } from "@/components/studio/Blog";
 import { glue } from "@/components/studio/glue";
@@ -82,13 +83,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 : "Поиск идёт по статьям блога и терминам глоссария."}
             </p>
             <form action="/search" method="get" role="search">
-              <label htmlFor="search-q" className="cs-vh">
-                Поиск
-              </label>
-              <input
+              <SearchField
                 id="search-q"
                 name="q"
-                type="search"
                 defaultValue={q}
                 placeholder="HSK, пиньинь, китайский с нуля…"
                 autoComplete="off"

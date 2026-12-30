@@ -96,7 +96,7 @@ export default function PageHero({
 
           {/* ── Иллюстрация-карточка (по центру правой колонки) ── */}
           {hasContained && (
-            <div className="page-hero-illustration" aria-hidden>
+            <div className="page-hero-illustration">
               {illustrationContent ?? (
                 <Image
                   src={illustration!}
@@ -104,6 +104,7 @@ export default function PageHero({
                   width={illustrationWidth}
                   height={illustrationHeight}
                   className="page-hero-illustration-img"
+                  sizes="(min-width: 1280px) 480px, (min-width: 768px) 420px, 58vw"
                   priority
                 />
               )}
@@ -169,7 +170,7 @@ export default function PageHero({
 
         {/* ── Иллюстрация-кадр в правом нижнем углу (стиль карточек главной) ── */}
         {hasMedia && (
-          <div className="page-hero-media" aria-hidden>
+          <div className="page-hero-media">
             <Image
               src={illustration!}
               alt={illustrationAlt || ""}

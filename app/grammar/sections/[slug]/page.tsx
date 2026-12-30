@@ -1,3 +1,4 @@
+import LibraryArt from "@/components/content/LibraryArt";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -59,6 +60,7 @@ export default async function GrammarSectionPage({ params }: Props) {
         ]}
       />
       <PageHero
+        illustrationContent={<LibraryArt topic={section.slug} />}
         variant="sky"
         eyebrow="Раздел грамматики"
         title={section.titleRu}

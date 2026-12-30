@@ -100,8 +100,8 @@
 
 .showcase > span {
   position: absolute;
-  top: 4%;
-  height: 118%;
+  bottom: 0;
+  height: 96%;
   aspect-ratio: 1480 / 1314;
 }
 
@@ -116,7 +116,8 @@ header > .large {
   aspect-ratio: 1.5;
 }
 header > .large.showcase { align-self: end; border-radius: 0; }
-@media (max-width: 960px) {
+@media (max-width: 1200px) {
+  header:has(> .large.showcase) { padding-bottom: 0; }
   header > .large.showcase { margin-top: 16px; }
 }
 header > .large.missing, :global(html[data-theme="dark"]) header > .large.missing {

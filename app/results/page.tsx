@@ -85,7 +85,7 @@ export default function ResultsPage() {
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         heroToneClass="card-hero-results"
         illustration="/heroes/rezultaty-uchenikov-chinachild-optimized.webp"
-        illustrationAlt="Прогресс учеников ChinaChild: сертификат, процент результата и учебные цели"
+        illustrationAlt="Чемодан с символами достижений учеников"
         illustrationWidth={1134}
         illustrationHeight={752}
         illustrationFill

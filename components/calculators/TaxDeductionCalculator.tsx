@@ -45,7 +45,7 @@ export default function TaxDeductionCalculator() {
       <div className="vychet-hero">
         <Image
           src="/calculators/nalogovyy-vychet.webp"
-          alt="Монета и папки с документами — налоговый вычет 13% за обучение"
+          alt="Папки с документами и медальон с гербом России — налоговый вычет за обучение"
           fill
           className="vychet-hero-img"
           sizes="(min-width: 768px) 680px, 92vw"

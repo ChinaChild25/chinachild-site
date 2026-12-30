@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site-config";
-import { fitMetadataTitle } from "@/lib/metadata-title";
-
+import { absoluteUrl, SITE_NAME, SITE_URL } from "./site-config.ts";
+import { fitMetadataTitle } from "./metadata-title.ts";
 
 type ArticleMeta = {
   publishedTime: string;
@@ -17,59 +16,12 @@ type MetadataInput = {
   path: string;
   canonicalPath?: string;
   keywords?: string[];
-  /** Override OG image manually. Otherwise pages without custom OG routes use the home preview. */
+  /** Explicit artwork takes precedence over the page preview. */
   imagePath?: string;
   imageAlt?: string;
   /** When set, OG type switches to "article" and emits article:* meta tags */
   article?: ArticleMeta;
 };
-
-const EXACT_CUSTOM_OG_PATHS = new Set([
-  "/about",
-  "/app",
-  "/blog",
-  "/careers",
-  "/chinese/hsk-test",
-  "/cities",
-  "/courses",
-  "/courses/business-chinese",
-  "/courses/chinese-for-adults",
-  "/courses/chinese-for-kids",
-  "/courses/hsk-preparation",
-  "/courses/online-chinese",
-  "/dictionary",
-  "/glossary",
-  "/grammar",
-  "/learn/beginners",
-  "/learn/hsk",
-  "/methodology",
-  "/price",
-  "/results",
-  "/reviews",
-  "/team",
-]);
-
-const DYNAMIC_CUSTOM_OG_PREFIXES = [
-  "/blog/category/",
-  "/blog/",
-  "/careers/",
-  "/chinese/hsk-test/level-",
-  "/cities/",
-  "/glossary/",
-  "/grammar/sections/",
-  "/grammar/tags/",
-  "/grammar/",
-  "/hsk/",
-  "/team/",
-];
-
-function hasCustomOgRoute(path: string) {
-  if (EXACT_CUSTOM_OG_PATHS.has(path)) {
-    return true;
-  }
-
-  return DYNAMIC_CUSTOM_OG_PREFIXES.some((prefix) => path.startsWith(prefix));
-}
 
 export function buildMetadata({
   title,
@@ -83,18 +35,17 @@ export function buildMetadata({
 }: MetadataInput): Metadata {
   const canonical = absoluteUrl(canonicalPath ?? path);
   const metadataTitle = fitMetadataTitle(title);
-  const resolvedImagePath = imagePath ?? (hasCustomOgRoute(path) ? undefined : "/opengraph-image");
-
-  const manualImages = resolvedImagePath
-    ? [
-        {
-          url: absoluteUrl(resolvedImagePath),
-          width: 1200,
-          height: 630,
-          alt: imageAlt ?? SITE_NAME,
-        },
-      ]
-    : undefined;
+  // Search/filter parameters never become part of a public image URL.
+  const page = path.split("?")[0].replace(/\/$/, "");
+  const image = imagePath ?? (page.startsWith("/dictionary/word/")
+    ? `${page}/social.png`
+    : `${page}/opengraph-image`);
+  const images = [{
+    url: absoluteUrl(image),
+    width: 1200,
+    height: 630,
+    alt: imageAlt ?? title.replace(/\s*\|.*$/, ""),
+  }];
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -124,7 +75,7 @@ export function buildMetadata({
           authors: article.authors,
           section: article.section,
           tags: article.tags,
-          ...(manualImages ? { images: manualImages } : {}),
+          images,
         }
       : {
           type: "website",
@@ -133,13 +84,13 @@ export function buildMetadata({
           siteName: SITE_NAME,
           title: metadataTitle,
           description,
-          ...(manualImages ? { images: manualImages } : {}),
+          images,
         },
     twitter: {
       card: "summary_large_image",
       title: metadataTitle,
       description,
-      ...(manualImages ? { images: imageAlt ? manualImages : manualImages.map((i) => i.url) } : {}),
+      images,
     },
     other: {
       "format-detection": "telephone=no",

@@ -1,3 +1,10 @@
+import { levelArtwork } from "@/lib/hsk-test/artwork";
+import { hskTestLevels } from "@/lib/hsk-test/levels";
+import { cities } from "@/lib/cities";
+import { getPublicGrammarSections, getPublicGrammarTags } from "@/lib/content/grammar";
+import { getPublicHskVersions, isIndexableHskDeck } from "@/lib/content/dictionary";
+import { hskVersionSlug } from "@/lib/content/labels";
+import { levelImage, libraryImage, topicArt } from "@/lib/library-art";
 import { coverImages } from "@/lib/blog-art";
 import { getAllPosts } from "@/lib/blog";
 import { careers } from "@/lib/careers";
@@ -8,65 +15,67 @@ import { teachers } from "@/lib/site-data";
 
 export const dynamic = "force-static";
 
-/**
- * Image sitemap — declares the OG image associated with every URL so search
- * engines (Yandex, Google) can show them as preview thumbnails in SERP.
- */
+// Use original artwork from the page, without theme or resolution duplicates.
 export async function GET() {
-  const posts = await getAllPosts();
+  const [posts, groups, sections, versions] = await Promise.all([
+    getAllPosts(), getPublicGrammarTags(), getPublicGrammarSections(), getPublicHskVersions(),
+  ]);
   const now = new Date().toISOString();
-
-  const homeImg = absoluteUrl("/opengraph-image");
+  const entry = (path: string, ...images: string[]): UrlEntry => ({
+    loc: absoluteUrl(path),
+    images: images.map(src => ({ loc: absoluteUrl(src) })),
+  });
   const pageHeroImages: UrlEntry[] = [
+    entry("/grammar", "/heroes/library/grammar.webp", libraryImage("particles")),
+    entry("/grammar/tags", libraryImage("tags")),
+    ...groups.flatMap(group => group.tags.map(tag =>
+      entry(`/grammar/tags/${tag.slug}`, libraryImage(topicArt(tag.slug))))),
+    ...sections.map(section =>
+      entry(`/grammar/sections/${section.slug}`, libraryImage(topicArt(section.slug)))),
+    entry("/dictionary", libraryImage("dictionary")),
+    entry("/dictionary/hsk", libraryImage("stairs")),
+    ...versions.flatMap(version => {
+      const slug = hskVersionSlug(version.id);
+      const path = `/dictionary/hsk/${slug}`;
+      return [
+        entry(path, libraryImage(version.id === "3.0" ? "modern" : "classic")),
+        ...version.decks.filter(isIndexableHskDeck).flatMap(deck => {
+          const image = levelImage(slug, deck.hskLevel);
+          return image ? [entry(`${path}/${deck.hskLevel}`, image)] : [];
+        }),
+      ];
+    }),
+    entry("/glossary", "/heroes/glossary.webp"),
+    entry("/price", "/heroes/price.webp", "/calculators/nalogovyy-vychet.webp"),
+    entry("/team", "/heroes/team.webp"),
+    entry("/reviews", "/heroes/otzyvy-uchenikov.webp"),
+    ...hskTestLevels.map(({ level, slug }) => entry(
+      `/chinese/hsk-test/${slug}`, levelArtwork[level].src, `/hsk-test/hsk-ladder-${level}.webp`,
+    )),
+    ...cities.map(city => entry(`/cities/${city.slug}`, `/studio/city-${city.slug}-3d.webp`)),
+    entry("/repetitor-kitayskogo", "/studio/repetitor-tetradi.webp"),
+    entry("/methodology", "/studio/mockups/phone-on-books-writing.webp"),
+    entry("/free-trial", "/studio/teacher-hello.jpg", "/studio/photo-probnyj-urok.webp"),
+    entry("/courses", "/studio/mockups/laptop-on-lap-lesson.webp"),
+    entry("/courses/online-chinese", "/studio/urok-doma.webp"),
+    entry("/courses/chinese-for-kids", "/studio/detyam-podrostok.webp"),
+    entry("/courses/chinese-for-adults", "/studio/vzroslym-boroda.webp"),
+    entry("/courses/hsk-preparation", "/studio/photo-podgotovka-hsk.webp"),
+    entry("/courses/business-chinese", "/studio/photo-biznes-kitajskij.webp"),
+    entry("/about", "/studio/mock-karman.webp"),
     {
       loc: absoluteUrl("/app"),
       lastmod: now,
       images: [
         {
-          loc: absoluteUrl("/app/phone-writing.webp"),
+          loc: absoluteUrl("/studio/app-writing.webp"),
           title: "Тренажёр иероглифов в приложении ChinaChild",
           caption: "Экран тренировки письма: ученик пишет иероглиф 水 по порядку черт.",
         },
         {
-          loc: absoluteUrl("/app/phone-cards.webp"),
+          loc: absoluteUrl("/studio/app-cards.webp"),
           title: "Карточки слов HSK в приложении ChinaChild",
           caption: "Карточка слова 咖啡 с пиньинем, переводом и примером.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/repetitor-kitayskogo"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/kitajskij-s-nulya-marshrut-obucheniya-optimized.webp"),
-          title: "Репетитор китайского языка онлайн — индивидуальный маршрут",
-          caption:
-            "Иллюстрация индивидуального маршрута обучения китайскому языку с репетитором ChinaChild.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/dictionary"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/kitajskij-slovar.webp"),
-          title: "Китайский словарь ChinaChild",
-          caption:
-            "Иллюстрация словаря ChinaChild с HSK-словами, pinyin и карточками терминов.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/grammar"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/grammatika-kitajskogo-yazyka.webp"),
-          title: "Грамматика китайского языка ChinaChild",
-          caption:
-            "Иллюстрация справочника по грамматике китайского языка с правилами, схемами и примерами.",
         },
       ],
     },
@@ -78,19 +87,7 @@ export async function GET() {
           loc: absoluteUrl("/heroes/rezultaty-uchenikov-chinachild-optimized.webp"),
           title: "Результаты учеников ChinaChild",
           caption:
-            "Иллюстрация прогресса учеников: сертификат, процент результата и учебные цели по китайскому языку.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/reviews"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/otzivi.webp"),
-          title: "Отзывы учеников ChinaChild",
-          caption:
-            "Иллюстрация отзывов учеников ChinaChild о курсах китайского языка и результатах обучения.",
+            "Чемодан с символами достижений учеников — сердцем, знаком процента и академической шапочкой.",
         },
       ],
     },
@@ -102,43 +99,7 @@ export async function GET() {
           loc: absoluteUrl("/heroes/kursy-kitajskogo-v-gorodah-rossii.webp"),
           title: "Курсы китайского языка в городах России",
           caption:
-            "Иллюстрация онлайн-обучения китайскому языку для учеников из разных городов России.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/compare/mini-group-vs-individual"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/gruppa-ili-individualno.webp"),
-          title: "Мини-группа или индивидуально — сравнение форматов",
-          caption:
-            "Иллюстрация сравнения мини-группы и индивидуальных занятий китайским языком.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/learn/beginners"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/kitajskij-s-nulya-marshrut-obucheniya-optimized.webp"),
-          title: "Китайский с нуля — маршрут обучения",
-          caption:
-            "Иллюстрация маршрута от первых шагов в китайском языке до уверенного учебного результата.",
-        },
-      ],
-    },
-    {
-      loc: absoluteUrl("/courses/chinese-for-kids"),
-      lastmod: now,
-      images: [
-        {
-          loc: absoluteUrl("/heroes/kitajskij-dlya-shkolnikov.webp"),
-          title: "Китайский язык для детей от 7 лет",
-          caption:
-            "Иллюстрация онлайн-курса китайского языка для детей от 7 лет в ChinaChild.",
+            "Открытка с собором Василия Блаженного, указателем направлений и глобусом.",
         },
       ],
     },
@@ -190,26 +151,16 @@ export async function GET() {
   ];
 
   const entries: UrlEntry[] = [
-    {
-      loc: absoluteUrl("/"),
-      lastmod: now,
-      images: [{ loc: homeImg, title: "ChinaChild — онлайн-школа китайского языка" }],
-    },
+    entry("/",
+      "/hero/orbit/female%20student%20with%20glasses.webp",
+      "/hero/orbit/asian%20male%20student%20portrait.webp",
+      "/home-redesign/podgotovka-hsk-papki-dokumenty.webp",
+      "/home-redesign/keshbek-za-obuchenie-kitayskomu-5-10.webp",
+      "/home-redesign/mini-gruppy-do-5-chelovek-3d.webp",
+      "/home-redesign/korporativnyy-kitajskiy-papka-dokumenty.webp",
+    ),
     ...pageHeroImages,
     ...careerImageEntries,
-    ...[
-      "/about",
-      "/methodology",
-      "/courses",
-      "/courses/online-chinese",
-      "/courses/hsk-preparation",
-      "/courses/chinese-for-adults",
-      "/courses/business-chinese",
-    ].map((path): UrlEntry => ({
-      loc: absoluteUrl(path),
-      lastmod: now,
-      images: [{ loc: homeImg, title: "ChinaChild — онлайн-школа китайского языка" }],
-    })),
     ...posts.map((post): UrlEntry => ({
       loc: absoluteUrl(`/blog/${post.slug}`),
       lastmod: new Date(post.dateModified).toISOString(),

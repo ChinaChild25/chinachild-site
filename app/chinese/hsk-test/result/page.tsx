@@ -214,9 +214,10 @@ export default function HskTestResultPage() {
             <div className="hsk-test-share-grid">
               <Certificate result={result} name={state.name} />
               <div className="hsk-test-share-controls">
-                <label className="hsk-test-name-input">
+                <label className="lead-fields hsk-test-name-input">
                   <span>Имя на сертификате (необязательно)</span>
                   <input
+                    className="lead-input"
                     type="text"
                     value={state.name}
                     onChange={(event) => setName(event.target.value.slice(0, 40))}

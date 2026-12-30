@@ -1,6 +1,6 @@
 /**
  * «Типичная ошибка на HSK N» — Praktikum hero-collage. A glossy dark device
- * (center.webp) is the anchor, with four compact pastel cards floating around
+ * (hsk-error-display.webp) is the anchor, with four compact pastel cards floating around
  * it at hand-placed positions, slight rotations and overlaps. The whole thing
  * is a fixed 2048×1148 artboard scaled with container-query units (cqw), so the
  * exact pixel spec holds at any width. Desktop = absolute collage; mobile = a

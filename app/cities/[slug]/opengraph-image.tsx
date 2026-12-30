@@ -1,5 +1,7 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
+import { CITY_LOOKS } from "@/components/studio/city-looks";
 import { getCityBySlug, getCitySlugs } from "@/lib/cities";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -17,14 +19,14 @@ export default async function CityOgImage({ params }: Params) {
   const { slug } = await params;
   const city = getCityBySlug(slug);
 
-  return renderGenericOg({
-    badge: "Города",
-    title: city ? `Курсы китайского ${city.inCity}` : "Курсы китайского в России",
-    subtitle: city
-      ? `${city.timezone} · подготовка к HSK · пробный урок 0 ₽`
-      : "Онлайн-школа ChinaChild для городов России",
-    footer: "chinachild.ru / cities",
-    background: "#eff7dd",
-    cta: "Выбрать курс",
+  if (!city) notFound();
+  const look = CITY_LOOKS[city.slug];
+  return renderHeroOg({
+    title: `Курсы китайского ${city.inCity}`,
+    section: "Города",
+    background: look.colors[0],
+    color: look.colors[2],
+    alignBottom: true,
+    artwork: `/studio/city-${city.slug}-3d.webp`,
   });
 }

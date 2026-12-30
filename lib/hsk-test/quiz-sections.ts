@@ -1,3 +1,5 @@
+import type { TestArtName } from "./artwork";
+
 // Section model + storytelling copy for the immersive HSK-test runner.
 //
 // The test is presented as skill sections (vocabulary → grammar → reading →
@@ -46,8 +48,7 @@ export interface SectionCopy {
   title: string;
   /** Interstitial body. */
   body: string;
-  /** TestArt asset name (public/hsk-test/<art>.png). */
-  art: string;
+  art: TestArtName;
 }
 
 export const SECTION_COPY: Record<HskTestSkill, SectionCopy> = {
@@ -61,7 +62,7 @@ export const SECTION_COPY: Record<HskTestSkill, SectionCopy> = {
     label: "Грамматика",
     title: "Теперь — грамматика",
     body: "Служебные слова, порядок слов и структуры предложений. Здесь видно, насколько уверенно вы собираете фразу, а не просто узнаёте слова.",
-    art: "shape-masks",
+    art: "shape-pro",
   },
   reading: {
     label: "Чтение",
@@ -81,7 +82,7 @@ export const INTRO_COPY = {
   eyebrow: "Бесплатно · без регистрации",
   title: "Этот тест покажет ваш уровень китайского",
   body: "Сначала проверим лексику и грамматику, потом чтение и понимание на слух. Вопросы идут от простого к сложному — отвечайте честно, так результат точнее. Это займёт 5–10 минут.",
-  art: "intro",
+  art: "rings",
   consent: "Хочу получать материалы и советы по китайскому от ChinaChild",
   cta: "Начать",
 } as const;
@@ -89,6 +90,6 @@ export const INTRO_COPY = {
 export const FINAL_COPY = {
   title: "Вопросов больше нет — посчитаем ваш уровень",
   body: "Взвесим каждый ответ по сложности и покажем уровень HSK, разбор по навыкам и рекомендацию, что учить дальше.",
-  art: "final",
+  art: "result-shapes",
   cta: "Узнать результат",
 } as const;

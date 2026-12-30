@@ -1,5 +1,7 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
+import { libraryImage, topicArt } from "@/lib/library-art";
 import { getPublicGrammarTagBySlug, getPublicGrammarTags } from "@/lib/content/grammar";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -18,12 +20,11 @@ export default async function GrammarTagOgImage({ params }: Params) {
   const { slug } = await params;
   const { tag } = await getPublicGrammarTagBySlug(slug);
 
-  return renderGenericOg({
-    badge: "Грамматика",
-    title: tag?.labelRu ?? "Тег грамматики",
-    subtitle: "Подборка статей и правил китайской грамматики по теме.",
-    footer: `chinachild.ru / grammar / tags / ${slug}`,
-    background: "#e7e6ff",
-    cta: "Открыть подборку",
+  if (!tag) notFound();
+  return renderHeroOg({
+    title: tag.labelRu,
+    section: "Грамматика · Тег",
+    background: "#dce9a7",
+    artwork: libraryImage(topicArt(tag.slug)),
   });
 }

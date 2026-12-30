@@ -7,6 +7,7 @@ import { TeamGroups } from "@/components/studio/HubParts";
 import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "@/components/studio/Studio";
 import s from "@/components/studio/hubs.module.css";
 import { getAllPosts } from "@/lib/blog";
+import { artwork } from "@/lib/blog-art";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 
@@ -227,9 +228,6 @@ export default async function CorporateHub() {
         <section className={`cs-block ${s.case}`}>
           <div>
             <h2>Как импортёр электроники окупил курс за 4 месяца</h2>
-            <BlogArt slug={businessPost.slug} />
-          </div>
-          <div>
             <p>
               Команда из 8 человек прошла программу HSK 1–2 с уклоном в переговоры. Через 4 месяца
               сократили расходы на переводчика, начали вести предварительные переговоры с поставщиками
@@ -240,6 +238,18 @@ export default async function CorporateHub() {
               Прочитать кейс
             </Link>
           </div>
+          {/* The case stays dark in both themes. Reuse the transparent layer of the cover. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-encoded responsive WebPs */}
+          <img
+            src="/blog-art/freight-dark-768.webp"
+            srcSet="/blog-art/freight-dark-320.webp 320w, /blog-art/freight-dark-768.webp 768w, /blog-art/freight-dark-1536.webp 1536w"
+            sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1520px) 46vw, 690px"
+            width={1536}
+            height={672}
+            alt={artwork.freight.alt}
+            loading="lazy"
+            decoding="async"
+          />
         </section>
       ) : null}
 

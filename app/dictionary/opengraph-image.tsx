@@ -1,18 +1,17 @@
-import { renderGenericOg } from "@/lib/og-templates";
+import { renderHeroOg } from "@/lib/og-templates";
+import { libraryImage } from "@/lib/library-art";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Китайский словарь ChinaChild";
+export const alt = "Китайский словарь — Китайский и русский";
 
 export default function Image() {
-  return renderGenericOg({
-    badge: "Словарь",
-    title: "Китайский словарь HSK",
-    subtitle: "Слова, пиньинь, перевод, примеры и списки HSK 2.0 / 3.0.",
-    footer: "chinachild.ru / dictionary",
-    background: "#f4f0e8",
-    cta: "Открыть словарь",
+  return renderHeroOg({
+    title: "Китайский словарь",
+    section: "Китайский и русский",
+    background: "#edf5cb",
+    artwork: libraryImage("dictionary"),
   });
 }

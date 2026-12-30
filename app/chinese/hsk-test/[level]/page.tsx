@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FAQSection from "@/components/sections/FAQSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { buttonStyles } from "@/components/ui/button";
+import { levelArtwork } from "@/lib/hsk-test/artwork";
 import LevelHero from "@/components/hsk-test/LevelHero";
 import LevelStartCard from "@/components/hsk-test/LevelStartCard";
 import LevelExplainCards, {
@@ -214,6 +215,7 @@ export default async function HskTestLevelPage({ params }: LevelPageProps) {
         "@id": `${url}#webpage`,
         url,
         name: `Тест HSK ${meta.level} онлайн`,
+        image: absoluteUrl(levelArtwork[meta.level].src),
         description: `Бесплатный тест на уровень HSK ${meta.level} (CEFR ${meta.cefr}) — ${meta.vocabSize}, ${meta.hanziCount}.`,
         inLanguage: "ru-RU",
         isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -350,7 +352,7 @@ export default async function HskTestLevelPage({ params }: LevelPageProps) {
                 href={`/hsk/hsk-${meta.level}`}
                 className={buttonStyles({
                   size: "large",
-                  className: "bg-white/15 text-white hover:bg-white/25",
+                  className: "btn-on-dark",
                 })}
               >
                 Подробнее о HSK&nbsp;{meta.level}

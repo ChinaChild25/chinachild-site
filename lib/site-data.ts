@@ -742,8 +742,8 @@ export const pricingTiers: PricingTier[] = [
     image: {
       src: "/pricing/vvedenie-3d.webp",
       alt: "",
-      width: 554,
-      height: 316,
+      width: 2216,
+      height: 1264,
     },
   },
   {
@@ -791,8 +791,8 @@ export const pricingTiers: PricingTier[] = [
     image: {
       src: "/pricing/gruppovoy-3d.webp",
       alt: "",
-      width: 702,
-      height: 316,
+      width: 2106,
+      height: 948,
     },
   },
 ];

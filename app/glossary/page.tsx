@@ -34,6 +34,7 @@ export default async function GlossaryPage() {
     description:
       "Краткий справочник терминов китайского языка: HSK, пиньинь, путунхуа, тоны и другое.",
     url: absoluteUrl("/glossary"),
+    image: absoluteUrl("/heroes/glossary.webp"),
     inLanguage: "ru-RU",
     hasDefinedTerm: terms.map((t) => ({
       "@type": "DefinedTerm",
@@ -62,7 +63,7 @@ export default async function GlossaryPage() {
         primaryCta={{ label: "Записаться на пробное", modal: true }}
         secondaryCta={{ label: "Все курсы", href: "/courses" }}
         illustration="/heroes/glossary.webp"
-        illustrationAlt="Иероглиф 汉 (hàn) — глоссарий китайского языка"
+        illustrationAlt="Стеклянная клавиша с иероглифом 汉 (hàn)"
         illustrationWidth={1201}
         illustrationHeight={1065}
       />

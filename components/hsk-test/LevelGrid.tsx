@@ -1,86 +1,15 @@
+import { levelArtwork } from "@/lib/hsk-test/artwork";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { hskTestLevels } from "@/lib/hsk-test/levels";
 
-/**
- * Per-level card preset. Geometry mirrors the light master reference at a
- * 500×500 desktop card: object width/offsets are % of the card box (so they
- * stay exact at 500px and scale proportionally below), the subtitle is two
- * forced lines that match the reference line breaks verbatim, and level 4 ships
- * a dark-interior variant for the dark theme (CSS-only swap, SSR-safe).
- */
-type Preset = {
-  lines: [string, string];
-  art: string;
-  artDark?: string;
-  /** Intrinsic pixel size of the source WebP (for next/image aspect ratio). */
-  w: number;
-  h: number;
-  /** Inline CSS custom properties consumed by the card CSS. */
-  vars: CSSProperties;
-};
-
-// Cards render at ~120–260px on screen; the sources are 720–1280px, so the
-// optimizer ships a small AVIF/WebP variant per DPR. `width` (--img-w) drives
-// the on-screen size in CSS; this is just a coverage hint for srcset.
 const CARD_ART_SIZES = "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 260px";
 
-const LEVEL_CARD: Record<number, Preset> = {
-  1: {
-    lines: ["Базовые слова и", "простые фразы"],
-    art: "/hsk-test/hsk-1.webp",
-    w: 720,
-    h: 720,
-    vars: {
-      "--img-w": "58.4%",
-      "--img-right": "2.4%",
-      "--img-bottom": "3.6%",
-      "--img-rot": "0deg",
-      "--sub-w": "248px",
-    } as CSSProperties,
-  },
-  2: {
-    lines: ["Повседневные темы,", "диалоги и общение"],
-    art: "/hsk-test/hsk-2.webp",
-    w: 760,
-    h: 760,
-    vars: {
-      "--img-w": "88%",
-      "--img-left": "6%",
-      "--img-bottom": "-1%",
-      "--img-rot": "0deg",
-      "--sub-w": "312px",
-    } as CSSProperties,
-  },
-  3: {
-    lines: ["Грамматика, чтение и", "аудирование"],
-    art: "/hsk-test/hsk-3.webp",
-    w: 1280,
-    h: 732,
-    vars: {
-      "--img-w": "112.4%",
-      "--img-left": "-5.6%",
-      "--img-bottom": "2%",
-      "--img-rot": "0deg",
-      "--sub-w": "322px",
-    } as CSSProperties,
-  },
-  4: {
-    lines: ["Сложные тексты, устная", "речь и анализ"],
-    // Dark-interior octagon pops on the light card; light-interior on the dark card.
-    art: "/hsk-test/hsk-4-dark.webp", // shown in light theme (--light)
-    artDark: "/hsk-test/hsk-4.webp", // shown in dark theme (--dark)
-    w: 720,
-    h: 720,
-    vars: {
-      "--img-w": "55.2%",
-      "--img-right": "2.8%",
-      "--img-bottom": "4%",
-      "--img-rot": "14deg",
-      "--sub-w": "330px",
-    } as CSSProperties,
-  },
+const LEVEL_CARD: Record<number, [string, string]> = {
+  1: ["Базовые слова и", "простые фразы"],
+  2: ["Повседневные темы,", "диалоги и общение"],
+  3: ["Грамматика, чтение и", "аудирование"],
+  4: ["Сложные тексты, устная", "речь и анализ"],
 };
 
 /** Pixel ↗ glyph — recoloured from blue-arrow.svg to follow the card ink. */
@@ -128,20 +57,20 @@ export default function LevelGrid(
     <div className="hsk-test-level-grid">
       {levels.map((meta) => {
         const card = LEVEL_CARD[meta.level];
+        const art = levelArtwork[meta.level];
         return (
           <Link
             key={meta.slug}
             href={`/chinese/hsk-test/${meta.slug}`}
             className="hsk-test-level-card"
             data-level={meta.level}
-            style={card.vars}
           >
             <CornerArrow />
             <h3 className="hsk-test-level-card-title">HSK&nbsp;{meta.level}</h3>
             <p className="hsk-test-level-card-blurb">
-              {card.lines[0]}
+              {card[0]}
               <br />
-              {card.lines[1]}
+              {card[1]}
             </p>
             <div className="hsk-test-level-card-art" aria-hidden>
               {/* loading="eager" (NOT lazy): on iOS Safari a lazy <img> inside
@@ -152,22 +81,22 @@ export default function LevelGrid(
                   AVIF/WebP srcset on top — these cards render tiny, so the variant
                   is a few KB instead of the full source. */}
               <Image
-                src={card.art}
+                src={art.src}
                 alt=""
-                width={card.w}
-                height={card.h}
+                width={art.w}
+                height={art.h}
                 sizes={CARD_ART_SIZES}
-                className={`hsk-test-level-card-art-img${card.artDark ? " hsk-test-level-card-art-img--light" : ""}`}
+                className={`hsk-test-level-card-art-img${art.darkSrc ? " hsk-test-level-card-art-img--light" : ""}`}
                 loading="eager"
                 fetchPriority="low"
                 draggable={false}
               />
-              {card.artDark && (
+              {art.darkSrc && (
                 <Image
-                  src={card.artDark}
+                  src={art.darkSrc}
                   alt=""
-                  width={card.w}
-                  height={card.h}
+                  width={art.w}
+                  height={art.h}
                   sizes={CARD_ART_SIZES}
                   className="hsk-test-level-card-art-img hsk-test-level-card-art-img--dark"
                   loading="lazy"

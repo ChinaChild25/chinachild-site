@@ -25,6 +25,7 @@
 
 .card {
   position: relative;
+  container-type: inline-size;
   height: 100%;
   border-radius: var(--radius-card); /* 20px — как в макете */
 }
@@ -46,6 +47,7 @@
    получает 3D-проекцию, а grid-наложение задаёт высоту по большей грани. */
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   border-radius: inherit;
   perspective: 1600px;
@@ -298,6 +300,31 @@
 
 .cta {
   padding-top: 22px;
+}
+
+.cta :global(.btn-pill) {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+@container (max-width: 320px) {
+  .card .face,
+  .card[data-featured="true"] .face {
+    padding-inline: 5cqi;
+  }
+
+  .title {
+    font-size: min(1.45rem, 8.4cqi);
+  }
+
+  .badge,
+  .cta :global(.btn-pill) {
+    padding-inline: 10px;
+  }
+
+  .priceValue {
+    font-size: min(1.9rem, 11cqi);
+  }
 }
 
 /* --- Подсказка-стрелка о развороте: только на тач-устройствах (нет hover).

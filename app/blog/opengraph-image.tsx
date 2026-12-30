@@ -1,20 +1,16 @@
-import { renderSectionOg } from "@/lib/og-templates";
+import { renderHeroOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Блог ChinaChild";
+export const alt = "Статьи о китайском языке — Блог";
 
 export default function Image() {
-  return renderSectionOg({
-    badge: "Блог",
+  return renderHeroOg({
     title: "Статьи о китайском языке",
-    subtitle: "Методика, HSK, советы родителям и разборы для тех, кто учит китайский.",
-    footer: "chinachild.ru / blog",
-    background: "#eef5c8",
-    imagePath: "/og/blog.png",
-    imageMime: "image/png",
-    cta: "Читать блог",
+    section: "Блог",
+    background: "#edf5cb",
+    artwork: "/heroes/blog.webp",
   });
 }

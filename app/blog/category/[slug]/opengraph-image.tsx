@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
 import { BLOG_HUBS, getHubBySlug } from "@/lib/blog-hubs";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -17,12 +18,20 @@ export default async function BlogCategoryOgImage({ params }: Params) {
   const { slug } = await params;
   const hub = getHubBySlug(slug);
 
-  return renderGenericOg({
-    badge: "Блог",
-    title: hub?.heading ?? "Блог ChinaChild",
-    subtitle: hub?.description ?? "Статьи о китайском языке, HSK и методике обучения.",
-    footer: hub ? `chinachild.ru / blog / ${hub.slug}` : "chinachild.ru / blog",
-    background: "#eef5c8",
-    cta: "Читать статьи",
+  if (!hub) notFound();
+  const images: Record<string, string> = {
+    hsk: "/heroes/hsk.webp",
+    metodika: "/studio/mockups/phone-on-books-writing.webp",
+    "for-beginners": "/blog-art/learn-light-768.webp",
+    biznes: "/blog-art/sample-light-768.webp",
+    shkola: "/heroes/team.webp",
+    documents: "/studio/license-folder-1.webp",
+    grammar: "/heroes/library/grammar.webp",
+  };
+  return renderHeroOg({
+    title: hub.heading,
+    section: "Блог",
+    background: "#d8d3ff",
+    artwork: images[hub.slug] ?? "/heroes/blog.webp",
   });
 }

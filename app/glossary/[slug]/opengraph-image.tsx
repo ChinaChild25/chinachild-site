@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
+import { renderHeroOg } from "@/lib/og-templates";
 import { getGlossarySlugs, getGlossaryTermBySlug } from "@/lib/glossary";
-import { renderGenericOg } from "@/lib/og-templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -18,12 +19,11 @@ export default async function GlossaryOgImage({ params }: Params) {
   const { slug } = await params;
   const term = await getGlossaryTermBySlug(slug);
 
-  return renderGenericOg({
-    badge: "Глоссарий",
-    title: term?.term ?? "Глоссарий китайского",
-    subtitle: term?.shortDefinition ?? "Термины китайского языка простыми словами",
-    footer: "chinachild.ru / glossary",
-    background: "#e8f3ff",
-    cta: "Открыть термин",
+  if (!term) notFound();
+  return renderHeroOg({
+    title: term.term,
+    section: "Глоссарий",
+    background: "#dce9a7",
+    artwork: "/heroes/glossary.webp",
   });
 }

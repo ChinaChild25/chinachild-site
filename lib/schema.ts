@@ -757,6 +757,7 @@ export function createMobileAppNode(description: string): JsonLd {
  */
 export function createArticleGraph(input: {
   images: { path: string; width: number; height: number }[];
+  imageCaption: string;
   url: string;
   title: string;
   description: string;
@@ -781,7 +782,9 @@ export function createArticleGraph(input: {
         url,
         headline: input.title,
         image: input.images.map(({ path, width, height }) => ({
-          "@type": "ImageObject", url: absoluteUrl(path), width, height,
+          "@type": "ImageObject", url: absoluteUrl(path), contentUrl: absoluteUrl(path),
+          width, height, caption: input.imageCaption,
+          creator: IMAGE_RIGHTS.creator, creditText: SITE_NAME, copyrightNotice: `© ${SITE_NAME}`,
         })),
         description: input.description,
         articleSection: input.category,
