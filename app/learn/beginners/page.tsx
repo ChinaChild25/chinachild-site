@@ -10,6 +10,7 @@ import { StudioFaq, StudioFinal, StudioPage, TrialButton } from "@/components/st
 import { getAllPosts } from "@/lib/blog";
 import { getAllGlossaryTerms } from "@/lib/glossary";
 import s from "@/components/studio/hubs.module.css";
+import { COURSE_PACKAGES } from "@/lib/course-packages";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/site-data";
@@ -17,9 +18,8 @@ import type { FaqItem } from "@/lib/site-data";
 export const revalidate = false;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Китайский язык с нуля: пошаговый план для начинающих",
-  description:
-    "С чего начать учить китайский язык с нуля: пиньинь и тоны, первые иероглифы, грамматика HSK 1 и план на 12 недель. Для детей от 7 лет, подростков и взрослых.",
+  title: "Китайский язык с нуля: онлайн-курс и план для начинающих",
+  description: `Обучение китайскому языку с нуля онлайн: план на 12 недель и уроки с преподавателем. Мини-группа ${COURSE_PACKAGES.group.priceLabel}, индивидуально от ${COURSE_PACKAGES.individual.priceLabel}, пробный урок бесплатно.`,
   path: "/learn/beginners",
   keywords: [
     "китайский язык с нуля",
@@ -108,8 +108,22 @@ const FAQS: FaqItem[] = [
   },
   {
     question: "Сколько стоит обучение китайскому языку с нуля?",
+    answer: `Индивидуальный модуль стоит от ${COURSE_PACKAGES.individual.priceLabel} за месяц: ${COURSE_PACKAGES.individual.lessonCount} занятий по ${COURSE_PACKAGES.individual.lessonMinutes} минут. Мини-группа до 5 человек — ${COURSE_PACKAGES.group.priceLabel} за ${COURSE_PACKAGES.group.lessonCount} занятий. Самостоятельный онлайн-курс «${COURSE_PACKAGES.introduction.title}» — ${COURSE_PACKAGES.introduction.priceLabel} за ${COURSE_PACKAGES.introduction.lessonCount} урока, первые 3 урока бесплатны. Пробный урок с преподавателем тоже бесплатный.`,
+  },
+  {
+    question: "Какой курс китайского выбрать начинающему?",
     answer:
-      "Индивидуальный модуль стоит от 17 990 ₽ за месяц: 8 занятий по 60 минут. Есть мини-группы и курс для самостоятельного обучения, пробный урок бесплатный.",
+      "Если нужны гибкое расписание и свой темп, подойдут индивидуальные занятия. Мини-группа до 5 человек дешевле и даёт разговорную практику с другими учениками. Самостоятельный курс подходит, чтобы поставить тоны и произношение и понять, нравится ли вам язык. Формат поможем выбрать на бесплатном пробном уроке.",
+  },
+  {
+    question: "С кем начинать: с носителем языка или русскоязычным преподавателем?",
+    answer:
+      "Новичку проще начать с русскоязычным преподавателем: он ставит произношение и объясняет грамматику понятным языком. Носитель языка полезнее, когда уже есть база: с ним тренируют живую речь и понимание на слух. В школе есть и те и другие преподаватели.",
+  },
+  {
+    question: "Что нужно для онлайн-занятий китайским?",
+    answer:
+      "Телефон, планшет или ноутбук с микрофоном и интернет. Уроки идут в браузере, в личном кабинете: там же лежат домашние задания, тренажёр слов и отчёты после уроков. Программы устанавливать не нужно.",
   },
 ];
 
@@ -185,7 +199,8 @@ export default async function LearnBeginnersHub() {
         <h1>Китайский язык с нуля: план для начинающих</h1>
         <p className="cs-lead">
           Не пытайтесь сразу зубрить иероглифы. Сначала пиньинь и тоны&nbsp;— это фундамент. Маршрут подходит
-          детям от 7 лет, подросткам, студентам и взрослым.
+          детям от 7 лет, подросткам, студентам и взрослым. Заниматься можно онлайн с преподавателем
+          или самостоятельно, первый урок бесплатный.
         </p>
         <div className="cs-actions">
           <TrialButton source="learn-beginners-hero" course="online-chinese" />
