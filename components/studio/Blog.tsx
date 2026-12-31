@@ -45,10 +45,10 @@ export function ArticleGrid({ posts, as = "h2" }: Posts & { as?: "h2" | "h3" }) 
   return <ul className={s.grid}><Cards posts={posts} as={as} format="list" /></ul>;
 }
 
-export function ArticleRow({ title, posts, feature = false, more = false }: Posts & { title: string; feature?: boolean; more?: boolean }) {
+export function ArticleRow({ title, posts, feature = false, plain = false, more = false }: Posts & { title: string; feature?: boolean; plain?: boolean; more?: boolean }) {
   if (!posts.length) return null;
   return (
-    <Deck title={title} feature={feature} more={more}>
+    <Deck title={title} feature={feature} plain={plain} more={more}>
       <Cards posts={posts} as="h3" format={more ? "list" : feature ? "feature" : "row"} />
     </Deck>
   );

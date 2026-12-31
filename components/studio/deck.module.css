@@ -93,6 +93,24 @@
   .row, .feature .row { grid-auto-columns: min(89%, 280px); gap: 16px; }
 }
 
+.feature[data-plain] { background: none; padding-block: 0; border-radius: 0; }
+/* On the open page the heading matches the other section titles. */
+.feature[data-plain] h2 {
+  color: var(--ink);
+  font-size: var(--fs-h2-mobile);
+  font-weight: 400;
+  letter-spacing: var(--tracking-h2-mobile);
+  line-height: var(--lh-base);
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .feature[data-plain] h2 { font-size: var(--fs-h2-desktop); letter-spacing: var(--tracking-h2); }
+}
+:global(html[data-theme="dark"]) .feature[data-plain] { background: none; }
+@media (max-width: 680px) {
+  .feature[data-plain] { padding-inline: 0; }
+}
+
 .more {
   --inset: max(16px, (100% - 1312px) / 2);
   position: relative;

@@ -1,4 +1,3 @@
-import { BlogArt } from "@/components/content/BlogArt";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -245,10 +244,6 @@ export default function AppPage() {
       >
         <p className="cs-chips">
           <Link href="/courses">Выбрать курс</Link>
-          <Link href="/blog/prilozhenie-chinachild">
-            <BlogArt slug="prilozhenie-chinachild" />
-            Статья о запуске приложения
-          </Link>
         </p>
       </StudioFinal>
     </StudioPage>

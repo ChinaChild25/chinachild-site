@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { readLesson, schemeCells, type Example } from "@/lib/content/grammar-lesson";
+import { readLesson, schemeTiles, type Example } from "@/lib/content/grammar-lesson";
 import { getPublicGrammarCards, getRelatedGrammarArticles } from "@/lib/content/grammar";
 import { formatHskBadge } from "@/lib/content/labels";
 import { platformLinks } from "@/lib/content/platform-links";
@@ -76,20 +76,23 @@ export default async function RuleNote({ article }: { article: GrammarArticleDet
             ) : null}
 
             {part.schemes.map((scheme, i) => {
-              const cells = schemeCells(scheme.parts);
+              const tiles = schemeTiles(scheme.parts, parts.flatMap((item) => item.examples));
+              // Роль занимает примерно две клетки: по сумме подбирается размер строки.
+              const size = tiles.reduce((n, tile) => n + ("zh" in tile ? tile.zh.length : 1.8), 0);
               return (
                 <figure key={i} className={s.scheme}>
                   {scheme.label ? <figcaption>{scheme.label}</figcaption> : null}
-                  <ol style={{ "--n": cells.length } as CSSProperties}>
-                    {cells.map((cell, k) => {
-                      const note = "zh" in cell ? cell.hint : [cell.gap, cell.hint].filter(Boolean).join(", ");
-                      return (
-                        <li key={k}>
-                          {"zh" in cell ? <b lang="zh">{cell.zh}</b> : <i />}
-                          {note ? <small><Zh>{note}</Zh></small> : null}
-                        </li>
-                      );
-                    })}
+                  <ol style={{ "--n": size } as CSSProperties}>
+                    {tiles.map((tile, k) => (
+                      <li key={k}>
+                        {"zh" in tile ? (
+                          <span lang="zh">{[...tile.zh].map((c, j) => <b key={j}>{c}</b>)}</span>
+                        ) : (
+                          <span>{tile.role}</span>
+                        )}
+                        {tile.note ? <small><Zh>{tile.note}</Zh></small> : null}
+                      </li>
+                    ))}
                   </ol>
                   {scheme.note ? <p><Zh>{scheme.note}</Zh></p> : null}
                 </figure>

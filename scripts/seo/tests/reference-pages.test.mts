@@ -13,7 +13,7 @@ const hooks = registerHooks({
 });
 const { getAllGlossaryTerms } = await import("../../../lib/glossary.ts");
 const { termParts } = await import("../../../lib/glossary-parts.ts");
-const { readLesson, schemeCells } = await import("../../../lib/content/grammar-lesson.ts");
+const { readLesson, schemeTiles } = await import("../../../lib/content/grammar-lesson.ts");
 const { groupWords } = await import("../../../lib/content/word-themes.ts");
 hooks.deregister();
 
@@ -49,7 +49,15 @@ test("a rule with several schemes and headings loses none of them", () => {
   assert.equal(lesson.parts[1].examples[0].literal, "ты хороший");
   assert.deepEqual(lesson.parts[1].callouts, ["Осторожно"]);
   assert.deepEqual(lesson.related.map((item) => item.slug), ["le"]);
-  assert.deepEqual(schemeCells(lesson.parts[0].schemes[0].parts), [{ gap: "глагол" }, { zh: "了", hint: "часто" }]);
+  assert.deepEqual(schemeTiles(lesson.parts[0].schemes[0].parts), [{ role: "глагол" }, { zh: "了", note: "часто" }]);
+});
+
+test("a scheme made of roles only is spelled out with a phrase from the article", () => {
+  const parts = ["подлежащее", "время", "глагол", "объект"].map((label) => ({ label, hint: "" }));
+  assert.deepEqual(schemeTiles(parts, [{ hanzi: "我今天去学校。" }]), [
+    { zh: "我", note: "подлежащее" }, { zh: "今天", note: "время" }, { zh: "去", note: "глагол" }, { zh: "学校", note: "объект" },
+  ]);
+  assert.deepEqual(schemeTiles(parts, [{ hanzi: "你好。" }]), parts.map(({ label }) => ({ role: label })));
 });
 
 test("every word of a level lands in exactly one group", () => {

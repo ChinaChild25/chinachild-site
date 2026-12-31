@@ -1190,6 +1190,15 @@ html[data-theme="dark"] .teacher-card:hover .teacher-photo--lime {
   color: #fff;
 }
 
+/* Плашка тёмная в обеих темах, поэтому главная кнопка на ней всегда светлая. */
+.card-ink .btn-pill.btn-white {
+  background: #f5f5f6;
+  color: #262626;
+}
+.card-ink .btn-pill.btn-white:hover {
+  background: #ffffff;
+}
+
 :is(.btn-white, .btn-on-dark, .cs-btn-s, .cs-btn-g) {
   &:nth-child(2 of .btn-pill, .cs-btn) {
     background: transparent;
@@ -3342,9 +3351,24 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
   object-position: right bottom;
 }
 
-.card-hero-grammar .page-hero-media-img,
 .card-hero-reviews .page-hero-media-img {
   object-position: center;
+}
+
+/* Папка выглядывает из правого нижнего угла: рамка меньше картинки и обрезает её
+   справа и снизу ровно по краю блока. */
+.card-hero-grammar.page-hero-card--media .page-hero-media {
+  width: 35%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+}
+
+.card-hero-grammar .page-hero-media-img {
+  width: 126%;
+  max-width: none;
+  height: auto;
 }
 
 /* Мобильные: кадр — нижняя «полоса» блока, прижатая к правому нижнему углу.
@@ -3380,10 +3404,14 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
     height: clamp(218px, 62vw, 320px);
   }
 
-  .card-hero-grammar .page-hero-media,
   .card-hero-reviews .page-hero-media {
     margin: 22px 0 0;
     height: clamp(218px, 62vw, 320px);
+  }
+
+  .card-hero-grammar.page-hero-card--media .page-hero-media {
+    width: 82%;
+    margin-left: auto;
   }
 
   .card-hero-compare .page-hero-media {
@@ -3438,13 +3466,7 @@ html[data-theme="dark"] .course-landing .card-cream-soft {
   }
 
   .card-hero-grammar.page-hero-card--media .page-hero-layout {
-    padding-right: 49%;
-  }
-
-  .card-hero-grammar.page-hero-card--media .page-hero-media {
-    width: 46%;
-    max-width: 760px;
-    height: 94%;
+    padding-right: 38%;
   }
 
   .card-hero-beginners.page-hero-card--media .page-hero-layout,
@@ -5444,7 +5466,7 @@ html[data-theme="dark"] {
   padding: 14px 22px;
   border-radius: var(--radius-button, 6px);
   background: var(--ink, #262626);
-  color: #ffffff;
+  color: var(--background, #ffffff);
   text-decoration: none;
   transition: background-color 0.2s ease;
   outline: none;

@@ -4,10 +4,12 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./deck.module.css";
 
-export default function Deck({ title, children, feature = false, more = false }: {
+export default function Deck({ title, children, feature = false, plain = false, more = false }: {
   title: string;
   children: ReactNode;
   feature?: boolean;
+  /** The feature layout without its coloured panel. */
+  plain?: boolean;
   more?: boolean;
 }) {
   const list = useRef<HTMLUListElement>(null);
@@ -78,7 +80,7 @@ export default function Deck({ title, children, feature = false, more = false }:
   }
 
   return (
-    <div className={feature ? s.feature : more ? s.more : s.deck} role="group" aria-label={title}>
+    <div data-plain={plain || undefined} className={feature ? s.feature : more ? s.more : s.deck} role="group" aria-label={title}>
       <h2>{title}</h2>
       <div className={s.track}>
         {!(edges.start && edges.end) && (

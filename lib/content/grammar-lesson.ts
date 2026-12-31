@@ -101,21 +101,45 @@ export function readLesson(blocks: readonly GrammarBlock[]): Lesson {
   return lesson;
 }
 
-export type Cell = { zh: string; hint?: string } | { gap: string; hint?: string };
+/** Плитка схемы: китайское слово или роль. */
+export type Tile = { zh: string; note?: string } | { role: string; note?: string };
 
-/** Схема строкой прописи: слово правила вписано, место для остального пустое и подписано. */
-export function schemeCells(parts: Scheme["parts"]): Cell[] {
-  return parts.flatMap(({ label, hint }): Cell[] => {
+/**
+ * Схемы из одних ролей («время + подлежащее + глагол») показываем на фразе из примеров статьи.
+ * Слова разделены по ролям; пустое место — роли в этой фразе нет.
+ */
+const SPELLED: Record<string, string> = {
+  "число + счётное слово + предмет": "三|支|笔",
+  "подлежащее + сказуемое + дополнение": "她|买|水果",
+  "время + подлежащее + (время) + место + сказуемое + длительность": "明天上午|我||在学校|学习|",
+  "время + подлежащее + (время) + место + действие + длительность": "今天下午|我||在家|学习|",
+  "подлежащее + глагол + результат + объект": "我|看|完了|这本书",
+  "подлежащее + глагол движения + направление + место / объект": "他|走|进|教室",
+  "глагол + глагол": "看|看",
+  "время + подлежащее + глагол + объект": "今天|我|学习|中文",
+  "подлежащее + время + глагол + объект": "我|今天|去|学校",
+};
+
+/** Слово правила стоит иероглифами, роль — словом внутри плитки: пустых клеток не бывает. */
+export function schemeTiles(parts: Scheme["parts"], examples: readonly Pick<Example, "hanzi">[] = []): Tile[] {
+  const words = SPELLED[parts.map((part) => part.label).join(" + ")]?.split("|");
+  // Фразу могли убрать из статьи: тогда остаются роли.
+  if (words && examples.some(({ hanzi }) => hanzi.includes(words.join("")))) {
+    return parts.map(({ label, hint }, i): Tile =>
+      words[i] ? { zh: words[i], note: [label, hint].filter(Boolean).join(", ") } : { role: label, ...(hint && { note: hint }) },
+    );
+  }
+  return parts.flatMap(({ label, hint }): Tile[] => {
     // «常常 / 经常» — два варианта одного места: в клетках первый, оба названы под ними.
     const variants = label.split(" / ");
     const own = variants.length > 1 ? variants.find((v) => /^[\u4e00-\u9fff]+$/.test(v)) : undefined;
-    const cells = (own ?? label).split(/([\u4e00-\u9fff]+)/).flatMap((bit): Cell[] => {
+    const tiles = (own ?? label).split(/([\u4e00-\u9fff]+)/).flatMap((bit): Tile[] => {
       const word = bit.replace(/[+？！?。]/g, "").trim();
-      if (/^[\u4e00-\u9fff]+$/.test(word)) return [...word].map((zh) => ({ zh }));
-      return word ? [{ gap: word }] : [];
+      if (!word) return [];
+      return [/^[\u4e00-\u9fff]+$/.test(word) ? { zh: word } : { role: word }];
     });
     const note = [own ? label : "", hint].filter(Boolean).join(", ");
-    if (note && cells.length) cells[0] = { ...cells[0], hint: note };
-    return cells;
+    if (note && tiles.length) tiles[0] = { ...tiles[0], note };
+    return tiles;
   });
 }

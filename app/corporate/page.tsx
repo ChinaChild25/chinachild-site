@@ -234,7 +234,7 @@ export default async function CorporateHub() {
               напрямую&nbsp;— и обнаружили скидки, которые посредник не показывал. Полный кейс с цифрами&nbsp;— в
               статье.
             </p>
-            <Link href={`/blog/${businessPost.slug}`} className="cs-btn cs-btn-s">
+            <Link href={`/blog/${businessPost.slug}`} className="cs-btn cs-btn-w">
               Прочитать кейс
             </Link>
           </div>

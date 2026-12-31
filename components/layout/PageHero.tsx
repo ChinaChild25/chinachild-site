@@ -141,7 +141,8 @@ export default function PageHero({
                 (isModalCta(secondaryCta) ? (
                   <LeadModal
                     triggerClassName={buttonStyles({
-                      variant: "secondary",
+                      // Единственная кнопка — главная, даже если это просто ссылка.
+                      variant: primaryCta ? "secondary" : "primary",
                       size: "large",
                     })}
                     source="page-hero-secondary"
@@ -157,7 +158,8 @@ export default function PageHero({
                     target={secondaryCta.external ? "_blank" : undefined}
                     rel={secondaryCta.external ? "noreferrer" : undefined}
                     className={buttonStyles({
-                      variant: "secondary",
+                      // Единственная кнопка — главная, даже если это просто ссылка.
+                      variant: primaryCta ? "secondary" : "primary",
                       size: "large",
                     })}
                   >
