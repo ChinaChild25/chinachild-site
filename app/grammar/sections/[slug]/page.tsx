@@ -22,6 +22,15 @@ export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Search title in the words people use: «Наречия в китайском языке», «Грамматика HSK 1». */
+function sectionTitle(titleRu: string): string {
+  if (titleRu.startsWith("Новый HSK")) return `Грамматика ${titleRu.replace("Новый", "нового")}: правила с примерами`;
+  if (titleRu.startsWith("HSK")) return `Грамматика ${titleRu}: правила с примерами`;
+  if (/китайск/i.test(titleRu)) return `${titleRu}: правила и примеры`;
+  if (/грамматик/i.test(titleRu)) return `${titleRu}: правила китайского с примерами`;
+  return `${titleRu} в китайском языке: правила и примеры`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { section } = await getPublicGrammarSectionBySlug(slug);
@@ -37,10 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   return buildMetadata({
-    title: `Раздел «${section.titleRu}» — грамматика китайского | ChinaChild`,
-    description:
-      section.descriptionRu ??
-      `Подборка статей грамматики раздела «${section.titleRu}». Бесплатно, на русском, с примерами.`,
+    title: sectionTitle(section.titleRu),
+    description: `${section.descriptionRu ?? `Грамматика раздела «${section.titleRu}».`} В подборке ${formatArticleCountRu(section.articleCount)}: объяснения на русском, примеры с пиньинем и переводом.`,
     path: `/grammar/sections/${section.slug}`,
   });
 }

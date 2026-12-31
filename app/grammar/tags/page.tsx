@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
-import { getPublicGrammarTags } from "@/lib/content/grammar";
+import { getPublicGrammarSections, getPublicGrammarTags } from "@/lib/content/grammar";
 import { formatArticleCountRu } from "@/lib/content/labels";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -19,7 +19,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GrammarTagsPage() {
-  const groups = await getPublicGrammarTags();
+  const [tagGroups, sections] = await Promise.all([
+    getPublicGrammarTags(),
+    getPublicGrammarSections(),
+  ]);
+  const groups = [
+    {
+      key: "sections",
+      label: "Разделы справочника",
+      items: sections.map((section) => ({
+        id: section.id,
+        href: `/grammar/sections/${section.slug}`,
+        label: section.titleRu,
+        articleCount: section.articleCount,
+      })),
+    },
+    ...tagGroups.map((group) => ({
+      key: group.key,
+      label: group.label,
+      items: group.tags.map((tag) => ({
+        id: tag.id,
+        href: `/grammar/tags/${tag.slug}`,
+        label: tag.labelRu,
+        articleCount: tag.articleCount,
+      })),
+    })),
+  ].filter((group) => group.items.length > 0);
 
   return (
     <main>
@@ -49,15 +74,15 @@ export default async function GrammarTagsPage() {
                 {group.label}
               </h2>
               <ul className="mt-4 flex flex-wrap gap-3">
-                {group.tags.map((tag) => (
-                  <li key={tag.id}>
+                {group.items.map((item) => (
+                  <li key={item.id}>
                     <Link
-                      href={`/grammar/tags/${tag.slug}`}
+                      href={item.href}
                       className="tag-pill bg-white transition hover:-translate-y-0.5"
                     >
-                      {tag.labelRu}
+                      {item.label}
                       <span className="ml-2 text-xs text-[#9a9a9a]">
-                        {formatArticleCountRu(tag.articleCount)}
+                        {formatArticleCountRu(item.articleCount)}
                       </span>
                     </Link>
                   </li>

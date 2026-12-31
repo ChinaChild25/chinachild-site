@@ -303,7 +303,11 @@ export default async function WordDetailPage({ params }: Props) {
               Сохраняйте слова в карточки, повторяйте их по SRS, тренируйте письмо и следите за личным прогрессом.
             </p>
             <p>
-              Хотите не только переводить, но и говорить? Посмотрите{" "}
+              Хотите не только переводить, но и говорить? Начните с плана{" "}
+              <Link href="/learn/beginners" prefetch={false} className="cs-link">
+                китайский язык с нуля
+              </Link>
+              , посмотрите{" "}
               <Link href="/courses" prefetch={false} className="cs-link">
                 курсы китайского языка
               </Link>{" "}

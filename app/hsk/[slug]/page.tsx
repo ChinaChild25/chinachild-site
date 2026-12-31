@@ -56,7 +56,7 @@ export async function generateMetadata({
 }
 
 function formatWords(level: HskLevel) {
-  return level.level === 6 ? `${level.words}+` : String(level.words);
+  return String(level.words);
 }
 
 function getNeighbor(level: HskLevel, direction: -1 | 1) {
@@ -400,7 +400,7 @@ export default async function HskLevelPage({ params }: HskPageProps) {
               big: <LevelSign level={nextLevel ?? level} />,
               body:
                 level.diffToNext ??
-                "Вы достигли максимума классической шкалы HSK 1-6: дальше развивают специализацию, перевод, академическое письмо и профессиональную лексику.",
+                "Дальше идёт общий экзамен уровней 7–9: 11 000 слов, перевод, академическое письмо и профессиональная лексика.",
               link: nextLevel
                 ? { href: `/hsk/${nextLevel.slug}`, title: `Открыть HSK ${nextLevel.level}` }
                 : undefined,

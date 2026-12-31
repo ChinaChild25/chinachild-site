@@ -17,7 +17,7 @@ export const revalidate = false;
 export const metadata: Metadata = buildMetadata({
   title: "Экзамен HSK по китайскому: уровни, слова и подготовка",
   description:
-    "Гид по HSK от ChinaChild: 6 уровней, программа подготовки, словарный запас, центры сдачи в РФ. Курсы, статьи блога и глоссарий — в одном месте.",
+    "Гид по HSK от ChinaChild: уровни нового формата HSK 3.0, программа подготовки, словарный запас, центры сдачи в РФ. Курсы, статьи блога и глоссарий — в одном месте.",
   path: "/learn/hsk",
   keywords: [
     "HSK",
@@ -95,7 +95,6 @@ export default async function LearnHskHub() {
                 HSK {level.level}
                 <b>
                   {level.words}
-                  {level.level === 6 ? "+" : null}
                   <small> слов</small>
                 </b>
               </Link>
@@ -107,7 +106,7 @@ export default async function LearnHskHub() {
       <section>
         <div className="cs-head">
           <h2>6 уровней HSK</h2>
-          <p>От 150 слов на HSK 1 до 5000+ на HSK 6.</p>
+          <p>От 300 слов на HSK 1 до 5400 на HSK 6. Это новый формат экзамена, он действует с 13 декабря 2026 года.</p>
         </div>
         <ul className={s.levels}>
           {hskLevels.map((level, index) => (
